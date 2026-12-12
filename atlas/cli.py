@@ -135,3 +135,36 @@ def advice_cmd(
             typer.echo(f"{iso2}: {fetched.level} {fetched.alert_status} {fetched.url}")
             if fetched.level == "parts":
                 typer.echo("  " + fetched.summary.replace("\n", "\n  "))
+
+
+@app.command("dig")
+def dig_cmd(
+    question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
+    until: Annotated[str, typer.Option(help="Last step to run: expand, gather or chunk.")] = "chunk",
+    refresh: Annotated[bool, typer.Option(help="Redo the steps even when their output exists.")] = False,
+) -> None:
+    """Expand a kept question into sub-questions, gather up to 25 sources, and keep the relevant chunks."""
+    from atlas import chunk, dig, gather
+    from atlas.http import Http
+
+    steps = ["expand", "gather", "chunk"]
+    if until not in steps:
+        raise typer.BadParameter(f"--until must be one of {', '.join(steps)}")
+    with db.connect() as con:
+        question = dig.load(con, question_id)
+        has_subs = con.execute("SELECT count(*) FROM subquestions WHERE question_id = ?", [question.id]).fetchone()[0]
+        if refresh or not has_subs:
+            expansion = dig.expand(con, question, refresh=refresh)
+            typer.echo(f"expand: {len(expansion.sub_questions)} sub-questions, {len(question.assumptions)} assumptions")
+        if until == "expand":
+            return
+        http = Http(cache_dir=db.data_dir() / "cache" / "http")
+        count = gather.gather(con, question, http, refresh=refresh)
+        families = con.execute(
+            "SELECT family, count(*) FROM sources WHERE question_id = ? GROUP BY 1 ORDER BY 2 DESC", [question.id]
+        ).fetchall()
+        typer.echo(f"gather: {count} sources ({', '.join(f'{f} {n}' for f, n in families)})")
+        if until == "gather":
+            return
+        total, kept = chunk.chunk_and_embed(con, question)
+        typer.echo(f"chunk: kept {kept} of {total} chunks")

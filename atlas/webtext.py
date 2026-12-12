@@ -1,0 +1,96 @@
+import io
+import logging
+import re
+import warnings
+from dataclasses import dataclass
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+import httpx
+
+from atlas import config
+from atlas.http import Http
+
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")  # urllib3 warns about optional SOCKS support when trafilatura imports it
+    import trafilatura
+
+logging.getLogger("trafilatura").setLevel(logging.ERROR)
+logging.getLogger("pypdf").setLevel(logging.ERROR)
+
+ROBOTS_AGENT = "AtlasOfWhy"
+
+
+@dataclass(frozen=True)
+class Page:
+    url: str
+    title: str | None
+    text: str
+    kind: str
+
+
+def robots_ok(http: Http, url: str) -> bool:
+    parts = urlsplit(url)
+    max_age = config.settings()["gather"]["robots_max_age_days"] * 86400
+    try:
+        response = http.get(f"{parts.scheme}://{parts.netloc}/robots.txt", max_age_s=max_age)
+    except httpx.HTTPError:
+        return True
+    if response.status_code in (401, 403):
+        return False
+    if response.status_code >= 400 or "html" in response.headers.get("content-type", ""):
+        return True
+    parser = RobotFileParser()
+    parser.parse(response.text.splitlines())
+    return parser.can_fetch(ROBOTS_AGENT, url)
+
+
+def pdf_text(content: bytes) -> tuple[str | None, str]:
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(content))
+    pages = []
+    for page in reader.pages:
+        try:
+            pages.append(page.extract_text() or "")
+        except Exception:  # pypdf raises many types on damaged pages
+            continue
+    title = (reader.metadata or {}).get("/Title") if reader.metadata else None
+    return (str(title) if title else None), "\n\n".join(p.strip() for p in pages if p.strip())
+
+
+def html_text(content: bytes, url: str) -> tuple[str | None, str]:
+    html = content.decode("utf-8", errors="replace")
+    text = trafilatura.extract(
+        html, url=url, output_format="markdown", include_comments=False, include_tables=False, favor_recall=True
+    )
+    meta = trafilatura.extract_metadata(html, default_url=url)
+    return (meta.title if meta else None), text or ""
+
+
+def fetch(http: Http, url: str) -> Page | None:
+    settings = config.settings()["gather"]
+    response = http.get(url)
+    if response.status_code != 200:
+        return None
+    if len(response.content) > settings["max_download_mb"] * 1_000_000:
+        return None
+    content_type = response.headers.get("content-type", "").lower()
+    is_pdf = "pdf" in content_type or response.content[:5] == b"%PDF-"
+    if not is_pdf and content_type and "html" not in content_type and "xml" not in content_type:
+        return None
+    try:
+        title, text = pdf_text(response.content) if is_pdf else html_text(response.content, url)
+    except Exception:  # broken PDFs and odd encodings: the source is skipped, not the run
+        return None
+    text = clean(text)
+    if len(text) < settings["min_text_chars"]:
+        return None
+    return Page(response.url, title, text, "pdf" if is_pdf else "html")
+
+
+def clean(text: str) -> str:
+    text = text.replace("\r\n", "\n").replace("­", "")
+    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()

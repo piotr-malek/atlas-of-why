@@ -1,0 +1,36 @@
+halves: [indian_ocean, pacific, inland]
+
+seas:
+  Arabian Sea: indian_ocean
+  Laccadive Sea: indian_ocean
+  Gulf of Mannar: indian_ocean
+  Palk Strait: indian_ocean
+  Bay of Bengal: indian_ocean
+  Andaman Sea: indian_ocean
+  Strait of Malacca: indian_ocean
+  Indian Ocean: indian_ocean
+  Gulf of Kutch: indian_ocean
+  Gulf of Khambhat: indian_ocean
+  Gulf of Oman: indian_ocean
+  Persian Gulf: indian_ocean
+  Timor Sea: indian_ocean
+  Savu Sea: indian_ocean
+  Gulf of Thailand: pacific
+  South China Sea: pacific
+  Java Sea: pacific
+  Bali Sea: pacific
+  Flores Sea: pacific
+  Banda Sea: pacific
+  Molucca Sea: pacific
+  Celebes Sea: pacific
+  Sulu Sea: pacific
+  Philippine Sea: pacific
+  Gulf of Tonkin: pacific
+  Taiwan Strait: pacific
+  East China Sea: pacific
+  Yellow Sea: pacific
+  Bohai Sea: pacific
+  Sea of Japan: pacific
+  Seto Inland Sea: pacific
+  Pacific Ocean: pacific
+  Arafura Sea: pacific

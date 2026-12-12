@@ -1,0 +1,81 @@
+forces:
+  - id: monsoon
+    layer: land_water
+    name: Monsoon
+    summary: The seasonal swing of wind and rain that sets when places flood, dry out, plant and travel.
+  - id: flood_pulse
+    layer: land_water
+    name: Flood pulse
+    summary: The yearly rise and fall of rivers and lakes, and the land that is under water for part of the year.
+  - id: delta_building
+    layer: land_water
+    name: Delta building
+    summary: Rivers dropping sediment at the coast, so land grows, channels shift and new islands appear.
+  - id: tides
+    layer: land_water
+    name: Tides
+    summary: The daily rise and fall of the sea, felt far up tidal rivers and creeks.
+  - id: salinity
+    layer: land_water
+    name: Salt and brackish water
+    summary: Where fresh water meets the sea, and how salt moves inland in the dry season.
+  - id: cyclones
+    layer: land_water
+    name: Cyclones and storm surge
+    summary: Tropical storms and the sea they push ashore.
+  - id: erosion
+    layer: land_water
+    name: Erosion and shifting banks
+    summary: Rivers and waves eating land in one place and building it in another.
+  - id: relief
+    layer: land_water
+    name: Relief and rain shadow
+    summary: Mountains, slopes and plateaus that catch or block rain and steer water.
+  - id: soils
+    layer: land_water
+    name: Soils
+    summary: Silt, peat, laterite and clay, and what they let people grow or build.
+  - id: groundwater
+    layer: land_water
+    name: Groundwater
+    summary: Water stored underground, in wells, springs and aquifers.
+  - id: drought
+    layer: land_water
+    name: Dry season and drought
+    summary: Months or years with too little water, and the ways of storing it.
+  - id: wetland_ecology
+    layer: land_water
+    name: Wetlands and mangroves
+    summary: Living systems of marsh, lagoon and mangrove that filter water, breed fish and buffer storms.
+  - id: reclamation
+    layer: people
+    name: Reclaiming land
+    summary: Draining, diking and filling water to make fields, towns and ports.
+  - id: water_storage
+    layer: people
+    name: Tanks, canals and irrigation
+    summary: Reservoirs, channels and sluices that move and keep water for farming and towns.
+  - id: building_with_water
+    layer: people
+    name: Building with water
+    summary: "Stilts, raised plinths, floating gardens and boats as homes: architecture shaped by water."
+  - id: trade_routes
+    layer: people
+    name: Trade routes
+    summary: Ports, rivers as highways and monsoon winds that carried goods, people and ideas.
+  - id: rule_and_borders
+    layer: people
+    name: Rule and borders
+    summary: Kingdoms, colonial projects and partitions that redrew land and water use.
+  - id: belief_and_custom
+    layer: people
+    name: Belief and custom
+    summary: Rituals, festivals and sacred sites tied to rivers, rain and the sea.
+  - id: urban_growth
+    layer: change
+    name: City growth
+    summary: Cities spreading onto wetlands, floodplains and coasts.
+  - id: sea_level_and_subsidence
+    layer: change
+    name: Sea level and sinking land
+    summary: Rising seas and land sinking from compaction and pumping, so the coastline moves.

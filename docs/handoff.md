@@ -4,15 +4,14 @@ Last updated: 2026-12-12, after step 1. Read this first; it is enough to resume 
 
 ## Current state
 
-- **Phase 0 (assumption checks): 14 of 15 pass**, most with a small plan change. A9 (gemma4 on 32 GB) waits for Piotr's model download. Details: `docs/assumptions.md`.
-- **Step 1 (repo skeleton): done.** Public repo `piotr-malek/atlas-of-why`, private workbench `piotr-malek/atlas-of-why-workbench` cloned into `data/workbench/`. CI runs ruff, pytest and `atlas check-config`.
+- **Phase 0 (assumption checks): done.** All 15 pass, most with a small plan change. A9: gemma4:26b fits (17 GB, no swap) but the estimated dossier time is 47 min vs the 45-min target; step 4 benchmarks the MTP variant. Details: `docs/assumptions.md`, `docs/models.md`.
+- **Step 1 (repo skeleton): done.** Public repo `piotr-malek/atlas-of-why`, private workbench `piotr-malek/atlas-of-why-workbench` cloned into `data/workbench/`. CI (ruff, pytest, `atlas check-config`) green on the first push.
 - Nothing is on the site yet; no data branch yet.
 
 ## Next step
 
-1. Run A9 when `ollama list` shows gemma4: `uv run spikes/a09_chat_model.py` (benchmarks every installed candidate at num_ctx 16384; writes `spikes/results/a09.json`), then record the result in `docs/assumptions.md` and `docs/models.md`.
-2. Step 2 (site shell): Astro in `site/`, zod content schema mirroring the entry frontmatter, entry layout with a placeholder entry, map home with MapLibre loaded on tap, About stub, RSS, sitemap, `build-site.yml` to Pages at `piotr-malek.github.io/atlas-of-why/`. Done when the Pages URL shows the map and placeholder and Lighthouse mobile performance ≥ 90.
-3. Then step 4 (laptop core), step 6 (data branch, Claude's half).
+1. Step 2 (site shell): Astro in `site/`, zod content schema mirroring the entry frontmatter, entry layout with a placeholder entry, map home with MapLibre loaded on tap, About stub, RSS, sitemap, `build-site.yml` to Pages at `piotr-malek.github.io/atlas-of-why/`. Done when the Pages URL shows the map and placeholder and Lighthouse mobile performance ≥ 90.
+2. Then step 4 (laptop core: also benchmark the gemma4 MTP variant and check `num_ctx` on the MLX engine with `uv run spikes/a09_chat_model.py`), then step 6 (data branch, Claude's half).
 
 ## Build order (Piotr's decision)
 
@@ -24,7 +23,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 
 | Step | What | Owner | Status |
 |---|---|---|---|
-| 0 | Phase 0 assumption checks | Claude | 14/15 pass; A9 pending model download |
+| 0 | Phase 0 assumption checks | Claude | done (15/15, see assumptions.md) |
 | 1 | Repo skeleton | Claude | done |
 | 2 | Site shell | Claude | next |
 | 3 | Gold #1 Salt Lake research | Claude (track 2) | — |
@@ -64,6 +63,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - Wikipedia sources are cited by `oldid` permalink; Wayback saves only for other sources, failures logged.
 - `atlas-data publish` retries 8 times with jitter.
 - Satellite reads run only in Actions (2 s/point there, minutes from the laptop).
+- Dossier runtime is borderline (47 min est.); levers: MTP variant, chunk cap ~90.
 
 ## Open questions for Piotr
 
@@ -73,7 +73,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 
 ## Facts a new session needs
 
-- Laptop: M4 Air, 32 GB, macOS; `uv` 0.13.7, Python 3.13.7, `gh` logged in as piotr-malek, Ollama installed. Embedding models pulled: bge-m3, qwen3-embedding:0.6b.
+- Laptop: M4 Air, 32 GB, macOS; `uv` 0.13.7, Python 3.13.7, `gh` logged in as piotr-malek, Ollama installed. Models pulled: gemma4:26b, bge-m3, qwen3-embedding:0.6b.
 - `OPENALEX_API_KEY` is set in `~/.zshrc` (never read or print it).
 - Plan master: Claude Doc https://claude.ai/artifact/11Cqh3EmNgzPRTfVoC5Epw, mirrored in `docs/plan.md`.
 - Project email and ntfy/healthchecks.io accounts: not created yet (Piotr's one-time setup, needed by step 16).

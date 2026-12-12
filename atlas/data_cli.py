@@ -8,7 +8,7 @@ from typing import Annotated
 
 import typer
 
-from atlas import __version__, alerts, config, databranch, hydro, pointstate, space
+from atlas import __version__, alerts, config, databranch, hydro, pointstate, seasonality, space
 from atlas.contracts.era5 import point_dir
 from atlas.http import Http
 
@@ -240,6 +240,20 @@ def export_marts(
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.parquet' (FORMAT parquet)")
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.json' (FORMAT json, ARRAY true)")
             typer.echo(f"exported {name}")
+
+
+@app.command("seasonality")
+def seasonality_cmd(
+    root: Root,
+    cache: Annotated[Path, typer.Option(help="Tile download cache.")] = Path("cache/jrc"),
+) -> None:
+    """JRC surface-water seasonality around each new or moved point: stats within 500 m and 2 km, map overlay."""
+    now = datetime.now(UTC)
+    state = pointstate.load(root, "jrc")
+    for point in pointstate.pending(config.points(), state, space_key):
+        rows = seasonality.run_point(point, root, cache, now)
+        pointstate.mark(root, "jrc", point, space_key)
+        typer.echo(f"jrc {point.id}: water within 2 km {rows[-1].water_share:.0%}")
 
 
 HydroDir = Annotated[Path, typer.Option(help="Folder with the hydro-v1 release files.")]

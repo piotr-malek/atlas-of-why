@@ -72,3 +72,50 @@ export function placeLine(pointId: string | undefined): string | null {
   const sea = row.outlet_sea ? `the ${seaName(row.outlet_sea).replace(/^the /i, '')}` : 'the sea';
   return `Water here drains to ${sea}, on ${HALF_NAMES[row.half]}.`;
 }
+
+export interface WaterRow {
+  point_id: string;
+  water_share_500m: number;
+  permanent_share_500m: number;
+  seasonal_share_500m: number;
+  water_share_2km: number;
+  permanent_share_2km: number;
+  seasonal_share_2km: number;
+  seasonal_months_2km: number | null;
+  pin_months: number | null;
+  overlay_bounds: [number, number, number, number];
+}
+
+export interface Overlay {
+  url: string;
+  bounds: [number, number, number, number];
+}
+
+const waterRows = readJson<WaterRow[]>('marts/mart_entry_water_seasonality.json', []);
+
+export function waterFor(pointId: string | undefined): WaterRow | null {
+  return waterRows.find((r) => r.point_id === pointId) ?? null;
+}
+
+export function overlayFor(pointId: string | undefined, base: string): Overlay | null {
+  const row = waterFor(pointId);
+  if (!row || !existsSync(join('public', 'overlays', `${row.point_id}.webp`))) return null;
+  return { url: `${base}overlays/${row.point_id}.webp`, bounds: row.overlay_bounds };
+}
+
+export function waterLine(row: WaterRow): string | null {
+  const pct = (v: number) => Math.round(v * 100);
+  if (row.water_share_2km < 0.02) return null;
+  const parts = [`Within 2 km of the pin, water covers about ${pct(row.water_share_2km)}% of the ground in an average year`];
+  const detail: string[] = [];
+  if (row.permanent_share_2km >= 0.01) detail.push(`${pct(row.permanent_share_2km)}% all year round`);
+  if (row.seasonal_share_2km >= 0.01)
+    detail.push(
+      `${pct(row.seasonal_share_2km)}% for part of the year` +
+        (row.seasonal_months_2km ? ` (typically ${Math.round(row.seasonal_months_2km)} months)` : ''),
+    );
+  let line = parts[0] + (detail.length ? `: ${detail.join(' and ')}.` : '.');
+  if (row.pin_months && row.pin_months > 0)
+    line += ` At the pin itself, water lies about ${row.pin_months} ${row.pin_months === 1 ? 'month' : 'months'} a year.`;
+  return line;
+}

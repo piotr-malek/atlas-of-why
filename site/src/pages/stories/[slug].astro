@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import LazyMap from '../../components/LazyMap.astro';
 import SpacePanel from '../../components/SpacePanel.astro';
-import { placeLine, spaceFor } from '../../data';
+import { overlayFor, placeLine, spaceFor, waterFor, waterLine } from '../../data';
 import Base from '../../layouts/Base.astro';
 import { SEASONS, SITE, url } from '../../site';
 
@@ -25,6 +25,9 @@ const correctionHref = SITE.correctionsEmail
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
 const space = spaceFor(d.point_id);
 const drains = placeLine(d.point_id);
+const water = waterFor(d.point_id);
+const waterText = water ? waterLine(water) : null;
+const overlay = overlayFor(d.point_id, import.meta.env.BASE_URL);
 const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -56,7 +59,7 @@ const jsonLd = {
       )
     }
 
-    <LazyMap points={points} label="Show the map" zoom={11} />
+    <LazyMap points={points} label="Show the map" zoom={11} overlay={overlay} />
     {
       drains && (
         <p class="meta">
@@ -76,7 +79,19 @@ const jsonLd = {
       )
     }
 
-    {space && <SpacePanel space={space} />}
+    {
+      (space || waterText) && (
+        <section class="box">
+          <h2>Seen from space</h2>
+          {space && <SpacePanel space={space} />}
+          {waterText && (
+            <p>
+              {waterText} <span class="credit">Landsat 1984–2021; source: EC JRC/Google.</span>
+            </p>
+          )}
+        </section>
+      )
+    }
 
     <section class="box">
       <h2>When you're there, notice</h2>
@@ -194,6 +209,7 @@ const jsonLd = {
   }
   figcaption,
   .meta,
+  .credit,
   .sources {
     font-size: 0.85rem;
     color: var(--muted);

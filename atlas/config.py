@@ -1,4 +1,5 @@
 import hashlib
+import json
 import tomllib
 from functools import cache
 from pathlib import Path
@@ -146,6 +147,31 @@ class SourceFamilies(BaseModel):
         return self.default, None
 
 
+class BriefSource(BaseModel):
+    url: str
+    title: str
+    why: str = ""
+
+
+class Gazetteer(BaseModel):
+    archive_id: str
+    title: str
+    year: int = Field(lt=1930)
+
+
+class Brief(BaseModel):
+    id: str
+    title: str
+    countries: list[str] = []
+    systems: list[str] = []
+    leads: list[str] = []
+    sources: list[BriefSource] = []
+    gazetteers: list[Gazetteer] = []
+
+    def applies_to(self, country: str, system_id: str | None) -> bool:
+        return country in self.countries or (system_id is not None and system_id in self.systems)
+
+
 def _yaml(path: Path) -> dict:
     return yaml.safe_load(path.read_text())
 
@@ -189,6 +215,10 @@ def source_families() -> SourceFamilies:
     return SourceFamilies(**_yaml(CONFIG / "source_families.yaml"))
 
 
+def briefs() -> list[Brief]:
+    return [Brief(**json.loads(p.read_text())) for p in sorted((CONFIG / "briefs").glob("*.json"))]
+
+
 def points() -> list[Point]:
     return [Point(**p) for p in _yaml(CONFIG / "points.yaml")["points"]]
 
@@ -221,4 +251,8 @@ def check() -> list[str]:
                     problems.append(f"{sid}/{system.id}: sea {sea} is not in seas.yaml")
                 elif seas().seas[sea] != s.half:
                     problems.append(f"{sid}/{system.id}: sea {sea} is in another half")
+    for brief in briefs():
+        for c in brief.countries:
+            if c not in countries:
+                problems.append(f"briefs/{brief.id}: country {c} is not in scope")
     return problems

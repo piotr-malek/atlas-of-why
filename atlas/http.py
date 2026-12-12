@@ -83,6 +83,7 @@ class Http:
         data: dict | None = None,
         json_body: object = None,
         headers: dict | None = None,
+        secret_params: dict | None = None,
         cache: bool = True,
         max_age_s: float | None = None,
     ) -> CachedResponse:
@@ -95,7 +96,14 @@ class Http:
         for attempt in range(self.retries + 1):
             self._wait_for_host(host)
             try:
-                response = self.client.request(method, url, params=params, data=data, json=json_body, headers=headers)
+                response = self.client.request(
+                    method,
+                    url,
+                    params={**(params or {}), **(secret_params or {})} or None,
+                    data=data,
+                    json=json_body,
+                    headers=headers,
+                )
             except httpx.TransportError:
                 if attempt == self.retries:
                     raise
@@ -106,9 +114,10 @@ class Http:
                 self.sleep(float(retry_after) if retry_after.isdigit() else 2**attempt + random.random())
                 continue
             break
-        result = CachedResponse(
-            str(response.url), response.status_code, dict(response.headers), response.content, False
-        )
+        public_url = response.url
+        for name in secret_params or {}:
+            public_url = public_url.copy_remove_param(name)
+        result = CachedResponse(str(public_url), response.status_code, dict(response.headers), response.content, False)
         if path and response.status_code == 200:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(

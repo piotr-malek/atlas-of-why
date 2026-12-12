@@ -1,0 +1,281 @@
+import json
+from urllib.parse import quote
+
+import httpx
+import pytest
+from pydantic import ValidationError
+
+from atlas import chunk, config, db, dig, gather, llm, openalex, webtext, wiki
+from atlas.http import Http
+
+FILLER = "The delta's polders sit below the level of the lake and are drained by pumps each season. " * 12
+PAGE = "<html><head><title>{title}</title></head><body><article><h1>{title}</h1><p>{body}</p></article></body></html>"
+
+
+def html(title: str, body: str = FILLER) -> httpx.Response:
+    return httpx.Response(200, headers={"content-type": "text/html"}, text=PAGE.format(title=title, body=body))
+
+
+ENTITIES = {
+    "Q1": {
+        "claims": {"P206": [{"mainsnak": {"datavalue": {"value": {"id": "Q2"}}}}]},
+        "sitelinks": {
+            "enwiki": {"title": "Kuttanad"},
+            "mlwiki": {"title": "കുട്ടനാട്"},
+            "enwikivoyage": {"title": "Kuttanad"},
+            "commonswiki": {"title": "Category:Kuttanad"},
+        },
+        "labels": {"en": {"value": "Kuttanad"}},
+    },
+    "Q2": {"claims": {}, "sitelinks": {"enwiki": {"title": "Vembanad"}}, "labels": {"en": {"value": "Vembanad"}}},
+}
+ARTICLES = {
+    ("en.wikipedia.org", "Kuttanad"): (101, "Kuttanad is a delta region.\n== Geography ==\n" + FILLER),
+    ("ml.wikipedia.org", "കുട്ടനാട്"): (102, "കുട്ടനാട് " + FILLER),
+    ("en.wikipedia.org", "Vembanad"): (103, "Vembanad is a lake.\n" + FILLER),
+    ("en.wikipedia.org", "Kari land"): (104, "Kari soils are acid.\n" + FILLER),
+    ("en.wikivoyage.org", "Kuttanad"): (105, "Understand\n" + FILLER),
+}
+LINKS = [
+    "https://geohack.toolforge.org/geohack.php?pagename=Kuttanad",
+    "https://press.example.com/story",
+    "https://web.archive.org/web/2019/https://dead.gov.in/report.html",
+    "https://dead.gov.in/report.html",
+    "https://blocked.ac.in/paper",
+    "https://books.google.com/books?id=x",
+]
+WORK = {
+    "id": "https://openalex.org/W1",
+    "doi": "https://doi.org/10.1/x",
+    "display_name": "Below sea level farming in Kuttanad",
+    "publication_year": 2020,
+    "language": "en",
+    "abstract_inverted_index": {"Farming": [0], "below": [1], "sea": [2], "level.": [3]},
+    "best_oa_location": {"landing_page_url": "https://journal.example.org/w1", "pdf_url": None, "license": "cc-by"},
+}
+
+
+def web(seen: list[httpx.Request]):
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        host, params = request.url.host, dict(request.url.params)
+        if request.url.path == "/robots.txt":
+            body = "User-agent: *\nDisallow: /" if host == "blocked.ac.in" else "User-agent: *\nAllow: /"
+            return httpx.Response(200, headers={"content-type": "text/plain"}, text=body)
+        if host == "www.wikidata.org":
+            ids = params["ids"].split("|")
+            return httpx.Response(200, json={"entities": {i: ENTITIES.get(i, {"missing": ""}) for i in ids}})
+        if host.endswith(("wikipedia.org", "wikivoyage.org")):
+            if params["action"] == "parse":
+                return httpx.Response(200, json={"parse": {"externallinks": LINKS if params["oldid"] == "101" else []}})
+            title = params["titles"]
+            if (host, title) not in ARTICLES:
+                return httpx.Response(200, json={"query": {"pages": [{"title": title, "missing": True}]}})
+            revid, text = ARTICLES[(host, title)]
+            page = {"title": title, "extract": text, "revisions": [{"revid": revid}]}
+            return httpx.Response(200, json={"query": {"pages": [page]}})
+        if host == "api.openalex.org":
+            return httpx.Response(200, json={"results": [WORK]})
+        if host == "archive.org":
+            return httpx.Response(200, text=("x" * 5000) + " Kuttanad is low-lying rice land. " + ("y" * 5000))
+        if host == "web.archive.org":
+            return html("Archived report")
+        if host == "dead.gov.in":
+            return httpx.Response(404)
+        if host == "press.example.com":
+            return html("Press story")
+        if host == "journal.example.org":
+            return html("Full paper")
+        return httpx.Response(404)
+
+    return handler
+
+
+@pytest.fixture
+def question(con, monkeypatch):
+    con.execute("INSERT INTO hotspots (qid, country, label, lat, lon) VALUES ('Q1', 'IN', 'Kuttanad', 9.4, 76.4)")
+    con.execute(
+        "INSERT INTO questions (id, qid, season_id, text, hook, forces, embedded_assumptions) VALUES "
+        "('q1', 'Q1', 's01', 'Why do farmers here grow rice below sea level?', 'Fields lower than the lake', "
+        "['reclamation'], '[\"the fields are below sea level\"]')"
+    )
+    brief = config.Brief(
+        id="kerala",
+        title="Kerala backwaters",
+        countries=["IN"],
+        leads=["Look at the Thottappally spillway."],
+        gazetteers=[config.Gazetteer(archive_id="travancore1906", title="Travancore State Manual", year=1906)],
+    )
+    monkeypatch.setattr(config, "briefs", lambda: [brief])
+    return dig.load(con, "q1")
+
+
+def fake_ollama(content: dict, seen: list[dict]) -> llm.Ollama:
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen.append(body)
+        if request.url.path == "/api/embed":
+            return httpx.Response(
+                200, json={"embeddings": [[0.0, 1.0] if "coir" in t else [1.0, 0.0] for t in body["input"]]}
+            )
+        return httpx.Response(200, json={"message": {"content": json.dumps(content)}})
+
+    return llm.Ollama(transport=httpx.MockTransport(handler))
+
+
+EXPANSION = {
+    "sub_questions": [
+        "How was the land reclaimed?",
+        "When were the dykes built?",
+        "Why is the soil acid?",
+        "What changed after 1975?",
+    ],
+    "openalex_queries": ["Kuttanad reclamation", "Vembanad salinity barrier"],
+    "wikipedia_titles": ["Kari land", "Made up article"],
+}
+
+
+def test_load_reads_question_and_hotspot(question):
+    assert question.place == "Kuttanad"
+    assert question.country == "IN"
+    assert question.assumptions == ["the fields are below sea level"]
+
+
+def test_expand_stores_subquestions_with_assumptions_verbatim(con, question):
+    seen: list[dict] = []
+    dig.expand(con, question, client=fake_ollama(EXPANSION, seen))
+    assert "Thottappally" in seen[0]["messages"][1]["content"]
+    assert dig.subquestions(con, "q1", ("assumption",)) == ["the fields are below sea level"]
+    assert len(dig.subquestions(con, "q1", ("sub",))) == 4
+    assert dig.subquestions(con, "q1", ("openalex_query",)) == EXPANSION["openalex_queries"]
+    assert dig.suggested_titles(con, "q1") == ["Kari land", "Made up article"]
+
+
+def test_expansion_needs_four_subquestions():
+    with pytest.raises(ValidationError):
+        dig.Expansion(sub_questions=["a", "b"], openalex_queries=["x", "y"])
+
+
+def test_reference_urls_pair_wayback_copies_and_skip_tool_links():
+    assert wiki.reference_urls(LINKS) == [
+        ("https://press.example.com/story", None),
+        ("https://dead.gov.in/report.html", "https://web.archive.org/web/2019/https://dead.gov.in/report.html"),
+        ("https://blocked.ac.in/paper", None),
+    ]
+
+
+def test_site_of_maps_sitelink_keys():
+    assert wiki.site_of("enwiki") == "en.wikipedia.org"
+    assert wiki.site_of("enwikivoyage") == "en.wikivoyage.org"
+    assert wiki.site_of("commonswiki") is None
+
+
+def test_openalex_rebuilds_abstract_and_reads_license():
+    work = openalex.parse(WORK)
+    assert work.abstract == "Farming below sea level."
+    assert work.open_license and work.url == "https://doi.org/10.1/x"
+
+
+def test_openalex_key_never_reaches_the_cache(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENALEX_API_KEY", "secret-key-123")
+    seen: list[httpx.Request] = []
+    http = Http(cache_dir=tmp_path, transport=httpx.MockTransport(web(seen)), sleep=lambda s: None)
+    openalex.search(http, "Kuttanad", 3)
+    assert seen[0].url.params["api_key"] == "secret-key-123"
+    cached = [p.read_text() for p in tmp_path.rglob("*.json")]
+    assert cached and not any("secret-key-123" in text for text in cached)
+
+
+def test_robots_disallow_is_respected():
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    assert not webtext.robots_ok(http, "https://blocked.ac.in/paper")
+    assert webtext.robots_ok(http, "https://press.example.com/story")
+
+
+def test_fetch_rejects_short_and_non_html_pages():
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/short":
+            return html("Short", "Too short.")
+        return httpx.Response(200, headers={"content-type": "application/zip"}, content=b"PK")
+
+    http = Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    assert webtext.fetch(http, "https://a.org/short") is None
+    assert webtext.fetch(http, "https://a.org/file.zip") is None
+
+
+def test_gather_follows_graph_references_openalex_and_gazetteer(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    seen: list[httpx.Request] = []
+    http = Http(transport=httpx.MockTransport(web(seen)), sleep=lambda s: None)
+    assert gather.gather(con, question, http) == 9
+    rows = con.execute(
+        "SELECT url, family, oldid, license, wayback_url, text_path FROM sources ORDER BY url"
+    ).fetchall()
+    by_url = {r[0]: r for r in rows}
+    wiki_titles = {r[0].split("title=")[1].split("&")[0] for r in rows if "title=" in r[0]}
+    assert wiki_titles == {"Kuttanad", quote("കുട്ടനാട്"), "Vembanad", "Kari_land"}
+    assert by_url["https://dead.gov.in/report.html"][1:5] == (
+        "official",
+        None,
+        None,
+        "https://web.archive.org/web/2019/https://dead.gov.in/report.html",
+    )
+    assert "https://blocked.ac.in/paper" not in by_url
+    assert not any(r.url.host == "blocked.ac.in" and r.url.path != "/robots.txt" for r in seen)
+    assert by_url["https://doi.org/10.1/x"][1] == "scholarly"
+    assert by_url["https://archive.org/details/travancore1906"][3] == "Public domain"
+    text = (db.data_dir() / by_url["https://doi.org/10.1/x"][5]).read_text()
+    assert "Farming below sea level." in text and "polders" in text
+    assert gather.gather(con, question, http) == 9
+
+
+def test_gather_respects_the_source_cap(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    settings = config.settings()
+    monkeypatch.setitem(settings, "gather", {**settings["gather"], "max_sources": 3})
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    assert gather.gather(con, question, http) == 3
+
+
+def test_windows_keep_text_around_mentions():
+    text = "a" * 100 + " Kuttanad " + "b" * 100 + " kuttanad " + "c" * 500
+    out = gather.windows(text, ["Kuttanad"], 40)
+    assert out.count("[…]") == 1 and len(out) < 120
+
+
+def test_split_keeps_headings_overlaps_and_drops_reference_sections():
+    para = " ".join(f"w{i}" for i in range(60))
+    text = f"Intro {para}\n== Geography ==\n=== Soils ===\n{para}\n{para}\n{para}\n== References ==\n{para}"
+    chunks = chunk.split(text, size=130, overlap=70)
+    assert [c.heading for c in chunks] == [None, "Geography › Soils", "Geography › Soils"]
+    assert chunks[2].text.startswith(para)
+    assert all("References" not in (c.heading or "") for c in chunks)
+
+
+def test_split_breaks_long_paragraphs():
+    long = " ".join(f"w{i}" for i in range(500))
+    chunks = chunk.split(long, size=200, overlap=50)
+    assert len(chunks) == 4 and all(c.tokens <= 200 for c in chunks)
+
+
+def test_chunk_and_embed_keeps_relevant_chunks_best_first(con, question):
+    client = fake_ollama(EXPANSION, [])
+    dig.expand(con, question, client=client)
+    folder = db.data_dir() / "sources" / "q1"
+    folder.mkdir(parents=True)
+    (folder / "a.md").write_text(
+        ("Paddy and rice grow below the lake. " * 20) + "\n== Trade ==\n" + ("Boats carry coir. " * 30)
+    )
+    con.execute(
+        "INSERT INTO sources (id, question_id, url, family, text_path) "
+        "VALUES ('q1:a', 'q1', 'u', 'other', 'sources/q1/a.md')"
+    )
+    total, kept = chunk.chunk_and_embed(con, question, client=client)
+    assert (total, kept) == (2, 1)
+    row = con.execute("SELECT id, heading, relevance, len(embedding) FROM chunks").fetchone()
+    assert row == ("q1:a#0", None, pytest.approx(1.0), 2)
+
+
+def test_brief_rejects_gazetteers_still_in_copyright():
+    with pytest.raises(ValidationError):
+        config.Gazetteer(archive_id="x", title="Modern atlas", year=1950)

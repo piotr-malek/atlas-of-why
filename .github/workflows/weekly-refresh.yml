@@ -17,7 +17,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      HC_URL: ${{ secrets.HC_WEEKLY_REFRESH }}
     steps:
+      - if: env.HC_URL != ''
+        run: curl -fsS -m 10 --retry 3 "$HC_URL/start" > /dev/null
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
@@ -38,6 +42,10 @@ jobs:
       - if: steps.publish.outputs.published == 'true'
         run: gh workflow run build-site.yml --ref main
       - if: failure()
-        run: uv run atlas-data report-failure --workflow weekly-refresh --run-url "$RUN_URL"
+        run: |
+          uv run atlas-data report-failure --workflow weekly-refresh --run-url "$RUN_URL"
+          if [ -n "$HC_URL" ]; then curl -fsS -m 10 --retry 3 "$HC_URL/fail" > /dev/null; fi
       - if: success()
-        run: uv run atlas-data report-success --workflow weekly-refresh --run-url "$RUN_URL"
+        run: |
+          uv run atlas-data report-success --workflow weekly-refresh --run-url "$RUN_URL"
+          if [ -n "$HC_URL" ]; then curl -fsS -m 10 --retry 3 "$HC_URL" > /dev/null; fi

@@ -30,10 +30,19 @@ halves_check_min_agreement = 0.95
 [publish]
 push_retries = 8
 
-[freshness_days]
-warn = 8
-error = 10
-hotspots = 100
+[freshness]
+warn_days = 8
+error_days = 10
+quarterly_warn_days = 95
+quarterly_error_days = 100
+quiet_main_days = 45
+
+[freshness.sources]
+era5 = { glob = "era5/point=*/year=*.parquet", cadence = "weekly" }
+glofas = { glob = "glofas/point=*/year=*.parquet", cadence = "weekly" }
+s2 = { glob = "s2/point=*/scenes.parquet", cadence = "weekly" }
+source_checks = { glob = "sources/checks.parquet", cadence = "weekly" }
+hotspots = { glob = "wikidata/country=*/hotspots.parquet", cadence = "quarterly" }
 
 [scoring.base]
 pageviews_pct = 0.45

@@ -8,7 +8,7 @@ from typing import Annotated
 
 import typer
 
-from atlas import __version__, alerts, config, databranch, hydro, pointstate, seasonality, space
+from atlas import __version__, alerts, config, databranch, freshness, hydro, notify, pointstate, seasonality, space
 from atlas.contracts.era5 import point_dir
 from atlas.http import Http
 
@@ -254,6 +254,61 @@ def seasonality_cmd(
         rows = seasonality.run_point(point, root, cache, now)
         pointstate.mark(root, "jrc", point, space_key)
         typer.echo(f"jrc {point.id}: water within 2 km {rows[-1].water_share:.0%}")
+
+
+def _write_freshness(root: Path, now: datetime) -> list[freshness.SourceFreshness]:
+    results = freshness.check(root / "raw", now)
+    payload = json.dumps(freshness.as_json(results, now), indent=1) + "\n"
+    (root / "freshness.json").write_text(payload)
+    (root / "marts").mkdir(exist_ok=True)
+    (root / "marts" / "mart_freshness.json").write_text(json.dumps(freshness.as_json(results, now)["sources"]) + "\n")
+    (root / "STATUS.md").write_text(freshness.status_markdown(results, now))
+    return results
+
+
+@app.command("freshness")
+def freshness_cmd(root: Root) -> None:
+    """Write freshness.json, marts/mart_freshness.json and STATUS.md from the data branch's own files."""
+    for r in _write_freshness(root, datetime.now(UTC)):
+        typer.echo(f"{r.source}: {r.status}")
+
+
+@app.command()
+def heartbeat(
+    root: Root,
+    main: Annotated[Path, typer.Option(help="Checkout of main (needs full history).")] = Path("."),
+) -> None:
+    """Weekly: freshness, re-enable workflows GitHub disabled for inactivity, comment on the heartbeat issue."""
+    import subprocess
+
+    now = datetime.now(UTC)
+    results = _write_freshness(root, now)
+    revived = alerts.reenable_inactive()
+    failures = alerts.open_failures()
+    last_commit = subprocess.run(
+        ["git", "-C", str(main), "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    quiet_days = (now - datetime.fromisoformat(last_commit)).days
+    commit_status = quiet_days >= config.settings()["freshness"]["quiet_main_days"]
+    if commit_status:
+        shutil.copy(root / "STATUS.md", main / "STATUS.md")
+    lines = [
+        f"**Heartbeat {now:%Y-%m-%d}**",
+        "",
+        freshness.table(results),
+        "",
+        f"Workflows re-enabled after GitHub disabled them for inactivity: {', '.join(revived) or 'none'}.",
+        f"Open failure issues: {', '.join(f'#{i["number"]}' for i in failures) or 'none'}.",
+        f"Last commit on main: {quiet_days} days ago"
+        + (" (STATUS.md committed to keep the repo active)." if commit_status else "."),
+    ]
+    number = alerts.heartbeat_issue()
+    alerts.run_gh(["issue", "comment", str(number), "--body", "\n".join(lines)])
+    problems = [r.source for r in results if r.status in ("warn", "error")]
+    summary = f"stale: {', '.join(problems) or 'none'}; failing: {len(failures)}; re-enabled: {len(revived)}"
+    notify.send("Atlas of Why heartbeat", summary, alerts.issue_url(number))
+    typer.echo(summary)
+    set_output("commit_status", str(commit_status).lower())
 
 
 HydroDir = Annotated[Path, typer.Option(help="Folder with the hydro-v1 release files.")]

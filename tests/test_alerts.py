@@ -43,3 +43,54 @@ def test_success_without_open_issue_does_nothing():
     gh = FakeGh([])
     assert alerts.report_success("weekly-refresh", "https://run/4", gh) is None
     assert all(c[:2] == ["issue", "list"] for c in gh.calls)
+
+
+def test_first_failure_returns_the_new_issue_number(monkeypatch):
+    sent = []
+    monkeypatch.setattr(alerts.notify, "send", lambda title, body, click=None: sent.append((title, click)))
+    gh = FakeGh([])
+    gh_create = gh.__call__
+
+    def with_url(args):
+        out = gh_create(args)
+        return "https://github.com/o/r/issues/12\n" if args[:2] == ["issue", "create"] else out
+
+    assert alerts.report_failure("weekly-refresh", "https://run/1", with_url) == 12
+    assert sent == [("weekly-refresh failed", alerts.issue_url(12))]
+
+
+def test_reenable_only_touches_workflows_disabled_for_inactivity():
+    calls = []
+
+    def gh(args):
+        calls.append(args)
+        if args[:2] == ["workflow", "list"]:
+            return json.dumps(
+                [
+                    {"id": 1, "name": "weekly-refresh", "state": "disabled_inactivity"},
+                    {"id": 2, "name": "old", "state": "disabled_manually"},
+                    {"id": 3, "name": "ci", "state": "active"},
+                ]
+            )
+        return ""
+
+    assert alerts.reenable_inactive(gh) == ["weekly-refresh"]
+    assert ["workflow", "enable", "1"] in calls and ["workflow", "enable", "2"] not in calls
+
+
+def test_heartbeat_issue_is_found_or_created():
+    def existing(args):
+        if args[:2] == ["issue", "list"]:
+            return json.dumps([{"number": 4, "title": "Weekly heartbeat"}])
+        return ""
+
+    assert alerts.heartbeat_issue(existing) == 4
+
+    def missing(args):
+        if args[:2] == ["issue", "list"]:
+            return "[]"
+        if args[:2] == ["issue", "create"]:
+            return "https://github.com/o/r/issues/9\n"
+        return ""
+
+    assert alerts.heartbeat_issue(missing) == 9

@@ -2,7 +2,7 @@ name: build-site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "config/**", ".github/workflows/build-site.yml"]
+    paths: ["site/**", "config/**", "dbt/**", ".github/workflows/build-site.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p site/public/overlays
           for folder in data-branch/raw/jrc/point=*; do
-            [ -f "$folder/overlay.webp" ] && cp "$folder/overlay.webp" "site/public/overlays/${folder##*=}.webp"
+            if [ -f "$folder/overlay.webp" ]; then cp "$folder/overlay.webp" "site/public/overlays/${folder##*=}.webp"; fi
           done
       - name: Fetch the current satellite images
         run: |
@@ -40,6 +40,16 @@ jobs:
               gh release download space-latest --pattern "$file" --dir site/public/space --clobber
             done
           fi
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: dbt docs for /dbt/
+        working-directory: dbt
+        run: |
+          uv sync --frozen --no-default-groups --group dbt
+          uv run --no-sync dbt docs generate --static --empty-catalog --target ci --profiles-dir .
+          mkdir -p ../site/public/dbt
+          cp target/static_index.html ../site/public/dbt/index.html
       - uses: actions/setup-node@v4
         with:
           node-version-file: .tool-versions

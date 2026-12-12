@@ -1,0 +1,57 @@
+name: heartbeat
+on:
+  schedule:
+    - cron: "21 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      HC_URL: ${{ secrets.HC_HEARTBEAT }}
+    steps:
+      - if: env.HC_URL != ''
+        run: curl -fsS -m 10 --retry 3 "$HC_URL/start" > /dev/null
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: |
+          for repo in . data-branch; do
+            git -C "$repo" config user.name "github-actions[bot]"
+            git -C "$repo" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          done
+      - id: beat
+        run: uv run atlas-data heartbeat --root data-branch --main .
+      - run: >-
+          uv run atlas-data publish --root data-branch --path freshness.json --path STATUS.md
+          --path marts/mart_freshness.json --message "heartbeat (run ${{ github.run_id }})"
+      - if: steps.beat.outputs.commit_status == 'true'
+        run: |
+          git add STATUS.md
+          git commit -m "STATUS.md: weekly data freshness (keeps scheduled workflows active)"
+          git push
+      - if: failure()
+        run: |
+          uv run atlas-data report-failure --workflow heartbeat --run-url "$RUN_URL"
+          if [ -n "$HC_URL" ]; then curl -fsS -m 10 --retry 3 "$HC_URL/fail" > /dev/null; fi
+      - if: success()
+        run: |
+          uv run atlas-data report-success --workflow heartbeat --run-url "$RUN_URL"
+          if [ -n "$HC_URL" ]; then curl -fsS -m 10 --retry 3 "$HC_URL" > /dev/null; fi

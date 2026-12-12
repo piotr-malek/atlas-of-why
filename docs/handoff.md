@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, step 6 in progress. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 6 Claude's half done. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -9,13 +9,31 @@ Last updated: 2026-12-12, step 6 in progress. Read this first; it is enough to r
 - **Step 2 (site shell): done.** Live at https://piotr-malek.github.io/atlas-of-why/ (Astro 7.5 in `site/`, deployed by `build-site.yml` on pushes touching `site/**` or `config/**`). Story schema in `site/src/content.config.ts`; entry layout `site/src/pages/stories/[slug].astro`; MapLibre + OpenFreeMap load only on tap (`LazyMap.astro`, CSS injected on tap). One placeholder entry, `layout-sample` (noindex, out of RSS and sitemap). Lighthouse mobile: performance/accessibility/best practices 100 on home and entry, 5 KiB before the map.
 - **Step 4 (laptop core): done.** `atlas init` (idempotent migrations + reference data from config), `atlas status` (tables, runs per step, stale outputs), `atlas smoke` (live gemma4:26b JSON answer + bge-m3 embedding, logged in `runs`; second call served from the run log). Modules: `db.py`, `migrations/001_initial.sql`, `http.py` (UA, per-host rate limit, retries + Retry-After, base64 disk cache), `runs.py` (`run_once` keyed on step + entity + input hash + prompt version + model), `llm.py` (versioned prompt files, Ollama `/api/chat` with JSON-schema `format`, one retry on invalid JSON), `embed.py`. 30 tests. On the laptop run the CLI as `uv run python -m atlas …` (see CLAUDE.md Mac quirk). Deferred: embedding model choice (needs gold sources, track 2) and the MTP benchmark (only if dossiers are too slow).
 - Ollama facts: the native API honours `num_ctx` on the MLX runner (checked with `ollama ps`); the MTP variant is not installed, benchmark it only if dossiers are too slow.
-- **Step 6 (Claude's half): in progress.** Done: `config/points.yaml` (3 gold points; Salt Lake river point moved onto GloFAS's Hooghly) + `Point` model/check; `atlas/databranch.py` `publish()` (own paths only, fetch → rebase → push, 8 retries; tested with two racing clones); `atlas/alerts.py` report_failure/report_success via `gh` (tested with a fake). Left: create the orphan `data` branch on GitHub, `atlas-data` commands (publish, report-failure, report-success, points-changed, era5 wiring), ERA5 contract + recorded fixtures + failing tests for Piotr, dbt skeleton + CI target, `entry-assets.yml` (climate part), `weekly-refresh.yml` shell, the `yours` issue for task 1.
-- No data branch yet.
+- **Step 6 (Claude's half): done; waiting on Piotr's task 1 (issue #3).**
+  - `data` branch exists on GitHub (orphan, README only).
+  - `atlas-data` commands:
+    - `publish` (own paths only, fetch → rebase → push, 8 retries; writes `published=` to `$GITHUB_OUTPUT`);
+    - `report-failure` / `report-success` (one open issue per workflow);
+    - `era5 --root <data checkout> [--new-only]`.
+  - Per-source point state: `state/<source>.json` on the data branch holds a fingerprint per point (ERA5 keys on the pin only); `atlas/pointstate.py`.
+  - `--new-only` backfills new or moved points, capped by `max_new_points_per_run`; a moved point's folder is cleared first. Without the flag, it refreshes points already backfilled.
+  - While the extractor is a stub, the command prints `::notice::skipped` and exits 0.
+  - ERA5 contract: `atlas/contracts/era5.py`. Stub: `atlas/sources/era5.py` (Piotr's).
+  - Fixtures: `tests/fixtures/era5/` (Salt Lake, recorded 2026-12-12).
+  - Tests for Piotr: `tests/yours/test_era5.py`, 14 tests. While a function raises NotImplementedError its tests are skipped (`tests/yours/conftest.py`). A throwaway reference implementation passed all 14, so the tests are achievable; it was not committed.
+  - dbt: `dbt/` (dev and ci targets; source `raw.era5` reads `$ATLAS_RAW/era5/point=*/*.parquet`, default `../tests/fixtures/raw`; freshness 8/10 days).
+    - Run it from `dbt/`: `uv run --group dbt dbt build --target ci --profiles-dir .`.
+    - No models yet. The CI fixture Parquet for task 2 will be written by Piotr's `write()`.
+  - Workflows:
+    - `entry-assets.yml` (push to `config/points.yaml` or dispatch; `era5 --new-only`) and `weekly-refresh.yml` (Wed 02:43 UTC: `--new-only` first for capped leftovers, then the refresh).
+    - Both publish `raw/era5` + `state`, dispatch `build-site` when something was published, and report failure/success.
+    - A dispatched `entry-assets` run (49012199471) went green: skip notice, nothing published.
+  - Step 6 is done when Piotr's extractor lands and a dispatch writes Salt Lake Parquet to `data`.
 
 ## Next step
 
-1. Step 6, Claude's half: orphan `data` branch; `atlas-data publish` (writes only its own paths, fetch → rebase → push, 8 retries with jitter); `atlas-data report-failure <workflow>` (one open issue per workflow labelled `workflow-failure`, closed on the next green run; pattern from `jobradar-eu/.github/workflows/source-health.yml`); dbt project skeleton (`dbt/`, dbt-duckdb, a `ci` target reading fixture Parquet, staging models as thin views so unit tests use `ref()`); `weekly-refresh.yml` shell; `entry-assets.yml` climate part; `config/points.yaml` with the 3 gold points.
-2. Task 1 for Piotr (ERA5 extractor): open a GitHub issue labelled `yours` with goal, Pydantic contract (in the repo), recorded Open-Meteo fixtures for one point, failing pytest tests, the plug-in point (`atlas-data era5 --point ...` called by `entry-assets.yml` / `weekly-refresh.yml`), acceptance criteria and a hint ladder. Don't write the extractor.
+1. Step 11 (Seen from space), next in track 1: STAC search, windowed reads, SCL clouds, MNDWI, WebP, the `space-latest` release, backfill since 2019, `mart_entry_space` (Claude writes these dbt models), the panel. Read the plan's step 11 and 5.2 first, and check the Claude Doc for new comments.
+2. Piotr: task 1 (issue #3) whenever he picks it up; review his PR with notes on the PR, not in code.
 
 ## Build order (Piotr's decision)
 
@@ -33,12 +51,12 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 3 | Gold #1 Salt Lake research | Claude (track 2) | — |
 | 4 | Laptop core (db, http, llm, embed, status) | Claude | done |
 | 5 | Gold #1 write + minimal publish | Claude; Piotr reviews | — |
-| 6 | Data branch, `atlas-data publish`, dbt skeleton; task 1 ERA5 extractor | Claude + Piotr | next (Claude's half) |
+| 6 | Data branch, `atlas-data publish`, dbt skeleton; task 1 ERA5 extractor | Claude + Piotr | Claude's half done; task 1 open (#3) |
 | 7 | Gold #2 Kuttanad | Claude (track 2) | — |
 | 8 | Task 2 climate dbt; climate panel | Piotr + Claude | — |
 | 9 | Gold #3 Sri Lanka tanks | Claude (track 2) | — |
 | 10 | Judgment pack | Claude (track 2) | — |
-| 11 | Seen from space | Claude | — |
+| 11 | Seen from space | Claude | next |
 | 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | — |
 | 13 | Static hydrography + halves | Claude | — |
 | 14 | Water seasonality | Claude | — |
@@ -66,6 +84,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - dbt unit tests take `ref('stg_...')` inputs, not Parquet sources.
 - Wikipedia sources are cited by `oldid` permalink; Wayback saves only for other sources, failures logged.
 - `atlas-data publish` retries 8 times with jitter.
+- `weekly-refresh` also backfills new points left over by the per-run cap.
 - Satellite reads run only in Actions (2 s/point there, minutes from the laptop).
 - Dossier runtime is borderline (47 min est.); levers: MTP variant, chunk cap ~90.
 

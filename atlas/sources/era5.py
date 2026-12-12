@@ -5,7 +5,7 @@ from atlas.config import Point
 from atlas.contracts.era5 import Era5Row
 from atlas.http import Http
 
-TODO = "task 1 (ERA5 extractor): see the GitHub issue labelled `yours`"
+TODO = "task 1 (ERA5 extractor): see issue #3"
 
 
 def fetch(http: Http, point: Point, start: date, end: date) -> dict:

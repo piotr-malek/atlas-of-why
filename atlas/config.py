@@ -27,6 +27,11 @@ class Country(BaseModel):
     name: str
     region: str
     wikis: list[str]
+    govuk_slug: str | None = None
+
+    @property
+    def advice_slug(self) -> str:
+        return self.govuk_slug or "-".join(self.name.lower().replace("-", " ").split())
 
 
 class Scope(BaseModel):

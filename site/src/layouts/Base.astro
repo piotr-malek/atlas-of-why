@@ -1,0 +1,113 @@
+---
+import { SITE, url } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('rss.xml')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={url('')}>{SITE.name}</a>
+      <nav>
+        <a href={url('about/')}>About</a>
+        <a href={url('rss.xml')}>RSS</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        {SITE.tagline} Text CC BY-SA 4.0, code MIT. Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+        <a href={SITE.repo}>Source on GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #1f2a30;
+    --muted: #5b6b73;
+    --paper: #fbfaf7;
+    --water: #1d6b8f;
+    --line: #dfe3e1;
+    --panel: #f1f4f2;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+  }
+  body {
+    margin: 0;
+  }
+  main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+  }
+  a {
+    color: var(--water);
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .brand {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .site-header nav a {
+    margin-left: 1rem;
+  }
+  .site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .box {
+    background: var(--panel);
+    border-left: 3px solid var(--water);
+    padding: 0.75rem 1rem;
+    margin: 1.5rem 0;
+  }
+  .box h2 {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+  }
+</style>

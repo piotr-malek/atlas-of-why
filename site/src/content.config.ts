@@ -1,0 +1,68 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const point = z.object({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) });
+
+const words = (max: number) => z.string().refine((s) => s.trim().split(/\s+/).length <= max, `at most ${max} words`);
+
+const stories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
+  schema: z.object({
+    title: z.string().max(90),
+    dek: words(30),
+    placeholder: z.boolean().default(false),
+    season: z.string(),
+    system: z.string(),
+    half: z.enum(['indian_ocean', 'pacific', 'inland']),
+    basin_id: z.string().optional(),
+    forces: z.array(z.string()).min(1).max(3),
+    point_id: z.string(),
+    pin: point,
+    viewpoints: z
+      .array(point.extend({ name: z.string(), note: z.string() }))
+      .max(3)
+      .default([]),
+    hero: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+        credit: z.string(),
+        license: z.enum(['PD', 'CC0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0']),
+        source_url: z.url(),
+      })
+      .optional(),
+    when_to_see: z.string().optional(),
+    notice: z.array(z.string()).min(3).max(5),
+    threads: z
+      .object({
+        deeper: z.array(z.string()).default([]),
+        wider: z.array(z.string()).default([]),
+        upstream: z.array(z.string()).default([]),
+        downstream: z.array(z.string()).default([]),
+      })
+      .default({ deeper: [], wider: [], upstream: [], downstream: [] }),
+    twins: z
+      .array(z.object({ title: z.string(), slug: z.string().optional(), url: z.url().optional(), note: z.string() }))
+      .default([]),
+    go_with_locals: z.array(z.object({ name: z.string(), url: z.url(), note: z.string() })).default([]),
+    sources: z
+      .array(
+        z.object({
+          title: z.string(),
+          url: z.url(),
+          archived_url: z.url().optional(),
+          family: z.enum(['wikipedia', 'official', 'scholarly', 'historical', 'press', 'ngo', 'travel', 'other', 'dataset']),
+          accessed: z.coerce.date(),
+        }),
+      )
+      .min(1),
+    sensitivity: z.enum(['low', 'medium', 'high']).default('low'),
+    disputed: z.boolean().default(false),
+    published: z.coerce.date(),
+    last_verified: z.coerce.date(),
+    corrections: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
+  }),
+});
+
+export const collections = { stories };

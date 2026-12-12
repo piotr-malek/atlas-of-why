@@ -56,3 +56,24 @@ sources:
           - {name: half, data_type: varchar}
           - {name: override, data_type: varchar}
           - {name: systems, data_type: "varchar[]"}
+      - name: jrc
+        description: JRC Global Surface Water seasonality (1984–2021) around each point; written by atlas/seasonality.py.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/jrc/point=*/stats.parquet', union_by_name = true)"
+        columns:
+          - {name: point_id, data_type: varchar}
+          - {name: radius_km, data_type: double}
+          - {name: pixels, data_type: integer}
+          - {name: water_share, data_type: double}
+          - {name: permanent_share, data_type: double}
+          - {name: seasonal_share, data_type: double}
+          - {name: median_months, data_type: double}
+          - {name: median_seasonal_months, data_type: double}
+          - {name: pin_months, data_type: integer}
+          - {name: tile, data_type: varchar}
+          - {name: west, data_type: double}
+          - {name: south, data_type: double}
+          - {name: east, data_type: double}
+          - {name: north, data_type: double}
+          - {name: fetched_at, data_type: timestamptz}

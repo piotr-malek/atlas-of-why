@@ -1,0 +1,8 @@
+models:
+  - name: mart_entry_water_seasonality
+    description: Long-term surface water around each point (JRC GSW 1984–2021); exported to marts/mart_entry_water_seasonality.json.
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - name: water_share_2km
+        data_tests: [not_null]

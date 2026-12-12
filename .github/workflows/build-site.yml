@@ -25,6 +25,12 @@ jobs:
         with:
           ref: data
           path: data-branch
+      - name: Copy the water-seasonality overlays
+        run: |
+          mkdir -p site/public/overlays
+          for folder in data-branch/raw/jrc/point=*; do
+            [ -f "$folder/overlay.webp" ] && cp "$folder/overlay.webp" "site/public/overlays/${folder##*=}.webp"
+          done
       - name: Fetch the current satellite images
         run: |
           state=data-branch/state/space_images.json

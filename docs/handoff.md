@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, step 13 built; hydro-v1 release next. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 14 built; entry-assets dispatch next. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -55,7 +55,7 @@ Last updated: 2026-12-12, step 13 built; hydro-v1 release next. Read this first;
   - Live check from the laptop: Salt Lake 9 Dec 2026 scene, 100% clear, 25% open water; reads take ~2.5 min/scene from the laptop (Actions ~2 s).
   - Done when all 3 gold entries show an image and line; that needs the gold entries (track 2) to exist with `point_id`.
 
-- **Step 13 (static hydrography + halves): built; release not yet published.**
+- **Step 13 (static hydrography + halves): done.** Release `hydro-v1` published by static-geo run 49015136767 (halves_check 57/58 in Actions too).
   - `atlas/hydro.py`:
     - `build()` downloads HydroBASINS L12 + HydroRIVERS for HydroSHEDS regions `as`, `au` (Java and eastward) and `eu` (Balochistan), plus Natural Earth 10m marine polygons. It clips them to `[hydro] bbox` and writes GeoParquet `basins.parquet` (108 MB), `rivers.parquet` (DIS_AV_CMS ≥ 5) and `marine.parquet`.
     - `Hydro.locate(lat, lon)`: L12 polygon → ENDO 1/2 = inland; coastal basin (COAST 1) or no basin = sea nearest the point; otherwise the sea nearest the `MAIN_BAS` outlet polygon. Distances use an azimuthal-equidistant projection centred on the target.
@@ -74,10 +74,21 @@ Last updated: 2026-12-12, step 13 built; hydro-v1 release next. Read this first;
     - Labels in `evals/halves_check.yaml` are Claude's proposal, awaiting Piotr's confirmation (they're also part of step 10).
   - Local build: `uv run python -m atlas.data_cli static-geo --out data/hydro --cache spikes/cache/hydrosheds` (zips are cached there).
 
+- **Step 14 (water seasonality): built; not yet run in Actions.**
+  - `atlas/seasonality.py`: JRC GSW seasonality tile per point (`tile_name`, 13–40 MB, cached). The point's 5 km square is read at ~28 m. Stats within 500 m and 2 km (circles): water / permanent (12 months) / seasonal share, median months, months at the pin, overlay bounds. Overlay WebP (lossless RGBA) in 5 classes (1–3, 4–6, 7–9, 10–11, all year) on a validated blue ramp `#84b8dd → #0b4374`. Output `raw/jrc/point=<id>/stats.parquet` + `overlay.webp` (a few KB, so on the data branch, not a release).
+  - `atlas-data seasonality --root R` (new or moved points via `state/jrc.json`, keyed on pin + AOI).
+  - dbt `stg_jrc_stats` → `mart_entry_water_seasonality` (one row per point, both radii, `overlay_bounds`). Fixture `tests/fixtures/raw/jrc/point=salt-lake/stats.parquet`.
+  - `entry-assets` runs it, builds and exports `mart_entry_place` + `mart_entry_water_seasonality`, and publishes `raw/jrc`. `build-site` copies the overlays to `site/public/overlays/<id>.webp`.
+  - Site:
+    - The "Seen from space" box (now in `[slug].astro`; `SpacePanel` is its satellite part) adds: "Within 2 km of the pin, water covers about 48% of the ground in an average year: 3% all year round and 45% for part of the year (typically 4 months). At the pin itself, water lies about 6 months a year." (Kuttanad's real numbers.)
+    - `LazyMap` takes `overlay` (image source + nearest-resampled raster layer) and shows a legend.
+    - **Not checked visually:** headless Chrome renders no WebGL map here. Check the overlay on the live site after the next build.
+  - Gold numbers within 2 km: Salt Lake 31% water (11% permanent), Kuttanad 48% (45% seasonal, about 4 months), Sri Lanka tanks 21% (15% permanent).
+
 ## Next step
 
-1. Dispatch `static-geo.yml` (creates release `hydro-v1`), then `entry-assets.yml` (needs `hydro-v1`; writes `raw/hydro` + `marts/mart_entry_place.json`). Check run 49014933843 added Sri Lanka to `raw/s2`.
-2. Then step 14 (water seasonality: JRC tiles, stats within 500 m / 2 km, overlay WebP, mart, panel line), 16 (heartbeat), 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+1. Dispatch `entry-assets.yml`: it should write `raw/hydro`, `raw/jrc`, `marts/mart_entry_place.json` and `marts/mart_entry_water_seasonality.json`, with the ERA5 step soft-skipped. Then check that the Sri Lanka space run 49014933843 finished.
+2. Then step 16 (heartbeat, mart_freshness, STATUS.md, dbt docs on Pages, README diagram), 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
 3. Piotr: task 1 (issue #3); confirm the halves labels.
 
 ## Build order (Piotr's decision)
@@ -103,8 +114,8 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 10 | Judgment pack | Claude (track 2) | — |
 | 11 | Seen from space | Claude | done except the gold-entry check (needs track 2 entries) |
 | 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | — |
-| 13 | Static hydrography + halves | Claude | built; 98% halves_check; release pending |
-| 14 | Water seasonality | Claude | — |
+| 13 | Static hydrography + halves | Claude | done (hydro-v1 published; 98% halves_check) |
+| 14 | Water seasonality | Claude | built; first Actions run next |
 | 15 | Task 4 source watch; workflow, issues | Piotr + Claude | — |
 | 16 | Heartbeat, ntfy, healthchecks.io, start 4-week clock | Claude | — |
 | 17 | Task 5 discovery; matrix workflow | Piotr + Claude | — |

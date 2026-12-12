@@ -9,16 +9,36 @@ export interface MapPoint {
   colour: string;
 }
 
+export interface MapOverlay {
+  url: string;
+  bounds: [number, number, number, number];
+}
+
 interface Props {
   points: MapPoint[];
   label: string;
   zoom?: number;
+  overlay?: MapOverlay | null;
 }
 
-const { points, label, zoom } = Astro.props;
+const { points, label, zoom, overlay } = Astro.props;
+const LEGEND = [
+  ['#84b8dd', '1–3'],
+  ['#5f9ccd', '4–6'],
+  ['#3b7fba', '7–9'],
+  ['#1f619b', '10–11'],
+  ['#0b4374', 'all year'],
+];
 ---
 
-<div class="lazy-map" data-points={JSON.stringify(points)} data-style={SITE.mapStyle} data-zoom={zoom ?? ''}>
+<div
+  class="lazy-map"
+  data-points={JSON.stringify(points)}
+  data-style={SITE.mapStyle}
+  data-zoom={zoom ?? ''}
+  data-overlay={overlay ? JSON.stringify(overlay) : ''}
+  data-legend={overlay ? JSON.stringify(LEGEND) : ''}
+>
   <button type="button" class="lazy-map-button">{label}</button>
   <p class="lazy-map-note">Loads an interactive map (about 1 MB).</p>
 </div>
@@ -45,6 +65,32 @@ const { points, label, zoom } = Astro.props;
     container.classList.add('lazy-map-live');
     const map = new maplibregl.Map({ container, style: container.dataset.style!, center: [85, 15], zoom: 3 });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    if (container.dataset.overlay) {
+      const overlay = JSON.parse(container.dataset.overlay) as { url: string; bounds: [number, number, number, number] };
+      const [w, s, e, n] = overlay.bounds;
+      map.on('load', () => {
+        map.addSource('water', {
+          type: 'image',
+          url: overlay.url,
+          coordinates: [
+            [w, n],
+            [e, n],
+            [e, s],
+            [w, s],
+          ],
+        });
+        map.addLayer({ id: 'water', type: 'raster', source: 'water', paint: { 'raster-resampling': 'nearest' } });
+      });
+      const legend = document.createElement('div');
+      legend.className = 'lazy-map-legend';
+      legend.innerHTML =
+        '<strong>Months a year with water</strong>' +
+        (JSON.parse(container.dataset.legend ?? '[]') as [string, string][])
+          .map(([colour, text]) => `<span><i style="background:${colour}"></i>${text}</span>`)
+          .join('') +
+        '<small>Landsat 1984–2021, EC JRC/Google</small>';
+      container.append(legend);
+    }
     const bounds = new maplibregl.LngLatBounds();
     for (const p of points) {
       const content = document.createElement(p.href ? 'a' : 'span');
@@ -88,5 +134,30 @@ const { points, label, zoom } = Astro.props;
   }
   .lazy-map-live {
     display: block;
+    position: relative;
+  }
+  :global(.lazy-map-legend) {
+    position: absolute;
+    left: 8px;
+    bottom: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  :global(.lazy-map-legend i) {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: -2px;
+  }
+  :global(.lazy-map-legend small) {
+    color: var(--muted);
   }
 </style>

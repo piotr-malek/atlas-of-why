@@ -18,3 +18,4 @@ dbt/logs/
 dbt/*.duckdb
 site/public/space/
 out/
+site/public/overlays/

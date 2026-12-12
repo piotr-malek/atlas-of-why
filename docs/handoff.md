@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, step 6 Claude's half done. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 11 in progress (first backfill running). Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -30,10 +30,37 @@ Last updated: 2026-12-12, step 6 Claude's half done. Read this first; it is enou
     - A dispatched `entry-assets` run (49012199471) went green: skip notice, nothing published.
   - Step 6 is done when Piotr's extractor lands and a dispatch writes Salt Lake Parquet to `data`.
 
+- **Step 11 (Seen from space): built, first backfill running.** Piotr asked (2026-12-12) for all Claude steps that don't wait on his modules, done straight away and in track order.
+  - `atlas/space.py`:
+    - STAC search on Earth Search via `Http` (POST with `json_body`, follows `next` links).
+    - Windowed reads at 20 m of green/swir16/SCL over the 5 km AOI.
+    - Clear share from SCL classes 4/5/6/7/11; usable at ≥ 0.7. Water = MNDWI > 0 among clear pixels.
+    - WebP of the TCI with a 1–99% stretch.
+    - Rows go to `raw/s2/point=<id>/scenes.parquet`; the latest fetch wins per scene.
+  - `atlas-data space --root R --out out/space [--new-only]`:
+    - Backfill takes the best clear scene per month since 2019, up to 3 tries per month (lowest cloud first), newest months first.
+    - Time budget 40 min; the next run resumes. Cap 2 points per run.
+    - A moved pin (marker `aoi.json` in the point folder) clears the folder.
+    - Without `--new-only`: the last 30 days.
+    - Then it renders the WebP of the newest usable scene, named `<point>_<YYYYMMDD>.webp`. `state/space_images.json` says which file is current.
+  - Other commands: `space-prune` deletes stale release assets; `export-marts` writes `marts/<name>.json` + `.parquet`.
+  - dbt: `stg_s2_scenes` → `int_s2_monthly` → `int_s2_month_vs_typical` (month spine; typical = median of the same month in earlier years; `as_of` var) → `mart_entry_space` (latest scene + `last_12_months` list). 2 unit tests.
+    - CI fixture `tests/fixtures/raw/s2/point=salt-lake/scenes.parquet` is synthetic for now; replace it with real backfill output once the run lands.
+  - `seen-from-space.yml` (Sat 04:37 UTC + dispatch): `--new-only` → recent → dbt `+mart_entry_space` → export → upload WebPs to release `space-latest` (created if missing) → publish `raw/s2`, `state`, `marts` → prune → dispatch build-site.
+    - `entry-assets` dispatches it.
+    - `build-site` checks out `data` and downloads the WebPs named in state into `site/public/space/`.
+  - Site:
+    - `site/src/data.ts` reads the data branch at build time (`ATLAS_DATA_BRANCH`, default `../data/databranch`).
+    - `SpacePanel.astro`: image + caption with attribution, "open water about N%" vs typical, a "no clear view in 14 days" fallback, 12-month SVG line (past year `#0b6fb8` vs dashed gray typical, direct labels, native hover titles), table view.
+    - Shown only when the entry's `point_id` has a mart row.
+  - Live check from the laptop: Salt Lake 9 Dec 2026 scene, 100% clear, 25% open water; reads take ~2.5 min/scene from the laptop (Actions ~2 s).
+  - Done when all 3 gold entries show an image and line; that needs the gold entries (track 2) to exist with `point_id`.
+
 ## Next step
 
-1. Step 11 (Seen from space), next in track 1: STAC search, windowed reads, SCL clouds, MNDWI, WebP, the `space-latest` release, backfill since 2019, `mart_entry_space` (Claude writes these dbt models), the panel. Read the plan's step 11 and 5.2 first, and check the Claude Doc for new comments.
-2. Piotr: task 1 (issue #3) whenever he picks it up; review his PR with notes on the PR, not in code.
+1. Check run 49014150206 (`seen-from-space` first backfill): data branch should get `raw/s2/point=salt-lake|kuttanad/`, `state/space*.json`, `marts/mart_entry_space.json`; release `space-latest` should hold 2 WebPs. Dispatch again for `sri-lanka-tanks`. Then copy a real `scenes.parquet` into `tests/fixtures/raw/s2/` in place of the synthetic one.
+2. Then step 13 (static hydrography + halves), 14 (water seasonality), 16 (heartbeat), 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+3. Piotr: task 1 (issue #3) whenever he picks it up.
 
 ## Build order (Piotr's decision)
 
@@ -56,7 +83,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 8 | Task 2 climate dbt; climate panel | Piotr + Claude | — |
 | 9 | Gold #3 Sri Lanka tanks | Claude (track 2) | — |
 | 10 | Judgment pack | Claude (track 2) | — |
-| 11 | Seen from space | Claude | next |
+| 11 | Seen from space | Claude | built; first backfill running |
 | 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | — |
 | 13 | Static hydrography + halves | Claude | — |
 | 14 | Water seasonality | Claude | — |

@@ -1,12 +1,14 @@
+import json
 import os
 import shutil
-from datetime import UTC, datetime
+import time
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
-from atlas import __version__, alerts, config, databranch, pointstate
+from atlas import __version__, alerts, config, databranch, pointstate, space
 from atlas.contracts.era5 import point_dir
 from atlas.http import Http
 
@@ -92,3 +94,146 @@ def era5(
                 typer.echo(f"era5 refreshed {point.id}")
     except NotImplementedError as error:
         notice("era5", f"skipped: {error}")
+
+
+def space_key(point: config.Point) -> object:
+    return {"pin": point.pin.model_dump(), "aoi_km": point.aoi_km}
+
+
+def _evaluate_all(scenes, point, now, rows, failures: list[str]) -> None:
+    for scene in scenes:
+        try:
+            rows.append(space.evaluate(scene, point, now))
+        except Exception as error:
+            failures.append(scene.scene_id)
+            typer.echo(f"::warning title=space::{point.id} {scene.scene_id}: {error}")
+            if len(failures) > 10:
+                raise
+
+
+def _space_recent(http: Http, point: config.Point, root: Path, now: datetime, failures: list[str]) -> int:
+    s = space.settings()
+    path = space.scenes_path(root, point.id)
+    rows = space.read_rows(path)
+    seen = {r.scene_id for r in rows}
+    found = space.search(http, point, now.date() - timedelta(days=s["recent_days"]), now.date(), s["max_scene_cloud"])
+    new = [scene for scene in found if scene.scene_id not in seen]
+    _evaluate_all(new, point, now, rows, failures)
+    if new:
+        space.write_rows(rows, path)
+    return len(new)
+
+
+def _space_backfill(
+    http: Http, point: config.Point, root: Path, now: datetime, deadline: float, failures: list[str]
+) -> bool:
+    s = space.settings()
+    folder = space.scenes_path(root, point.id).parent
+    marker = folder / "aoi.json"
+    fingerprint = pointstate.fingerprint(point, space_key)
+    if marker.exists() and json.loads(marker.read_text()) != fingerprint:
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    marker.write_text(json.dumps(fingerprint))
+    path = space.scenes_path(root, point.id)
+    rows = space.read_rows(path)
+    start = date.fromisoformat(s["backfill_start"])
+    found = space.search(http, point, start, now.date(), s["max_scene_cloud"])
+    plan = space.backfill_candidates(found, rows, s["backfill_candidates_per_month"])
+    try:
+        for candidates in plan:
+            if time.monotonic() > deadline:
+                return False
+            for scene in candidates:
+                before = len(rows)
+                _evaluate_all([scene], point, now, rows, failures)
+                if len(rows) > before and rows[-1].usable:
+                    break
+    finally:
+        space.write_rows(rows, path)
+    return True
+
+
+def _space_images(root: Path, out: Path, points: list[config.Point]) -> list[str]:
+    state_file = pointstate.state_path(root, "space_images")
+    images = json.loads(state_file.read_text()) if state_file.exists() else {}
+    written = []
+    for point in points:
+        latest = space.latest_usable(space.read_rows(space.scenes_path(root, point.id)))
+        if latest is None or images.get(point.id, {}).get("file") == space.image_name(latest):
+            continue
+        name = space.image_name(latest)
+        space.write_webp(space.read_visual(latest.visual_href, point), out / name, space.settings()["image_quality"])
+        images[point.id] = {
+            "file": name,
+            "scene_id": latest.scene_id,
+            "datetime": latest.datetime.isoformat(),
+            "water_fraction": latest.water_fraction,
+        }
+        written.append(name)
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    state_file.write_text(json.dumps(dict(sorted(images.items())), indent=1) + "\n")
+    return written
+
+
+@app.command("space")
+def space_cmd(
+    root: Root,
+    out: Annotated[
+        Path, typer.Option(help="Folder for new WebP images (uploaded to the space-latest release).")
+    ] = Path("out/space"),
+    new_only: Annotated[bool, typer.Option(help="Backfill new or moved water points since 2019 (capped).")] = False,
+) -> None:
+    """Sentinel-2 over each water point: monthly backfill since 2019 for new points, the last 30 days otherwise."""
+    s = space.settings()
+    http = Http()
+    now = datetime.now(UTC)
+    deadline = time.monotonic() + s["max_minutes_per_run"] * 60
+    water = [p for p in config.points() if p.water]
+    state = pointstate.load(root, "space")
+    failures: list[str] = []
+    if new_only:
+        for point in pointstate.pending(water, state, space_key, s["max_new_points_per_run"]):
+            if not _space_backfill(http, point, root, now, deadline, failures):
+                notice("space", f"{point.id}: backfill paused at the time budget; the next run resumes it")
+                break
+            _space_recent(http, point, root, now, failures)
+            pointstate.mark(root, "space", point, space_key)
+            typer.echo(f"space backfilled {point.id}")
+    else:
+        for point in pointstate.current(water, state, space_key):
+            typer.echo(f"space {point.id}: {_space_recent(http, point, root, now, failures)} new scenes")
+    written = _space_images(root, out, water)
+    typer.echo(f"images written: {written or 'none'}")
+    set_output("images", str(bool(written)).lower())
+
+
+@app.command("space-prune")
+def space_prune(root: Root, release: str = "space-latest") -> None:
+    """Delete release images no longer named in state/space_images.json."""
+    keep = {v["file"] for v in json.loads(pointstate.state_path(root, "space_images").read_text()).values()}
+    assets = json.loads(alerts.run_gh(["release", "view", release, "--json", "assets"]))["assets"]
+    for asset in assets:
+        if asset["name"].endswith(".webp") and asset["name"] not in keep:
+            alerts.run_gh(["release", "delete-asset", release, asset["name"], "--yes"])
+            typer.echo(f"deleted {asset['name']}")
+
+
+@app.command("export-marts")
+def export_marts(
+    root: Root,
+    db: Annotated[Path, typer.Option(help="DuckDB file dbt built.")],
+    mart: Annotated[list[str], typer.Option(help="Mart table to export; repeatable.")],
+) -> None:
+    """Write marts/<name>.json (for the site) and marts/<name>.parquet (for the laptop) to the data branch."""
+    import duckdb
+
+    folder = root / "marts"
+    folder.mkdir(parents=True, exist_ok=True)
+    with duckdb.connect(str(db), read_only=True) as con:
+        for name in mart:
+            if not name.replace("_", "").isalnum():
+                raise typer.BadParameter(f"not a table name: {name}")
+            con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.parquet' (FORMAT parquet)")
+            con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.json' (FORMAT json, ARRAY true)")
+            typer.echo(f"exported {name}")

@@ -81,11 +81,12 @@ class Http:
         *,
         params: dict | None = None,
         data: dict | None = None,
+        json_body: object = None,
         headers: dict | None = None,
         cache: bool = True,
         max_age_s: float | None = None,
     ) -> CachedResponse:
-        path = self._cache_file(method, url, params, data) if cache else None
+        path = self._cache_file(method, url, params, data if json_body is None else json_body) if cache else None
         if path and path.exists() and (max_age_s is None or time.time() - path.stat().st_mtime < max_age_s):
             stored = json.loads(path.read_text())
             body = base64.b64decode(stored["body_b64"])
@@ -94,7 +95,7 @@ class Http:
         for attempt in range(self.retries + 1):
             self._wait_for_host(host)
             try:
-                response = self.client.request(method, url, params=params, data=data, headers=headers)
+                response = self.client.request(method, url, params=params, data=data, json=json_body, headers=headers)
             except httpx.TransportError:
                 if attempt == self.retries:
                     raise

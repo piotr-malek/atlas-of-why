@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, after step 4. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 6 in progress. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -9,6 +9,7 @@ Last updated: 2026-12-12, after step 4. Read this first; it is enough to resume 
 - **Step 2 (site shell): done.** Live at https://piotr-malek.github.io/atlas-of-why/ (Astro 7.5 in `site/`, deployed by `build-site.yml` on pushes touching `site/**` or `config/**`). Story schema in `site/src/content.config.ts`; entry layout `site/src/pages/stories/[slug].astro`; MapLibre + OpenFreeMap load only on tap (`LazyMap.astro`, CSS injected on tap). One placeholder entry, `layout-sample` (noindex, out of RSS and sitemap). Lighthouse mobile: performance/accessibility/best practices 100 on home and entry, 5 KiB before the map.
 - **Step 4 (laptop core): done.** `atlas init` (idempotent migrations + reference data from config), `atlas status` (tables, runs per step, stale outputs), `atlas smoke` (live gemma4:26b JSON answer + bge-m3 embedding, logged in `runs`; second call served from the run log). Modules: `db.py`, `migrations/001_initial.sql`, `http.py` (UA, per-host rate limit, retries + Retry-After, base64 disk cache), `runs.py` (`run_once` keyed on step + entity + input hash + prompt version + model), `llm.py` (versioned prompt files, Ollama `/api/chat` with JSON-schema `format`, one retry on invalid JSON), `embed.py`. 30 tests. On the laptop run the CLI as `uv run python -m atlas …` (see CLAUDE.md Mac quirk). Deferred: embedding model choice (needs gold sources, track 2) and the MTP benchmark (only if dossiers are too slow).
 - Ollama facts: the native API honours `num_ctx` on the MLX runner (checked with `ollama ps`); the MTP variant is not installed, benchmark it only if dossiers are too slow.
+- **Step 6 (Claude's half): in progress.** Done: `config/points.yaml` (3 gold points; Salt Lake river point moved onto GloFAS's Hooghly) + `Point` model/check; `atlas/databranch.py` `publish()` (own paths only, fetch → rebase → push, 8 retries; tested with two racing clones); `atlas/alerts.py` report_failure/report_success via `gh` (tested with a fake). Left: create the orphan `data` branch on GitHub, `atlas-data` commands (publish, report-failure, report-success, points-changed, era5 wiring), ERA5 contract + recorded fixtures + failing tests for Piotr, dbt skeleton + CI target, `entry-assets.yml` (climate part), `weekly-refresh.yml` shell, the `yours` issue for task 1.
 - No data branch yet.
 
 ## Next step

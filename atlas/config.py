@@ -62,7 +62,14 @@ class System(BaseModel):
     name: str
     countries: list[str]
     advisory_check: bool = False
-    match: SystemMatch
+    match: list[SystemMatch]
+
+    @model_validator(mode="before")
+    @classmethod
+    def match_as_list(cls, data: dict) -> dict:
+        if isinstance(data.get("match"), dict):
+            data = {**data, "match": [data["match"]]}
+        return data
 
 
 class Season(BaseModel):
@@ -77,6 +84,18 @@ class Season(BaseModel):
 class Seas(BaseModel):
     halves: list[Half]
     seas: dict[str, Half]
+
+
+class HydroOverride(BaseModel):
+    name: str
+    bbox: tuple[float, float, float, float]
+    half: Half
+    outlet_sea: str | None = None
+    reason: str
+
+    def contains(self, lat: float, lon: float) -> bool:
+        west, south, east, north = self.bbox
+        return west <= lon <= east and south <= lat <= north
 
 
 class LatLon(BaseModel):
@@ -156,6 +175,11 @@ def seas() -> Seas:
 
 
 @cache
+def hydro_overrides() -> list[HydroOverride]:
+    return [HydroOverride(**o) for o in _yaml(CONFIG / "hydro_overrides.yaml")["overrides"]]
+
+
+@cache
 def source_families() -> SourceFamilies:
     return SourceFamilies(**_yaml(CONFIG / "source_families.yaml"))
 
@@ -187,7 +211,7 @@ def check() -> list[str]:
             for c in system.countries:
                 if c not in countries:
                     problems.append(f"{sid}/{system.id}: country {c} is not in scope")
-            for sea in system.match.seas:
+            for sea in (sea for block in system.match for sea in block.seas):
                 if sea not in sea_names:
                     problems.append(f"{sid}/{system.id}: sea {sea} is not in seas.yaml")
                 elif seas().seas[sea] != s.half:

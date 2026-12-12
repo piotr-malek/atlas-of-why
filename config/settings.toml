@@ -21,6 +21,12 @@ max_new_points_per_run = 2
 max_minutes_per_run = 40
 image_quality = 80
 
+[hydro]
+release = "hydro-v1"
+bbox = [60.0, -12.0, 150.0, 55.0]
+river_min_discharge_cms = 5.0
+halves_check_min_agreement = 0.95
+
 [publish]
 push_retries = 8
 

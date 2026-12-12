@@ -1,0 +1,11 @@
+models:
+  - name: mart_entry_place
+    description: Where each point's water goes; exported to marts/mart_entry_place.json for the site.
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - name: half
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [indian_ocean, pacific, inland]

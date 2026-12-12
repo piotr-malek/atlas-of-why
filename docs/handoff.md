@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, step 11 in progress (first backfill running). Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 13 built; hydro-v1 release next. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-12, step 11 in progress (first backfill running). Read thi
     - A dispatched `entry-assets` run (49012199471) went green: skip notice, nothing published.
   - Step 6 is done when Piotr's extractor lands and a dispatch writes Salt Lake Parquet to `data`.
 
-- **Step 11 (Seen from space): built, first backfill running.** Piotr asked (2026-12-12) for all Claude steps that don't wait on his modules, done straight away and in track order.
+- **Step 11 (Seen from space): built and live on the data branch.** First run 49014150206 backfilled Salt Lake (136 scenes, clear image in 80 of 96 months) and Kuttanad (166 scenes, 60 months); release `space-latest` holds both WebPs. Run 49014933843 dispatched for Sri Lanka. CI fixture `tests/fixtures/raw/s2/point=salt-lake/scenes.parquet` is now the real Salt Lake file. Piotr asked (2026-12-12) for all Claude steps that don't wait on his modules, done straight away and in track order.
   - `atlas/space.py`:
     - STAC search on Earth Search via `Http` (POST with `json_body`, follows `next` links).
     - Windowed reads at 20 m of green/swir16/SCL over the 5 km AOI.
@@ -45,7 +45,6 @@ Last updated: 2026-12-12, step 11 in progress (first backfill running). Read thi
     - Then it renders the WebP of the newest usable scene, named `<point>_<YYYYMMDD>.webp`. `state/space_images.json` says which file is current.
   - Other commands: `space-prune` deletes stale release assets; `export-marts` writes `marts/<name>.json` + `.parquet`.
   - dbt: `stg_s2_scenes` → `int_s2_monthly` → `int_s2_month_vs_typical` (month spine; typical = median of the same month in earlier years; `as_of` var) → `mart_entry_space` (latest scene + `last_12_months` list). 2 unit tests.
-    - CI fixture `tests/fixtures/raw/s2/point=salt-lake/scenes.parquet` is synthetic for now; replace it with real backfill output once the run lands.
   - `seen-from-space.yml` (Sat 04:37 UTC + dispatch): `--new-only` → recent → dbt `+mart_entry_space` → export → upload WebPs to release `space-latest` (created if missing) → publish `raw/s2`, `state`, `marts` → prune → dispatch build-site.
     - `entry-assets` dispatches it.
     - `build-site` checks out `data` and downloads the WebPs named in state into `site/public/space/`.
@@ -56,11 +55,30 @@ Last updated: 2026-12-12, step 11 in progress (first backfill running). Read thi
   - Live check from the laptop: Salt Lake 9 Dec 2026 scene, 100% clear, 25% open water; reads take ~2.5 min/scene from the laptop (Actions ~2 s).
   - Done when all 3 gold entries show an image and line; that needs the gold entries (track 2) to exist with `point_id`.
 
+- **Step 13 (static hydrography + halves): built; release not yet published.**
+  - `atlas/hydro.py`:
+    - `build()` downloads HydroBASINS L12 + HydroRIVERS for HydroSHEDS regions `as`, `au` (Java and eastward) and `eu` (Balochistan), plus Natural Earth 10m marine polygons. It clips them to `[hydro] bbox` and writes GeoParquet `basins.parquet` (108 MB), `rivers.parquet` (DIS_AV_CMS ≥ 5) and `marine.parquet`.
+    - `Hydro.locate(lat, lon)`: L12 polygon → ENDO 1/2 = inland; coastal basin (COAST 1) or no basin = sea nearest the point; otherwise the sea nearest the `MAIN_BAS` outlet polygon. Distances use an azimuthal-equidistant projection centred on the target.
+    - Then `config/hydro_overrides.yaml` (bbox → half/outlet sea, with a reason).
+    - Sea names are compared without case or accents (`norm`); `config/seas.yaml` now lists every Natural Earth sea in the region.
+  - Season systems: `System.match` may be a list of blocks. A block needs all its rules; a system needs any block. Delta systems (Indus, Ganges-Brahmaputra, Irrawaddy-Salween) have upstream main-stem anchors plus a delta bbox, because HydroBASINS splits deltas into many small outlet basins.
+  - `atlas-data` commands:
+    - `static-geo --out hydro`;
+    - `halves-check --hydro-dir hydro` (exits 1 below 95%);
+    - `hydro --root R --hydro-dir hydro` → `raw/hydro/points.parquet`.
+  - dbt `stg_hydro_points` → `mart_entry_place`.
+  - Workflows: `static-geo.yml` (dispatch: build → halves-check into the step summary → upload release `hydro-v1`); `entry-assets` downloads `hydro-v1`, runs `hydro` + dbt + export, and publishes `raw/hydro` and `marts`.
+  - Site: "Water here drains to the Bay of Bengal, on the Indian Ocean side of Asia." under the map (`placeLine` in `site/src/data.ts`).
+  - halves_check:
+    - 57/58 (98%) locally; results and miss inspection in `evals/results/halves_check.md`.
+    - Labels in `evals/halves_check.yaml` are Claude's proposal, awaiting Piotr's confirmation (they're also part of step 10).
+  - Local build: `uv run python -m atlas.data_cli static-geo --out data/hydro --cache spikes/cache/hydrosheds` (zips are cached there).
+
 ## Next step
 
-1. Check run 49014150206 (`seen-from-space` first backfill): data branch should get `raw/s2/point=salt-lake|kuttanad/`, `state/space*.json`, `marts/mart_entry_space.json`; release `space-latest` should hold 2 WebPs. Dispatch again for `sri-lanka-tanks`. Then copy a real `scenes.parquet` into `tests/fixtures/raw/s2/` in place of the synthetic one.
-2. Then step 13 (static hydrography + halves), 14 (water seasonality), 16 (heartbeat), 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
-3. Piotr: task 1 (issue #3) whenever he picks it up.
+1. Dispatch `static-geo.yml` (creates release `hydro-v1`), then `entry-assets.yml` (needs `hydro-v1`; writes `raw/hydro` + `marts/mart_entry_place.json`). Check run 49014933843 added Sri Lanka to `raw/s2`.
+2. Then step 14 (water seasonality: JRC tiles, stats within 500 m / 2 km, overlay WebP, mart, panel line), 16 (heartbeat), 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+3. Piotr: task 1 (issue #3); confirm the halves labels.
 
 ## Build order (Piotr's decision)
 
@@ -83,9 +101,9 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 8 | Task 2 climate dbt; climate panel | Piotr + Claude | — |
 | 9 | Gold #3 Sri Lanka tanks | Claude (track 2) | — |
 | 10 | Judgment pack | Claude (track 2) | — |
-| 11 | Seen from space | Claude | built; first backfill running |
+| 11 | Seen from space | Claude | done except the gold-entry check (needs track 2 entries) |
 | 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | — |
-| 13 | Static hydrography + halves | Claude | — |
+| 13 | Static hydrography + halves | Claude | built; 98% halves_check; release pending |
 | 14 | Water seasonality | Claude | — |
 | 15 | Task 4 source watch; workflow, issues | Piotr + Claude | — |
 | 16 | Heartbeat, ntfy, healthchecks.io, start 4-week clock | Claude | — |
@@ -116,6 +134,8 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - Dossier runtime is borderline (47 min est.); levers: MTP variant, chunk cap ~90.
 
 ## Open questions for Piotr
+
+- Confirm the 58 halves labels in `evals/halves_check.yaml` (Dieng Plateau is the one miss; its pin sits on the divide).
 
 - Review `config/forces.yaml`: 20 forces drafted by Claude (the brief's list was never saved). Rename, merge or add freely.
 - Review `config/scope.yaml`: 24 core countries (South, Southeast, East Asia incl. HK, MO); out: Central Asia and Mongolia (northern season), Afghanistan and North Korea.

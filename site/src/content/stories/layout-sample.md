@@ -6,7 +6,7 @@ season: s01
 system: kerala_backwaters
 half: indian_ocean
 forces: [reclamation, flood_pulse]
-point_id: layout-sample
+point_id: kuttanad
 pin: { lat: 9.4, lon: 76.42 }
 viewpoints:
   - { name: Sample viewpoint, lat: 9.41, lon: 76.4, note: Where a "Where to stand" point appears, with one line on what you see. }

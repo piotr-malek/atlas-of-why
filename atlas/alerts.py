@@ -1,3 +1,4 @@
+import contextlib
 import json
 import subprocess
 from collections.abc import Callable
@@ -19,10 +20,8 @@ def _open_issue(gh: Gh, workflow: str) -> int | None:
 
 def report_failure(workflow: str, run_url: str, gh: Gh = run_gh) -> int | None:
     for label, colour in [(FAILURE_LABEL, "B60205"), (workflow, "5319E7")]:
-        try:
+        with contextlib.suppress(subprocess.CalledProcessError):
             gh(["label", "create", label, "--color", colour])
-        except subprocess.CalledProcessError:
-            pass
     number = _open_issue(gh, workflow)
     if number:
         gh(["issue", "comment", str(number), "--body", f"Failed again: {run_url}"])

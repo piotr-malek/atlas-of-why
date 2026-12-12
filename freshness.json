@@ -1,0 +1,55 @@
+{
+ "checked_at": "2026-12-12T19:24:59.181551+00:00",
+ "sources": [
+  {
+   "source": "era5",
+   "cadence": "weekly",
+   "status": "not started",
+   "latest_fetch": null,
+   "stalest_point_fetch": null,
+   "age_days": null,
+   "warn_days": 8,
+   "error_days": 10
+  },
+  {
+   "source": "glofas",
+   "cadence": "weekly",
+   "status": "not started",
+   "latest_fetch": null,
+   "stalest_point_fetch": null,
+   "age_days": null,
+   "warn_days": 8,
+   "error_days": 10
+  },
+  {
+   "source": "s2",
+   "cadence": "weekly",
+   "status": "ok",
+   "latest_fetch": "2026-12-12T19:15:17.264591+00:00",
+   "stalest_point_fetch": "2026-12-12T19:07:41.738469+00:00",
+   "age_days": 0.0,
+   "warn_days": 8,
+   "error_days": 10
+  },
+  {
+   "source": "source_checks",
+   "cadence": "weekly",
+   "status": "not started",
+   "latest_fetch": null,
+   "stalest_point_fetch": null,
+   "age_days": null,
+   "warn_days": 8,
+   "error_days": 10
+  },
+  {
+   "source": "hotspots",
+   "cadence": "quarterly",
+   "status": "not started",
+   "latest_fetch": null,
+   "stalest_point_fetch": null,
+   "age_days": null,
+   "warn_days": 95,
+   "error_days": 100
+  }
+ ]
+}

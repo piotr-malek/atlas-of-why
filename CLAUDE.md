@@ -10,7 +10,7 @@ Sourced geography stories for places in Asia: a data platform on GitHub Actions,
 
 ## Working rules
 
-- **Update `docs/handoff.md` after every step**, editing its sections in place (no session log). Keep it under ~20 KB.
+- **Update `docs/handoff.md` often**: whenever a chunk of work lands (not only at the end of a step), edit its sections in place (no session log), commit and push. A cut session must lose at most a few minutes of progress. Keep it under ~20 KB.
 - **Piotr's modules are his.** Never write the code for a task labelled `yours` (extractors, dbt models for those sources, extract / consolidate / verify, the triage page) unless he says "take it". Supply the contract, failing tests against recorded fixtures, the plug-in point and a hint ladder; review his PR with notes on the PR, not in code.
 - **Build order** (Piotr's decision): Claude's code first, then all content (gold stories, judgment pack), then Piotr reviews content and writes his modules. Build against fixtures where his module is missing.
 - **Code comments** only state a fact from outside the file (an upstream quirk, why a threshold is that number). Explanations go in commits, issues and PRs.

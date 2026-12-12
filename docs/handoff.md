@@ -1,12 +1,14 @@
 # Handoff
 
-Last updated: 2026-12-12, after step 2. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 4 in progress. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
 - **Phase 0 (assumption checks): done.** All 15 pass, most with a small plan change. A9: gemma4:26b fits (17 GB, no swap) but the estimated dossier time is 47 min vs the 45-min target; step 4 benchmarks the MTP variant. Details: `docs/assumptions.md`, `docs/models.md`.
 - **Step 1 (repo skeleton): done.** Public repo `piotr-malek/atlas-of-why`, private workbench `piotr-malek/atlas-of-why-workbench` cloned into `data/workbench/`. CI (ruff, pytest, `atlas check-config`) green on the first push.
 - **Step 2 (site shell): done.** Live at https://piotr-malek.github.io/atlas-of-why/ (Astro 7.5 in `site/`, deployed by `build-site.yml` on pushes touching `site/**` or `config/**`). Story schema in `site/src/content.config.ts`; entry layout `site/src/pages/stories/[slug].astro`; MapLibre + OpenFreeMap load only on tap (`LazyMap.astro`, CSS injected on tap). One placeholder entry, `layout-sample` (noindex, out of RSS and sitemap). Lighthouse mobile: performance/accessibility/best practices 100 on home and entry, 5 KiB before the map.
+- **Step 4 (laptop core): in progress.** Written, not yet tested: `atlas/migrations/001_initial.sql` (all plan section 8 tables + `points`, `data_facts`, `advice`, `advice_decisions`, `entry_events`, `runs`), `atlas/db.py` (migrations runner, `init`, reference-data load, table counts), `atlas/http.py` (User-Agent, per-host rate limit, retries with Retry-After, disk cache base64), `atlas/runs.py` (input hash, `run_once` = idempotent cached runs logged to `runs`), `atlas/llm.py` (prompt files with version front matter in `atlas/prompts/`, Ollama native `/api/chat` with JSON-schema `format`, one retry on invalid JSON, stale counts), `atlas/embed.py`, prompt `smoke.md`. Left: CLI commands `atlas init` / `status` / `smoke`, tests (mocked transports), live smoke run on gemma4:26b, then commit.
+- Ollama facts: the native API honours `num_ctx` on the MLX runner (checked with `ollama ps`); the MTP variant is not installed, benchmark it only if dossiers are too slow.
 - No data branch yet.
 
 ## Next step

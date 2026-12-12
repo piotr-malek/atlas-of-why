@@ -70,10 +70,10 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 
 - Review `config/forces.yaml`: 20 forces drafted by Claude (the brief's list was never saved). Rename, merge or add freely.
 - Review `config/scope.yaml`: 24 core countries (South, Southeast, East Asia incl. HK, MO); out: Central Asia and Mongolia (northern season), Afghanistan and North Korea.
-- The throwaway repo `piotr-malek/atlas-phase0-test` (private) can be deleted once Piotr agrees.
 
 ## Facts a new session needs
 
+- Local folder: `~/Documents/Code/projects/atlas_of_why`, its own git repo (remote `piotr-malek/atlas-of-why`) inside Piotr's projects workspace, which is a different repo. The Phase 0 test repo `atlas-phase0-test` was deleted after A11/A12.
 - Laptop: M4 Air, 32 GB, macOS; `uv` 0.13.7, Python 3.13.7, `gh` logged in as piotr-malek, Ollama installed. Models pulled: gemma4:26b, bge-m3, qwen3-embedding:0.6b.
 - `OPENALEX_API_KEY` is set in `~/.zshrc` (never read or print it).
 - Plan master: Claude Doc https://claude.ai/artifact/11Cqh3EmNgzPRTfVoC5Epw, mirrored in `docs/plan.md`.

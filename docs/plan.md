@@ -91,7 +91,7 @@ Each change says what changed and why. Numbers are referenced elsewhere as [C1],
 
 ### Names and people
 
-- **[C1] Name: Atlas of Why.** Repo `piotr-malek/atlas-of-why` (public), folder `~/Documents/Code/atlas-of-why`, Python package `atlas`, CLIs `atlas` (laptop) and `atlas-data` (Actions). Neither name clashes with anything installed on your Mac. Tagline kept: "The geography behind the places you visit."
+- **[C1] Name: Atlas of Why.** Repo `piotr-malek/atlas-of-why` (public), folder `~/Documents/Code/projects/atlas_of_why` (its own git repo inside the projects workspace), Python package `atlas`, CLIs `atlas` (laptop) and `atlas-data` (Actions). Neither name clashes with anything installed on your Mac. Tagline kept: "The geography behind the places you visit."
 - **[C2] You write three areas** (API extractors, dbt models, the LLM steps extract / consolidate / verify); Claude writes the rest. Section 10 explains the task format.
 - **[C3] The repo follows your global comment rule.** The brief asked for comments on non-obvious choices "to learn from". Explanations go in the task issues, review notes and commit messages instead; code comments only state facts from outside the file.
 
@@ -600,7 +600,7 @@ Done when every row passes or has its fallback adopted. Claude asks before creat
 
 **Step 1. Repo skeleton (Claude, 1 session)**
 
-- Confirm, then create the public repo and clone it to `~/Documents/Code/atlas-of-why`.
+- Confirm, then create the public repo and clone it to `~/Documents/Code/projects/atlas_of_why`.
 - Set up `uv` (Python 3.13) with dependency groups, ruff, pytest, LICENSE (MIT code, CC BY-SA content), a README stub, `CLAUDE.md` and `docs/handoff.md`.
 - Copy this plan to `docs/plan.md`. The brief was never saved to a file, so it isn't copied.
 - Write `config/`: settings.toml, forces.yaml, scope.yaml, seasons/s01.yaml, seas.yaml, source_families.yaml.

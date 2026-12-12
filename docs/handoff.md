@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, step 14 built; entry-assets dispatch next. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -74,7 +74,7 @@ Last updated: 2026-12-12, step 14 built; entry-assets dispatch next. Read this f
     - Labels in `evals/halves_check.yaml` are Claude's proposal, awaiting Piotr's confirmation (they're also part of step 10).
   - Local build: `uv run python -m atlas.data_cli static-geo --out data/hydro --cache spikes/cache/hydrosheds` (zips are cached there).
 
-- **Step 14 (water seasonality): built; not yet run in Actions.**
+- **Step 14 (water seasonality): done.** entry-assets run 49015541056 published `raw/hydro`, `raw/jrc`, `mart_entry_place` and `mart_entry_water_seasonality` to the data branch (ERA5 soft-skipped).
   - `atlas/seasonality.py`: JRC GSW seasonality tile per point (`tile_name`, 13–40 MB, cached). The point's 5 km square is read at ~28 m. Stats within 500 m and 2 km (circles): water / permanent (12 months) / seasonal share, median months, months at the pin, overlay bounds. Overlay WebP (lossless RGBA) in 5 classes (1–3, 4–6, 7–9, 10–11, all year) on a validated blue ramp `#84b8dd → #0b4374`. Output `raw/jrc/point=<id>/stats.parquet` + `overlay.webp` (a few KB, so on the data branch, not a release).
   - `atlas-data seasonality --root R` (new or moved points via `state/jrc.json`, keyed on pin + AOI).
   - dbt `stg_jrc_stats` → `mart_entry_water_seasonality` (one row per point, both radii, `overlay_bounds`). Fixture `tests/fixtures/raw/jrc/point=salt-lake/stats.parquet`.
@@ -85,11 +85,25 @@ Last updated: 2026-12-12, step 14 built; entry-assets dispatch next. Read this f
     - **Not checked visually:** headless Chrome renders no WebGL map here. Check the overlay on the live site after the next build.
   - Gold numbers within 2 km: Salt Lake 31% water (11% permanent), Kuttanad 48% (45% seasonal, about 4 months), Sri Lanka tanks 21% (15% permanent).
 
+- **Step 16 (heartbeat): built; first run next.**
+  - Freshness (`atlas/freshness.py`): per weekly or quarterly source in `[freshness.sources]` (settings.toml), it reads the data branch's own Parquet. The age is for the stalest point. Status is ok / warn (> 8 d) / error (> 10 d; quarterly 95 / 100); "not started" when no files exist yet.
+  - `atlas-data freshness --root R` writes `freshness.json`, `marts/mart_freshness.json` and `STATUS.md` on the data branch. Freshness is Python rather than a dbt model, so sources nobody has written yet can't break it; the dbt sources also carry `freshness:` configs.
+  - `atlas-data heartbeat --root R --main .`:
+    - re-enables only workflows in state `disabled_inactivity`;
+    - comments the table, re-enabled workflows, open failure issues and days since the last commit on the "Weekly heartbeat" issue (label `heartbeat`, created if missing);
+    - pushes a summary via ntfy;
+    - outputs `commit_status=true` when `main` has been quiet ≥ 45 days. The workflow then commits `STATUS.md` to `main` (C6).
+  - `atlas/notify.py`: Apprise; targets from `NTFY_TOPIC` (→ `ntfys://topic`) and/or `APPRISE_URLS`. It sends nothing when unset. `report-failure` now pushes too and returns the new issue number.
+  - `heartbeat.yml` (Mon 07:21 UTC). Scheduled workflows (weekly-refresh, seen-from-space, heartbeat) ping healthchecks.io `/start`, success and `/fail` when their `HC_*` secret is set.
+  - `build-site` builds static dbt docs (`dbt docs generate --static --empty-catalog --target ci`) to `/dbt/`; it now also triggers on `dbt/**`.
+  - README: mermaid architecture diagram, links (site, dbt docs, STATUS.md on the data branch), workflow table, data credits.
+  - Fixed: the build-site overlay copy failed when no overlays existed (`[ -f ] &&` as the loop's last command).
+
 ## Next step
 
-1. Dispatch `entry-assets.yml`: it should write `raw/hydro`, `raw/jrc`, `marts/mart_entry_place.json` and `marts/mart_entry_water_seasonality.json`, with the ERA5 step soft-skipped. Then check that the Sri Lanka space run 49014933843 finished.
-2. Then step 16 (heartbeat, mart_freshness, STATUS.md, dbt docs on Pages, README diagram), 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
-3. Piotr: task 1 (issue #3); confirm the halves labels.
+1. Dispatch `heartbeat.yml` and check: the "Weekly heartbeat" issue was created with a comment, and `freshness.json` / `STATUS.md` are on the data branch. Check the build-site run: `/dbt/` is live, and on the sample entry the map overlay shows and the drains-to line appears. Then **start the 4-week unattended clock** (plan step 16) and note its start date here.
+2. Then step 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+3. Piotr's one-time setup (plan section 12): pin the "Weekly heartbeat" issue; add the Actions secrets `NTFY_TOPIC` (any hard-to-guess topic name; subscribe in the ntfy app), and `HC_HEARTBEAT`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (healthchecks.io ping URLs: weekly checks, grace about 1 day). Task 1 (issue #3); confirm the halves labels.
 
 ## Build order (Piotr's decision)
 
@@ -115,9 +129,9 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 11 | Seen from space | Claude | done except the gold-entry check (needs track 2 entries) |
 | 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | — |
 | 13 | Static hydrography + halves | Claude | done (hydro-v1 published; 98% halves_check) |
-| 14 | Water seasonality | Claude | built; first Actions run next |
+| 14 | Water seasonality | Claude | done |
 | 15 | Task 4 source watch; workflow, issues | Piotr + Claude | — |
-| 16 | Heartbeat, ntfy, healthchecks.io, start 4-week clock | Claude | — |
+| 16 | Heartbeat, ntfy, healthchecks.io, start 4-week clock | Claude | built; first run next; secrets are Piotr's setup |
 | 17 | Task 5 discovery; matrix workflow | Piotr + Claude | — |
 | 18 | Season shortlist + questions | Claude | — |
 | 19 | Task 9 triage page (FastAPI) | Piotr; Claude supplies contract/tests | — |

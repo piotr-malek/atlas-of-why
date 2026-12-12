@@ -17,8 +17,23 @@ jobs:
     timeout-minutes: 20
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
+      ATLAS_DATA_BRANCH: ${{ github.workspace }}/data-branch
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+      - name: Fetch the current satellite images
+        run: |
+          state=data-branch/state/space_images.json
+          if [ -f "$state" ]; then
+            mkdir -p site/public/space
+            for file in $(jq -r '.[].file' "$state"); do
+              gh release download space-latest --pattern "$file" --dir site/public/space --clobber
+            done
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version-file: .tool-versions

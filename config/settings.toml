@@ -53,10 +53,13 @@ lang_gap_min_en_bytes = 1000
 lang_gap_clip = 4
 
 [models]
+ollama_url = "http://localhost:11434"
 chat = "gemma4:26b"
 embed = "bge-m3"
 num_ctx = 12288
 num_ctx_draft = 16384
+temperature = 0.2
+embed_batch = 16
 
 [entry]
 title_max_chars = 90

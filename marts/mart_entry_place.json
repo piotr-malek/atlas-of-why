@@ -1,0 +1,5 @@
+[
+	{"point_id":"kuttanad","basin_id":4120029720,"main_basin_id":4120029720,"outlet_sea":"Laccadive Sea","half":"indian_ocean","systems":["s01/kerala_backwaters"],"override":null},
+	{"point_id":"salt-lake","basin_id":4120994790,"main_basin_id":4120026390,"outlet_sea":"Bay of Bengal","half":"indian_ocean","systems":["s01/ganges_brahmaputra"],"override":null},
+	{"point_id":"sri-lanka-tanks","basin_id":4121601020,"main_basin_id":4120049300,"outlet_sea":"Gulf of Mannar","half":"indian_ocean","systems":["s01/sri_lanka_tanks"],"override":null}
+]

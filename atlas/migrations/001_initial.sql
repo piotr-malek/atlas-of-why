@@ -204,7 +204,7 @@ CREATE TABLE entry_events (
     to_status VARCHAR NOT NULL,
     content_hash VARCHAR,
     reason VARCHAR,
-    at TIMESTAMP DEFAULT current_timestamp
+    event_at TIMESTAMP DEFAULT current_timestamp
 );
 
 CREATE TABLE verify_reports (

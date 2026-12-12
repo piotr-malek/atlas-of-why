@@ -1,20 +1,20 @@
 # Handoff
 
-Last updated: 2026-12-12, step 4 in progress. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, after step 4. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
 - **Phase 0 (assumption checks): done.** All 15 pass, most with a small plan change. A9: gemma4:26b fits (17 GB, no swap) but the estimated dossier time is 47 min vs the 45-min target; step 4 benchmarks the MTP variant. Details: `docs/assumptions.md`, `docs/models.md`.
 - **Step 1 (repo skeleton): done.** Public repo `piotr-malek/atlas-of-why`, private workbench `piotr-malek/atlas-of-why-workbench` cloned into `data/workbench/`. CI (ruff, pytest, `atlas check-config`) green on the first push.
 - **Step 2 (site shell): done.** Live at https://piotr-malek.github.io/atlas-of-why/ (Astro 7.5 in `site/`, deployed by `build-site.yml` on pushes touching `site/**` or `config/**`). Story schema in `site/src/content.config.ts`; entry layout `site/src/pages/stories/[slug].astro`; MapLibre + OpenFreeMap load only on tap (`LazyMap.astro`, CSS injected on tap). One placeholder entry, `layout-sample` (noindex, out of RSS and sitemap). Lighthouse mobile: performance/accessibility/best practices 100 on home and entry, 5 KiB before the map.
-- **Step 4 (laptop core): in progress.** Written, not yet tested: `atlas/migrations/001_initial.sql` (all plan section 8 tables + `points`, `data_facts`, `advice`, `advice_decisions`, `entry_events`, `runs`), `atlas/db.py` (migrations runner, `init`, reference-data load, table counts), `atlas/http.py` (User-Agent, per-host rate limit, retries with Retry-After, disk cache base64), `atlas/runs.py` (input hash, `run_once` = idempotent cached runs logged to `runs`), `atlas/llm.py` (prompt files with version front matter in `atlas/prompts/`, Ollama native `/api/chat` with JSON-schema `format`, one retry on invalid JSON, stale counts), `atlas/embed.py`, prompt `smoke.md`. Left: CLI commands `atlas init` / `status` / `smoke`, tests (mocked transports), live smoke run on gemma4:26b, then commit.
+- **Step 4 (laptop core): done.** `atlas init` (idempotent migrations + reference data from config), `atlas status` (tables, runs per step, stale outputs), `atlas smoke` (live gemma4:26b JSON answer + bge-m3 embedding, logged in `runs`; second call served from the run log). Modules: `db.py`, `migrations/001_initial.sql`, `http.py` (UA, per-host rate limit, retries + Retry-After, base64 disk cache), `runs.py` (`run_once` keyed on step + entity + input hash + prompt version + model), `llm.py` (versioned prompt files, Ollama `/api/chat` with JSON-schema `format`, one retry on invalid JSON), `embed.py`. 30 tests. On the laptop run the CLI as `uv run python -m atlas …` (see CLAUDE.md Mac quirk). Deferred: embedding model choice (needs gold sources, track 2) and the MTP benchmark (only if dossiers are too slow).
 - Ollama facts: the native API honours `num_ctx` on the MLX runner (checked with `ollama ps`); the MTP variant is not installed, benchmark it only if dossiers are too slow.
 - No data branch yet.
 
 ## Next step
 
-1. Step 4 (laptop core): `atlas/db.py` + numbered SQL migrations in `atlas/migrations/` (tables in plan section 8), `atlas init` (idempotent), `atlas/http.py` (User-Agent, retries, per-host rate limit from `settings.toml`, disk cache in `data/cache/`), `atlas/llm.py` (Ollama OpenAI-compatible, JSON-schema output, `runs` logging, prompt versions), `atlas/embed.py`, `atlas status`. Also: benchmark the gemma4 MTP variant and check `num_ctx` is honoured on the MLX engine (`uv run spikes/a09_chat_model.py` benchmarks every installed candidate). Done when a smoke test returns schema-valid JSON and logs a `runs` row, and `atlas init` runs twice without error.
-2. Then step 6 (Claude's half: `data` branch, `atlas-data publish` with 8 rebase retries, `report-failure`, dbt skeleton with a CI target on fixtures, `weekly-refresh.yml` shell, `entry-assets.yml` climate part) and open the `yours` issue for task 1 (ERA5 extractor) with contract + fixtures + failing tests.
+1. Step 6, Claude's half: orphan `data` branch; `atlas-data publish` (writes only its own paths, fetch → rebase → push, 8 retries with jitter); `atlas-data report-failure <workflow>` (one open issue per workflow labelled `workflow-failure`, closed on the next green run; pattern from `jobradar-eu/.github/workflows/source-health.yml`); dbt project skeleton (`dbt/`, dbt-duckdb, a `ci` target reading fixture Parquet, staging models as thin views so unit tests use `ref()`); `weekly-refresh.yml` shell; `entry-assets.yml` climate part; `config/points.yaml` with the 3 gold points.
+2. Task 1 for Piotr (ERA5 extractor): open a GitHub issue labelled `yours` with goal, Pydantic contract (in the repo), recorded Open-Meteo fixtures for one point, failing pytest tests, the plug-in point (`atlas-data era5 --point ...` called by `entry-assets.yml` / `weekly-refresh.yml`), acceptance criteria and a hint ladder. Don't write the extractor.
 
 ## Build order (Piotr's decision)
 
@@ -30,9 +30,9 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 1 | Repo skeleton | Claude | done |
 | 2 | Site shell | Claude | done (live on Pages) |
 | 3 | Gold #1 Salt Lake research | Claude (track 2) | — |
-| 4 | Laptop core (db, http, llm, embed, status) | Claude | next |
+| 4 | Laptop core (db, http, llm, embed, status) | Claude | done |
 | 5 | Gold #1 write + minimal publish | Claude; Piotr reviews | — |
-| 6 | Data branch, `atlas-data publish`, dbt skeleton; task 1 ERA5 extractor | Claude + Piotr | — |
+| 6 | Data branch, `atlas-data publish`, dbt skeleton; task 1 ERA5 extractor | Claude + Piotr | next (Claude's half) |
 | 7 | Gold #2 Kuttanad | Claude (track 2) | — |
 | 8 | Task 2 climate dbt; climate panel | Piotr + Claude | — |
 | 9 | Gold #3 Sri Lanka tanks | Claude (track 2) | — |

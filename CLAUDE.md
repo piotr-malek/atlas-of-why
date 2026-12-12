@@ -20,11 +20,11 @@ Sourced geography stories for places in Asia: a data platform on GitHub Actions,
 
 ## Layout
 
-- `atlas/`: Python package. `atlas` CLI (laptop) in `cli.py`, `atlas-data` CLI (Actions) in `data_cli.py`, config loader in `config.py`.
+- `atlas/`: Python package. `atlas` CLI (laptop) in `cli.py`, `atlas-data` CLI (Actions) in `data_cli.py`, config loader in `config.py`, local DB + migrations in `db.py` / `migrations/`, polite HTTP client in `http.py`, idempotent run log in `runs.py`, Ollama chat (JSON schema) in `llm.py`, embeddings in `embed.py`, versioned prompts in `prompts/`.
 - `config/`: settings, forces, scope (countries + local wikis), seasons, seas (sea → half), source families.
 - `spikes/`: Phase 0 check scripts (`uv run spikes/<file>.py`); `spikes/cache/` is git-ignored.
 - `data/` (git-ignored): `data/workbench/` is the private repo `piotr-malek/atlas-of-why-workbench` (drafts, dossiers, triage, verify reports); `data/atlas.duckdb`, caches.
 
 ## Mac quirk
 
-macOS can flag `.venv/.../_editable_impl_atlas_of_why.pth` as hidden, and Python 3.13 then skips it (`No module named 'atlas'`). Fix: `chflags nohidden .venv/lib/python3.13/site-packages/*.pth`. Tests don't depend on it (`pythonpath = ["."]`).
+uv marks `.venv` hidden on macOS and reinstalls the editable package on every `uv run`, so `_editable_impl_atlas_of_why.pth` is hidden and Python 3.13 skips it (`No module named 'atlas'` from the `atlas` script). On the laptop, run the CLI as `uv run python -m atlas <command>` from the repo root. Tests don't depend on it (`pythonpath = ["."]`); in CI (Linux) the `atlas` script works.

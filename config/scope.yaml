@@ -22,7 +22,7 @@ countries:
   - {iso2: CN, qid: Q148, name: China, region: east_asia, wikis: [zh, bo, ug, zh-yue, wuu]}
   - {iso2: TW, qid: Q865, name: Taiwan, region: east_asia, wikis: [zh]}
   - {iso2: HK, qid: Q8646, name: Hong Kong, region: east_asia, wikis: [zh-yue, zh]}
-  - {iso2: MO, qid: Q14773, name: Macau, region: east_asia, wikis: [zh, pt]}
+  - {iso2: MO, qid: Q14773, name: Macau, region: east_asia, wikis: [zh, pt], govuk_slug: macao}
   - {iso2: JP, qid: Q17, name: Japan, region: east_asia, wikis: [ja]}
   - {iso2: KR, qid: Q884, name: South Korea, region: east_asia, wikis: [ko]}
 

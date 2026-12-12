@@ -85,7 +85,7 @@ Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this fir
     - **Not checked visually:** headless Chrome renders no WebGL map here. Check the overlay on the live site after the next build.
   - Gold numbers within 2 km: Salt Lake 31% water (11% permanent), Kuttanad 48% (45% seasonal, about 4 months), Sri Lanka tanks 21% (15% permanent).
 
-- **Step 16 (heartbeat): built; first run next.**
+- **Step 16 (heartbeat): done; 4-week unattended clock started 2026-12-12 (ends 2027-01-09).** First run 49015942715: "stale: none; failing: 0; re-enabled: 0", created issue #4 "Weekly heartbeat". Live site checked 2026-12-12: the Kuttanad sample shows the drains line (Laccadive Sea), the space panel and the water line; `overlays/kuttanad.webp`, the space image and `/dbt/` return 200. The overlay on the WebGL map is still unchecked by eye (headless Chrome draws no map): Piotr, open the sample page once.
   - Freshness (`atlas/freshness.py`): per weekly or quarterly source in `[freshness.sources]` (settings.toml), it reads the data branch's own Parquet. The age is for the stalest point. Status is ok / warn (> 8 d) / error (> 10 d; quarterly 95 / 100); "not started" when no files exist yet.
   - `atlas-data freshness --root R` writes `freshness.json`, `marts/mart_freshness.json` and `STATUS.md` on the data branch. Freshness is Python rather than a dbt model, so sources nobody has written yet can't break it; the dbt sources also carry `freshness:` configs.
   - `atlas-data heartbeat --root R --main .`:
@@ -99,10 +99,16 @@ Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this fir
   - README: mermaid architecture diagram, links (site, dbt docs, STATUS.md on the data branch), workflow table, data credits.
   - Fixed: the build-site overlay copy failed when no overlays existed (`[ -f ] &&` as the loop's last command).
 
+- **Step 20 (travel advice): done.**
+  - `atlas/advice.py`: GOV.UK content API (`/api/content/foreign-travel-advice/<slug>`); `config/scope.yaml` `govuk_slug` where the slug isn't the country name (MO → `macao`). Stores alert_status, the "Areas where FCDO advises against travel" summary and the URL in the `advice` table.
+  - `advice.effect(con, slug, country, now)` → go_with_locals, travel_nudges, reason, stale (> 90 days, `STALE_DAYS`). Whole-country warning blocks; none allows; parts needs an ok/avoid decision per entry (with the quoted advice text), which lapses when the advice fingerprint changes. Cards (step 18/19) and publish (step 27) call it.
+  - CLI: `atlas advice COUNTRY`, `--all`, `--status`, `--entry SLUG --decision ok|avoid --quote "..."`. `atlas status` lists countries with advice older than 90 days or never fetched.
+  - Live run 2026-12-12, all 24 countries: "parts" for PK, IN, BD, MM, TH, LA, KH, MY, PH; the rest none.
+
 ## Next step
 
-1. Dispatch `heartbeat.yml` and check: the "Weekly heartbeat" issue was created with a comment, and `freshness.json` / `STATUS.md` are on the data branch. Check the build-site run: `/dbt/` is live, and on the sample entry the map overlay shows and the drains-to line appears. Then **start the 4-week unattended clock** (plan step 16) and note its start date here.
-2. Then step 20 (travel advice), 21 (expand/gather/chunk), and Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+1. Step 21 (expand, gather, chunk), then Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+2. Glance at the 4-week clock each Monday's heartbeat comment; it ends 2027-01-09.
 3. Piotr's one-time setup (plan section 12): pin the "Weekly heartbeat" issue; add the Actions secrets `NTFY_TOPIC` (any hard-to-guess topic name; subscribe in the ntfy app), and `HC_HEARTBEAT`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (healthchecks.io ping URLs: weekly checks, grace about 1 day). Task 1 (issue #3); confirm the halves labels.
 
 ## Build order (Piotr's decision)
@@ -131,11 +137,11 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 13 | Static hydrography + halves | Claude | done (hydro-v1 published; 98% halves_check) |
 | 14 | Water seasonality | Claude | done |
 | 15 | Task 4 source watch; workflow, issues | Piotr + Claude | — |
-| 16 | Heartbeat, ntfy, healthchecks.io, start 4-week clock | Claude | built; first run next; secrets are Piotr's setup |
+| 16 | Heartbeat, ntfy, healthchecks.io, start 4-week clock | Claude | done; clock 2026-12-12 → 2027-01-09; secrets are Piotr's setup |
 | 17 | Task 5 discovery; matrix workflow | Piotr + Claude | — |
 | 18 | Season shortlist + questions | Claude | — |
 | 19 | Task 9 triage page (FastAPI) | Piotr; Claude supplies contract/tests | — |
-| 20 | Travel advice | Claude | — |
+| 20 | Travel advice | Claude | done |
 | 21 | Expand, gather, chunk | Claude | — |
 | 22 | Task 6 extract | Piotr + Claude | — |
 | 23 | Task 7 consolidate | Piotr + Claude | — |

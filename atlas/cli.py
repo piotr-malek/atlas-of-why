@@ -1,7 +1,10 @@
+from datetime import UTC, datetime
+from typing import Annotated
+
 import typer
 from pydantic import BaseModel
 
-from atlas import __version__, config, db, embed, llm
+from atlas import __version__, advice, config, db, embed, llm
 
 app = typer.Typer(help="Atlas of Why: laptop pipeline.", no_args_is_help=True)
 
@@ -56,6 +59,14 @@ def status() -> None:
             typer.echo(f"  {step}: {ok} ok, {errors} errors, avg {avg_s} s, last {last:%Y-%m-%d %H:%M}")
         stale = llm.stale_counts(con)
         typer.echo("stale: " + (", ".join(f"{k} {v}" for k, v in stale.items()) or "none"))
+        fetched = {iso2: advice.latest(con, iso2) for iso2 in sorted(config.scope().iso2s)}
+        never = [iso2 for iso2, a in fetched.items() if a is None]
+        now = datetime.now(UTC).replace(tzinfo=None)
+        old = [iso2 for iso2, a in fetched.items() if a and (now - a.fetched_at).days > advice.STALE_DAYS]
+        if never or old:
+            typer.echo(
+                f"travel advice: older than {advice.STALE_DAYS} days {old or 'none'}, never fetched {never or 'none'}"
+            )
 
 
 class SmokeAnswer(BaseModel):
@@ -81,3 +92,46 @@ def smoke(refresh: bool = typer.Option(False, help="Ignore a cached result and c
         typer.echo(f"chat: {answer.river} ({answer.country}), run {result.run_id}, {source}")
         vectors = embed.embed(con, ["Kuttanad lies below sea level."], step="smoke_embed", entity="kuttanad")
         typer.echo(f"embed: {len(vectors)} vector of {len(vectors[0])} dims")
+
+
+@app.command("advice")
+def advice_cmd(
+    country: Annotated[str | None, typer.Argument(help="ISO2 code, e.g. IN. Omit with --all or --status.")] = None,
+    all_countries: Annotated[bool, typer.Option("--all", help="Fetch advice for every core country.")] = False,
+    show_status: Annotated[bool, typer.Option("--status", help="List stored advice and its age.")] = False,
+    entry: Annotated[str | None, typer.Option(help="Entry slug to record a decision for.")] = None,
+    decision: Annotated[str | None, typer.Option(help="ok or avoid (with --entry).")] = None,
+    quote: Annotated[str, typer.Option(help="The advice text the decision rests on.")] = "",
+) -> None:
+    """Fetch GOV.UK travel advice, show its effect, or record an entry's ok/avoid decision."""
+    from atlas.http import Http
+
+    now = datetime.now(UTC).replace(tzinfo=None)
+    countries = {c.iso2: c for c in config.scope().countries}
+    with db.connect() as con:
+        if show_status:
+            for iso2 in countries:
+                stored = advice.latest(con, iso2)
+                if stored is None:
+                    typer.echo(f"{iso2}: never fetched")
+                    continue
+                age = (now - stored.fetched_at).days
+                flag = "  STALE: refetch" if age > advice.STALE_DAYS else ""
+                typer.echo(f"{iso2}: {stored.level:<13} fetched {age} days ago{flag}")
+            return
+        if entry:
+            if decision not in ("ok", "avoid") or not country:
+                raise typer.BadParameter("--entry needs COUNTRY and --decision ok|avoid")
+            used = advice.decide(con, entry, country.upper(), decision, quote)
+            typer.echo(f"{entry}: {decision} (advice fetched {used.fetched_at:%Y-%m-%d})")
+            return
+        targets = list(countries) if all_countries else [country.upper()] if country else []
+        if not targets:
+            raise typer.BadParameter("give a COUNTRY, --all or --status")
+        http = Http()
+        for iso2 in targets:
+            fetched = advice.fetch(http, countries[iso2], now)
+            advice.store(con, fetched)
+            typer.echo(f"{iso2}: {fetched.level} {fetched.alert_status} {fetched.url}")
+            if fetched.level == "parts":
+                typer.echo("  " + fetched.summary.replace("\n", "\n  "))

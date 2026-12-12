@@ -1,0 +1,86 @@
+import json
+
+import pytest
+from typer.testing import CliRunner
+
+from atlas import config, data_cli, pointstate
+from atlas.contracts.era5 import point_dir
+from atlas.sources import era5
+
+runner = CliRunner()
+
+
+def invoke(*args):
+    result = runner.invoke(data_cli.app, list(args))
+    assert result.exit_code == 0, result.output
+    return result.output
+
+
+@pytest.fixture
+def calls(monkeypatch):
+    log = []
+    monkeypatch.setattr(era5, "backfill_normals", lambda http, p, root, at: log.append(("normals", p.id)))
+    monkeypatch.setattr(era5, "refresh_recent", lambda http, p, root, today, at: log.append(("recent", p.id)) or [])
+    return log
+
+
+def test_era5_soft_skips_while_the_extractor_is_a_stub(tmp_path):
+    out = invoke("era5", "--root", str(tmp_path), "--new-only")
+    assert "::notice title=era5::skipped: task 1" in out
+    assert not pointstate.state_path(tmp_path, "era5").exists()
+
+
+def test_era5_new_only_backfills_new_points_and_marks_them(tmp_path, calls):
+    invoke("era5", "--root", str(tmp_path), "--new-only")
+    ids = [p.id for p in config.points()]
+    assert calls == [(step, i) for i in ids for step in ("normals", "recent")]
+    assert set(pointstate.load(tmp_path, "era5")) == set(ids)
+    calls.clear()
+    invoke("era5", "--root", str(tmp_path), "--new-only")
+    assert calls == []
+
+
+def test_era5_new_only_respects_the_cap(tmp_path, calls, monkeypatch):
+    settings = {**config.settings(), "open_meteo": {"max_new_points_per_run": 1}}
+    monkeypatch.setattr(config, "settings", lambda: settings)
+    out = invoke("era5", "--root", str(tmp_path), "--new-only")
+    assert calls == [("normals", "salt-lake"), ("recent", "salt-lake")]
+    assert "2 new points left" in out
+
+
+def test_era5_moved_point_is_refetched_from_scratch(tmp_path, calls):
+    for point in config.points():
+        pointstate.mark(tmp_path, "era5", point, data_cli.era5_key)
+    state = pointstate.load(tmp_path, "era5")
+    state["kuttanad"] = "old"
+    pointstate.state_path(tmp_path, "era5").write_text(json.dumps(state))
+    stale = point_dir(tmp_path, "kuttanad") / "normals.parquet"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("old pin")
+    invoke("era5", "--root", str(tmp_path), "--new-only")
+    assert calls == [("normals", "kuttanad"), ("recent", "kuttanad")]
+    assert not stale.exists()
+
+
+def test_era5_weekly_refreshes_only_backfilled_points(tmp_path, calls):
+    salt_lake = next(p for p in config.points() if p.id == "salt-lake")
+    pointstate.mark(tmp_path, "era5", salt_lake, data_cli.era5_key)
+    invoke("era5", "--root", str(tmp_path))
+    assert calls == [("recent", "salt-lake")]
+
+
+def test_era5_key_ignores_fields_that_do_not_move_the_pin():
+    point = config.points()[0]
+    renamed = point.model_copy(update={"name": "Other"})
+    moved = point.model_copy(update={"pin": config.LatLon(lat=0, lon=0)})
+    fp = pointstate.fingerprint
+    assert fp(point, data_cli.era5_key) == fp(renamed, data_cli.era5_key)
+    assert fp(point, data_cli.era5_key) != fp(moved, data_cli.era5_key)
+
+
+def test_publish_writes_the_github_output(tmp_path, monkeypatch):
+    monkeypatch.setattr(data_cli.databranch, "publish", lambda root, paths, message: paths == ["raw/era5", "state"])
+    output = tmp_path / "out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    invoke("publish", "--root", str(tmp_path), "--path", "raw/era5", "--path", "state", "--message", "m")
+    assert output.read_text() == "published=true\n"

@@ -1,0 +1,160 @@
+import tomllib
+from functools import cache
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from pydantic import BaseModel, Field, model_validator
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "config"
+
+Half = Literal["indian_ocean", "pacific", "inland"]
+Layer = Literal["land_water", "people", "change"]
+
+
+class Force(BaseModel):
+    id: str
+    layer: Layer
+    name: str
+    summary: str
+
+
+class Country(BaseModel):
+    iso2: str = Field(pattern=r"^[A-Z]{2}$")
+    qid: str = Field(pattern=r"^Q\d+$")
+    name: str
+    region: str
+    wikis: list[str]
+
+
+class Scope(BaseModel):
+    bot_wikis: list[str]
+    countries: list[Country]
+
+    @property
+    def iso2s(self) -> set[str]:
+        return {c.iso2 for c in self.countries}
+
+
+class Anchor(BaseModel):
+    name: str
+    at: tuple[float, float]
+
+
+class SystemMatch(BaseModel):
+    main_basins_of: list[Anchor] = []
+    bbox: tuple[float, float, float, float] | None = None
+    seas: list[str] = []
+    max_km_from_coast: float | None = None
+    countries_only: bool = False
+
+    @model_validator(mode="after")
+    def has_a_rule(self) -> "SystemMatch":
+        if not (self.main_basins_of or self.bbox or self.seas or self.countries_only):
+            raise ValueError("a system needs at least one match rule")
+        return self
+
+
+class System(BaseModel):
+    id: str
+    name: str
+    countries: list[str]
+    advisory_check: bool = False
+    match: SystemMatch
+
+
+class Season(BaseModel):
+    id: str
+    name: str
+    half: Half
+    theme: str
+    excluded_kinds: list[str]
+    systems: list[System]
+
+
+class Seas(BaseModel):
+    halves: list[Half]
+    seas: dict[str, Half]
+
+
+class FamilyRule(BaseModel):
+    family: str
+    domains: list[str]
+
+
+class SourceFamilies(BaseModel):
+    families: dict[str, dict[str, bool]]
+    default: str
+    rules: list[FamilyRule]
+
+    def family_of(self, host: str) -> tuple[str, str | None]:
+        host = host.lower().removeprefix("www.")
+        for rule in self.rules:
+            for domain in rule.domains:
+                if host == domain or host.endswith("." + domain):
+                    return rule.family, domain
+        return self.default, None
+
+
+def _yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text())
+
+
+@cache
+def settings() -> dict:
+    return tomllib.loads((CONFIG / "settings.toml").read_text())
+
+
+@cache
+def forces() -> list[Force]:
+    return [Force(**f) for f in _yaml(CONFIG / "forces.yaml")["forces"]]
+
+
+@cache
+def scope() -> Scope:
+    return Scope(**_yaml(CONFIG / "scope.yaml"))
+
+
+@cache
+def season(season_id: str) -> Season:
+    return Season(**_yaml(CONFIG / "seasons" / f"{season_id}.yaml"))
+
+
+def season_ids() -> list[str]:
+    return sorted(p.stem for p in (CONFIG / "seasons").glob("*.yaml"))
+
+
+@cache
+def seas() -> Seas:
+    return Seas(**_yaml(CONFIG / "seas.yaml"))
+
+
+@cache
+def source_families() -> SourceFamilies:
+    return SourceFamilies(**_yaml(CONFIG / "source_families.yaml"))
+
+
+def check() -> list[str]:
+    problems = []
+    ids = [f.id for f in forces()]
+    if len(ids) != len(set(ids)):
+        problems.append("forces: duplicate ids")
+    countries = scope().iso2s
+    sea_names = set(seas().seas)
+    families = source_families()
+    for rule in families.rules:
+        if rule.family not in families.families:
+            problems.append(f"source_families: rule uses unknown family {rule.family}")
+    for sid in season_ids():
+        s = season(sid)
+        for system in s.systems:
+            for c in system.countries:
+                if c not in countries:
+                    problems.append(f"{sid}/{system.id}: country {c} is not in scope")
+            for sea in system.match.seas:
+                if sea not in sea_names:
+                    problems.append(f"{sid}/{system.id}: sea {sea} is not in seas.yaml")
+                elif seas().seas[sea] != s.half:
+                    problems.append(f"{sid}/{system.id}: sea {sea} is in another half")
+    return problems

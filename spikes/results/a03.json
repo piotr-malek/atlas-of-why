@@ -1,0 +1,77 @@
+{
+  "kuttanad": {
+    "asked": [
+      9.36,
+      76.54
+    ],
+    "returned": [
+      9.375,
+      76.525024
+    ],
+    "snap_km": 2.34,
+    "glofas_mean_2011_2020_cms": 47.3,
+    "hydrorivers_biggest_reach_within_5km_cms": 131.553,
+    "hydrorivers_reaches_within_5km": 15,
+    "ratio_glofas_over_hydrorivers": 0.36,
+    "within_3x": true,
+    "recent_window": [
+      "2026-10-13",
+      "2027-01-11"
+    ],
+    "recent_nonnull_days": 91,
+    "recent_total_days": 91,
+    "since_2022_null_days": 0,
+    "since_2022_first_null": null,
+    "since_2022_last_null": null
+  },
+  "salt-lake": {
+    "asked": [
+      22.57,
+      88.35
+    ],
+    "returned": [
+      22.575005,
+      88.375
+    ],
+    "snap_km": 2.63,
+    "glofas_mean_2011_2020_cms": 15.7,
+    "hydrorivers_biggest_reach_within_5km_cms": 632.808,
+    "hydrorivers_reaches_within_5km": 15,
+    "ratio_glofas_over_hydrorivers": 0.02,
+    "within_3x": false,
+    "recent_window": [
+      "2026-10-13",
+      "2027-01-11"
+    ],
+    "recent_nonnull_days": 91,
+    "recent_total_days": 91,
+    "since_2022_null_days": 0,
+    "since_2022_first_null": null,
+    "since_2022_last_null": null
+  },
+  "sri-lanka-tanks": {
+    "asked": [
+      8.36,
+      80.36
+    ],
+    "returned": [
+      8.375,
+      80.375
+    ],
+    "snap_km": 2.35,
+    "glofas_mean_2011_2020_cms": 7.4,
+    "hydrorivers_biggest_reach_within_5km_cms": 13.845,
+    "hydrorivers_reaches_within_5km": 13,
+    "ratio_glofas_over_hydrorivers": 0.54,
+    "within_3x": true,
+    "recent_window": [
+      "2026-10-13",
+      "2027-01-11"
+    ],
+    "recent_nonnull_days": 91,
+    "recent_total_days": 91,
+    "since_2022_null_days": 0,
+    "since_2022_first_null": null,
+    "since_2022_last_null": null
+  }
+}

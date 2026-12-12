@@ -1,0 +1,27 @@
+sources:
+  - name: raw
+    meta:
+      external_location: "data/{name}.parquet"
+    tables:
+      - name: era5
+        columns:
+          - {name: day, data_type: date}
+          - {name: precipitation_sum, data_type: double}
+models:
+  - name: monthly_rain
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+unit_tests:
+  - name: monthly_rain_sums_by_month
+    model: monthly_rain
+    given:
+      - input: ref('stg_era5')
+        rows:
+          - {day: 2020-01-01, precipitation_sum: 1.0}
+          - {day: 2020-01-02, precipitation_sum: 2.0}
+          - {day: 2020-02-01, precipitation_sum: 5.0}
+    expect:
+      rows:
+        - {month: 1, rain_mm: 3.0}
+        - {month: 2, rain_mm: 5.0}

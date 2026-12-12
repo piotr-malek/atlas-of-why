@@ -1,0 +1,68 @@
+[http]
+user_agent = "AtlasOfWhy/0.1 (+https://github.com/piotr-malek/atlas-of-why)"
+retries = 4
+min_seconds_between_requests = { default = 0.2, "overpass-api.de" = 2.0, "query.wikidata.org" = 1.0, "qlever.dev" = 1.0, "web.archive.org" = 5.0 }
+
+[sparql]
+primary = "https://qlever.dev/api/wikidata"
+fallback = "https://query.wikidata.org/sparql"
+
+[open_meteo]
+daily_call_budget = 10000
+max_new_points_per_run = 4
+
+[publish]
+push_retries = 8
+
+[freshness_days]
+warn = 8
+error = 10
+hotspots = 100
+
+[scoring.base]
+pageviews_pct = 0.45
+sitelinks_pct = 0.15
+has_wikivoyage = 0.10
+is_whs = 0.10
+lang_gap_pct = 0.20
+
+[scoring.season]
+base_score = 0.5
+season_fit = 0.3
+visibility_pct = 0.2
+theme_cosine = 0.2
+near_system_km = 100
+
+[scoring.question]
+season_score = 0.4
+positivity = 0.2
+est_depth = 0.2
+novelty = 0.2
+max_same_system_in_a_row = 2
+
+[thresholds]
+question_dedupe_cosine = 0.9
+chunk_tokens = 1200
+chunk_overlap = 150
+chunk_relevance_cosine = 0.35
+chunk_cap = 120
+claim_cluster_cosine = 0.85
+quote_fuzzy_min = 95
+claim_relevance_min = 2
+lang_gap_min_en_bytes = 1000
+lang_gap_clip = 4
+
+[models]
+chat = "gemma4:26b"
+embed = "bge-m3"
+num_ctx = 12288
+num_ctx_draft = 16384
+
+[entry]
+title_max_chars = 90
+body_words = [600, 1100]
+opening_words = [60, 120]
+land_and_water_words = [150, 300]
+people_words = [150, 300]
+change_words = [80, 200]
+notice_bullets = [3, 5]

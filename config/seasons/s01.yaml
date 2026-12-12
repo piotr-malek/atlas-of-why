@@ -1,0 +1,56 @@
+id: s01
+name: Living with Water
+half: indian_ocean
+theme: >-
+  Monsoon deltas, backwaters, tanks, atolls and shores on the Indian Ocean side of Asia, from Pakistan to the
+  Andaman coast, and how people farm, build, fish and travel on land that floods, dries and shifts with the seasons.
+
+excluded_kinds: [airport, university, stadium, company, hotel, government_building]
+
+systems:
+  - id: indus
+    name: Indus
+    countries: [PK]
+    match:
+      main_basins_of:
+        - {name: Hyderabad (Sindh), at: [25.392, 68.374]}
+        - {name: Indus delta, at: [24.300, 67.700]}
+  - id: ganges_brahmaputra
+    name: Ganges-Brahmaputra
+    countries: [IN, BD]
+    match:
+      main_basins_of:
+        - {name: Kolkata, at: [22.570, 88.360]}
+        - {name: Sundarbans, at: [21.950, 89.180]}
+        - {name: Sirajganj, at: [24.450, 89.700]}
+  - id: kerala_backwaters
+    name: Kerala backwaters
+    countries: [IN]
+    match:
+      bbox: [76.2, 9.0, 76.6, 10.1]
+      seas: [Laccadive Sea]
+  - id: sri_lanka_tanks
+    name: Sri Lanka tanks
+    countries: [LK]
+    match:
+      bbox: [79.8, 7.5, 81.5, 9.0]
+  - id: maldives_atolls
+    name: Maldives atolls
+    countries: [MV]
+    match:
+      countries_only: true
+  - id: irrawaddy_salween
+    name: Irrawaddy-Salween
+    countries: [MM]
+    advisory_check: true
+    match:
+      main_basins_of:
+        - {name: Irrawaddy delta, at: [16.500, 95.200]}
+        - {name: Mandalay, at: [21.975, 96.084]}
+        - {name: Inle Lake, at: [20.550, 96.910]}
+  - id: andaman_coast
+    name: Andaman coast
+    countries: [TH, MY]
+    match:
+      seas: [Andaman Sea, Strait of Malacca]
+      max_km_from_coast: 30

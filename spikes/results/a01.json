@@ -1,0 +1,165 @@
+{
+  "tiles_in_index": 504,
+  "points": {
+    "salt-lake": {
+      "tile": "seasonality-0000200000-0001040000.tif",
+      "listed_size": "38M",
+      "bytes": 40022664,
+      "crs": "EPSG:4326",
+      "bounds": [
+        80.0,
+        20.0,
+        90.0,
+        30.0
+      ],
+      "point_inside_tile": true,
+      "dtype": "uint8",
+      "nodata": null,
+      "stats": {
+        "0.5km": {
+          "pixels": 1296,
+          "water_share": 0.319,
+          "median_months_where_water": 12.0,
+          "values_seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        },
+        "2km": {
+          "pixels": 20736,
+          "water_share": 0.299,
+          "median_months_where_water": 9.0,
+          "values_seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    "kuttanad": {
+      "tile": "seasonality-0000280000-0001000000.tif",
+      "listed_size": "14M",
+      "bytes": 14530494,
+      "crs": "EPSG:4326",
+      "bounds": [
+        70.0,
+        0.0,
+        80.0,
+        10.0
+      ],
+      "point_inside_tile": true,
+      "dtype": "uint8",
+      "nodata": null,
+      "stats": {
+        "0.5km": {
+          "pixels": 1296,
+          "water_share": 0.471,
+          "median_months_where_water": 5.0,
+          "values_seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12
+          ]
+        },
+        "2km": {
+          "pixels": 20736,
+          "water_share": 0.497,
+          "median_months_where_water": 4.0,
+          "values_seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    "sri-lanka-tanks": {
+      "tile": "seasonality-0000280000-0001040000.tif",
+      "listed_size": "13M",
+      "bytes": 13669978,
+      "crs": "EPSG:4326",
+      "bounds": [
+        80.0,
+        0.0,
+        90.0,
+        10.0
+      ],
+      "point_inside_tile": true,
+      "dtype": "uint8",
+      "nodata": null,
+      "stats": {
+        "0.5km": {
+          "pixels": 1296,
+          "water_share": 0.242,
+          "median_months_where_water": 12.0,
+          "values_seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        "2km": {
+          "pixels": 20736,
+          "water_share": 0.174,
+          "median_months_where_water": 12.0,
+          "values_seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+spike:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: spike.duckdb

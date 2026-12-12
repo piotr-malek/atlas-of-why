@@ -1,0 +1,50 @@
+{
+  "rows": 160508,
+  "columns": [
+    "NEXT_DOWN",
+    "NEXT_SINK",
+    "MAIN_BAS",
+    "DIST_SINK",
+    "DIST_MAIN",
+    "SUB_AREA",
+    "UP_AREA",
+    "PFAF_ID",
+    "ENDO",
+    "COAST",
+    "ORDER",
+    "SORT"
+  ],
+  "endo_counts": {
+    "0": 108752,
+    "1": 48685,
+    "2": 3071
+  },
+  "sample_size": 200,
+  "main_bas_equals_next_down_walk": 200,
+  "points": {
+    "salt-lake": {
+      "HYBAS_ID": 4120994790,
+      "MAIN_BAS": 4120026390,
+      "ENDO": 0,
+      "COAST": 0,
+      "walk_agrees": true,
+      "UP_AREA_km2": 136.7
+    },
+    "kuttanad": {
+      "HYBAS_ID": 4120029720,
+      "MAIN_BAS": 4120029720,
+      "ENDO": 0,
+      "COAST": 0,
+      "walk_agrees": true,
+      "UP_AREA_km2": 3955.4
+    },
+    "sri-lanka-tanks": {
+      "HYBAS_ID": 4121601020,
+      "MAIN_BAS": 4120049300,
+      "ENDO": 0,
+      "COAST": 0,
+      "walk_agrees": true,
+      "UP_AREA_km2": 851.8
+    }
+  }
+}

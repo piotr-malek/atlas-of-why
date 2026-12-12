@@ -1,0 +1,18 @@
+{
+  "chunks": 90,
+  "avg_words": 739,
+  "models": {
+    "bge-m3": {
+      "dims": 1024,
+      "vectors": 90,
+      "seconds": 37.2,
+      "chunks_per_second": 2.4
+    },
+    "qwen3-embedding:0.6b": {
+      "dims": 1024,
+      "vectors": 90,
+      "seconds": 49.7,
+      "chunks_per_second": 1.8
+    }
+  }
+}

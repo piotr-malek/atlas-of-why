@@ -1,0 +1,33 @@
+{
+  "mediawiki": 200,
+  "mediawiki_ml": 200,
+  "pageviews": 200,
+  "wdqs_india_all": {
+    "status": 200,
+    "rows": 11119,
+    "seconds": 51.3
+  },
+  "wdqs_india_boxes": {
+    "boxes": 20,
+    "ok": 18,
+    "rows": 8987,
+    "max_seconds": 14.4,
+    "failures": [
+      {
+        "status": 429,
+        "rows": null,
+        "seconds": 0.1
+      },
+      {
+        "status": 429,
+        "rows": null,
+        "seconds": 0.1
+      }
+    ]
+  },
+  "qlever_india_all": {
+    "status": 308,
+    "rows": null,
+    "seconds": 0.5
+  }
+}

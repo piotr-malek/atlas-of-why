@@ -1,0 +1,209 @@
+{
+  "has_sentinel_2_l2a": true,
+  "points": {
+    "salt-lake": {
+      "items_found": 10,
+      "latest": "S2B_45QXE_20261209_0_L2A",
+      "datetime": "2026-12-09T04:52:31.995000Z",
+      "scene_cloud_cover": 0.014788,
+      "asset_keys": [
+        "aot",
+        "aot-jp2",
+        "blue",
+        "blue-jp2",
+        "cloud",
+        "coastal",
+        "coastal-jp2",
+        "granule_metadata",
+        "green",
+        "green-jp2",
+        "nir",
+        "nir-jp2",
+        "nir08",
+        "nir08-jp2",
+        "nir09",
+        "nir09-jp2",
+        "product_metadata",
+        "red",
+        "red-jp2",
+        "rededge1",
+        "rededge1-jp2",
+        "rededge2",
+        "rededge2-jp2",
+        "rededge3",
+        "rededge3-jp2",
+        "scl",
+        "scl-jp2",
+        "snow",
+        "swir16",
+        "swir16-jp2",
+        "swir22",
+        "swir22-jp2",
+        "thumbnail",
+        "tileinfo_metadata",
+        "visual",
+        "visual-jp2",
+        "wvp",
+        "wvp-jp2"
+      ],
+      "green_href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/Q/XE/2026/12/S2B_45QXE_20261209_0_L2A/B03.tif",
+      "shapes": {
+        "green": [
+          500,
+          500
+        ],
+        "nir": [
+          500,
+          500
+        ],
+        "swir16": [
+          250,
+          250
+        ],
+        "scl": [
+          250,
+          250
+        ]
+      },
+      "read_seconds": 53.1,
+      "aoi_clear_share": 1.0,
+      "water_fraction_mndwi_gt0_of_clear": 0.262
+    },
+    "kuttanad": {
+      "items_found": 10,
+      "latest": "S2B_43PFL_20261208_0_L2A",
+      "datetime": "2026-12-08T05:26:23.838000Z",
+      "scene_cloud_cover": 51.499444,
+      "asset_keys": [
+        "aot",
+        "aot-jp2",
+        "blue",
+        "blue-jp2",
+        "cloud",
+        "coastal",
+        "coastal-jp2",
+        "granule_metadata",
+        "green",
+        "green-jp2",
+        "nir",
+        "nir-jp2",
+        "nir08",
+        "nir08-jp2",
+        "nir09",
+        "nir09-jp2",
+        "product_metadata",
+        "red",
+        "red-jp2",
+        "rededge1",
+        "rededge1-jp2",
+        "rededge2",
+        "rededge2-jp2",
+        "rededge3",
+        "rededge3-jp2",
+        "scl",
+        "scl-jp2",
+        "snow",
+        "swir16",
+        "swir16-jp2",
+        "swir22",
+        "swir22-jp2",
+        "thumbnail",
+        "tileinfo_metadata",
+        "visual",
+        "visual-jp2",
+        "wvp",
+        "wvp-jp2"
+      ],
+      "green_href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/FL/2026/12/S2B_43PFL_20261208_0_L2A/B03.tif",
+      "shapes": {
+        "green": [
+          500,
+          500
+        ],
+        "nir": [
+          500,
+          500
+        ],
+        "swir16": [
+          250,
+          250
+        ],
+        "scl": [
+          250,
+          250
+        ]
+      },
+      "read_seconds": 219.7,
+      "aoi_clear_share": 0.903,
+      "water_fraction_mndwi_gt0_of_clear": 0.093
+    },
+    "sri-lanka-tanks": {
+      "items_found": 8,
+      "latest": "S2C_44PMQ_20261210_0_L2A",
+      "datetime": "2026-12-10T05:16:23.916000Z",
+      "scene_cloud_cover": 53.641284,
+      "asset_keys": [
+        "aot",
+        "aot-jp2",
+        "blue",
+        "blue-jp2",
+        "cloud",
+        "coastal",
+        "coastal-jp2",
+        "granule_metadata",
+        "green",
+        "green-jp2",
+        "nir",
+        "nir-jp2",
+        "nir08",
+        "nir08-jp2",
+        "nir09",
+        "nir09-jp2",
+        "product_metadata",
+        "red",
+        "red-jp2",
+        "rededge1",
+        "rededge1-jp2",
+        "rededge2",
+        "rededge2-jp2",
+        "rededge3",
+        "rededge3-jp2",
+        "scl",
+        "scl-jp2",
+        "snow",
+        "swir16",
+        "swir16-jp2",
+        "swir22",
+        "swir22-jp2",
+        "thumbnail",
+        "tileinfo_metadata",
+        "visual",
+        "visual-jp2",
+        "wvp",
+        "wvp-jp2"
+      ],
+      "green_href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/P/MQ/2026/12/S2C_44PMQ_20261210_0_L2A/B03.tif",
+      "shapes": {
+        "green": [
+          500,
+          500
+        ],
+        "nir": [
+          500,
+          500
+        ],
+        "swir16": [
+          250,
+          250
+        ],
+        "scl": [
+          250,
+          250
+        ]
+      },
+      "read_seconds": 326.7,
+      "aoi_clear_share": 0.174,
+      "water_fraction_mndwi_gt0_of_clear": 0.112
+    }
+  }
+}

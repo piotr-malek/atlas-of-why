@@ -1,0 +1,30 @@
+# Atlas of Why
+
+Sourced geography stories for places in Asia: a data platform on GitHub Actions, a local-LLM pipeline on the laptop, an Astro site on Pages.
+
+## Start here
+
+1. Read `docs/handoff.md`: current state, next step, open questions. It is the only file you need to resume.
+2. The plan is `docs/plan.md`, mirrored from a Claude Doc where Piotr comments: https://claude.ai/artifact/11Cqh3EmNgzPRTfVoC5Epw. Before a new step, check the doc for new comments; when the doc changes, re-export it to `docs/plan.md`.
+3. Phase 0 results (what was verified about each external API) are in `docs/assumptions.md`.
+
+## Working rules
+
+- **Update `docs/handoff.md` after every step**, editing its sections in place (no session log). Keep it under ~20 KB.
+- **Piotr's modules are his.** Never write the code for a task labelled `yours` (extractors, dbt models for those sources, extract / consolidate / verify, the triage page) unless he says "take it". Supply the contract, failing tests against recorded fixtures, the plug-in point and a hint ladder; review his PR with notes on the PR, not in code.
+- **Build order** (Piotr's decision): Claude's code first, then all content (gold stories, judgment pack), then Piotr reviews content and writes his modules. Build against fixtures where his module is missing.
+- **Code comments** only state a fact from outside the file (an upstream quirk, why a threshold is that number). Explanations go in commits, issues and PRs.
+- Commit and push without asking, small commits, one step at a time. Ask before: anything that publishes an entry, any dependency that needs an account, any cloud-model call (give a cost estimate). Local Ollama runs under ~1 h need no approval.
+- Python 3.13 with `uv`. `uv run ruff check . && uv run ruff format --check . && uv run pytest -q` before every push. Syntax-check with `ast.parse`, never `py_compile`.
+- Config over code: thresholds and weights live in `config/settings.toml`.
+
+## Layout
+
+- `atlas/`: Python package. `atlas` CLI (laptop) in `cli.py`, `atlas-data` CLI (Actions) in `data_cli.py`, config loader in `config.py`.
+- `config/`: settings, forces, scope (countries + local wikis), seasons, seas (sea → half), source families.
+- `spikes/`: Phase 0 check scripts (`uv run spikes/<file>.py`); `spikes/cache/` is git-ignored.
+- `data/` (git-ignored): `data/workbench/` is the private repo `piotr-malek/atlas-of-why-workbench` (drafts, dossiers, triage, verify reports); `data/atlas.duckdb`, caches.
+
+## Mac quirk
+
+macOS can flag `.venv/.../_editable_impl_atlas_of_why.pth` as hidden, and Python 3.13 then skips it (`No module named 'atlas'`). Fix: `chflags nohidden .venv/lib/python3.13/site-packages/*.pth`. Tests don't depend on it (`pythonpath = ["."]`).

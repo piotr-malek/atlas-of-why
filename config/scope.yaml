@@ -1,0 +1,31 @@
+bot_wikis: [ceb, war]
+
+countries:
+  - {iso2: PK, qid: Q843, name: Pakistan, region: south_asia, wikis: [ur, pnb, sd, ps]}
+  - {iso2: IN, qid: Q668, name: India, region: south_asia, wikis: [hi, bn, ta, te, ml, mr, gu, kn, or, pa, as]}
+  - {iso2: NP, qid: Q837, name: Nepal, region: south_asia, wikis: [ne]}
+  - {iso2: BT, qid: Q917, name: Bhutan, region: south_asia, wikis: [dz]}
+  - {iso2: BD, qid: Q902, name: Bangladesh, region: south_asia, wikis: [bn]}
+  - {iso2: LK, qid: Q854, name: Sri Lanka, region: south_asia, wikis: [si, ta]}
+  - {iso2: MV, qid: Q826, name: Maldives, region: south_asia, wikis: [dv]}
+  - {iso2: MM, qid: Q836, name: Myanmar, region: southeast_asia, wikis: [my, shn, mnw]}
+  - {iso2: TH, qid: Q869, name: Thailand, region: southeast_asia, wikis: [th]}
+  - {iso2: LA, qid: Q819, name: Laos, region: southeast_asia, wikis: [lo]}
+  - {iso2: KH, qid: Q424, name: Cambodia, region: southeast_asia, wikis: [km]}
+  - {iso2: VN, qid: Q881, name: Vietnam, region: southeast_asia, wikis: [vi]}
+  - {iso2: MY, qid: Q833, name: Malaysia, region: southeast_asia, wikis: [ms]}
+  - {iso2: SG, qid: Q334, name: Singapore, region: southeast_asia, wikis: [ms, zh, ta]}
+  - {iso2: BN, qid: Q921, name: Brunei, region: southeast_asia, wikis: [ms]}
+  - {iso2: ID, qid: Q252, name: Indonesia, region: southeast_asia, wikis: [id, jv, su, ban]}
+  - {iso2: TL, qid: Q574, name: Timor-Leste, region: southeast_asia, wikis: [tet]}
+  - {iso2: PH, qid: Q928, name: Philippines, region: southeast_asia, wikis: [tl, ilo]}
+  - {iso2: CN, qid: Q148, name: China, region: east_asia, wikis: [zh, bo, ug, zh-yue, wuu]}
+  - {iso2: TW, qid: Q865, name: Taiwan, region: east_asia, wikis: [zh]}
+  - {iso2: HK, qid: Q8646, name: Hong Kong, region: east_asia, wikis: [zh-yue, zh]}
+  - {iso2: MO, qid: Q14773, name: Macau, region: east_asia, wikis: [zh, pt]}
+  - {iso2: JP, qid: Q17, name: Japan, region: east_asia, wikis: [ja]}
+  - {iso2: KR, qid: Q884, name: South Korea, region: east_asia, wikis: [ko]}
+
+out_of_scope:
+  - {iso2: [MN, KZ, KG, TJ, TM, UZ], reason: northern season, after v1}
+  - {iso2: [AF, KP], reason: closed to ordinary travel}

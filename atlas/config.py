@@ -1,3 +1,4 @@
+import hashlib
 import tomllib
 from functools import cache
 from pathlib import Path
@@ -78,6 +79,30 @@ class Seas(BaseModel):
     seas: dict[str, Half]
 
 
+class LatLon(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+
+
+class Viewpoint(LatLon):
+    name: str
+    note: str
+
+
+class Point(BaseModel):
+    id: str = Field(pattern=r"^[a-z0-9-]+$")
+    name: str
+    country: str
+    pin: LatLon
+    river: LatLon | None = None
+    aoi_km: float = 5
+    water: bool = False
+    viewpoints: list[Viewpoint] = Field(default_factory=list, max_length=3)
+
+    def content_hash(self) -> str:
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()[:16]
+
+
 class FamilyRule(BaseModel):
     family: str
     domains: list[str]
@@ -135,6 +160,10 @@ def source_families() -> SourceFamilies:
     return SourceFamilies(**_yaml(CONFIG / "source_families.yaml"))
 
 
+def points() -> list[Point]:
+    return [Point(**p) for p in _yaml(CONFIG / "points.yaml")["points"]]
+
+
 def check() -> list[str]:
     problems = []
     ids = [f.id for f in forces()]
@@ -146,6 +175,12 @@ def check() -> list[str]:
     for rule in families.rules:
         if rule.family not in families.families:
             problems.append(f"source_families: rule uses unknown family {rule.family}")
+    point_ids = [p.id for p in points()]
+    if len(point_ids) != len(set(point_ids)):
+        problems.append("points: duplicate ids")
+    for p in points():
+        if p.country not in countries:
+            problems.append(f"points/{p.id}: country {p.country} is not in scope")
     for sid in season_ids():
         s = season(sid)
         for system in s.systems:

@@ -54,3 +54,10 @@ def test_scoring_weights_sum_to_one():
     assert s["season"]["base_score"] + s["season"]["season_fit"] + s["season"]["visibility_pct"] == pytest.approx(1.0)
     q = s["question"]
     assert q["season_score"] + q["positivity"] + q["est_depth"] + q["novelty"] == pytest.approx(1.0)
+
+
+def test_points_have_unique_ids_and_stable_hashes():
+    points = config.points()
+    assert len({p.id for p in points}) == len(points)
+    assert all(p.content_hash() == p.content_hash() for p in points)
+    assert {p.id for p in points} >= {"salt-lake", "kuttanad", "sri-lanka-tanks"}

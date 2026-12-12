@@ -1,0 +1,22 @@
+points:
+  - id: salt-lake
+    name: Salt Lake and the East Kolkata Wetlands
+    country: IN
+    pin: {lat: 22.570, lon: 88.430}
+    river: {lat: 22.560, lon: 88.250}  # GloFAS routes the Hooghly ~5 km west of its channel here (Phase 0, A3)
+    aoi_km: 5
+    water: true
+  - id: kuttanad
+    name: Kuttanad
+    country: IN
+    pin: {lat: 9.400, lon: 76.420}
+    river: {lat: 9.360, lon: 76.540}
+    aoi_km: 5
+    water: true
+  - id: sri-lanka-tanks
+    name: Tissa Wewa, Anuradhapura
+    country: LK
+    pin: {lat: 8.340, lon: 80.390}
+    river: {lat: 8.360, lon: 80.360}
+    aoi_km: 5
+    water: true

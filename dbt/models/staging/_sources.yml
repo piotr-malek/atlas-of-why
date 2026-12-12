@@ -1,0 +1,22 @@
+sources:
+  - name: raw
+    description: Parquet files on the data branch, written by the extractors in atlas/sources/.
+    tables:
+      - name: era5
+        description: Open-Meteo Historical (ERA5) daily values per point; contract in atlas/contracts/era5.py.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/era5/point=*/*.parquet', union_by_name = true)"
+          loaded_at_field: fetched_at
+          freshness:
+            warn_after: {count: 8, period: day}
+            error_after: {count: 10, period: day}
+        columns:
+          - {name: point_id, data_type: varchar}
+          - {name: date, data_type: date}
+          - {name: precipitation_sum_mm, data_type: double}
+          - {name: temperature_2m_max_c, data_type: double}
+          - {name: temperature_2m_min_c, data_type: double}
+          - {name: api_latitude, data_type: double}
+          - {name: api_longitude, data_type: double}
+          - {name: fetched_at, data_type: timestamptz}

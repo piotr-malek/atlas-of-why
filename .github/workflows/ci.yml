@@ -18,11 +18,13 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --frozen
+      - run: uv sync --frozen --group dbt
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
       - run: uv run atlas check-config
+      - run: uv run dbt build --target ci --profiles-dir .
+        working-directory: dbt
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 15

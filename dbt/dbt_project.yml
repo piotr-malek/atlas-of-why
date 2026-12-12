@@ -1,0 +1,16 @@
+name: atlas
+version: "0.1.0"
+profile: atlas
+config-version: 2
+
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
+target-path: target
+clean-targets: [target]
+
+models:
+  atlas:
+    +materialized: table
+    staging:
+      +materialized: view

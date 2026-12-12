@@ -18,7 +18,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
-      ATLAS_DBT_DB: ${{ runner.temp }}/dbt.duckdb
+      ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

@@ -1,17 +1,18 @@
 # Handoff
 
-Last updated: 2026-12-12, after step 1. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-12, after step 2. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
 - **Phase 0 (assumption checks): done.** All 15 pass, most with a small plan change. A9: gemma4:26b fits (17 GB, no swap) but the estimated dossier time is 47 min vs the 45-min target; step 4 benchmarks the MTP variant. Details: `docs/assumptions.md`, `docs/models.md`.
 - **Step 1 (repo skeleton): done.** Public repo `piotr-malek/atlas-of-why`, private workbench `piotr-malek/atlas-of-why-workbench` cloned into `data/workbench/`. CI (ruff, pytest, `atlas check-config`) green on the first push.
-- Nothing is on the site yet; no data branch yet.
+- **Step 2 (site shell): done.** Live at https://piotr-malek.github.io/atlas-of-why/ (Astro 7.5 in `site/`, deployed by `build-site.yml` on pushes touching `site/**` or `config/**`). Story schema in `site/src/content.config.ts`; entry layout `site/src/pages/stories/[slug].astro`; MapLibre + OpenFreeMap load only on tap (`LazyMap.astro`, CSS injected on tap). One placeholder entry, `layout-sample` (noindex, out of RSS and sitemap). Lighthouse mobile: performance/accessibility/best practices 100 on home and entry, 5 KiB before the map.
+- No data branch yet.
 
 ## Next step
 
-1. Step 2 (site shell): Astro in `site/`, zod content schema mirroring the entry frontmatter, entry layout with a placeholder entry, map home with MapLibre loaded on tap, About stub, RSS, sitemap, `build-site.yml` to Pages at `piotr-malek.github.io/atlas-of-why/`. Done when the Pages URL shows the map and placeholder and Lighthouse mobile performance ≥ 90.
-2. Then step 4 (laptop core: also benchmark the gemma4 MTP variant and check `num_ctx` on the MLX engine with `uv run spikes/a09_chat_model.py`), then step 6 (data branch, Claude's half).
+1. Step 4 (laptop core): `atlas/db.py` + numbered SQL migrations in `atlas/migrations/` (tables in plan section 8), `atlas init` (idempotent), `atlas/http.py` (User-Agent, retries, per-host rate limit from `settings.toml`, disk cache in `data/cache/`), `atlas/llm.py` (Ollama OpenAI-compatible, JSON-schema output, `runs` logging, prompt versions), `atlas/embed.py`, `atlas status`. Also: benchmark the gemma4 MTP variant and check `num_ctx` is honoured on the MLX engine (`uv run spikes/a09_chat_model.py` benchmarks every installed candidate). Done when a smoke test returns schema-valid JSON and logs a `runs` row, and `atlas init` runs twice without error.
+2. Then step 6 (Claude's half: `data` branch, `atlas-data publish` with 8 rebase retries, `report-failure`, dbt skeleton with a CI target on fixtures, `weekly-refresh.yml` shell, `entry-assets.yml` climate part) and open the `yours` issue for task 1 (ERA5 extractor) with contract + fixtures + failing tests.
 
 ## Build order (Piotr's decision)
 
@@ -25,9 +26,9 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 |---|---|---|---|
 | 0 | Phase 0 assumption checks | Claude | done (15/15, see assumptions.md) |
 | 1 | Repo skeleton | Claude | done |
-| 2 | Site shell | Claude | next |
+| 2 | Site shell | Claude | done (live on Pages) |
 | 3 | Gold #1 Salt Lake research | Claude (track 2) | — |
-| 4 | Laptop core (db, http, llm, embed, status) | Claude | — |
+| 4 | Laptop core (db, http, llm, embed, status) | Claude | next |
 | 5 | Gold #1 write + minimal publish | Claude; Piotr reviews | — |
 | 6 | Data branch, `atlas-data publish`, dbt skeleton; task 1 ERA5 extractor | Claude + Piotr | — |
 | 7 | Gold #2 Kuttanad | Claude (track 2) | — |
@@ -76,4 +77,5 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - Laptop: M4 Air, 32 GB, macOS; `uv` 0.13.7, Python 3.13.7, `gh` logged in as piotr-malek, Ollama installed. Models pulled: gemma4:26b, bge-m3, qwen3-embedding:0.6b.
 - `OPENALEX_API_KEY` is set in `~/.zshrc` (never read or print it).
 - Plan master: Claude Doc https://claude.ai/artifact/11Cqh3EmNgzPRTfVoC5Epw, mirrored in `docs/plan.md`.
-- Project email and ntfy/healthchecks.io accounts: not created yet (Piotr's one-time setup, needed by step 16).
+- Project email and ntfy/healthchecks.io accounts: not created yet (Piotr's one-time setup, needed by step 16). Until the email exists, "Suggest a correction" links to a GitHub issue; set `correctionsEmail` in `site/src/site.ts` when it does.
+- Node 24.24.0 via asdf, pinned in `.tool-versions` (Astro 7.5 needs ≥ 22.23.4). Site commands run in `site/`: `npm ci`, `npx astro check`, `npm run build`. Set `ASTRO_TELEMETRY_DISABLED=1`.

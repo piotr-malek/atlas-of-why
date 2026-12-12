@@ -211,7 +211,10 @@ def space_cmd(
 @app.command("space-prune")
 def space_prune(root: Root, release: str = "space-latest") -> None:
     """Delete release images no longer named in state/space_images.json."""
-    keep = {v["file"] for v in json.loads(pointstate.state_path(root, "space_images").read_text()).values()}
+    state_file = pointstate.state_path(root, "space_images")
+    if not state_file.exists():
+        return
+    keep = {v["file"] for v in json.loads(state_file.read_text()).values()}
     assets = json.loads(alerts.run_gh(["release", "view", release, "--json", "assets"]))["assets"]
     for asset in assets:
         if asset["name"].endswith(".webp") and asset["name"] not in keep:
@@ -237,3 +240,7 @@ def export_marts(
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.parquet' (FORMAT parquet)")
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.json' (FORMAT json, ARRAY true)")
             typer.echo(f"exported {name}")
+
+
+if __name__ == "__main__":
+    app(prog_name="atlas-data")

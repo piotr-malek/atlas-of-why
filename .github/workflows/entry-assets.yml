@@ -37,6 +37,7 @@ jobs:
         run: uv run atlas-data publish --root data-branch --path raw/era5 --path state --message "entry-assets for new points (run ${{ github.run_id }})"
       - if: steps.publish.outputs.published == 'true'
         run: gh workflow run build-site.yml --ref main
+      - run: gh workflow run seen-from-space.yml --ref main
       - if: failure()
         run: uv run atlas-data report-failure --workflow entry-assets --run-url "$RUN_URL"
       - if: success()

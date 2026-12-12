@@ -1,0 +1,263 @@
+---
+import type { Space } from '../data';
+import { url } from '../site';
+
+interface Props {
+  space: Space;
+}
+
+const { row, image } = Astro.props.space;
+const months = row.last_12_months;
+const pct = (v: number | null) => (v === null ? null : Math.round(v * 100));
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const monthName = (iso: string, style: 'short' | 'long' = 'short') =>
+  new Date(iso).toLocaleDateString('en-GB', { month: style, timeZone: 'UTC' });
+
+const latest = new Date(row.latest_scene_date);
+const stale = Date.now() - latest.getTime() > 14 * 86_400_000;
+const latestMonth = months.find((m) => m.month.slice(0, 7) === row.latest_scene_date.slice(0, 7));
+const typical = latestMonth?.typical_water_fraction ?? null;
+const shownDate = image ? image.datetime : row.latest_scene_date;
+
+const W = 360;
+const H = 190;
+const pad = { top: 16, right: 64, bottom: 24, left: 34 };
+const values = months.flatMap((m) => [m.water_fraction, m.typical_water_fraction]).filter((v) => v !== null) as number[];
+const top = Math.max(0.1, Math.ceil((Math.max(...values, 0) * 100) / 10) / 10);
+const x = (i: number) => pad.left + (i * (W - pad.left - pad.right)) / Math.max(months.length - 1, 1);
+const y = (v: number) => pad.top + (1 - v / top) * (H - pad.top - pad.bottom);
+const ticks = [0, top / 2, top];
+
+function path(key: 'water_fraction' | 'typical_water_fraction') {
+  let d = '';
+  let pen = false;
+  months.forEach((m, i) => {
+    const v = m[key];
+    if (v === null) {
+      pen = false;
+      return;
+    }
+    d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    pen = true;
+  });
+  return d;
+}
+
+const lastIndex = (key: 'water_fraction' | 'typical_water_fraction') => {
+  for (let i = months.length - 1; i >= 0; i--) if (months[i][key] !== null) return i;
+  return -1;
+};
+const endThis = lastIndex('water_fraction');
+const endTypical = lastIndex('typical_water_fraction');
+let labelThis = endThis >= 0 ? y(months[endThis].water_fraction as number) : 0;
+let labelTypical = endTypical >= 0 ? y(months[endTypical].typical_water_fraction as number) : 0;
+if (endThis >= 0 && endTypical >= 0 && Math.abs(labelThis - labelTypical) < 14) {
+  const mid = (labelThis + labelTypical) / 2;
+  const thisAbove = labelThis <= labelTypical;
+  labelThis = mid + (thisAbove ? -7 : 7);
+  labelTypical = mid + (thisAbove ? 7 : -7);
+}
+const tip = (m: (typeof months)[number]) => {
+  const parts = [`${monthName(m.month, 'long')} ${m.month.slice(0, 4)}`];
+  parts.push(m.water_fraction === null ? 'no clear image' : `${pct(m.water_fraction)}% open water`);
+  if (m.typical_water_fraction !== null)
+    parts.push(`typical ${pct(m.typical_water_fraction)}% (${m.typical_years} earlier years)`);
+  return parts.join(' · ');
+};
+---
+
+<section class="box space">
+  <h2>Seen from space</h2>
+  {
+    image && (
+      <figure>
+        <img
+          src={url(`space/${image.file}`)}
+          width="500"
+          height="500"
+          loading="lazy"
+          decoding="async"
+          alt={`Satellite image of the 5 km square around this place, ${day(image.datetime)}`}
+        />
+        <figcaption>
+          Sentinel-2, {day(image.datetime)}. Contains modified Copernicus Sentinel data {image.datetime.slice(0, 4)}.
+        </figcaption>
+      </figure>
+    )
+  }
+  <p>
+    {
+      stale ? (
+        <>No clear view in the last 14 days (last clear: {day(row.latest_scene_date)}).</>
+      ) : (
+        <>
+          Open water covers about {pct(row.latest_water_fraction)}% of the 5 km square around the pin ({day(shownDate)}).
+        </>
+      )
+    }
+    {
+      typical !== null && latestMonth && (
+        <>
+          {' '}
+          A typical {monthName(latestMonth.month, 'long')}: {pct(typical)}% (median of {latestMonth.typical_years}{' '}
+          earlier {latestMonth.typical_years === 1 ? 'year' : 'years'}).
+        </>
+      )
+    }
+  </p>
+
+  <p class="note">
+    Open water by month, {monthName(months[0].month)} {months[0].month.slice(0, 4)} to{' '}
+    {monthName(months[months.length - 1].month)} {months[months.length - 1].month.slice(0, 4)}
+  </p>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="space-chart-title">
+    <title id="space-chart-title">Open water by month over the last 12 months, compared with earlier years</title>
+    {
+      ticks.map((t) => (
+        <g class="grid">
+          <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} />
+          <text x={pad.left - 6} y={y(t) + 4} text-anchor="end">
+            {Math.round(t * 100)}%
+          </text>
+        </g>
+      ))
+    }
+    {
+      months.map((m, i) => (
+        <text class="axis" x={x(i)} y={H - 8} text-anchor="middle">
+          {monthName(m.month).slice(0, 1)}
+        </text>
+      ))
+    }
+    <path class="typical" d={path('typical_water_fraction')} />
+    <path class="this" d={path('water_fraction')} />
+    {
+      months.map((m, i) =>
+        m.typical_water_fraction !== null ? (
+          <circle class="typical-dot" cx={x(i)} cy={y(m.typical_water_fraction)} r="3" />
+        ) : null,
+      )
+    }
+    {
+      months.map((m, i) =>
+        m.water_fraction !== null ? <circle class="this-dot" cx={x(i)} cy={y(m.water_fraction)} r="4" /> : null,
+      )
+    }
+    {endThis >= 0 && <text class="label this-label" x={x(endThis) + 9} y={labelThis + 4}>Past year</text>}
+    {endTypical >= 0 && <text class="label" x={x(endTypical) + 9} y={labelTypical + 4}>Typical</text>}
+    {
+      months.map((m, i) => (
+        <rect class="hit" x={x(i) - 12} y={pad.top} width="24" height={H - pad.top - pad.bottom}>
+          <title>{tip(m)}</title>
+        </rect>
+      ))
+    }
+  </svg>
+
+  <details>
+    <summary>Table</summary>
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Open water</th><th>Typical</th><th>Image date</th></tr>
+      </thead>
+      <tbody>
+        {
+          months.map((m) => (
+            <tr>
+              <td>
+                {monthName(m.month)} {m.month.slice(0, 4)}
+              </td>
+              <td>{m.water_fraction === null ? '—' : `${pct(m.water_fraction)}%`}</td>
+              <td>{m.typical_water_fraction === null ? '—' : `${pct(m.typical_water_fraction)}%`}</td>
+              <td>{m.scene_date ? day(m.scene_date) : 'no clear image'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
+  <p class="note">
+    Open water is the share of cloud-free pixels where the water index (MNDWI) is above zero, from the clearest
+    Sentinel-2 image each month. Typical is the median of the same month in earlier years since 2019.
+  </p>
+</section>
+
+<style>
+  .space figure {
+    margin: 0.5rem 0;
+  }
+  .space img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .space figcaption,
+  .note,
+  table {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.5rem 0;
+  }
+  .grid line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .grid text,
+  .axis {
+    fill: var(--muted);
+    font-size: 11px;
+  }
+  .this,
+  .typical {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .this {
+    stroke: #0b6fb8;
+  }
+  .typical {
+    stroke: #7d8b93;
+    stroke-dasharray: 5 4;
+  }
+  .this-dot {
+    fill: #0b6fb8;
+    stroke: var(--panel);
+    stroke-width: 2;
+  }
+  .typical-dot {
+    fill: #7d8b93;
+    stroke: var(--panel);
+    stroke-width: 2;
+  }
+  .label {
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  .this-label {
+    fill: var(--ink);
+    font-weight: 600;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .hit:hover {
+    fill: rgba(31, 42, 48, 0.05);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  td,
+  th {
+    text-align: left;
+    padding: 0.15rem 0.5rem 0.15rem 0;
+  }
+</style>

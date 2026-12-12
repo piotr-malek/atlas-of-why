@@ -16,3 +16,5 @@ site/.astro/
 dbt/target/
 dbt/logs/
 dbt/*.duckdb
+site/public/space/
+out/

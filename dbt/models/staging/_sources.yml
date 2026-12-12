@@ -20,3 +20,22 @@ sources:
           - {name: api_latitude, data_type: double}
           - {name: api_longitude, data_type: double}
           - {name: fetched_at, data_type: timestamptz}
+      - name: s2
+        description: Sentinel-2 L2A scenes evaluated over each water point's area of interest; written by atlas/space.py.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/s2/point=*/scenes.parquet', union_by_name = true)"
+          loaded_at_field: fetched_at
+          freshness:
+            warn_after: {count: 8, period: day}
+            error_after: {count: 10, period: day}
+        columns:
+          - {name: point_id, data_type: varchar}
+          - {name: scene_id, data_type: varchar}
+          - {name: datetime, data_type: timestamptz}
+          - {name: scene_cloud_cover, data_type: double}
+          - {name: aoi_clear_share, data_type: double}
+          - {name: water_fraction, data_type: double}
+          - {name: usable, data_type: boolean}
+          - {name: visual_href, data_type: varchar}
+          - {name: fetched_at, data_type: timestamptz}

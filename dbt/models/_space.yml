@@ -1,0 +1,64 @@
+models:
+  - name: stg_s2_scenes
+    columns:
+      - name: scene_id
+        data_tests: [not_null]
+  - name: int_s2_monthly
+    data_tests:
+      - unique:
+          column_name: "point_id || month"
+  - name: int_s2_month_vs_typical
+    data_tests:
+      - unique:
+          column_name: "point_id || month"
+  - name: mart_entry_space
+    description: Seen-from-space panel per water point; exported to marts/mart_entry_space.json for the site.
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - name: latest_scene_date
+        data_tests: [not_null]
+
+unit_tests:
+  - name: monthly_keeps_the_clearest_usable_scene
+    model: int_s2_monthly
+    given:
+      - input: ref('stg_s2_scenes')
+        rows:
+          - {point_id: p, scene_id: a, scene_at: "2026-11-03 05:00:00+00", scene_date: 2026-11-03, aoi_clear_share: 0.8, water_fraction: 0.30, usable: true}
+          - {point_id: p, scene_id: b, scene_at: "2026-11-13 05:00:00+00", scene_date: 2026-11-13, aoi_clear_share: 0.95, water_fraction: 0.25, usable: true}
+          - {point_id: p, scene_id: c, scene_at: "2026-11-23 05:00:00+00", scene_date: 2026-11-23, aoi_clear_share: 0.4, water_fraction: 0.90, usable: false}
+          - {point_id: p, scene_id: d, scene_at: "2026-12-03 05:00:00+00", scene_date: 2026-12-03, aoi_clear_share: 0.9, water_fraction: 0.20, usable: true}
+    expect:
+      rows:
+        - {point_id: p, month: 2026-11-01, scene_id: b, water_fraction: 0.25}
+        - {point_id: p, month: 2026-12-01, scene_id: d, water_fraction: 0.20}
+
+  - name: typical_uses_earlier_years_of_the_same_month_only
+    model: int_s2_month_vs_typical
+    overrides:
+      vars: {as_of: "2026-03-15"}
+    given:
+      - input: ref('int_s2_monthly')
+        rows:
+          - {point_id: p, month: 2025-01-01, scene_date: 2025-01-10, water_fraction: 0.10}
+          - {point_id: p, month: 2025-02-01, scene_date: 2025-02-08, water_fraction: 0.50}
+          - {point_id: p, month: 2025-03-01, scene_date: 2025-03-12, water_fraction: 0.20}
+          - {point_id: p, month: 2026-01-01, scene_date: 2026-01-09, water_fraction: 0.40}
+    expect:
+      rows:
+        - {point_id: p, month: 2025-01-01, water_fraction: 0.10, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-02-01, water_fraction: 0.50, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-03-01, water_fraction: 0.20, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-04-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-05-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-06-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-07-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-08-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-09-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-10-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-11-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2025-12-01, water_fraction: null, typical_water_fraction: null, typical_years: 0}
+        - {point_id: p, month: 2026-01-01, water_fraction: 0.40, typical_water_fraction: 0.10, typical_years: 1}
+        - {point_id: p, month: 2026-02-01, water_fraction: null, typical_water_fraction: 0.50, typical_years: 1}
+        - {point_id: p, month: 2026-03-01, water_fraction: null, typical_water_fraction: 0.20, typical_years: 1}

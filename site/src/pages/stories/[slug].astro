@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import LazyMap from '../../components/LazyMap.astro';
+import SpacePanel from '../../components/SpacePanel.astro';
+import { spaceFor } from '../../data';
 import Base from '../../layouts/Base.astro';
 import { SEASONS, SITE, url } from '../../site';
 
@@ -21,6 +23,7 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', m
 const correctionHref = SITE.correctionsEmail
   ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Correction: ${d.title}`)}`
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
+const space = spaceFor(d.point_id);
 const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -64,6 +67,8 @@ const jsonLd = {
         </section>
       )
     }
+
+    {space && <SpacePanel space={space} />}
 
     <section class="box">
       <h2>When you're there, notice</h2>

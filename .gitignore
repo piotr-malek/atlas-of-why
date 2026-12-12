@@ -11,3 +11,8 @@ spikes/a14_dbt/*.duckdb
 site/node_modules/
 site/dist/
 site/.astro/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/*.duckdb

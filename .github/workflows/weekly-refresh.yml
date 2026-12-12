@@ -1,0 +1,43 @@
+name: weekly-refresh
+on:
+  schedule:
+    - cron: "43 2 * * 3"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: |
+          git -C data-branch config user.name "github-actions[bot]"
+          git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: uv run atlas-data era5 --root data-branch --new-only
+      - run: uv run atlas-data era5 --root data-branch
+      - id: publish
+        run: uv run atlas-data publish --root data-branch --path raw/era5 --path state --message "weekly-refresh (run ${{ github.run_id }})"
+      - if: steps.publish.outputs.published == 'true'
+        run: gh workflow run build-site.yml --ref main
+      - if: failure()
+        run: uv run atlas-data report-failure --workflow weekly-refresh --run-url "$RUN_URL"
+      - if: success()
+        run: uv run atlas-data report-success --workflow weekly-refresh --run-url "$RUN_URL"

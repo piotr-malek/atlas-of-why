@@ -18,6 +18,10 @@ atlas = "atlas.cli:app"
 atlas-data = "atlas.data_cli:app"
 
 [dependency-groups]
+dbt = [
+    "dbt-core>=1.12.8",
+    "dbt-duckdb>=1.11.1",
+]
 dev = ["pytest>=8.3", "ruff>=0.9"]
 geo = []
 llm = []

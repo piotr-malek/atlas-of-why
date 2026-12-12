@@ -69,6 +69,9 @@ def web(seen: list[httpx.Request]):
             if params["action"] == "parse":
                 return httpx.Response(200, json={"parse": {"externallinks": LINKS if params["oldid"] == "101" else []}})
             title = params["titles"]
+            if title == "Delta":
+                page = {"title": title, "pageprops": {"disambiguation": ""}}
+                return httpx.Response(200, json={"query": {"pages": [page]}})
             if (host, title) not in ARTICLES:
                 return httpx.Response(200, json={"query": {"pages": [{"title": title, "missing": True}]}})
             revid, text = ARTICLES[(host, title)]
@@ -131,7 +134,7 @@ EXPANSION = {
         "What changed after 1975?",
     ],
     "openalex_queries": ["Kuttanad reclamation", "Vembanad salinity barrier"],
-    "wikipedia_titles": ["Kari land", "Made up article"],
+    "wikipedia_titles": ["Kari land", "Made up article", "Delta"],
 }
 
 
@@ -148,7 +151,7 @@ def test_expand_stores_subquestions_with_assumptions_verbatim(con, question):
     assert dig.subquestions(con, "q1", ("assumption",)) == ["the fields are below sea level"]
     assert len(dig.subquestions(con, "q1", ("sub",))) == 4
     assert dig.subquestions(con, "q1", ("openalex_query",)) == EXPANSION["openalex_queries"]
-    assert dig.suggested_titles(con, "q1") == ["Kari land", "Made up article"]
+    assert dig.suggested_titles(con, "q1") == ["Kari land", "Made up article", "Delta"]
 
 
 def test_expansion_needs_four_subquestions():
@@ -192,8 +195,10 @@ def test_robots_disallow_is_respected():
     assert webtext.robots_ok(http, "https://press.example.com/story")
 
 
-def test_fetch_rejects_short_and_non_html_pages():
+def test_fetch_rejects_short_non_html_and_unreachable_pages():
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "gone.example":
+            raise httpx.ConnectError("nodename nor servname provided")
         if request.url.path == "/short":
             return html("Short", "Too short.")
         return httpx.Response(200, headers={"content-type": "application/zip"}, content=b"PK")
@@ -201,6 +206,7 @@ def test_fetch_rejects_short_and_non_html_pages():
     http = Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)
     assert webtext.fetch(http, "https://a.org/short") is None
     assert webtext.fetch(http, "https://a.org/file.zip") is None
+    assert webtext.fetch(http, "https://gone.example/page") is None
 
 
 def test_gather_follows_graph_references_openalex_and_gazetteer(con, question, monkeypatch):

@@ -105,9 +105,21 @@ Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this fir
   - CLI: `atlas advice COUNTRY`, `--all`, `--status`, `--entry SLUG --decision ok|avoid --quote "..."`. `atlas status` lists countries with advice older than 90 days or never fetched.
   - Live run 2026-12-12, all 24 countries: "parts" for PK, IN, BD, MM, TH, LA, KH, MY, PH; the rest none.
 
+- **Step 21 (expand, gather, chunk): code done; live check on Kuttanad in progress.**
+  - `atlas dig QUESTION_ID [--until expand|gather|chunk] [--refresh]`. The question must exist in `questions` with its hotspot in `hotspots`. The local DB has `gold-kuttanad` (Q1435109) as the first test row.
+  - expand (`atlas/dig.py`, prompt `expand-1`): 4–10 sub-questions, 2–4 OpenAlex queries and ≤ 5 Wikipedia title suggestions. Embedded assumptions are stored verbatim as kind `assumption` [C36]. Live gemma4: 16 s, 7 good sub-questions.
+  - gather (`atlas/gather.py`): per-kind budgets in `[gather]` (wikipedia 8, wikivoyage 1, references 10, openalex 4, gazetteer 2; max 25; leftover capacity is refilled in the same order).
+    - Wikipedia: the hotspot (en + up to 2 local wikis), Wikidata-linked items (P206, P706, P4614, P361, P131) in en, and the model's titles only when the page exists and isn't a disambiguation page [C30]. Cited by `oldid`.
+    - References [C31] (`atlas/wiki.py`): an article's external links, ranked by family. Wayback copies are paired with their originals; tool, search and book links are dropped. robots.txt is respected (no fallback to Wayback when disallowed); the Wayback copy is used only when the original is dead. HTML goes through trafilatura, PDFs through pypdf (`atlas/webtext.py`); unreachable hosts are skipped.
+    - OpenAlex (`atlas/openalex.py`): abstract always; full text when the license is CC/PD. The key comes from `OPENALEX_API_KEY` via `Http(secret_params=...)`, which keeps it out of cache files and stored URLs.
+    - Gazetteers: `config/briefs/*.json` may list Internet Archive ids (year < 1930); only text windows around the place name are kept.
+    - Texts are stored in `data/sources/<question>/<hash>.md` with rows in `sources`; one `runs` row per gather.
+  - Region brief contract: `config.Brief` (id, title, countries, systems, leads, sources, gazetteers). No briefs exist yet; they are step 10 content.
+  - chunk (`atlas/chunk.py`): heading-aware split (~1,200 word-or-punctuation tokens, 150 overlap; reference sections dropped), bge-m3 embeddings, relevance = best cosine against the question + sub-questions + assumptions, keeps ≥ 0.35 and at most 120, best first.
+
 ## Next step
 
-1. Step 21 (expand, gather, chunk), then Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+1. Finish the step 21 live check: `uv run python -m atlas dig gold-kuttanad` (gather, then chunk); look at the source mix and the kept-chunk count, and tune `[gather]` if references are thin. Then Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
 2. Glance at the 4-week clock each Monday's heartbeat comment; it ends 2027-01-09.
 3. Piotr's one-time setup (plan section 12): pin the "Weekly heartbeat" issue; add the Actions secrets `NTFY_TOPIC` (any hard-to-guess topic name; subscribe in the ntfy app), and `HC_HEARTBEAT`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (healthchecks.io ping URLs: weekly checks, grace about 1 day). Task 1 (issue #3); confirm the halves labels.
 
@@ -142,7 +154,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 18 | Season shortlist + questions | Claude | — |
 | 19 | Task 9 triage page (FastAPI) | Piotr; Claude supplies contract/tests | — |
 | 20 | Travel advice | Claude | done |
-| 21 | Expand, gather, chunk | Claude | — |
+| 21 | Expand, gather, chunk | Claude | code done; live check in progress |
 | 22 | Task 6 extract | Piotr + Claude | — |
 | 23 | Task 7 consolidate | Piotr + Claude | — |
 | 24 | Dossier, twins, evals | Claude | — |

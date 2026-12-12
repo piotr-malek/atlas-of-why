@@ -70,7 +70,10 @@ def html_text(content: bytes, url: str) -> tuple[str | None, str]:
 
 def fetch(http: Http, url: str) -> Page | None:
     settings = config.settings()["gather"]
-    response = http.get(url)
+    try:
+        response = http.get(url)
+    except httpx.HTTPError:
+        return None
     if response.status_code != 200:
         return None
     if len(response.content) > settings["max_download_mb"] * 1_000_000:

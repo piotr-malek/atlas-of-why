@@ -107,11 +107,21 @@ def article(http: Http, site: str, title: str) -> Article | None:
 def exists(http: Http, site: str, title: str) -> str | None:
     response = http.get(
         f"https://{site}/w/api.php",
-        params={"action": "query", "redirects": "1", "titles": title, "format": "json", "formatversion": "2"},
+        params={
+            "action": "query",
+            "prop": "pageprops",
+            "ppprop": "disambiguation",
+            "redirects": "1",
+            "titles": title,
+            "format": "json",
+            "formatversion": "2",
+        },
     )
     response.raise_for_status()
     page = response.json()["query"]["pages"][0]
-    return None if page.get("missing") or page.get("invalid") else page["title"]
+    if page.get("missing") or page.get("invalid") or "disambiguation" in page.get("pageprops", {}):
+        return None
+    return page["title"]
 
 
 def external_links(http: Http, site: str, revid: int) -> list[str]:

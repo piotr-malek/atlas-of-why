@@ -1,36 +1,83 @@
 halves: [indian_ocean, pacific, inland]
 
+# Names as in Natural Earth 10m marine polygons; lookups ignore case and accents.
 seas:
+  Indian Ocean: indian_ocean
   Arabian Sea: indian_ocean
   Laccadive Sea: indian_ocean
   Gulf of Mannar: indian_ocean
   Palk Strait: indian_ocean
   Bay of Bengal: indian_ocean
   Andaman Sea: indian_ocean
+  Gulf of Martaban: indian_ocean
   Strait of Malacca: indian_ocean
-  Indian Ocean: indian_ocean
   Gulf of Kutch: indian_ocean
   Gulf of Khambhat: indian_ocean
   Gulf of Oman: indian_ocean
+  Gulf of Masira: indian_ocean
   Persian Gulf: indian_ocean
+  Gulf of Aden: indian_ocean
+  Red Sea: indian_ocean
+  Bab el Mandeb: indian_ocean
+  Mozambique Channel: indian_ocean
+  Antongila Bay: indian_ocean
   Timor Sea: indian_ocean
+  Joseph Bonaparte Gulf: indian_ocean
   Savu Sea: indian_ocean
+  Selat Bali: indian_ocean
+  Strait of Singapore: pacific  # IHO: links the Malacca Strait to the South China Sea; Singapore drains east and south
   Gulf of Thailand: pacific
   South China Sea: pacific
   Java Sea: pacific
   Bali Sea: pacific
   Flores Sea: pacific
   Banda Sea: pacific
+  Ceram Sea: pacific
+  Halmahera Sea: pacific
   Molucca Sea: pacific
+  Makassar Strait: pacific
+  Gulf of Tomini: pacific
+  Gulf of Buli: pacific
+  Gulf of Kau: pacific
+  Selat Dampier: pacific
   Celebes Sea: pacific
   Sulu Sea: pacific
+  Bohol Sea: pacific
+  Visayan Sea: pacific
+  Sibuyan Sea: pacific
+  Samar Sea: pacific
+  Leyte Gulf: pacific
+  Surigao Strait: pacific
+  Davao Gulf: pacific
+  Ragay Gulf: pacific
+  Tayabas Bay: pacific
+  Luzon Strait: pacific
   Philippine Sea: pacific
   Gulf of Tonkin: pacific
+  Qiongzhou Strait: pacific
   Taiwan Strait: pacific
   East China Sea: pacific
+  Hangzhou Bay: pacific
+  Yangtze River: pacific
   Yellow Sea: pacific
-  Bohai Sea: pacific
+  Bo Hai: pacific
+  Korea Strait: pacific
+  East Korea Bay: pacific
   Sea of Japan: pacific
-  Seto Inland Sea: pacific
-  Pacific Ocean: pacific
+  Inner Sea: pacific
+  Uchiura Bay: pacific
+  Tsugaru Strait: pacific
+  La Perouse Strait: pacific
+  Sea of Okhotsk: pacific
+  North Pacific Ocean: pacific
+  South Pacific Ocean: pacific
   Arafura Sea: pacific
+  Gulf of Carpentaria: pacific
+  Torres Strait: pacific
+  Gulf of Papua: pacific
+  Coral Sea: pacific
+  Great Barrier Reef: pacific
+  Bismarck Sea: pacific
+  Solomon Sea: pacific
+  Caspian Sea: inland
+  Garabogaz Bay: inland

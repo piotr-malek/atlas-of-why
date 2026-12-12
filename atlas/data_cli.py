@@ -8,7 +8,7 @@ from typing import Annotated
 
 import typer
 
-from atlas import __version__, alerts, config, databranch, pointstate, space
+from atlas import __version__, alerts, config, databranch, hydro, pointstate, space
 from atlas.contracts.era5 import point_dir
 from atlas.http import Http
 
@@ -240,6 +240,82 @@ def export_marts(
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.parquet' (FORMAT parquet)")
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.json' (FORMAT json, ARRAY true)")
             typer.echo(f"exported {name}")
+
+
+HydroDir = Annotated[Path, typer.Option(help="Folder with the hydro-v1 release files.")]
+
+
+@app.command("static-geo")
+def static_geo(
+    out: HydroDir,
+    cache: Annotated[Path, typer.Option(help="Download cache.")] = Path("cache/static-geo"),
+) -> None:
+    """Download HydroBASINS L12, HydroRIVERS and Natural Earth seas; clip and slim them to GeoParquet."""
+    for name, rows in hydro.build(cache, out).items():
+        typer.echo(f"{name}: {rows} rows")
+
+
+@app.command("halves-check")
+def halves_check(
+    hydro_dir: HydroDir,
+    labels: Annotated[Path, typer.Option()] = config.ROOT / "evals" / "halves_check.yaml",
+) -> None:
+    """Compare computed halves with the hand labels; fail below the agreement threshold."""
+    import yaml
+
+    data = hydro.Hydro(hydro_dir)
+    points = yaml.safe_load(labels.read_text())["points"]
+    misses = []
+    for p in points:
+        place = data.locate(p["lat"], p["lon"])
+        if place.half != p["half"]:
+            misses.append(f"{p['name']}: labelled {p['half']}, computed {place.half} (outlet {place.outlet_sea})")
+    agreement = 1 - len(misses) / len(points)
+    typer.echo(f"halves_check: {len(points) - len(misses)}/{len(points)} agree ({agreement:.0%})")
+    for miss in misses:
+        typer.echo(f"  miss: {miss}")
+    if agreement < config.settings()["hydro"]["halves_check_min_agreement"]:
+        raise typer.Exit(1)
+
+
+@app.command("hydro")
+def hydro_cmd(root: Root, hydro_dir: HydroDir) -> None:
+    """Basin, outlet sea, half and Season systems for every point, written to raw/hydro/points.parquet."""
+    import duckdb
+
+    data = hydro.Hydro(hydro_dir)
+    seasons = [config.season(sid) for sid in config.season_ids()]
+    anchors = {s.id: hydro.resolve_anchors(s, data) for s in seasons}
+    rows = []
+    for p in config.points():
+        place = data.locate(p.pin.lat, p.pin.lon)
+        systems = [
+            f"{s.id}/{system}"
+            for s in seasons
+            for system in hydro.systems_for(place, p.pin.lat, p.pin.lon, p.country, s, anchors[s.id])
+        ]
+        rows.append((p.id, *vars(place).values(), systems))
+    path = root / "raw" / "hydro" / "points.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    columns = ", ".join(["point_id VARCHAR", *HYDRO_COLUMNS, "systems VARCHAR[]"])
+    with duckdb.connect() as con:
+        con.execute(f"CREATE TABLE points ({columns})")
+        con.executemany(f"INSERT INTO points VALUES ({', '.join('?' * (len(HYDRO_COLUMNS) + 2))})", rows)
+        con.execute(f"COPY (SELECT * FROM points ORDER BY point_id) TO '{path}' (FORMAT parquet)")
+    typer.echo(f"hydro: {len(rows)} points")
+
+
+HYDRO_COLUMNS = [
+    "basin_id BIGINT",
+    "main_basin_id BIGINT",
+    "endo INTEGER",
+    "coast INTEGER",
+    "outlet_sea VARCHAR",
+    "nearest_sea VARCHAR",
+    "km_to_sea DOUBLE",
+    "half VARCHAR",
+    "override VARCHAR",
+]
 
 
 if __name__ == "__main__":

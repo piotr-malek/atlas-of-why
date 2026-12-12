@@ -1,0 +1,61 @@
+# Proposed by Claude on 2026-12-12 from river-course knowledge; awaiting Piotr's confirmation (plan step 10).
+# Each point sits near a divide between halves; `via` names the river or water body that decides it.
+points:
+  - {name: Mae Sot, lat: 16.713, lon: 98.575, half: indian_ocean, via: Moei to Salween}
+  - {name: Mae Hong Son, lat: 19.301, lon: 97.969, half: indian_ocean, via: Pai to Salween}
+  - {name: Chiang Mai, lat: 18.788, lon: 98.985, half: pacific, via: Ping to Chao Phraya}
+  - {name: Chiang Rai, lat: 19.910, lon: 99.840, half: pacific, via: Kok to Mekong}
+  - {name: Kanchanaburi, lat: 14.020, lon: 99.532, half: pacific, via: Mae Klong to Gulf of Thailand}
+  - {name: Ranong, lat: 9.963, lon: 98.638, half: indian_ocean, via: Kraburi estuary to Andaman Sea}
+  - {name: Chumphon, lat: 10.493, lon: 99.180, half: pacific, via: Gulf of Thailand}
+  - {name: Krabi, lat: 8.063, lon: 98.916, half: indian_ocean, via: Andaman Sea}
+  - {name: Surat Thani, lat: 9.139, lon: 99.333, half: pacific, via: Tapi to Gulf of Thailand}
+  - {name: Trang, lat: 7.558, lon: 99.611, half: indian_ocean, via: Trang River to Andaman Sea}
+  - {name: Hat Yai, lat: 7.007, lon: 100.474, half: pacific, via: Songkhla Lake to Gulf of Thailand}
+  - {name: Satun, lat: 6.624, lon: 100.067, half: indian_ocean, via: Strait of Malacca}
+  - {name: George Town, lat: 5.414, lon: 100.329, half: indian_ocean, via: Strait of Malacca}
+  - {name: Ipoh, lat: 4.597, lon: 101.090, half: indian_ocean, via: Kinta to Perak to Strait of Malacca}
+  - {name: Kuala Lumpur, lat: 3.139, lon: 101.687, half: indian_ocean, via: Klang to Strait of Malacca}
+  - {name: Cameron Highlands, lat: 4.471, lon: 101.377, half: pacific, via: Bertam to Pahang to South China Sea}
+  - {name: Kuala Tahan, lat: 4.383, lon: 102.402, half: pacific, via: Tembeling to Pahang}
+  - {name: Kuantan, lat: 3.807, lon: 103.326, half: pacific, via: South China Sea}
+  - {name: Kota Bharu, lat: 6.125, lon: 102.238, half: pacific, via: Kelantan to South China Sea}
+  - {name: Melaka, lat: 2.189, lon: 102.250, half: indian_ocean, via: Strait of Malacca}
+  - {name: Medan, lat: 3.595, lon: 98.672, half: indian_ocean, via: Deli to Strait of Malacca}
+  - {name: Lake Toba (Parapat), lat: 2.663, lon: 98.937, half: indian_ocean, via: Asahan to Strait of Malacca}
+  - {name: Pekanbaru, lat: 0.507, lon: 101.448, half: indian_ocean, via: Siak to Strait of Malacca}
+  - {name: Padang, lat: -0.947, lon: 100.417, half: indian_ocean, via: Indian Ocean}
+  - {name: Bengkulu, lat: -3.800, lon: 102.266, half: indian_ocean, via: Indian Ocean}
+  - {name: Lake Kerinci, lat: -2.150, lon: 101.480, half: pacific, via: Batang Merangin to Batanghari}
+  - {name: Jambi, lat: -1.610, lon: 103.613, half: pacific, via: Batanghari to South China Sea}
+  - {name: Palembang, lat: -2.990, lon: 104.756, half: pacific, via: Musi to Bangka Strait}
+  - {name: Bandung, lat: -6.917, lon: 107.619, half: pacific, via: Citarum to Java Sea}
+  - {name: Garut, lat: -7.217, lon: 107.900, half: pacific, via: Cimanuk to Java Sea}
+  - {name: Pangandaran, lat: -7.699, lon: 108.650, half: indian_ocean, via: Indian Ocean}
+  - {name: Dieng Plateau, lat: -7.207, lon: 109.907, half: indian_ocean, via: Serayu to Indian Ocean (pin on the divide; see results)}
+  - {name: Wonosobo, lat: -7.360, lon: 109.900, half: indian_ocean, via: Serayu to Indian Ocean}
+  - {name: Yogyakarta, lat: -7.797, lon: 110.370, half: indian_ocean, via: Code to Opak to Indian Ocean}
+  - {name: Surakarta, lat: -7.566, lon: 110.817, half: pacific, via: Bengawan Solo to Java Sea}
+  - {name: Pacitan, lat: -8.196, lon: 111.104, half: indian_ocean, via: Indian Ocean}
+  - {name: Malang, lat: -7.983, lon: 112.621, half: pacific, via: Brantas to Madura Strait}
+  - {name: Ubud, lat: -8.507, lon: 115.263, half: indian_ocean, via: Ayung to Indian Ocean}
+  - {name: Singaraja, lat: -8.112, lon: 115.088, half: pacific, via: Bali Sea}
+  - {name: Ende, lat: -8.843, lon: 121.663, half: indian_ocean, via: Savu Sea}
+  - {name: Maumere, lat: -8.620, lon: 122.212, half: pacific, via: Flores Sea}
+  - {name: Kupang, lat: -10.177, lon: 123.607, half: indian_ocean, via: Savu Sea}
+  - {name: Suai, lat: -9.313, lon: 125.256, half: indian_ocean, via: Timor Sea}
+  - {name: Dili, lat: -8.556, lon: 125.578, half: pacific, via: Wetar Strait to Banda Sea}
+  - {name: Kengtung, lat: 21.291, lon: 99.608, half: pacific, via: Nam Khoen to Mekong}
+  - {name: Tachileik, lat: 20.449, lon: 99.881, half: pacific, via: Sai to Mekong}
+  - {name: Taunggyi, lat: 20.789, lon: 97.038, half: indian_ocean, via: Inle basin to Salween}
+  - {name: Ruili, lat: 24.013, lon: 97.851, half: indian_ocean, via: Shweli to Irrawaddy}
+  - {name: Dali, lat: 25.606, lon: 100.267, half: pacific, via: Erhai to Mekong}
+  - {name: Lijiang, lat: 26.872, lon: 100.229, half: pacific, via: Jinsha to Yangtze}
+  - {name: Lushui, lat: 25.851, lon: 98.857, half: indian_ocean, via: Nujiang (Salween)}
+  - {name: Shigatse, lat: 29.269, lon: 88.881, half: indian_ocean, via: Yarlung Tsangpo to Brahmaputra}
+  - {name: Nam Co, lat: 30.700, lon: 90.600, half: inland, via: endorheic lake}
+  - {name: Pangong Tso, lat: 33.750, lon: 78.650, half: inland, via: endorheic lake}
+  - {name: Golmud, lat: 36.402, lon: 94.903, half: inland, via: Qaidam Basin}
+  - {name: Xining, lat: 36.617, lon: 101.778, half: pacific, via: Huangshui to Yellow River}
+  - {name: Quetta, lat: 30.180, lon: 66.975, half: inland, via: Pishin Lora to Hamun-i-Lora}
+  - {name: Imphal, lat: 24.817, lon: 93.937, half: indian_ocean, via: Manipur to Chindwin to Irrawaddy}

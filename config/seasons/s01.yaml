@@ -12,17 +12,20 @@ systems:
     name: Indus
     countries: [PK]
     match:
-      main_basins_of:
-        - {name: Hyderabad (Sindh), at: [25.392, 68.374]}
-        - {name: Indus delta, at: [24.300, 67.700]}
+      - main_basins_of:
+          - {name: Sukkur, at: [27.705, 68.857]}
+          - {name: Hyderabad (Sindh), at: [25.392, 68.374]}
+      - bbox: [67.2, 23.5, 68.8, 25.2]  # the Indus delta splits into many small outlet basins in HydroBASINS
   - id: ganges_brahmaputra
     name: Ganges-Brahmaputra
     countries: [IN, BD]
     match:
-      main_basins_of:
-        - {name: Kolkata, at: [22.570, 88.360]}
-        - {name: Sundarbans, at: [21.950, 89.180]}
-        - {name: Sirajganj, at: [24.450, 89.700]}
+      - main_basins_of:
+          - {name: Patna, at: [25.594, 85.137]}
+          - {name: Guwahati, at: [26.144, 91.736]}
+          - {name: Sirajganj, at: [24.450, 89.700]}
+          - {name: Kolkata, at: [22.570, 88.360]}
+      - bbox: [87.8, 21.4, 91.9, 24.2]  # the delta splits into many small outlet basins in HydroBASINS
   - id: kerala_backwaters
     name: Kerala backwaters
     countries: [IN]
@@ -44,10 +47,12 @@ systems:
     countries: [MM]
     advisory_check: true
     match:
-      main_basins_of:
-        - {name: Irrawaddy delta, at: [16.500, 95.200]}
-        - {name: Mandalay, at: [21.975, 96.084]}
-        - {name: Inle Lake, at: [20.550, 96.910]}
+      - main_basins_of:
+          - {name: Mandalay, at: [21.975, 96.084]}
+          - {name: Pyay, at: [18.824, 95.222]}
+          - {name: Inle Lake, at: [20.550, 96.910]}
+          - {name: Hpa-An, at: [16.889, 97.634]}
+      - bbox: [94.2, 15.6, 96.6, 17.9]  # the Irrawaddy delta splits into many small outlet basins in HydroBASINS
   - id: andaman_coast
     name: Andaman coast
     countries: [TH, MY]

@@ -1,0 +1,11 @@
+# Applied after the HydroBASINS + Natural Earth lookup, to the pin. Each one corrects a known upstream error.
+overrides:
+  - name: Pangong Tso
+    bbox: [78.3, 33.3, 79.8, 34.0]
+    half: inland
+    reason: Pangong Tso is endorheic; HydroSHEDS routes it into the Shyok and on to the Indus.
+  - name: South Bali
+    bbox: [114.6, -8.85, 115.7, -8.42]
+    half: indian_ocean
+    outlet_sea: Indian Ocean
+    reason: Natural Earth's Bali Sea polygon covers the Badung Strait, which opens south to the Indian Ocean (IHO puts the Bali Sea north of Bali).

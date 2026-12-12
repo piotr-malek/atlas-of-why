@@ -24,10 +24,14 @@ dbt = [
 ]
 dev = ["pytest>=8.3", "ruff>=0.9"]
 geo = [
+    "geopandas>=1.1",
     "numpy>=2.1",
     "pillow>=11",
+    "pyarrow>=21",
+    "pyogrio>=0.11",
     "pyproj>=3.7",
     "rasterio>=1.4",
+    "shapely>=2.1",
 ]
 llm = []
 site = []

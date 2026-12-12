@@ -1,0 +1,35 @@
+name: static-geo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: static-geo
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run atlas-data static-geo --out hydro --cache cache
+      - run: uv run atlas-data halves-check --hydro-dir hydro | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload to the hydro release
+        run: |
+          release=$(uv run python -c "from atlas import config; print(config.settings()['hydro']['release'])")
+          gh release view "$release" >/dev/null 2>&1 || gh release create "$release" --latest=false \
+            --title "Static hydrography ($release)" \
+            --notes "HydroBASINS level 12 and HydroRIVERS (HydroSHEDS, Lehner and Grill 2013) clipped to the core countries, and Natural Earth marine polygons, as GeoParquet."
+          gh release upload "$release" hydro/*.parquet --clobber
+      - if: failure()
+        run: uv run atlas-data report-failure --workflow static-geo --run-url "$RUN_URL"
+      - if: success()
+        run: uv run atlas-data report-success --workflow static-geo --run-url "$RUN_URL"

@@ -39,3 +39,20 @@ sources:
           - {name: usable, data_type: boolean}
           - {name: visual_href, data_type: varchar}
           - {name: fetched_at, data_type: timestamptz}
+      - name: hydro_points
+        description: Basin, outlet sea, half and Season systems per point; written by `atlas-data hydro` from release hydro-v1.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/hydro/points.parquet')"
+        columns:
+          - {name: point_id, data_type: varchar}
+          - {name: basin_id, data_type: bigint}
+          - {name: main_basin_id, data_type: bigint}
+          - {name: endo, data_type: integer}
+          - {name: coast, data_type: integer}
+          - {name: outlet_sea, data_type: varchar}
+          - {name: nearest_sea, data_type: varchar}
+          - {name: km_to_sea, data_type: double}
+          - {name: half, data_type: varchar}
+          - {name: override, data_type: varchar}
+          - {name: systems, data_type: "varchar[]"}

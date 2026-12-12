@@ -18,6 +18,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
+      ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -28,13 +30,18 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --frozen
+      - run: uv sync --frozen --group dbt
       - run: |
           git -C data-branch config user.name "github-actions[bot]"
           git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - run: uv run atlas-data era5 --root data-branch --new-only
+      - run: gh release download hydro-v1 --dir hydro --pattern "*.parquet"
+      - run: uv run atlas-data hydro --root data-branch --hydro-dir hydro
+      - run: uv run dbt build --profiles-dir . --select +mart_entry_place
+        working-directory: dbt
+      - run: uv run atlas-data export-marts --root data-branch --db "$ATLAS_DBT_DB" --mart mart_entry_place
       - id: publish
-        run: uv run atlas-data publish --root data-branch --path raw/era5 --path state --message "entry-assets for new points (run ${{ github.run_id }})"
+        run: uv run atlas-data publish --root data-branch --path raw/era5 --path raw/hydro --path state --path marts --message "entry-assets for new points (run ${{ github.run_id }})"
       - if: steps.publish.outputs.published == 'true'
         run: gh workflow run build-site.yml --ref main
       - run: gh workflow run seen-from-space.yml --ref main

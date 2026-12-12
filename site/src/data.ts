@@ -47,3 +47,28 @@ export function spaceFor(pointId: string | undefined): Space | null {
   const onDisk = image && existsSync(join('public', 'space', image.file));
   return { row, image: onDisk ? image : null };
 }
+
+export interface PlaceRow {
+  point_id: string;
+  basin_id: number | null;
+  main_basin_id: number | null;
+  outlet_sea: string | null;
+  half: 'indian_ocean' | 'pacific' | 'inland';
+  systems: string[];
+  override: string | null;
+}
+
+const placeRows = readJson<PlaceRow[]>('marts/mart_entry_place.json', []);
+
+const HALF_NAMES = { indian_ocean: 'the Indian Ocean side of Asia', pacific: 'the Pacific side of Asia' };
+
+const seaName = (sea: string) =>
+  sea === sea.toUpperCase() ? sea.charAt(0) + sea.slice(1).toLowerCase().replace(/ (\w)/g, (m) => m.toUpperCase()) : sea;
+
+export function placeLine(pointId: string | undefined): string | null {
+  const row = placeRows.find((r) => r.point_id === pointId);
+  if (!row) return null;
+  if (row.half === 'inland') return 'Water here never reaches the sea: it drains into an inland basin.';
+  const sea = row.outlet_sea ? `the ${seaName(row.outlet_sea).replace(/^the /i, '')}` : 'the sea';
+  return `Water here drains to ${sea}, on ${HALF_NAMES[row.half]}.`;
+}

@@ -84,3 +84,83 @@ def test_publish_writes_the_github_output(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     invoke("publish", "--root", str(tmp_path), "--path", "raw/era5", "--path", "state", "--message", "m")
     assert output.read_text() == "published=true\n"
+
+
+@pytest.fixture
+def fake_space(monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    import numpy as np
+
+    from atlas import space
+
+    reads = []
+    base = datetime.now(UTC).replace(microsecond=0) - timedelta(days=1)
+
+    def search(http, point, start, end, max_cloud):
+        months = [base - timedelta(days=31 * i) for i in range(3)] if end - start > timedelta(days=60) else [base]
+        return [
+            space.Scene(
+                scene_id=f"{point.id}-{m:%Y%m%d}-{k}",
+                datetime=m - timedelta(days=k),
+                cloud_cover=k,
+                green="g",
+                swir16="s",
+                scl="c",
+                visual=f"v-{m:%Y%m%d}",
+            )
+            for m in months
+            for k in range(2)
+        ]
+
+    def evaluate(scene, point, now, reader=None):
+        reads.append(scene.scene_id)
+        clear = scene.scene_id.endswith("-0")
+        return space.SceneRow(
+            point_id=point.id,
+            scene_id=scene.scene_id,
+            datetime=scene.datetime,
+            scene_cloud_cover=scene.cloud_cover,
+            aoi_clear_share=0.9 if clear else 0.1,
+            water_fraction=0.25,
+            usable=clear,
+            visual_href=scene.visual,
+            fetched_at=now,
+        )
+
+    settings = {**config.settings(), "space": {**config.settings()["space"], "max_new_points_per_run": 5}}
+    monkeypatch.setattr(config, "settings", lambda: settings)
+    monkeypatch.setattr(space, "search", search)
+    monkeypatch.setattr(space, "evaluate", evaluate)
+    monkeypatch.setattr(space, "read_visual", lambda href, point: np.full((3, 4, 4), 90, dtype="uint8"))
+    return reads
+
+
+def test_space_new_only_backfills_marks_and_renders(tmp_path, fake_space):
+    from atlas import space
+
+    out = tmp_path / "out"
+    invoke("space", "--root", str(tmp_path), "--out", str(out), "--new-only")
+    water = [p.id for p in config.points() if p.water]
+    assert set(pointstate.load(tmp_path, "space")) == set(water)
+    assert len(space.read_rows(space.scenes_path(tmp_path, "salt-lake"))) == 4
+    images = json.loads(pointstate.state_path(tmp_path, "space_images").read_text())
+    assert sorted(p.name for p in out.iterdir()) == sorted(v["file"] for v in images.values())
+    fake_space.clear()
+    invoke("space", "--root", str(tmp_path), "--out", str(out))
+    assert fake_space == []
+
+
+def test_space_moved_point_starts_over(tmp_path, fake_space):
+    from atlas import space
+
+    invoke("space", "--root", str(tmp_path), "--out", str(tmp_path / "out"), "--new-only")
+    marker = space.scenes_path(tmp_path, "kuttanad").parent / "aoi.json"
+    marker.write_text(json.dumps("moved"))
+    state = pointstate.load(tmp_path, "space")
+    state["kuttanad"] = "moved"
+    pointstate.state_path(tmp_path, "space").write_text(json.dumps(state))
+    fake_space.clear()
+    invoke("space", "--root", str(tmp_path), "--out", str(tmp_path / "out"), "--new-only")
+    assert fake_space and all(s.startswith("kuttanad") for s in fake_space)
+    assert len(space.read_rows(space.scenes_path(tmp_path, "kuttanad"))) == 4

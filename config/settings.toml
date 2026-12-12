@@ -11,6 +11,16 @@ fallback = "https://query.wikidata.org/sparql"
 daily_call_budget = 10000
 max_new_points_per_run = 4
 
+[space]
+min_clear_share = 0.7
+max_scene_cloud = 80
+backfill_start = "2019-01-01"
+backfill_candidates_per_month = 3
+recent_days = 30
+max_new_points_per_run = 2
+max_minutes_per_run = 40
+image_quality = 80
+
 [publish]
 push_retries = 8
 

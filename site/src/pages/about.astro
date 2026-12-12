@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+
+<Base title="About" description="How Atlas of Why is made, where its facts come from, and how to correct them.">
+  <h1>About</h1>
+  <p>
+    Atlas of Why publishes short, sourced stories that start from something a visitor can see in Asia and explain it
+    through the land, the water and the people who adapted to them.
+  </p>
+
+  <h2>How it's made</h2>
+  <p>
+    Each story starts as a question about a place. Local language models, running on one laptop, gather sources,
+    pull out claims and tie each claim to the exact words of its source. A person then writes, checks every sentence
+    against its sources and approves the story before it is published. No sentence is published on a model's word.
+  </p>
+  <p>
+    The data panels (rain, rivers, satellite views) are refreshed every week by scheduled jobs that read free public
+    datasets. Each panel shows its source and the date of its data.
+  </p>
+
+  <h2>Licences</h2>
+  <p>
+    Story text and the public claim files are licensed CC BY-SA 4.0; the code is MIT. Quotations from sources in the
+    claim files are citations and stay under their own terms. Images are public domain, CC0, CC BY or CC BY-SA and are
+    credited where they appear. Maps use OpenStreetMap data (ODbL) through OpenFreeMap.
+  </p>
+
+  <h2>Corrections</h2>
+  <p>
+    Every story has a "Suggest a correction" link and a log of past corrections. You can also
+    <a href={`${SITE.repo}/issues/new`}>open an issue on GitHub</a>.
+  </p>
+</Base>

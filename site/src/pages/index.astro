@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import LazyMap from '../components/LazyMap.astro';
+import Base from '../layouts/Base.astro';
+import { SEASONS, SITE, url } from '../site';
+
+const stories = (await getCollection('stories')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const real = stories.filter((s) => !s.data.placeholder);
+const points = stories.map((s) => ({
+  lat: s.data.pin.lat,
+  lon: s.data.pin.lon,
+  label: s.data.title,
+  href: url(`stories/${s.id}/`),
+  colour: SEASONS[s.data.season]?.colour ?? '#1d6b8f',
+}));
+---
+
+<Base title={SITE.name} description={`${SITE.tagline} Short, sourced stories about what you can see in Asia, and why.`}>
+  <h1>{SITE.tagline}</h1>
+  <p>
+    Atlas of Why explains the ordinary view in front of you, a lake, a canal, houses on stilts, a street grid, through
+    the land, the water and the people who adapted to them. Every factual sentence links to its source.
+  </p>
+
+  <LazyMap points={points} label="Show the map of stories" />
+
+  <h2>Latest stories</h2>
+  {real.length === 0 && <p>The first stories are being researched. Season 1 is "Living with Water".</p>}
+  <ul>
+    {
+      stories.map((s) => (
+        <li>
+          <a href={url(`stories/${s.id}/`)}>{s.data.title}</a>
+          {s.data.placeholder && ' (layout sample)'}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Seasons</h2>
+  <ul>
+    {
+      Object.entries(SEASONS).map(([id, season]) => (
+        <li>
+          Season {id.slice(1).replace(/^0/, '')}: {season.name}, the Indian Ocean side of Asia, from Pakistan to the
+          Andaman coast.
+        </li>
+      ))
+    }
+  </ul>
+</Base>

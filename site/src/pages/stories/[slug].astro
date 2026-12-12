@@ -1,0 +1,188 @@
+---
+import { getCollection, render } from 'astro:content';
+import LazyMap from '../../components/LazyMap.astro';
+import Base from '../../layouts/Base.astro';
+import { SEASONS, SITE, url } from '../../site';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+const { story } = Astro.props;
+const d = story.data;
+const { Content } = await render(story);
+const colour = SEASONS[d.season]?.colour ?? '#1d6b8f';
+const points = [
+  { lat: d.pin.lat, lon: d.pin.lon, label: d.title, colour },
+  ...d.viewpoints.map((v) => ({ lat: v.lat, lon: v.lon, label: `${v.name}: ${v.note}`, colour: '#c2702a' })),
+];
+const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const correctionHref = SITE.correctionsEmail
+  ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Correction: ${d.title}`)}`
+  : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
+const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.dek,
+  datePublished: d.published.toISOString().slice(0, 10),
+  dateModified: d.last_verified.toISOString().slice(0, 10),
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  contentLocation: { '@type': 'Place', geo: { '@type': 'GeoCoordinates', latitude: d.pin.lat, longitude: d.pin.lon } },
+};
+---
+
+<Base title={d.title} description={d.dek} noindex={d.placeholder}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <article>
+    {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+
+    {
+      d.hero && (
+        <figure>
+          <img src={d.hero.src} alt={d.hero.alt} loading="lazy" decoding="async" />
+          <figcaption>
+            <a href={d.hero.source_url}>{d.hero.credit}</a>, {d.hero.license}
+          </figcaption>
+        </figure>
+      )
+    }
+
+    <LazyMap points={points} label="Show the map" zoom={11} />
+
+    <div class="body"><Content /></div>
+
+    {
+      d.when_to_see && (
+        <section class="box">
+          <h2>When to see it</h2>
+          <p>{d.when_to_see}</p>
+        </section>
+      )
+    }
+
+    <section class="box">
+      <h2>When you're there, notice</h2>
+      <ul>{d.notice.map((n) => <li>{n}</li>)}</ul>
+    </section>
+
+    {
+      d.viewpoints.length > 0 && (
+        <section>
+          <h2>Where to stand</h2>
+          <ul>
+            {d.viewpoints.map((v) => (
+              <li>
+                <strong>{v.name}</strong>: {v.note}{' '}
+                <a href={`https://www.openstreetmap.org/directions?to=${v.lat}%2C${v.lon}`}>Directions</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      (threads.length > 0 || d.twins.length > 0) && (
+        <section>
+          <h2>Threads</h2>
+          <ul>
+            {threads.map(([kind, slugs]) => (
+              <li>
+                {kind}:{' '}
+                {slugs.map((s, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={url(`stories/${s}/`)}>{s}</a>
+                  </>
+                ))}
+              </li>
+            ))}
+            {d.twins.map((t) => (
+              <li>
+                twin: <a href={t.slug ? url(`stories/${t.slug}/`) : t.url}>{t.title}</a>, {t.note}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      d.go_with_locals.length > 0 && (
+        <section>
+          <h2>Go with locals</h2>
+          <ul>
+            {d.go_with_locals.map((g) => (
+              <li>
+                <a href={g.url}>{g.name}</a>: {g.note}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section>
+      <h2>Sources</h2>
+      <ol class="sources">
+        {
+          d.sources.map((s) => (
+            <li>
+              <a href={s.url}>{s.title}</a>, accessed {fmt(s.accessed)}
+              {s.archived_url && (
+                <>
+                  {' '}
+                  (<a href={s.archived_url}>archived copy</a>)
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    {
+      d.corrections.length > 0 && (
+        <section>
+          <h2>Corrections</h2>
+          <ul>
+            {d.corrections.map((c) => (
+              <li>
+                {fmt(c.date)}: {c.note}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <p class="meta">
+      Last verified {fmt(d.last_verified)}. <a href={correctionHref}>Suggest a correction</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .dek {
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  figure {
+    margin: 1rem 0;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+  }
+  figcaption,
+  .meta,
+  .sources {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>

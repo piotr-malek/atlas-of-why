@@ -8,3 +8,6 @@ spikes/a14_dbt/target/
 spikes/a14_dbt/logs/
 spikes/a14_dbt/*.duckdb
 .DS_Store
+site/node_modules/
+site/dist/
+site/.astro/

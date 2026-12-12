@@ -1,0 +1,92 @@
+---
+import { SITE } from '../site';
+
+export interface MapPoint {
+  lat: number;
+  lon: number;
+  label: string;
+  href?: string;
+  colour: string;
+}
+
+interface Props {
+  points: MapPoint[];
+  label: string;
+  zoom?: number;
+}
+
+const { points, label, zoom } = Astro.props;
+---
+
+<div class="lazy-map" data-points={JSON.stringify(points)} data-style={SITE.mapStyle} data-zoom={zoom ?? ''}>
+  <button type="button" class="lazy-map-button">{label}</button>
+  <p class="lazy-map-note">Loads an interactive map (about 1 MB).</p>
+</div>
+
+<script>
+  import maplibreCss from 'maplibre-gl/dist/maplibre-gl.css?url';
+
+  async function show(container: HTMLElement) {
+    const button = container.querySelector('button');
+    if (button) button.textContent = 'Loading map…';
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = maplibreCss;
+    document.head.append(css);
+    const maplibregl = await import('maplibre-gl');
+    const points = JSON.parse(container.dataset.points ?? '[]') as {
+      lat: number;
+      lon: number;
+      label: string;
+      href?: string;
+      colour: string;
+    }[];
+    container.replaceChildren();
+    container.classList.add('lazy-map-live');
+    const map = new maplibregl.Map({ container, style: container.dataset.style!, center: [85, 15], zoom: 3 });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    const bounds = new maplibregl.LngLatBounds();
+    for (const p of points) {
+      const content = document.createElement(p.href ? 'a' : 'span');
+      content.textContent = p.label;
+      if (p.href) (content as HTMLAnchorElement).href = p.href;
+      const popup = new maplibregl.Popup({ offset: 12 }).setDOMContent(content);
+      new maplibregl.Marker({ color: p.colour }).setLngLat([p.lon, p.lat]).setPopup(popup).addTo(map);
+      bounds.extend([p.lon, p.lat]);
+    }
+    if (points.length === 1) map.jumpTo({ center: [points[0].lon, points[0].lat], zoom: Number(container.dataset.zoom) || 10 });
+    else if (points.length > 1) map.fitBounds(bounds, { padding: 40, maxZoom: Number(container.dataset.zoom) || 12 });
+  }
+
+  for (const container of document.querySelectorAll<HTMLElement>('.lazy-map')) {
+    container.querySelector('button')?.addEventListener('click', () => show(container), { once: true });
+  }
+</script>
+
+<style>
+  .lazy-map {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(160deg, #dbe8ec, #eef2ee);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem 0;
+  }
+  .lazy-map-button {
+    font: inherit;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--water);
+    background: white;
+    color: var(--water);
+    cursor: pointer;
+  }
+  .lazy-map-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .lazy-map-live {
+    display: block;
+  }
+</style>

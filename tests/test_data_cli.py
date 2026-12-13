@@ -220,3 +220,39 @@ def test_export_marts_skips_when_dbt_built_nothing(tmp_path):
     )
     assert "dbt built nothing" in out
     assert not (tmp_path / "marts").exists()
+
+
+@pytest.fixture
+def glofas_calls(monkeypatch):
+    from atlas.sources import glofas
+
+    log = []
+    monkeypatch.setattr(glofas, "backfill_history", lambda http, p, root, today, at: log.append(("history", p.id)))
+    monkeypatch.setattr(glofas, "refresh_recent", lambda http, p, root, today, at: log.append(("recent", p.id)) or [])
+    monkeypatch.setattr(glofas, "refresh_forecast", lambda http, p, root, today, at: log.append(("forecast", p.id)))
+    return log
+
+
+def test_glofas_soft_skips_while_the_extractor_is_a_stub(tmp_path):
+    out = invoke("glofas", "--root", str(tmp_path), "--new-only")
+    assert "::notice title=glofas::skipped: task 3" in out
+    assert not pointstate.state_path(tmp_path, "glofas").exists()
+
+
+def test_glofas_backfills_river_points_then_refreshes_them_weekly(tmp_path, glofas_calls):
+    invoke("glofas", "--root", str(tmp_path), "--new-only")
+    ids = [p.id for p in config.points() if p.river]
+    assert glofas_calls == [(step, i) for i in ids for step in ("history", "recent", "forecast")]
+    glofas_calls.clear()
+    invoke("glofas", "--root", str(tmp_path), "--new-only")
+    assert glofas_calls == []
+    invoke("glofas", "--root", str(tmp_path))
+    assert glofas_calls == [(step, i) for i in ids for step in ("recent", "forecast")]
+
+
+def test_glofas_key_follows_the_river_point_not_the_pin():
+    point = next(p for p in config.points() if p.river)
+    moved_pin = point.model_copy(update={"pin": point.pin.model_copy(update={"lat": point.pin.lat + 0.1})})
+    moved_river = point.model_copy(update={"river": point.river.model_copy(update={"lat": point.river.lat + 0.1})})
+    assert data_cli.glofas_key(moved_pin) == data_cli.glofas_key(point)
+    assert data_cli.glofas_key(moved_river) != data_cli.glofas_key(point)

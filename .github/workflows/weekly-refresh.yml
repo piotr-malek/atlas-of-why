@@ -39,13 +39,15 @@ jobs:
           git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - run: uv run atlas-data era5 --root data-branch --new-only
       - run: uv run atlas-data era5 --root data-branch
+      - run: uv run atlas-data glofas --root data-branch --new-only
+      - run: uv run atlas-data glofas --root data-branch
       - run: uv run dbt build --profiles-dir . --select +mart_entry_climate +mart_entry_facts
         working-directory: dbt
       - run: >-
           uv run atlas-data export-marts --root data-branch --db "$ATLAS_DBT_DB"
           --mart mart_entry_climate --mart mart_entry_facts
       - id: publish
-        run: uv run atlas-data publish --root data-branch --path raw/era5 --path state --path marts --message "weekly-refresh (run ${{ github.run_id }})"
+        run: uv run atlas-data publish --root data-branch --path raw/era5 --path raw/glofas --path state --path marts --message "weekly-refresh (run ${{ github.run_id }})"
       - if: steps.publish.outputs.published == 'true'
         run: gh workflow run build-site.yml --ref main
       - if: failure()

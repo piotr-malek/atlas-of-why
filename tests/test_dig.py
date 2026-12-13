@@ -67,8 +67,12 @@ def web(seen: list[httpx.Request]):
             return httpx.Response(200, json={"entities": {i: ENTITIES.get(i, {"missing": ""}) for i in ids}})
         if host.endswith(("wikipedia.org", "wikivoyage.org")):
             if params["action"] == "parse":
-                return httpx.Response(200, json={"parse": {"externallinks": LINKS if params["oldid"] == "101" else []}})
+                links = {"101": LINKS, "106": ["https://admin.example.gov.in/whos-who"]}.get(params["oldid"], [])
+                return httpx.Response(200, json={"parse": {"externallinks": links}})
             title = params["titles"]
+            if params.get("prop") == "info":
+                length = len(ARTICLES[(host, title)][1].encode()) if (host, title) in ARTICLES else 0
+                return httpx.Response(200, json={"query": {"pages": [{"title": title, "length": length}]}})
             if title == "Delta":
                 page = {"title": title, "pageprops": {"disambiguation": ""}}
                 return httpx.Response(200, json={"query": {"pages": [page]}})
@@ -85,7 +89,7 @@ def web(seen: list[httpx.Request]):
             return html("Archived report")
         if host == "dead.gov.in":
             return httpx.Response(404)
-        if host == "press.example.com":
+        if host in ("press.example.com", "admin.example.gov.in"):
             return html("Press story")
         if host == "journal.example.org":
             return html("Full paper")
@@ -285,3 +289,47 @@ def test_chunk_and_embed_keeps_relevant_chunks_best_first(con, question):
 def test_brief_rejects_gazetteers_still_in_copyright():
     with pytest.raises(ValidationError):
         config.Gazetteer(archive_id="x", title="Modern atlas", year=1950)
+
+
+def test_gather_takes_the_two_longest_local_articles(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    sitelinks = {**ENTITIES["Q1"]["sitelinks"], "tawiki": {"title": "குட்டநாடு"}, "tewiki": {"title": "కుట్టనాడు"}}
+    monkeypatch.setitem(ENTITIES, "Q1", {**ENTITIES["Q1"], "sitelinks": sitelinks})
+    monkeypatch.setitem(ARTICLES, ("ta.wikipedia.org", "குட்டநாடு"), (107, "குட்டநாடு " + FILLER[:700]))
+    monkeypatch.setitem(ARTICLES, ("te.wikipedia.org", "కుట్టనాడు"), (108, "కుట్టనాడు " + FILLER + FILLER))
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    gather.gather(con, question, http)
+    hosts = {r[0].split("/")[2] for r in con.execute("SELECT url FROM sources WHERE url LIKE '%wikipedia%'").fetchall()}
+    assert hosts == {"en.wikipedia.org", "ml.wikipedia.org", "te.wikipedia.org"}
+
+
+def test_gather_reads_admin_area_articles_but_not_their_references(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    claims = {**ENTITIES["Q1"]["claims"], "P131": [{"mainsnak": {"datavalue": {"value": {"id": "Q3"}}}}]}
+    monkeypatch.setitem(ENTITIES, "Q1", {**ENTITIES["Q1"], "claims": claims})
+    monkeypatch.setitem(ENTITIES, "Q3", {"claims": {}, "sitelinks": {"enwiki": {"title": "Alappuzha district"}}})
+    monkeypatch.setitem(ARTICLES, ("en.wikipedia.org", "Alappuzha district"), (106, "A district.\n" + FILLER))
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    gather.gather(con, question, http)
+    urls = [r[0] for r in con.execute("SELECT url FROM sources").fetchall()]
+    assert any("Alappuzha_district" in u for u in urls)
+    assert "https://admin.example.gov.in/whos-who" not in urls
+    assert "https://press.example.com/story" in urls
+
+
+def test_chunk_and_embed_caps_chunks_per_source(con, question, monkeypatch):
+    client = fake_ollama(EXPANSION, [])
+    dig.expand(con, question, client=client)
+    settings = config.settings()
+    monkeypatch.setitem(settings, "thresholds", {**settings["thresholds"], "chunk_cap_per_source": 1})
+    folder = db.data_dir() / "sources" / "q1"
+    folder.mkdir(parents=True)
+    rice = "Paddy and rice grow below the lake. " * 20
+    (folder / "a.md").write_text(f"{rice}\n== More ==\n{rice}")
+    (folder / "b.md").write_text(rice)
+    con.execute(
+        "INSERT INTO sources (id, question_id, url, family, text_path) VALUES "
+        "('q1:a', 'q1', 'u', 'other', 'sources/q1/a.md'), ('q1:b', 'q1', 'v', 'other', 'sources/q1/b.md')"
+    )
+    assert chunk.chunk_and_embed(con, question, client=client) == (3, 2)
+    assert sorted(r[0] for r in con.execute("SELECT source_id FROM chunks").fetchall()) == ["q1:a", "q1:b"]

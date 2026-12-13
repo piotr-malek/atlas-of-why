@@ -56,11 +56,11 @@ def _graph(ctx: Context) -> None:
         ctx.linked = wiki.entities(ctx.http, wiki.linked_qids(ctx.hotspot)) if ctx.hotspot else {}
 
 
-def _wiki_doc(ctx: Context, site: str, title: str, kind: str, family: str) -> Doc | None:
+def _wiki_doc(ctx: Context, site: str, title: str, kind: str, family: str, references: bool = False) -> Doc | None:
     article = wiki.article(ctx.http, site, title)
     if article is None:
         return None
-    if kind == "wikipedia":
+    if references:
         per_article = config.settings()["gather"]["references_per_article"]
         ctx.links += wiki.reference_urls(wiki.external_links(ctx.http, site, article.revid))[:per_article]
     return Doc(
@@ -80,25 +80,26 @@ def wikipedia_docs(ctx: Context) -> Iterator[Doc]:
     _graph(ctx)
     country = next(c for c in config.scope().countries if c.iso2 == ctx.question.country)
     own = wiki.sitelinks(ctx.hotspot)
-    wanted: list[str | tuple[str, str]] = []
+    topical = set(wiki.linked_qids(ctx.hotspot, [p for p in wiki.GRAPH_PROPERTIES if p not in wiki.ADMIN_PROPERTIES]))
+    wanted: list[tuple[str | tuple[str, str], bool]] = []
     if title := own.get("en.wikipedia.org") or ctx.question.enwiki_title:
-        wanted.append(("en.wikipedia.org", title))
-    wanted += [(f"{w}.wikipedia.org", own[f"{w}.wikipedia.org"]) for w in country.wikis if f"{w}.wikipedia.org" in own][
-        :2
-    ]
+        wanted.append((("en.wikipedia.org", title), True))
+    local = [(f"{w}.wikipedia.org", own[f"{w}.wikipedia.org"]) for w in country.wikis if f"{w}.wikipedia.org" in own]
+    local.sort(key=lambda item: wiki.page_length(ctx.http, *item), reverse=True)
+    wanted += [(item, True) for item in local[:2]]
     wanted += [
-        ("en.wikipedia.org", title)
-        for entity in ctx.linked.values()
+        (("en.wikipedia.org", title), qid in topical)
+        for qid, entity in ctx.linked.items()
         if (title := wiki.sitelinks(entity).get("en.wikipedia.org"))
     ]
-    wanted += ctx.titles
-    for item in wanted:
+    wanted += [(title, False) for title in ctx.titles]
+    for item, references in wanted:
         if isinstance(item, str):
             confirmed = wiki.exists(ctx.http, "en.wikipedia.org", item)
             if not confirmed:
                 continue
             item = ("en.wikipedia.org", confirmed)
-        if doc := _wiki_doc(ctx, *item, kind="wikipedia", family="wikipedia"):
+        if doc := _wiki_doc(ctx, *item, kind="wikipedia", family="wikipedia", references=references):
             yield doc
 
 

@@ -6,6 +6,7 @@ from atlas.http import Http
 
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 GRAPH_PROPERTIES = ["P206", "P706", "P4614", "P361", "P131"]
+ADMIN_PROPERTIES = ["P131"]
 SKIP_LINK_HOSTS = (
     "wikipedia.org",
     "wikimedia.org",
@@ -64,9 +65,9 @@ def entities(http: Http, qids: list[str]) -> dict[str, dict]:
     return found
 
 
-def linked_qids(entity: dict) -> list[str]:
+def linked_qids(entity: dict, properties: list[str] = GRAPH_PROPERTIES) -> list[str]:
     linked = []
-    for prop in GRAPH_PROPERTIES:
+    for prop in properties:
         for claim in entity.get("claims", {}).get(prop, []):
             value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
             if isinstance(value, dict) and value.get("id") and value["id"] not in linked:
@@ -102,6 +103,22 @@ def article(http: Http, site: str, title: str) -> Article | None:
     if page.get("missing") or not page.get("extract"):
         return None
     return Article(site, page["title"], page["revisions"][0]["revid"], page["extract"])
+
+
+def page_length(http: Http, site: str, title: str) -> int:
+    response = http.get(
+        f"https://{site}/w/api.php",
+        params={
+            "action": "query",
+            "prop": "info",
+            "redirects": "1",
+            "titles": title,
+            "format": "json",
+            "formatversion": "2",
+        },
+    )
+    response.raise_for_status()
+    return response.json()["query"]["pages"][0].get("length", 0)
 
 
 def exists(http: Http, site: str, title: str) -> str | None:

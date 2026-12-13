@@ -1,0 +1,173 @@
+models:
+  - name: stg_glofas_daily
+    description: One row per river point and day from raw.glofas (history and year files overlap); the latest fetch wins.
+    columns:
+      - {name: point_id, data_type: varchar}
+      - {name: date, data_type: date}
+      - {name: discharge_cms, data_type: double}
+      - {name: api_latitude, data_type: double}
+      - {name: api_longitude, data_type: double}
+      - {name: fetched_at, data_type: timestamptz}
+    data_tests:
+      - unique:
+          column_name: "point_id || date"
+
+  - name: stg_glofas_forecast
+    description: raw.glofas_forecast with the same names as stg_glofas_daily.
+    columns:
+      - {name: point_id, data_type: varchar}
+      - {name: date, data_type: date}
+      - {name: discharge_cms, data_type: double}
+      - {name: fetched_at, data_type: timestamptz}
+
+  - name: int_discharge_climatology
+    description: >-
+      Per river point and day of a 365-day year (29 February dropped, later days shifted back by one), the p10, p50
+      and p90 of daily discharge over 1997–2021, taking every climatology day within ±var('climatology_window_days', 7)
+      days of it; the window wraps over New Year.
+    columns:
+      - {name: point_id, data_type: varchar}
+      - {name: day, data_type: integer, description: "1–365"}
+      - {name: p10, data_type: double}
+      - {name: p50, data_type: double}
+      - {name: p90, data_type: double}
+      - {name: years, data_type: integer, description: "distinct years contributing"}
+    data_tests:
+      - unique:
+          column_name: "point_id || '-' || day"
+
+  - name: mart_entry_pulse
+    description: >-
+      The river panel per river point; exported to marts/mart_entry_pulse.json (contract: atlas/contracts/marts.py).
+      band compares the latest day with its climatology day: below p10 low, above p90 high, else usual. trend_7d
+      compares the latest day with 7 days earlier, forecast_trend the mean of forecast days latest+24..latest+30
+      with the latest day: more than +10% rising, less than −10% falling, else steady. this_week is
+      "This week the river is {unusually low | within its usual range | unusually high} for the time of year and
+      {rising | falling | steady}" + "; the forecast has it {rising | falling | steady} over the next 30 days" when
+      forecast_trend exists + ".".
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - {name: curve, description: "list of 365 structs (day, p10, p50, p90), ordered by day, rounded to 2 decimals"}
+      - {name: recent, description: "list of structs (date, cms) for the 60 days ending latest_date"}
+      - {name: forecast, description: "list of structs (date, cms) after latest_date; empty list when none"}
+      - {name: latest_date, data_type: date}
+      - {name: latest_cms, data_type: double}
+      - {name: band, data_type: varchar}
+      - {name: trend_7d, data_type: varchar}
+      - {name: forecast_trend, data_type: varchar}
+      - {name: this_week, data_type: varchar}
+      - {name: years, data_type: integer, description: "climatology years (the most of any day)"}
+      - name: as_of
+        data_type: date
+        description: date of the latest fetched_at, in UTC
+        data_tests: [not_null]
+
+  - name: mart_entry_river_snap
+    description: >-
+      [C40] Is the river point on the right river? GloFAS mean discharge over 1997–2021 against the largest HydroRIVERS
+      reach near the cell the flood API snapped to (raw.hydro_points). ok when the ratio is within var('river_ratio_max')
+      (3×) either way. The site shows the river panel only for ok points. Enabled once stg_glofas_daily exists.
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - name: ok
+        data_tests:
+          - accepted_values:
+              arguments: {values: [true], quote: false}
+              config: {severity: warn}
+
+unit_tests:
+  - name: climatology_takes_the_window_around_each_day
+    model: int_discharge_climatology
+    config: {enabled: false}
+    overrides:
+      vars: {climatology_window_days: 1}
+    given:
+      - input: ref('stg_glofas_daily')
+        rows:
+          - {point_id: p, date: 2000-01-10, discharge_cms: 10.0}
+          - {point_id: p, date: 2001-01-10, discharge_cms: 20.0}
+          - {point_id: p, date: 2002-01-11, discharge_cms: 30.0}
+          - {point_id: p, date: 2025-01-10, discharge_cms: 999.0}
+    expect:
+      rows:
+        - {point_id: p, day: 9, p10: 11.0, p50: 15.0, p90: 19.0, years: 2}
+        - {point_id: p, day: 10, p10: 12.0, p50: 20.0, p90: 28.0, years: 3}
+        - {point_id: p, day: 11, p10: 12.0, p50: 20.0, p90: 28.0, years: 3}
+        - {point_id: p, day: 12, p10: 30.0, p50: 30.0, p90: 30.0, years: 1}
+
+  - name: climatology_drops_29_february_and_wraps_over_new_year
+    model: int_discharge_climatology
+    config: {enabled: false}
+    overrides:
+      vars: {climatology_window_days: 1}
+    given:
+      - input: ref('stg_glofas_daily')
+        rows:
+          - {point_id: p, date: 2000-02-29, discharge_cms: 999.0}
+          - {point_id: p, date: 2000-12-31, discharge_cms: 5.0}
+          - {point_id: p, date: 2001-01-01, discharge_cms: 7.0}
+    expect:
+      rows:
+        - {point_id: p, day: 364, p10: 5.0, p50: 5.0, p90: 5.0, years: 1}
+        - {point_id: p, day: 365, p10: 5.2, p50: 6.0, p90: 6.8, years: 2}
+        - {point_id: p, day: 1, p10: 5.2, p50: 6.0, p90: 6.8, years: 2}
+        - {point_id: p, day: 2, p10: 7.0, p50: 7.0, p90: 7.0, years: 1}
+
+  - name: pulse_states_band_trend_and_forecast_in_words
+    model: mart_entry_pulse
+    config: {enabled: false}
+    given:
+      - input: ref('int_discharge_climatology')
+        rows:
+          - {point_id: p, day: 347, p10: 20.0, p50: 30.0, p90: 50.0, years: 25}
+          - {point_id: q, day: 347, p10: 20.0, p50: 30.0, p90: 50.0, years: 25}
+      - input: ref('stg_glofas_daily')
+        rows:
+          - {point_id: p, date: 2026-12-06, discharge_cms: 40.0, fetched_at: "2026-12-13 06:00:00+00"}
+          - {point_id: p, date: 2026-12-13, discharge_cms: 30.0, fetched_at: "2026-12-13 06:00:00+00"}
+          - {point_id: q, date: 2026-12-06, discharge_cms: 58.0, fetched_at: "2026-12-13 06:00:00+00"}
+          - {point_id: q, date: 2026-12-13, discharge_cms: 60.0, fetched_at: "2026-12-13 06:00:00+00"}
+      - input: ref('stg_glofas_forecast')
+        rows:
+          - {point_id: p, date: 2026-12-14, discharge_cms: 29.0}
+          - {point_id: p, date: 2027-01-12, discharge_cms: 45.0}
+    expect:
+      rows:
+        - point_id: p
+          latest_date: 2026-12-13
+          latest_cms: 30.0
+          band: usual
+          trend_7d: falling
+          forecast_trend: rising
+          this_week: "This week the river is within its usual range for the time of year and falling; the forecast has it rising over the next 30 days."
+          as_of: 2026-12-13
+        - point_id: q
+          latest_date: 2026-12-13
+          latest_cms: 60.0
+          band: high
+          trend_7d: steady
+          forecast_trend: null
+          this_week: "This week the river is unusually high for the time of year and steady."
+          as_of: 2026-12-13
+
+  - name: river_snap_flags_a_river_more_than_3x_off
+    model: mart_entry_river_snap
+    config: {enabled: false}
+    given:
+      - input: ref('stg_glofas_daily')
+        rows:
+          - {point_id: good, date: 2000-01-01, discharge_cms: 40.0}
+          - {point_id: good, date: 2000-01-02, discharge_cms: 60.0}
+          - {point_id: good, date: 2026-01-01, discharge_cms: 9999.0}
+          - {point_id: side_channel, date: 2000-01-01, discharge_cms: 10.0}
+      - input: ref('stg_hydro_points')
+        rows:
+          - {point_id: good, river_reach_id: 1, river_reach_cms: 130.0}
+          - {point_id: side_channel, river_reach_id: 2, river_reach_cms: 650.0}
+          - {point_id: no_river, river_reach_id: null, river_reach_cms: null}
+    expect:
+      rows:
+        - {point_id: good, glofas_mean_cms: 50.0, reach_cms: 130.0, ratio: 0.38, ok: true}
+        - {point_id: side_channel, glofas_mean_cms: 10.0, reach_cms: 650.0, ratio: 0.02, ok: false}

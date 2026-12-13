@@ -1,0 +1,244 @@
+---
+import { type PulseRow, day365, dayName, monthName } from '../data';
+import { CLIMATE } from '../site';
+
+interface Props {
+  pulse: PulseRow;
+}
+
+const row = Astro.props.pulse;
+const curve = row.curve;
+const num = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-GB'));
+const cms = (v: number) => `${num(v)} m³/s`;
+const range = (low: number, high: number) => `${num(low)}–${num(high)} m³/s`;
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const stale = Date.now() - new Date(row.as_of).getTime() > CLIMATE.staleDays * 86_400_000;
+
+const W = 360;
+const H = 190;
+const pad = { top: 14, right: 10, bottom: 22, left: 58 };
+const x = (d: number) => pad.left + ((d - 1) / 364) * (W - pad.left - pad.right);
+const values = [
+  ...curve.map((c) => c.p90),
+  ...row.recent.map((r) => r.cms),
+  ...row.forecast.map((r) => r.cms),
+];
+const step = (v: number) => {
+  const magnitude = 10 ** (Math.floor(Math.log10(v)) - 1);
+  return [1, 2, 2.5, 5, 10, 20, 25, 50].map((m) => m * magnitude).find((s) => v / s <= 4) ?? magnitude * 100;
+};
+const tick = step(Math.max(...values, 1));
+const top = Math.ceil(Math.max(...values, 1) / tick) * tick;
+const y = (v: number) => pad.top + (1 - v / top) * (H - pad.top - pad.bottom);
+const ticks = Array.from({ length: Math.round(top / tick) + 1 }, (_, i) => i * tick);
+
+const band =
+  curve.map((c, i) => `${i ? 'L' : 'M'}${x(c.day).toFixed(1)},${y(c.p90).toFixed(1)}`).join('') +
+  [...curve]
+    .reverse()
+    .map((c) => `L${x(c.day).toFixed(1)},${y(c.p10).toFixed(1)}`)
+    .join('') +
+  'Z';
+const typical = curve.map((c, i) => `${i ? 'L' : 'M'}${x(c.day).toFixed(1)},${y(c.p50).toFixed(1)}`).join('');
+
+function line(points: { date: string; cms: number }[]) {
+  let d = '';
+  let previous = 0;
+  for (const p of points) {
+    const dd = day365(p.date);
+    d += `${dd < previous || !d ? 'M' : 'L'}${x(dd).toFixed(1)},${y(p.cms).toFixed(1)}`;
+    previous = dd;
+  }
+  return d;
+}
+
+const latestDay = day365(row.latest_date);
+const latestTypical = curve.find((c) => c.day === latestDay);
+const peak = curve.reduce((a, b) => (b.p50 > a.p50 ? b : a), curve[0]);
+const monthStarts = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
+const latestX = x(latestDay);
+---
+
+<div class="river">
+  <p>
+    {row.this_week} On {day(row.latest_date)} it carried {cms(row.latest_cms)}
+    {latestTypical && <>; the usual range for the date is {range(latestTypical.p10, latestTypical.p90)}</>}.
+  </p>
+
+  <p class="note">River flow through the year (m³/s)</p>
+  <ul class="legend">
+    <li><span class="key band-key"></span>Usual range (middle 80% of years)</li>
+    <li><span class="key typical-key"></span>Typical</li>
+    <li><span class="key recent-key"></span>Last 60 days</li>
+    {row.forecast.length > 0 && <li><span class="key forecast-key"></span>Forecast</li>}
+  </ul>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="river-title">
+    <title id="river-title">
+      River flow through the year: typically highest in {dayName(peak.day)} at {cms(peak.p50)};
+      {row.this_week}
+    </title>
+    {
+      ticks.map((t) => (
+        <g class="grid">
+          <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} />
+          <text x={pad.left - 6} y={y(t) + 4} text-anchor="end">
+            {t.toLocaleString('en-GB')}
+          </text>
+        </g>
+      ))
+    }
+    <path class="band" d={band} />
+    <path class="typical" d={typical} />
+    <path class="recent" d={line(row.recent)} />
+    {row.forecast.length > 0 && <path class="forecast" d={line([row.recent[row.recent.length - 1], ...row.forecast])} />}
+    <circle class="now" cx={latestX} cy={y(row.latest_cms)} r="4">
+      <title>{day(row.latest_date)}: {cms(row.latest_cms)}</title>
+    </circle>
+    {
+      monthStarts.map((d, i) => (
+        <text class="axis" x={x(d + 15)} y={H - 6} text-anchor="middle">
+          {monthName(i + 1).slice(0, 1)}
+        </text>
+      ))
+    }
+    {
+      curve
+        .filter((c) => c.day % 7 === 1)
+        .map((c) => (
+          <rect class="hit" x={x(c.day) - 3.5} y={pad.top} width="7" height={H - pad.top - pad.bottom}>
+            <title>
+              Around {new Date(Date.UTC(2001, 0, c.day)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}:
+              typical {cms(c.p50)}, usual range {range(c.p10, c.p90)}
+            </title>
+          </rect>
+        ))
+    }
+  </svg>
+
+  <details>
+    <summary>Table</summary>
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Typical</th><th>Usual range</th></tr>
+      </thead>
+      <tbody>
+        {
+          monthStarts.map((d, i) => {
+            const c = curve[d + 14 - 1];
+            return (
+              <tr>
+                <td>{monthName(i + 1)}</td>
+                <td>{cms(c.p50)}</td>
+                <td>{range(c.p10, c.p90)}</td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </details>
+  <p class="note">
+    Modelled daily flow at the river point from GloFAS v4; typical year and usual range over 1997–2021
+    ({row.years} years), each day with the week either side.{stale && <> Last updated {day(row.as_of)}; newer data has not arrived.</>}{' '}
+    <a href="https://open-meteo.com/">Flood data by Open-Meteo.com</a> (CC BY 4.0); contains modified Copernicus
+    Emergency Management Service information.
+  </p>
+</div>
+
+<style>
+  .note,
+  table,
+  .legend {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .legend {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+  }
+  .key {
+    display: inline-block;
+    width: 18px;
+    height: 10px;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+  }
+  .band-key {
+    background: rgba(11, 111, 184, 0.14);
+  }
+  .typical-key {
+    border-top: 2px dashed #7d8b93;
+    height: 0;
+  }
+  .recent-key {
+    border-top: 2px solid #0b6fb8;
+    height: 0;
+  }
+  .forecast-key {
+    border-top: 2px dotted #0b6fb8;
+    height: 0;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.25rem 0 0.75rem;
+  }
+  .grid line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .grid text,
+  .axis {
+    fill: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .band {
+    fill: rgba(11, 111, 184, 0.14);
+  }
+  .typical,
+  .recent,
+  .forecast {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .typical {
+    stroke: #7d8b93;
+    stroke-dasharray: 5 4;
+  }
+  .recent {
+    stroke: #0b6fb8;
+  }
+  .forecast {
+    stroke: #0b6fb8;
+    stroke-dasharray: 1 4;
+  }
+  .now {
+    fill: #0b6fb8;
+    stroke: var(--panel);
+    stroke-width: 2;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .hit:hover {
+    fill: rgba(31, 42, 48, 0.05);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  td,
+  th {
+    text-align: left;
+    padding: 0.15rem 0.5rem 0.15rem 0;
+  }
+</style>

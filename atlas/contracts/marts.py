@@ -44,4 +44,56 @@ class FactRow(BaseModel):
     as_of: date
 
 
-CONTRACTS: dict[str, type[BaseModel]] = {"mart_entry_climate": ClimateRow, "mart_entry_facts": FactRow}
+class CurveDay(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    day: int = Field(ge=1, le=365)
+    p10: float = Field(ge=0)
+    p50: float = Field(ge=0)
+    p90: float = Field(ge=0)
+
+
+class Discharge(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    date: date
+    cms: float = Field(ge=0)
+
+
+Trend = Literal["rising", "falling", "steady"]
+
+
+class PulseRow(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    point_id: str
+    curve: list[CurveDay] = Field(min_length=365, max_length=365)
+    recent: list[Discharge]
+    forecast: list[Discharge]
+    latest_date: date
+    latest_cms: float = Field(ge=0)
+    band: Literal["low", "usual", "high"]
+    trend_7d: Trend
+    forecast_trend: Trend | None
+    this_week: str = Field(min_length=1)
+    years: int
+    as_of: date
+
+
+class RiverSnapRow(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    point_id: str
+    glofas_mean_cms: float
+    reach_id: int
+    reach_cms: float
+    ratio: float
+    ok: bool
+
+
+CONTRACTS: dict[str, type[BaseModel]] = {
+    "mart_entry_climate": ClimateRow,
+    "mart_entry_facts": FactRow,
+    "mart_entry_pulse": PulseRow,
+    "mart_entry_river_snap": RiverSnapRow,
+}

@@ -57,3 +57,25 @@ Details of finished steps, moved out of `handoff.md` to keep it short. `handoff.
     - **Not checked visually:** headless Chrome renders no WebGL map here. Check the overlay on the live site after the next build.
   - Gold numbers within 2 km: Salt Lake 31% water (11% permanent), Kuttanad 48% (45% seasonal, about 4 months), Sri Lanka tanks 21% (15% permanent).
 
+## Step 6 detail (moved 2026-12-13)
+
+- **Step 6 (Claude's half): done; waiting on Piotr's task 1 (issue #3).**
+  - `data` branch exists on GitHub (orphan, README only).
+  - `atlas-data` commands:
+    - `publish` (own paths only, fetch → rebase → push, 8 retries; writes `published=` to `$GITHUB_OUTPUT`);
+    - `report-failure` / `report-success` (one open issue per workflow);
+    - `era5 --root <data checkout> [--new-only]`.
+  - Per-source point state: `state/<source>.json` on the data branch holds a fingerprint per point (ERA5 keys on the pin only); `atlas/pointstate.py`.
+  - `--new-only` backfills new or moved points, capped by `max_new_points_per_run`; a moved point's folder is cleared first. Without the flag, it refreshes points already backfilled.
+  - While the extractor is a stub, the command prints `::notice::skipped` and exits 0.
+  - ERA5 contract: `atlas/contracts/era5.py`. Stub: `atlas/sources/era5.py` (Piotr's).
+  - Fixtures: `tests/fixtures/era5/` (Salt Lake, recorded 2026-12-12).
+  - Tests for Piotr: `tests/yours/test_era5.py`, 14 tests. While a function raises NotImplementedError its tests are skipped (`tests/yours/conftest.py`). A throwaway reference implementation passed all 14, so the tests are achievable; it was not committed.
+  - dbt: `dbt/` (dev and ci targets; source `raw.era5` reads `$ATLAS_RAW/era5/point=*/*.parquet`, default `../tests/fixtures/raw`; freshness 8/10 days).
+    - Run it from `dbt/`: `uv run --group dbt dbt build --target ci --profiles-dir .`.
+    - No models yet. The CI fixture Parquet for task 2 will be written by Piotr's `write()`.
+  - Workflows:
+    - `entry-assets.yml` (push to `config/points.yaml` or dispatch; `era5 --new-only`) and `weekly-refresh.yml` (Wed 02:43 UTC: `--new-only` first for capped leftovers, then the refresh).
+    - Both publish `raw/era5` + `state`, dispatch `build-site` when something was published, and report failure/success.
+    - A dispatched `entry-assets` run (49012199471) went green: skip notice, nothing published.
+  - Step 6 is done when Piotr's extractor lands and a dispatch writes Salt Lake Parquet to `data`.

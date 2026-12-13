@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-13, Claude's half of step 8 built; step 21 live check running. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-13, step 21 live check done; Claude's halves of steps 8 and 12 built. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -9,26 +9,7 @@ Last updated: 2026-12-13, Claude's half of step 8 built; step 21 live check runn
 - **Step 2 (site shell): done.** Live at https://piotr-malek.github.io/atlas-of-why/ (Astro 7.5 in `site/`, deployed by `build-site.yml` on pushes touching `site/**` or `config/**`). Story schema in `site/src/content.config.ts`; entry layout `site/src/pages/stories/[slug].astro`; MapLibre + OpenFreeMap load only on tap (`LazyMap.astro`, CSS injected on tap). One placeholder entry, `layout-sample` (noindex, out of RSS and sitemap). Lighthouse mobile: performance/accessibility/best practices 100 on home and entry, 5 KiB before the map.
 - **Step 4 (laptop core): done.** `atlas init` (idempotent migrations + reference data from config), `atlas status` (tables, runs per step, stale outputs), `atlas smoke` (live gemma4:26b JSON answer + bge-m3 embedding, logged in `runs`; second call served from the run log). Modules: `db.py`, `migrations/001_initial.sql`, `http.py` (UA, per-host rate limit, retries + Retry-After, base64 disk cache), `runs.py` (`run_once` keyed on step + entity + input hash + prompt version + model), `llm.py` (versioned prompt files, Ollama `/api/chat` with JSON-schema `format`, one retry on invalid JSON), `embed.py`. 30 tests. On the laptop run the CLI as `uv run python -m atlas …` (see CLAUDE.md Mac quirk). Deferred: embedding model choice (needs gold sources, track 2) and the MTP benchmark (only if dossiers are too slow).
 - Ollama facts: the native API honours `num_ctx` on the MLX runner (checked with `ollama ps`); the MTP variant is not installed, benchmark it only if dossiers are too slow.
-- **Step 6 (Claude's half): done; waiting on Piotr's task 1 (issue #3).**
-  - `data` branch exists on GitHub (orphan, README only).
-  - `atlas-data` commands:
-    - `publish` (own paths only, fetch → rebase → push, 8 retries; writes `published=` to `$GITHUB_OUTPUT`);
-    - `report-failure` / `report-success` (one open issue per workflow);
-    - `era5 --root <data checkout> [--new-only]`.
-  - Per-source point state: `state/<source>.json` on the data branch holds a fingerprint per point (ERA5 keys on the pin only); `atlas/pointstate.py`.
-  - `--new-only` backfills new or moved points, capped by `max_new_points_per_run`; a moved point's folder is cleared first. Without the flag, it refreshes points already backfilled.
-  - While the extractor is a stub, the command prints `::notice::skipped` and exits 0.
-  - ERA5 contract: `atlas/contracts/era5.py`. Stub: `atlas/sources/era5.py` (Piotr's).
-  - Fixtures: `tests/fixtures/era5/` (Salt Lake, recorded 2026-12-12).
-  - Tests for Piotr: `tests/yours/test_era5.py`, 14 tests. While a function raises NotImplementedError its tests are skipped (`tests/yours/conftest.py`). A throwaway reference implementation passed all 14, so the tests are achievable; it was not committed.
-  - dbt: `dbt/` (dev and ci targets; source `raw.era5` reads `$ATLAS_RAW/era5/point=*/*.parquet`, default `../tests/fixtures/raw`; freshness 8/10 days).
-    - Run it from `dbt/`: `uv run --group dbt dbt build --target ci --profiles-dir .`.
-    - No models yet. The CI fixture Parquet for task 2 will be written by Piotr's `write()`.
-  - Workflows:
-    - `entry-assets.yml` (push to `config/points.yaml` or dispatch; `era5 --new-only`) and `weekly-refresh.yml` (Wed 02:43 UTC: `--new-only` first for capped leftovers, then the refresh).
-    - Both publish `raw/era5` + `state`, dispatch `build-site` when something was published, and report failure/success.
-    - A dispatched `entry-assets` run (49012199471) went green: skip notice, nothing published.
-  - Step 6 is done when Piotr's extractor lands and a dispatch writes Salt Lake Parquet to `data`.
+- **Step 6 (Claude's half): done; waiting on Piotr's task 1 (issue #3).** `data` branch, `atlas-data publish` / `report-failure` / `report-success` / `era5`, per-source point state (`atlas/pointstate.py`), ERA5 contract + stub + 14 tests (`tests/yours/test_era5.py`, skipped while stubbed), dbt skeleton (run from `dbt/`: `uv run --group dbt dbt build --target ci --profiles-dir .`), `entry-assets.yml` and `weekly-refresh.yml`. Done when a dispatch writes Salt Lake ERA5 Parquet to `data`. Details: `docs/handoff_archive.md`.
 
 - **Step 8 (Claude's half): done; waiting on Piotr's task 2 (issue #5, needs task 1 for real data).**
   - Contract: `dbt/models/_climate.yml` (stg_era5_daily, int_climate_normals, mart_entry_climate, mart_entry_facts; 4 unit tests with `enabled: false` until his models exist); row contracts `atlas/contracts/marts.py`; fixture marts `tests/fixtures/marts/` from real ERA5 (1991–2020 + Dec 2025–Dec 2026), made by a throwaway reference implementation that passed all 4 unit tests (not committed).
@@ -36,6 +17,13 @@ Last updated: 2026-12-13, Claude's half of step 8 built; step 21 live check runn
   - `export-marts` validates contracted marts and skips marts not built yet (or no dbt DB). `entry-assets` and `weekly-refresh` build + export + publish both marts (weekly-refresh now publishes `marts`).
   - Site: `ClimatePanel.astro` ("The year here": rain bars, night-low to day-high ranges, rain-year-to-date line, table, as-of and stale note, Open-Meteo/Copernicus credit) and the rainy-months line in "When to see it" (`rainyMonthsLine`, ≥ 150 mm = `CLIMATE` in `site.ts`). Shows once `marts/mart_entry_climate.json` exists on the data branch.
   - `atlas sync [--no-push]` (`atlas/sync.py`): commits and pushes `config/points.yaml` alone when changed (refuses off main or over unpushed commits), fetches the data branch into `data/databranch` (shallow, reset to origin), loads `marts/*.parquet` as tables, copies facts into `data_facts`, mirrors points, lists warn/error sources from `freshness.json`.
+
+- **Step 12 (Claude's half): done; waiting on Piotr's task 3 (issue #6: GloFAS extractor, then dbt).**
+  - Extractor contract `atlas/contracts/glofas.py` (history from 1997-01-01, 60-day refresh, 90-day forecast), stub `atlas/sources/glofas.py`, 16 tests `tests/yours/test_glofas.py` on Kuttanad responses recorded 2026-12-13 (`tests/fixtures/glofas/`); a throwaway reference passed all 16. `atlas-data glofas [--new-only]` keyed on the river point; both workflows run it and publish `raw/glofas`. dbt sources `raw.glofas` (history + year files) and `raw.glofas_forecast`.
+  - dbt contract `dbt/models/_pulse.yml` (stg_glofas_daily, stg_glofas_forecast, int_discharge_climatology, mart_entry_pulse; 3 disabled unit tests); `climatology_window_days` and `river_ratio_max` are vars in `dbt_project.yml`.
+  - [C40]: `atlas-data hydro` adds `river_reach_id/cms/km` (largest reach ≥ 5 m³/s within 5 km of the cell the flood API snapped to, from `history.parquet`, else the configured river point). My `mart_entry_river_snap` (disabled until stg_glofas_daily exists; warn test on `ok`). Real ratios: Kuttanad 0.36, Salt Lake 0.73, Sri Lanka 0.37.
+  - Site: `RiverPanel.astro` in "The year here" (usual range p10–p90, typical, last 60 days, forecast, This week, table), river peak/low line in "When to see it"; shown only where the snap is ok. Fixtures `tests/fixtures/marts/mart_entry_pulse.json`, `mart_entry_river_snap.json` (real data, throwaway reference passed all 4 unit tests).
+  - `pulse_physics` eval: `atlas/pulse_physics.py`, `atlas-data pulse-physics --root data/databranch` (after `atlas sync`) writes `evals/results/pulse_physics.md`. Fixtures: both rivers peak 1 month after the wettest month.
 
 - **Step 11 (Seen from space): built and live on the data branch.** First run 49014150206 backfilled Salt Lake (136 scenes, clear image in 80 of 96 months) and Kuttanad (166 scenes, 60 months); release `space-latest` holds both WebPs. Run 49014933843 dispatched for Sri Lanka. CI fixture `tests/fixtures/raw/s2/point=salt-lake/scenes.parquet` is now the real Salt Lake file. Piotr asked (2026-12-12) for all Claude steps that don't wait on his modules, done straight away and in track order.
   - Details: `docs/handoff_archive.md`.
@@ -66,7 +54,7 @@ Last updated: 2026-12-13, Claude's half of step 8 built; step 21 live check runn
   - CLI: `atlas advice COUNTRY`, `--all`, `--status`, `--entry SLUG --decision ok|avoid --quote "..."`. `atlas status` lists countries with advice older than 90 days or never fetched.
   - Live run 2026-12-12, all 24 countries: "parts" for PK, IN, BD, MM, TH, LA, KH, MY, PH; the rest none.
 
-- **Step 21 (expand, gather, chunk): code done; live check on Kuttanad in progress.**
+- **Step 21 (expand, gather, chunk): done; live check on Kuttanad 2026-12-13.** Final run: expand 18 s, gather 61 s (25 sources: wikipedia 7 incl. Malayalam, other 7, scholarly 4, official 3, press 3, travel 1), chunk kept 120 of 195 (≤ 12 per source). Fixes from the check: local wikis ranked by article length (config order had picked Tamil and Telugu over Malayalam); admin-area (P131) articles are read but their references skipped; `chunk_cap_per_source = 12` (a census PDF had taken 51 of 120); HTTP caps Retry-After at 120 s, reference pages get 1 retry / 20 s, a host that failed every attempt is skipped for the run (the first gather took 935 s).
   - `atlas dig QUESTION_ID [--until expand|gather|chunk] [--refresh]`. The question must exist in `questions` with its hotspot in `hotspots`. The local DB has `gold-kuttanad` (Q1435109) as the first test row.
   - expand (`atlas/dig.py`, prompt `expand-1`): 4–10 sub-questions, 2–4 OpenAlex queries and ≤ 5 Wikipedia title suggestions. Embedded assumptions are stored verbatim as kind `assumption` [C36]. Live gemma4: 16 s, 7 good sub-questions.
   - gather (`atlas/gather.py`): per-kind budgets in `[gather]` (wikipedia 8, wikivoyage 1, references 10, openalex 4, gazetteer 2; max 25; leftover capacity is refilled in the same order).
@@ -80,7 +68,7 @@ Last updated: 2026-12-13, Claude's half of step 8 built; step 21 live check runn
 
 ## Next step
 
-1. Finish the step 21 live check: `uv run python -m atlas dig gold-kuttanad` (gather, then chunk); look at the source mix and the kept-chunk count, and tune `[gather]` if references are thin. Then Claude's halves of 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+1. Claude's halves of 15, 17, 19, 22, 23, 26, built against fixtures (then steps 18, 24, 25, 27 of track 1). Track 2 content after.
 2. Glance at the 4-week clock each Monday's heartbeat comment; it ends 2027-01-09.
 3. Piotr's one-time setup (plan section 12): pin the "Weekly heartbeat" issue; add the Actions secrets `NTFY_TOPIC` (any hard-to-guess topic name; subscribe in the ntfy app), and `HC_HEARTBEAT`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (healthchecks.io ping URLs: weekly checks, grace about 1 day). Task 1 (issue #3); confirm the halves labels.
 
@@ -106,7 +94,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 9 | Gold #3 Sri Lanka tanks | Claude (track 2) | — |
 | 10 | Judgment pack | Claude (track 2) | — |
 | 11 | Seen from space | Claude | done except the gold-entry check (needs track 2 entries) |
-| 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | — |
+| 12 | Task 3 river pulse; river SVG, ratio test | Piotr + Claude | Claude's half done; task 3 open (#6) |
 | 13 | Static hydrography + halves | Claude | done (hydro-v1 published; 98% halves_check) |
 | 14 | Water seasonality | Claude | done |
 | 15 | Task 4 source watch; workflow, issues | Piotr + Claude | — |
@@ -115,7 +103,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 18 | Season shortlist + questions | Claude | — |
 | 19 | Task 9 triage page (FastAPI) | Piotr; Claude supplies contract/tests | — |
 | 20 | Travel advice | Claude | done |
-| 21 | Expand, gather, chunk | Claude | code done; live check in progress |
+| 21 | Expand, gather, chunk | Claude | done (Kuttanad live check 2026-12-13) |
 | 22 | Task 6 extract | Piotr + Claude | — |
 | 23 | Task 7 consolidate | Piotr + Claude | — |
 | 24 | Dossier, twins, evals | Claude | — |
@@ -127,6 +115,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 ## Plan changes from Phase 0 (not yet in the plan text)
 
 - River points are set by hand and must pass the 3× HydroRIVERS ratio before the river panel shows (GloFAS put the Hooghly ~5 km west of its channel).
+- GloFAS via Open-Meteo starts 1997-01-01 (nulls before): backfill from 1997, climatology 1997–2021 instead of 1991–2020.
 - `entry-assets` caps new points per run (`open_meteo.max_new_points_per_run = 4`): ~1,800 Open-Meteo calls per new point.
 - SPARQL: QLever (`qlever.dev`) first, WDQS as fallback; backoff on 429.
 - Travel advice: `alert_status` is country-level; `to_parts` statuses need a per-entry `advice_ok` / `advice_avoid` decision shown from the advice text.

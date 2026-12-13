@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { CLIMATE } from './site';
 
 const DATA_BRANCH = resolve(process.env.ATLAS_DATA_BRANCH ?? '../data/databranch');
 
@@ -118,4 +119,69 @@ export function waterLine(row: WaterRow): string | null {
   if (row.pin_months && row.pin_months > 0)
     line += ` At the pin itself, water lies about ${row.pin_months} ${row.pin_months === 1 ? 'month' : 'months'} a year.`;
   return line;
+}
+
+export interface ClimateMonth {
+  month: number;
+  rain_mm: number;
+  tmax_c: number | null;
+  tmin_c: number | null;
+}
+
+export interface ClimateRow {
+  point_id: string;
+  months: ClimateMonth[];
+  annual_rain_mm: number;
+  wettest_month: number;
+  driest_month: number;
+  season_start_month: number;
+  data_end: string | null;
+  season_start: string | null;
+  season_rain_mm: number | null;
+  season_normal_mm: number | null;
+  season_pct_of_normal: number | null;
+  recent_rain_mm: number | null;
+  recent_normal_mm: number | null;
+  recent_pct_of_normal: number | null;
+  as_of: string;
+}
+
+const climateRows = readJson<ClimateRow[]>('marts/mart_entry_climate.json', []);
+
+export function climateFor(pointId: string | undefined): ClimateRow | null {
+  return climateRows.find((r) => r.point_id === pointId) ?? null;
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+export const monthName = (month: number, style: 'short' | 'long' = 'short') =>
+  style === 'long' ? MONTHS[month - 1] : MONTHS[month - 1].slice(0, 3);
+
+function monthRuns(months: number[]): number[][] {
+  const set = new Set(months);
+  if (set.size === 12) return [[1, 12]];
+  const start = [...set].sort((a, b) => a - b).find((m) => !set.has(m === 1 ? 12 : m - 1));
+  const runs: number[][] = [];
+  for (let i = 0, m = start ?? 1; i < 12; i++, m = (m % 12) + 1) {
+    if (!set.has(m)) continue;
+    const prev = m === 1 ? 12 : m - 1;
+    if (set.has(prev) && runs.length) runs[runs.length - 1][1] = m;
+    else runs.push([m, m]);
+  }
+  return runs;
+}
+
+const runLength = ([a, b]: number[]) => ((b - a + 12) % 12) + 1;
+
+export function rainyMonthsLine(row: ClimateRow): string {
+  const rainy = row.months.filter((m) => m.rain_mm >= CLIMATE.rainyMonthMm).map((m) => m.month);
+  const wettest = monthName(row.wettest_month, 'long');
+  const driest = monthName(row.driest_month, 'long');
+  if (rainy.length === 0) return `No month averages ${CLIMATE.rainyMonthMm} mm of rain; the wettest is ${wettest}.`;
+  if (rainy.length === 12) return `Every month averages ${CLIMATE.rainyMonthMm} mm of rain or more; the driest is ${driest}.`;
+  const runs = monthRuns(rainy)
+    .sort((a, b) => runLength(b) - runLength(a))
+    .map(([a, b]) => (a === b ? monthName(a) : `${monthName(a)}–${monthName(b)}`));
+  const list = runs.length === 1 ? runs[0] : `${runs.slice(0, -1).join(', ')} and ${runs[runs.length - 1]}`;
+  return `Rainy months (${CLIMATE.rainyMonthMm} mm or more): ${list}. Driest: ${driest}.`;
 }

@@ -11,3 +11,5 @@ export const SEASONS: Record<string, { name: string; colour: string }> = {
 };
 
 export const url = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
+export const CLIMATE = { rainyMonthMm: 150, staleDays: 10 };

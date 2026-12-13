@@ -1,4 +1,5 @@
 import httpx
+import pytest
 
 from atlas import config
 from atlas.http import Http
@@ -69,3 +70,26 @@ def test_does_not_cache_errors(tmp_path):
     http.get("https://example.org/missing")
     http.get("https://example.org/missing")
     assert len(calls) == 2
+
+
+def test_gives_up_at_once_when_retry_after_is_too_long():
+    calls = []
+    http, clock = make(lambda request: calls.append(1) or httpx.Response(429, headers={"Retry-After": "3600"}))
+    assert http.get("https://example.org/a", cache=False).status_code == 429
+    assert (len(calls), clock.slept) == (1, [])
+
+
+def test_per_call_retries_and_an_unreachable_host_is_skipped_for_the_rest_of_the_run():
+    calls = []
+
+    def handler(request):
+        calls.append(request.url.path)
+        raise httpx.ConnectTimeout("down")
+
+    http, _ = make(handler)
+    with pytest.raises(httpx.ConnectTimeout):
+        http.get("https://dead.example/robots.txt", cache=False, retries=1, timeout_s=5)
+    assert calls == ["/robots.txt", "/robots.txt"]
+    with pytest.raises(httpx.ConnectError):
+        http.get("https://dead.example/page", cache=False)
+    assert calls == ["/robots.txt", "/robots.txt"]

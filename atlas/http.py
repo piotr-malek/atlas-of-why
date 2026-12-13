@@ -46,6 +46,8 @@ class Http:
     ):
         settings = config.settings()["http"]
         self.retries: int = settings["retries"]
+        self.max_retry_after_s: float = settings["max_retry_after_s"]
+        self.dead_hosts: set[str] = set()
         self.intervals: dict[str, float] = settings["min_seconds_between_requests"]
         self.cache_dir = cache_dir
         self.sleep = sleep
@@ -86,6 +88,8 @@ class Http:
         secret_params: dict | None = None,
         cache: bool = True,
         max_age_s: float | None = None,
+        retries: int | None = None,
+        timeout_s: float | None = None,
     ) -> CachedResponse:
         path = self._cache_file(method, url, params, data if json_body is None else json_body) if cache else None
         if path and path.exists() and (max_age_s is None or time.time() - path.stat().st_mtime < max_age_s):
@@ -93,7 +97,11 @@ class Http:
             body = base64.b64decode(stored["body_b64"])
             return CachedResponse(stored["url"], stored["status"], stored["headers"], body, True)
         host = urlsplit(url).hostname or ""
-        for attempt in range(self.retries + 1):
+        if host in self.dead_hosts:
+            raise httpx.ConnectError(f"{host} was unreachable earlier in this run")
+        retries = self.retries if retries is None else retries
+        timeout = httpx.Timeout(timeout_s, connect=min(15, timeout_s)) if timeout_s else httpx.USE_CLIENT_DEFAULT
+        for attempt in range(retries + 1):
             self._wait_for_host(host)
             try:
                 response = self.client.request(
@@ -103,15 +111,20 @@ class Http:
                     data=data,
                     json=json_body,
                     headers=headers,
+                    timeout=timeout,
                 )
             except httpx.TransportError:
-                if attempt == self.retries:
+                if attempt == retries:
+                    self.dead_hosts.add(host)
                     raise
                 self.sleep(2**attempt + random.random())
                 continue
-            if response.status_code in RETRY_STATUS and attempt < self.retries:
+            if response.status_code in RETRY_STATUS and attempt < retries:
                 retry_after = response.headers.get("Retry-After", "")
-                self.sleep(float(retry_after) if retry_after.isdigit() else 2**attempt + random.random())
+                wait = float(retry_after) if retry_after.isdigit() else 2**attempt + random.random()
+                if wait > self.max_retry_after_s:
+                    break
+                self.sleep(wait)
                 continue
             break
         public_url = response.url

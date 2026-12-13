@@ -133,6 +133,17 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - Review `config/forces.yaml`: 20 forces drafted by Claude (the brief's list was never saved). Rename, merge or add freely.
 - Review `config/scope.yaml`: 24 core countries (South, Southeast, East Asia incl. HK, MO); out: Central Asia and Mongolia (northern season), Afghanistan and North Korea.
 
+## Icebox (commercial ideas, 2026-12-13; nothing scheduled)
+
+- **Text licence: decide before step 5** (a CC licence can't be withdrawn from text already published). CC BY-SA lets anyone resell entries; CC BY-NC-SA keeps book and licensing options (code stays MIT) but blocks free reuse by guides and Wikipedia.
+- **Measure demand:** email list + cookie-free visit counter (accounts, so ask first; the plan says no analytics in v1).
+- **Go/no-go, 12 months after v1 at ~1 entry/week:** ≥ 1,000 subscribers and returning readers → grants, book proposal, paid tier; under ~300 → stays a hobby.
+- **Audience:** armchair readers, trip planners, teachers (Ask Maps and Lens already serve the traveller on the spot). Depth over breadth: a few hundred strong entries.
+- **Distribution:** data panels on r/geography, r/MapPorn, country subreddits, Hacker News.
+- **Grants once 10+ entries are live:** calls matching Season 2 (National Geographic's 2026 Mekong call: up to $20,000).
+- **Only if charging (ads, subscriptions):** Open-Meteo's free tier is non-commercial (donations ok; ERA5 needs the Professional plan) → ERA5 from Copernicus; move hosting off GitHub Pages. Fits ~$50/month.
+- **Later:** mobile app, cloud models (they don't test demand).
+
 ## Facts a new session needs
 
 - Local folder: `~/Documents/Code/projects/atlas_of_why`, its own git repo (remote `piotr-malek/atlas-of-why`) inside Piotr's projects workspace, which is a different repo. The Phase 0 test repo `atlas-phase0-test` was deleted after A11/A12.

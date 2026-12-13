@@ -401,6 +401,27 @@ def halves_check(
         raise typer.Exit(1)
 
 
+@app.command("pulse-physics")
+def pulse_physics_cmd(
+    root: Root,
+    out: Annotated[Path, typer.Option()] = config.ROOT / "evals" / "results" / "pulse_physics.md",
+) -> None:
+    """Typical peak discharge month vs the wettest month per river point; writes the eval report."""
+    from atlas import pulse_physics
+    from atlas.contracts.marts import ClimateRow, PulseRow
+
+    marts = root / "marts"
+    if not (marts / "mart_entry_pulse.json").exists() or not (marts / "mart_entry_climate.json").exists():
+        notice("pulse-physics", "skipped: mart_entry_pulse or mart_entry_climate not exported yet")
+        return
+    pulse = [PulseRow.model_validate(r) for r in json.loads((marts / "mart_entry_pulse.json").read_text())]
+    climate = [ClimateRow.model_validate(r) for r in json.loads((marts / "mart_entry_climate.json").read_text())]
+    found = pulse_physics.lags(pulse, climate)
+    out.write_text(pulse_physics.report(found))
+    for lag in found:
+        typer.echo(f"pulse_physics {lag.point_id}: lag {lag.lag_months} months ({'ok' if lag.ok else 'inspect'})")
+
+
 @app.command("hydro")
 def hydro_cmd(root: Root, hydro_dir: HydroDir) -> None:
     """Basin, outlet sea, half and Season systems for every point, written to raw/hydro/points.parquet."""

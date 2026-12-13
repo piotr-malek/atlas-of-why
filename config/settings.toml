@@ -74,6 +74,7 @@ chunk_tokens = 1200
 chunk_overlap = 150
 chunk_relevance_cosine = 0.35
 chunk_cap = 120
+chunk_cap_per_source = 12  # one district census PDF took 51 of 120 Kuttanad chunks (2026-12-13)
 claim_cluster_cosine = 0.85
 quote_fuzzy_min = 95
 claim_relevance_min = 2

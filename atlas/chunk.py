@@ -99,9 +99,16 @@ def chunk_and_embed(con: duckdb.DuckDBPyConnection, question: dig.Question, *, c
             (source_id, position, chunk, float(score), vector)
             for position, (chunk, score, vector) in enumerate(zip(chunks, scores, vectors, strict=True))
         ]
-    kept = sorted(
+    ranked = sorted(
         (c for c in candidates if c[3] >= thresholds["chunk_relevance_cosine"]), key=lambda c: c[3], reverse=True
-    )[: thresholds["chunk_cap"]]
+    )
+    per_source: dict[str, int] = {}
+    kept = []
+    for candidate in ranked:
+        if per_source.get(candidate[0], 0) < thresholds["chunk_cap_per_source"]:
+            per_source[candidate[0]] = per_source.get(candidate[0], 0) + 1
+            kept.append(candidate)
+    kept = kept[: thresholds["chunk_cap"]]
     con.execute("DELETE FROM chunks WHERE source_id IN (SELECT id FROM sources WHERE question_id = ?)", [question.id])
     if kept:
         con.executemany(

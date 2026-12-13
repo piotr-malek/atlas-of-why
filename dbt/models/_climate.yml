@@ -1,0 +1,161 @@
+models:
+  - name: stg_era5_daily
+    description: One row per point and day from raw.era5; where a day was fetched more than once, the latest fetch wins.
+    columns:
+      - {name: point_id, data_type: varchar}
+      - {name: date, data_type: date}
+      - {name: rain_mm, data_type: double, description: precipitation_sum_mm}
+      - {name: tmax_c, data_type: double}
+      - {name: tmin_c, data_type: double}
+      - {name: is_normals, data_type: boolean, description: "date falls in 1991–2020"}
+      - {name: fetched_at, data_type: timestamptz}
+    data_tests:
+      - unique:
+          column_name: "point_id || date"
+
+  - name: int_climate_normals
+    description: Monthly normals per point over 1991–2020.
+    columns:
+      - {name: point_id, data_type: varchar}
+      - {name: month, data_type: integer, description: "1–12"}
+      - {name: rain_mm, data_type: double, description: "total rain in the month, averaged over the normal years"}
+      - {name: tmax_c, data_type: double, description: "mean of the daily maxima"}
+      - {name: tmin_c, data_type: double, description: "mean of the daily minima"}
+      - {name: years, data_type: integer, description: "distinct years with data in this month"}
+    data_tests:
+      - unique:
+          column_name: "point_id || month"
+
+  - name: mart_entry_climate
+    description: >-
+      "The year here" panel per point; exported to marts/mart_entry_climate.json. Contract for the JSON rows:
+      atlas/contracts/climate.py. Season start [C42]: the month after the driest normal month (ties: the earlier month).
+      A span's normal sums the rain of normal-period days whose month and day fall inside the span, divided by
+      the number of normal years. Season and 90-day figures are null unless the earliest recent (post-2020) day is on or before the span's first day.
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - {name: months, description: "list of 12 structs (month, rain_mm, tmax_c, tmin_c), ordered by month; values rounded to 1 decimal"}
+      - {name: annual_rain_mm, description: "sum of the 12 monthly normals, rounded to 1 decimal"}
+      - {name: wettest_month, data_type: integer}
+      - {name: driest_month, data_type: integer}
+      - {name: season_start_month, data_type: integer}
+      - {name: data_end, data_type: date, description: "last day with recent (post-2020) rain data"}
+      - {name: season_start, data_type: date, description: "latest 1st of season_start_month on or before data_end"}
+      - {name: season_rain_mm, data_type: double, description: "season_start..data_end, rounded to 1 decimal"}
+      - {name: season_normal_mm, data_type: double}
+      - {name: season_pct_of_normal, data_type: double, description: "season_rain_mm / season_normal_mm, rounded to 2 decimals; null when the normal is 0"}
+      - {name: recent_rain_mm, data_type: double, description: "the 90 days ending data_end"}
+      - {name: recent_normal_mm, data_type: double}
+      - {name: recent_pct_of_normal, data_type: double}
+      - name: as_of
+        data_type: date
+        description: date of the latest fetched_at
+        data_tests: [not_null]
+
+  - name: mart_entry_facts
+    description: >-
+      Data facts the draft may cite [C22]; exported to marts/mart_entry_facts.json. Climate rows for now; river and
+      space rows later. Numbers in text are rounded (rain to 10 mm, percentages to whole numbers) with thousands
+      separators; months are full English names.
+    columns:
+      - {name: point_id, data_type: varchar}
+      - name: fact_id
+        description: "<point_id>:<kind>"
+        data_tests: [unique, not_null]
+      - {name: kind, data_type: varchar, description: "climate_annual_rain | climate_wettest_month | climate_season_to_date"}
+      - {name: dataset, data_type: varchar, description: "climate_year"}
+      - {name: text, data_type: varchar}
+      - {name: as_of, data_type: date}
+
+unit_tests:
+  - name: normals_average_monthly_totals_over_normal_years_only
+    model: int_climate_normals
+    config: {enabled: false}
+    given:
+      - input: ref('stg_era5_daily')
+        rows:
+          - {point_id: p, date: 1991-01-01, rain_mm: 10.0, tmax_c: 30.0, tmin_c: 20.0, is_normals: true}
+          - {point_id: p, date: 1991-01-02, rain_mm: 20.0, tmax_c: 32.0, tmin_c: 22.0, is_normals: true}
+          - {point_id: p, date: 1992-01-15, rain_mm: 40.0, tmax_c: 34.0, tmin_c: 18.0, is_normals: true}
+          - {point_id: p, date: 2026-01-05, rain_mm: 999.0, tmax_c: 50.0, tmin_c: 40.0, is_normals: false}
+    expect:
+      rows:
+        - {point_id: p, month: 1, rain_mm: 35.0, tmax_c: 32.0, tmin_c: 20.0, years: 2}
+
+  - name: mart_compares_the_season_and_the_last_90_days_with_their_normals
+    model: mart_entry_climate
+    config: {enabled: false}
+    given:
+      - input: ref('int_climate_normals')
+        rows:
+          - {point_id: p, month: 1, rain_mm: 50.0, tmax_c: 28.0, tmin_c: 18.0, years: 2}
+          - {point_id: p, month: 2, rain_mm: 40.0, tmax_c: 29.0, tmin_c: 19.0, years: 2}
+          - {point_id: p, month: 3, rain_mm: 30.0, tmax_c: 31.0, tmin_c: 21.0, years: 2}
+          - {point_id: p, month: 4, rain_mm: 60.0, tmax_c: 33.0, tmin_c: 23.0, years: 2}
+          - {point_id: p, month: 5, rain_mm: 120.0, tmax_c: 34.0, tmin_c: 25.0, years: 2}
+          - {point_id: p, month: 6, rain_mm: 280.0, tmax_c: 33.0, tmin_c: 26.0, years: 2}
+          - {point_id: p, month: 7, rain_mm: 350.0, tmax_c: 32.0, tmin_c: 26.0, years: 2}
+          - {point_id: p, month: 8, rain_mm: 300.0, tmax_c: 32.0, tmin_c: 26.0, years: 2}
+          - {point_id: p, month: 9, rain_mm: 250.0, tmax_c: 32.0, tmin_c: 25.0, years: 2}
+          - {point_id: p, month: 10, rain_mm: 130.0, tmax_c: 31.0, tmin_c: 23.0, years: 2}
+          - {point_id: p, month: 11, rain_mm: 10.0, tmax_c: 30.0, tmin_c: 20.0, years: 2}
+          - {point_id: p, month: 12, rain_mm: 10.0, tmax_c: 28.0, tmin_c: 17.0, years: 2}
+      - input: ref('stg_era5_daily')
+        rows:
+          - {point_id: p, date: 1991-10-01, rain_mm: 30.0, is_normals: true, fetched_at: "2026-12-05 02:00:00+00"}
+          - {point_id: p, date: 1991-12-05, rain_mm: 20.0, is_normals: true, fetched_at: "2026-12-05 02:00:00+00"}
+          - {point_id: p, date: 1991-12-20, rain_mm: 100.0, is_normals: true, fetched_at: "2026-12-05 02:00:00+00"}
+          - {point_id: p, date: 1992-12-09, rain_mm: 40.0, is_normals: true, fetched_at: "2026-12-05 02:00:00+00"}
+          - {point_id: p, date: 2026-09-12, rain_mm: 0.0, is_normals: false, fetched_at: "2026-12-12 02:00:00+00"}
+          - {point_id: p, date: 2026-12-01, rain_mm: 5.0, is_normals: false, fetched_at: "2026-12-12 02:00:00+00"}
+          - {point_id: p, date: 2026-12-10, rain_mm: 3.0, is_normals: false, fetched_at: "2026-12-12 02:00:00+00"}
+    expect:
+      rows:
+        - point_id: p
+          annual_rain_mm: 1630.0
+          wettest_month: 7
+          driest_month: 11
+          season_start_month: 12
+          data_end: 2026-12-10
+          season_start: 2026-12-01
+          season_rain_mm: 8.0
+          season_normal_mm: 30.0
+          season_pct_of_normal: 0.27
+          recent_rain_mm: 8.0
+          recent_normal_mm: 45.0
+          recent_pct_of_normal: 0.18
+          as_of: 2026-12-12
+
+  - name: mart_leaves_the_season_null_when_recent_data_starts_after_it
+    model: mart_entry_climate
+    config: {enabled: false}
+    given:
+      - input: ref('int_climate_normals')
+        rows:
+          - {point_id: q, month: 1, rain_mm: 5.0, years: 1}
+          - {point_id: q, month: 2, rain_mm: 50.0, years: 1}
+      - input: ref('stg_era5_daily')
+        rows:
+          - {point_id: q, date: 1991-02-10, rain_mm: 12.0, is_normals: true, fetched_at: "2026-12-05 02:00:00+00"}
+          - {point_id: q, date: 2026-11-01, rain_mm: 2.0, is_normals: false, fetched_at: "2026-12-12 02:00:00+00"}
+          - {point_id: q, date: 2026-12-10, rain_mm: 1.0, is_normals: false, fetched_at: "2026-12-12 02:00:00+00"}
+    expect:
+      rows:
+        - {point_id: q, driest_month: 1, season_start_month: 2, season_start: 2026-02-01, season_rain_mm: null, season_pct_of_normal: null, recent_rain_mm: null, recent_pct_of_normal: null}
+
+  - name: facts_state_the_climate_in_plain_words
+    model: mart_entry_facts
+    config: {enabled: false}
+    given:
+      - input: ref('mart_entry_climate')
+        rows:
+          - {point_id: p, annual_rain_mm: 1583.4, wettest_month: 7, season_start: 2026-01-01, season_rain_mm: 1712.0, season_pct_of_normal: 1.08, as_of: 2026-12-12}
+          - {point_id: q, annual_rain_mm: 412.0, wettest_month: 2, season_start: 2026-02-01, season_rain_mm: null, season_pct_of_normal: null, as_of: 2026-12-12}
+    expect:
+      rows:
+        - {fact_id: "p:climate_annual_rain", text: "About 1,580 mm of rain falls here in a normal year (1991–2020).", dataset: climate_year, as_of: 2026-12-12}
+        - {fact_id: "p:climate_wettest_month", text: "July is the wettest month.", dataset: climate_year, as_of: 2026-12-12}
+        - {fact_id: "p:climate_season_to_date", text: "Rain since 1 January 2026: 1,710 mm, 108% of normal for the same dates.", dataset: climate_year, as_of: 2026-12-12}
+        - {fact_id: "q:climate_annual_rain", text: "About 410 mm of rain falls here in a normal year (1991–2020).", dataset: climate_year, as_of: 2026-12-12}
+        - {fact_id: "q:climate_wettest_month", text: "February is the wettest month.", dataset: climate_year, as_of: 2026-12-12}

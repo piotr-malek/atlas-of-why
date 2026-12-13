@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -164,3 +165,58 @@ def test_space_moved_point_starts_over(tmp_path, fake_space):
     invoke("space", "--root", str(tmp_path), "--out", str(tmp_path / "out"), "--new-only")
     assert fake_space and all(s.startswith("kuttanad") for s in fake_space)
     assert len(space.read_rows(space.scenes_path(tmp_path, "kuttanad"))) == 4
+
+
+FIXTURE_MARTS = Path(__file__).parent / "fixtures" / "marts"
+
+
+def mart_db(tmp_path, climate_rows: list[dict]):
+    import duckdb
+
+    db = tmp_path / "dbt.duckdb"
+    source = tmp_path / "climate.json"
+    source.write_text(json.dumps(climate_rows))
+    with duckdb.connect(str(db)) as con:
+        con.execute(f"CREATE TABLE mart_entry_climate AS SELECT * FROM read_json('{source}')")
+    return db
+
+
+def test_export_marts_writes_json_and_parquet_and_skips_marts_not_built(tmp_path):
+    rows = json.loads((FIXTURE_MARTS / "mart_entry_climate.json").read_text())
+    db = mart_db(tmp_path, rows)
+    root = tmp_path / "data"
+    out = invoke(
+        "export-marts",
+        "--root",
+        str(root),
+        "--db",
+        str(db),
+        "--mart",
+        "mart_entry_climate",
+        "--mart",
+        "mart_entry_facts",
+    )
+    assert "::notice title=skipped::mart_entry_facts is not built yet" in out
+    assert json.loads((root / "marts" / "mart_entry_climate.json").read_text()) == rows
+    assert (root / "marts" / "mart_entry_climate.parquet").exists()
+    assert not (root / "marts" / "mart_entry_facts.json").exists()
+
+
+def test_export_marts_refuses_a_row_that_breaks_the_contract(tmp_path):
+    rows = json.loads((FIXTURE_MARTS / "mart_entry_climate.json").read_text())
+    rows[0]["months"] = rows[0]["months"][:11]
+    db = mart_db(tmp_path, rows)
+    result = runner.invoke(
+        data_cli.app,
+        ["export-marts", "--root", str(tmp_path / "data"), "--db", str(db), "--mart", "mart_entry_climate"],
+    )
+    assert result.exit_code != 0
+    assert not (tmp_path / "data" / "marts" / "mart_entry_climate.json").exists()
+
+
+def test_export_marts_skips_when_dbt_built_nothing(tmp_path):
+    out = invoke(
+        "export-marts", "--root", str(tmp_path), "--db", str(tmp_path / "none.duckdb"), "--mart", "mart_entry_climate"
+    )
+    assert "dbt built nothing" in out
+    assert not (tmp_path / "marts").exists()

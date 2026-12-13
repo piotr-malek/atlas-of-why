@@ -39,11 +39,11 @@ jobs:
       - run: gh release download hydro-v1 --dir hydro --pattern "*.parquet"
       - run: uv run atlas-data hydro --root data-branch --hydro-dir hydro
       - run: uv run atlas-data seasonality --root data-branch
-      - run: uv run dbt build --profiles-dir . --select +mart_entry_place +mart_entry_water_seasonality
+      - run: uv run dbt build --profiles-dir . --select +mart_entry_place +mart_entry_water_seasonality +mart_entry_climate +mart_entry_facts
         working-directory: dbt
       - run: >-
           uv run atlas-data export-marts --root data-branch --db "$ATLAS_DBT_DB"
-          --mart mart_entry_place --mart mart_entry_water_seasonality
+          --mart mart_entry_place --mart mart_entry_water_seasonality --mart mart_entry_climate --mart mart_entry_facts
       - id: publish
         run: uv run atlas-data publish --root data-branch --path raw/era5 --path raw/hydro --path raw/jrc --path state --path marts --message "entry-assets for new points (run ${{ github.run_id }})"
       - if: steps.publish.outputs.published == 'true'

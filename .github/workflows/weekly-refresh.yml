@@ -19,6 +19,8 @@ jobs:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       HC_URL: ${{ secrets.HC_WEEKLY_REFRESH }}
+      ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
+      ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb
     steps:
       - if: env.HC_URL != ''
         run: curl -fsS -m 10 --retry 3 "$HC_URL/start" > /dev/null
@@ -31,14 +33,19 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --frozen
+      - run: uv sync --frozen --group dbt
       - run: |
           git -C data-branch config user.name "github-actions[bot]"
           git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - run: uv run atlas-data era5 --root data-branch --new-only
       - run: uv run atlas-data era5 --root data-branch
+      - run: uv run dbt build --profiles-dir . --select +mart_entry_climate +mart_entry_facts
+        working-directory: dbt
+      - run: >-
+          uv run atlas-data export-marts --root data-branch --db "$ATLAS_DBT_DB"
+          --mart mart_entry_climate --mart mart_entry_facts
       - id: publish
-        run: uv run atlas-data publish --root data-branch --path raw/era5 --path state --message "weekly-refresh (run ${{ github.run_id }})"
+        run: uv run atlas-data publish --root data-branch --path raw/era5 --path state --path marts --message "weekly-refresh (run ${{ github.run_id }})"
       - if: steps.publish.outputs.published == 'true'
         run: gh workflow run build-site.yml --ref main
       - if: failure()

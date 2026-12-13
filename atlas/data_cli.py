@@ -231,12 +231,25 @@ def export_marts(
     """Write marts/<name>.json (for the site) and marts/<name>.parquet (for the laptop) to the data branch."""
     import duckdb
 
+    from atlas.contracts.marts import CONTRACTS
+
+    if not db.exists():
+        notice("skipped", f"{db} does not exist: dbt built nothing")
+        return
     folder = root / "marts"
     folder.mkdir(parents=True, exist_ok=True)
     with duckdb.connect(str(db), read_only=True) as con:
+        tables = {row[0] for row in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
         for name in mart:
             if not name.replace("_", "").isalnum():
                 raise typer.BadParameter(f"not a table name: {name}")
+            if name not in tables:
+                notice("skipped", f"{name} is not built yet")
+                continue
+            if contract := CONTRACTS.get(name):
+                rel = con.sql(f"SELECT * FROM {name}")
+                for row in rel.fetchall():
+                    contract.model_validate(dict(zip(rel.columns, row, strict=True)))
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.parquet' (FORMAT parquet)")
             con.execute(f"COPY (SELECT * FROM {name}) TO '{folder / name}.json' (FORMAT json, ARRAY true)")
             typer.echo(f"exported {name}")

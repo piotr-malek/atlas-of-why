@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ClimatePanel from '../../components/ClimatePanel.astro';
 import LazyMap from '../../components/LazyMap.astro';
 import SpacePanel from '../../components/SpacePanel.astro';
-import { overlayFor, placeLine, spaceFor, waterFor, waterLine } from '../../data';
+import { climateFor, overlayFor, placeLine, rainyMonthsLine, spaceFor, waterFor, waterLine } from '../../data';
 import Base from '../../layouts/Base.astro';
 import { SEASONS, SITE, url } from '../../site';
 
@@ -23,6 +24,8 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', m
 const correctionHref = SITE.correctionsEmail
   ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Correction: ${d.title}`)}`
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
+const climate = climateFor(d.point_id);
+const rainy = climate ? rainyMonthsLine(climate) : null;
 const space = spaceFor(d.point_id);
 const drains = placeLine(d.point_id);
 const water = waterFor(d.point_id);
@@ -71,10 +74,20 @@ const jsonLd = {
     <div class="body"><Content /></div>
 
     {
-      d.when_to_see && (
+      (rainy || d.when_to_see) && (
         <section class="box">
           <h2>When to see it</h2>
-          <p>{d.when_to_see}</p>
+          {rainy && <p>{rainy}</p>}
+          {d.when_to_see && <p>{d.when_to_see}</p>}
+        </section>
+      )
+    }
+
+    {
+      climate && (
+        <section class="box">
+          <h2>The year here</h2>
+          <ClimatePanel climate={climate} />
         </section>
       )
     }

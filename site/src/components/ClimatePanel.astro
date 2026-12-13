@@ -1,0 +1,234 @@
+---
+import { type ClimateRow, monthName } from '../data';
+import { CLIMATE } from '../site';
+
+interface Props {
+  climate: ClimateRow;
+}
+
+const row = Astro.props.climate;
+const months = row.months;
+const mm = (v: number) => `${Math.round(v).toLocaleString('en-GB')} mm`;
+const deg = (v: number | null) => (v === null ? '—' : `${Math.round(v)} °C`);
+const day = (iso: string, year = true) =>
+  new Date(iso).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    ...(year ? { year: 'numeric' } : {}),
+    timeZone: 'UTC',
+  });
+
+const stale = Date.now() - new Date(row.as_of).getTime() > CLIMATE.staleDays * 86_400_000;
+const thisMonth = new Date(row.as_of).getUTCMonth() + 1;
+
+let rainSoFar: string | null = null;
+if (row.season_start && row.season_rain_mm !== null && row.season_pct_of_normal !== null)
+  rainSoFar =
+    `Rain since ${day(row.season_start)}, when the local rain year starts: ${mm(row.season_rain_mm)}, ` +
+    `${Math.round(row.season_pct_of_normal * 100)}% of normal for the same dates.`;
+else if (row.data_end && row.recent_rain_mm !== null && row.recent_pct_of_normal !== null)
+  rainSoFar =
+    `Rain in the 90 days to ${day(row.data_end)}: ${mm(row.recent_rain_mm)}, ` +
+    `${Math.round(row.recent_pct_of_normal * 100)}% of normal for those dates.`;
+
+const W = 360;
+const pad = { left: 50, right: 8 };
+const slot = (W - pad.left - pad.right) / 12;
+const cx = (m: number) => pad.left + (m - 0.5) * slot;
+const barW = Math.min(16, slot - 4);
+
+const RH = 170;
+const rainPad = { top: 18, bottom: 22 };
+const rainTop = Math.max(100, Math.ceil(Math.max(...months.map((m) => m.rain_mm)) / 100) * 100);
+const ry = (v: number) => rainPad.top + (1 - v / rainTop) * (RH - rainPad.top - rainPad.bottom);
+const rainTicks = [0, rainTop / 2, rainTop];
+const bar = (m: (typeof months)[number]) => {
+  const x = cx(m.month) - barW / 2;
+  const y0 = ry(0);
+  const y1 = ry(m.rain_mm);
+  const r = Math.min(4, (y0 - y1) / 2, barW / 2);
+  if (y0 - y1 < 0.5) return '';
+  return `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + barW - r}Q${x + barW},${y1} ${x + barW},${y1 + r}V${y0}Z`;
+};
+const wettest = months.find((m) => m.month === row.wettest_month);
+
+const temps = months.filter((m) => m.tmax_c !== null && m.tmin_c !== null) as {
+  month: number;
+  rain_mm: number;
+  tmax_c: number;
+  tmin_c: number;
+}[];
+const TH = 120;
+const tPad = { top: 16, bottom: 22 };
+const tLow = Math.floor((Math.min(...temps.map((m) => m.tmin_c)) - 4) / 5) * 5;
+const tHigh = Math.ceil(Math.max(...temps.map((m) => m.tmax_c)) / 5) * 5;
+const ty = (v: number) => tPad.top + (1 - (v - tLow) / Math.max(tHigh - tLow, 1)) * (TH - tPad.top - tPad.bottom);
+const tMid = (tLow + tHigh) / 2;
+const tTicks = tMid % 5 === 0 ? [tLow, tMid, tHigh] : [tLow, tHigh];
+const hottest = temps.reduce((a, b) => (b.tmax_c > a.tmax_c ? b : a), temps[0]);
+const coolest = temps.reduce((a, b) => (b.tmin_c < a.tmin_c ? b : a), temps[0]);
+
+const tip = (m: (typeof months)[number]) =>
+  `${monthName(m.month, 'long')}: ${mm(m.rain_mm)} of rain; days ${deg(m.tmax_c)}, nights ${deg(m.tmin_c)}`;
+---
+
+<div class="climate">
+  {rainSoFar && <p>{rainSoFar}</p>}
+
+  <p class="note">Rain in a normal year, by month (1991–2020)</p>
+  <svg viewBox={`0 0 ${W} ${RH}`} role="img" aria-labelledby="rain-title">
+    <title id="rain-title">Average rain by month, 1991–2020; wettest month {monthName(row.wettest_month, 'long')}</title>
+    {
+      rainTicks.map((t) => (
+        <g class="grid">
+          <line x1={pad.left} x2={W - pad.right} y1={ry(t)} y2={ry(t)} />
+          <text x={pad.left - 6} y={ry(t) + 4} text-anchor="end">
+            {t === 0 ? '0' : `${t} mm`}
+          </text>
+        </g>
+      ))
+    }
+    {months.map((m) => <path class="rain" d={bar(m)} />)}
+    {
+      wettest && (
+        <text class="value" x={cx(wettest.month)} y={ry(wettest.rain_mm) - 5} text-anchor="middle">
+          {mm(wettest.rain_mm)}
+        </text>
+      )
+    }
+    {
+      months.map((m) => (
+        <text class:list={['axis', { now: m.month === thisMonth }]} x={cx(m.month)} y={RH - 6} text-anchor="middle">
+          {monthName(m.month).slice(0, 1)}
+        </text>
+      ))
+    }
+    {months.map((m) => <rect class="hit" x={cx(m.month) - slot / 2} y={rainPad.top} width={slot} height={RH - rainPad.top - rainPad.bottom}><title>{tip(m)}</title></rect>)}
+  </svg>
+
+  {
+    temps.length > 0 && (
+      <>
+        <p class="note">Temperature by month: average night low to day high</p>
+        <svg viewBox={`0 0 ${W} ${TH}`} role="img" aria-labelledby="temp-title">
+          <title id="temp-title">
+            Average daily low and high by month; warmest days in {monthName(hottest.month, 'long')}, coolest nights in{' '}
+            {monthName(coolest.month, 'long')}
+          </title>
+          {tTicks.map((t) => (
+            <g class="grid">
+              <line x1={pad.left} x2={W - pad.right} y1={ty(t)} y2={ty(t)} />
+              <text x={pad.left - 6} y={ty(t) + 4} text-anchor="end">
+                {Math.round(t)} °C
+              </text>
+            </g>
+          ))}
+          {temps.map((m) => (
+            <line class="range" x1={cx(m.month)} x2={cx(m.month)} y1={ty(m.tmin_c)} y2={ty(m.tmax_c)} />
+          ))}
+          <text class="value" x={cx(hottest.month)} y={ty(hottest.tmax_c) - 7} text-anchor="middle">
+            {Math.round(hottest.tmax_c)}°
+          </text>
+          <text class="value" x={cx(coolest.month)} y={ty(coolest.tmin_c) + 15} text-anchor="middle">
+            {Math.round(coolest.tmin_c)}°
+          </text>
+          {months.map((m) => (
+            <text class:list={['axis', { now: m.month === thisMonth }]} x={cx(m.month)} y={TH - 6} text-anchor="middle">
+              {monthName(m.month).slice(0, 1)}
+            </text>
+          ))}
+          {months.map((m) => (
+            <rect class="hit" x={cx(m.month) - slot / 2} y={tPad.top} width={slot} height={TH - tPad.top - tPad.bottom}>
+              <title>{tip(m)}</title>
+            </rect>
+          ))}
+        </svg>
+      </>
+    )
+  }
+
+  <details>
+    <summary>Table</summary>
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Rain</th><th>Day high</th><th>Night low</th></tr>
+      </thead>
+      <tbody>
+        {
+          months.map((m) => (
+            <tr>
+              <td>{monthName(m.month)}</td>
+              <td>{mm(m.rain_mm)}</td>
+              <td>{deg(m.tmax_c)}</td>
+              <td>{deg(m.tmin_c)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
+  <p class="note">
+    Normal year: averages over 1991–2020 at the pin, from the ERA5 reanalysis{
+      row.data_end && <>; recent rain to {day(row.data_end)}</>
+    }.{' '}
+    {stale && <> Last updated {day(row.as_of)}; newer data has not arrived.</>}
+    <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0); contains modified Copernicus Climate
+    Change Service information.
+  </p>
+</div>
+
+<style>
+  .note,
+  table {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.25rem 0 0.75rem;
+  }
+  .grid line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .grid text,
+  .axis {
+    fill: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis.now {
+    fill: var(--ink);
+    font-weight: 700;
+  }
+  .rain {
+    fill: #0b6fb8;
+  }
+  .range {
+    stroke: #c2702a;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .value {
+    fill: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .hit:hover {
+    fill: rgba(31, 42, 48, 0.05);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  td,
+  th {
+    text-align: left;
+    padding: 0.15rem 0.5rem 0.15rem 0;
+  }
+</style>

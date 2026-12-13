@@ -96,6 +96,47 @@ def era5(
         notice("era5", f"skipped: {error}")
 
 
+def glofas_key(point: config.Point) -> object:
+    return point.river.model_dump() if point.river else None
+
+
+@app.command()
+def glofas(
+    root: Root,
+    new_only: Annotated[
+        bool, typer.Option(help="Backfill new or moved river points (capped) instead of the weekly refresh.")
+    ] = False,
+) -> None:
+    """GloFAS river discharge per river point: history since 1997 for new points, then the last 60 days + forecast."""
+    from atlas.contracts.glofas import point_dir as glofas_dir
+    from atlas.sources import glofas as extractor
+
+    http = Http()
+    now = datetime.now(UTC)
+    rivers = [p for p in config.points() if p.river]
+    state = pointstate.load(root, "glofas")
+    try:
+        if new_only:
+            cap = config.settings()["open_meteo"]["max_new_points_per_run"]
+            for point in pointstate.pending(rivers, state, glofas_key, cap):
+                shutil.rmtree(glofas_dir(root, point.id), ignore_errors=True)
+                extractor.backfill_history(http, point, root, now.date(), now)
+                extractor.refresh_recent(http, point, root, now.date(), now)
+                extractor.refresh_forecast(http, point, root, now.date(), now)
+                pointstate.mark(root, "glofas", point, glofas_key)
+                typer.echo(f"glofas backfilled {point.id}")
+            left = len(pointstate.pending(rivers, pointstate.load(root, "glofas"), glofas_key))
+            if left:
+                notice("glofas", f"{left} new river points left for the next run (cap {cap})")
+        else:
+            for point in pointstate.current(rivers, state, glofas_key):
+                extractor.refresh_recent(http, point, root, now.date(), now)
+                extractor.refresh_forecast(http, point, root, now.date(), now)
+                typer.echo(f"glofas refreshed {point.id}")
+    except NotImplementedError as error:
+        notice("glofas", f"skipped: {error}")
+
+
 def space_key(point: config.Point) -> object:
     return {"pin": point.pin.model_dump(), "aoi_km": point.aoi_km}
 

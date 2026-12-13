@@ -20,6 +20,28 @@ sources:
           - {name: api_latitude, data_type: double}
           - {name: api_longitude, data_type: double}
           - {name: fetched_at, data_type: timestamptz}
+      - name: glofas
+        description: Open-Meteo Flood (GloFAS v4) daily river discharge per river point, history since 1997 plus the weekly last 60 days; contract in atlas/contracts/glofas.py.
+        config:
+          meta:
+            external_location: "read_parquet(['{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/glofas/point=*/history.parquet', '{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/glofas/point=*/year=*.parquet'], union_by_name = true)"
+          loaded_at_field: fetched_at
+          freshness:
+            warn_after: {count: 8, period: day}
+            error_after: {count: 10, period: day}
+        columns: &glofas_columns
+          - {name: point_id, data_type: varchar}
+          - {name: date, data_type: date}
+          - {name: river_discharge_cms, data_type: double}
+          - {name: api_latitude, data_type: double}
+          - {name: api_longitude, data_type: double}
+          - {name: fetched_at, data_type: timestamptz}
+      - name: glofas_forecast
+        description: The next 90 days of GloFAS forecast discharge per river point, replaced weekly.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/glofas/point=*/forecast.parquet', union_by_name = true)"
+        columns: *glofas_columns
       - name: s2
         description: Sentinel-2 L2A scenes evaluated over each water point's area of interest; written by atlas/space.py.
         config:

@@ -95,3 +95,39 @@ def test_systems_need_every_rule_in_a_block_and_any_block():
     assert hydro.systems_for(near, 10.5, 80.5, "IN", season, {"delta": {7}}) == ["delta", "coast"]
     assert hydro.systems_for(far, 20.0, 85.0, "IN", season, {"delta": {9}}) == ["delta"]
     assert hydro.systems_for(far, 20.0, 85.0, "IN", season, {"delta": {7}}) == []
+
+
+def test_largest_reach_takes_the_biggest_discharge_within_the_radius(tmp_path):
+    from shapely.geometry import LineString
+
+    rivers = gpd.GeoDataFrame(
+        {"HYRIV_ID": [1, 2, 3], "DIS_AV_CMS": [40.0, 300.0, 900.0]},
+        geometry=[
+            LineString([(80.00, 10.00), (80.01, 10.01)]),
+            LineString([(80.03, 10.00), (80.03, 10.02)]),
+            LineString([(80.20, 10.00), (80.20, 10.02)]),
+        ],
+        crs="EPSG:4326",
+    )
+    rivers.to_parquet(tmp_path / hydro.FILES["rivers"])
+    reach = hydro.Hydro(tmp_path).largest_reach(10.0, 80.0)
+    assert (reach.reach_id, reach.discharge_cms) == (2, 300.0)
+    assert 3.0 < reach.km < 3.5
+    assert hydro.Hydro(tmp_path).largest_reach(12.0, 82.0) is None
+
+
+def test_river_cell_prefers_the_cell_the_flood_api_snapped_to(tmp_path):
+    import duckdb
+
+    from atlas import data_cli
+    from atlas.contracts.glofas import point_dir
+
+    point = next(p for p in config.points() if p.river)
+    assert data_cli.river_cell(tmp_path, point) == (point.river.lat, point.river.lon)
+    folder = point_dir(tmp_path, point.id)
+    folder.mkdir(parents=True)
+    target = folder / "history.parquet"
+    duckdb.execute(
+        f"COPY (SELECT 9.375::DOUBLE AS api_latitude, 76.525::DOUBLE AS api_longitude) TO '{target}' (FORMAT parquet)"
+    )
+    assert data_cli.river_cell(tmp_path, point) == (9.375, 76.525)

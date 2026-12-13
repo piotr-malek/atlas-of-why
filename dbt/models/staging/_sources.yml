@@ -78,6 +78,9 @@ sources:
           - {name: half, data_type: varchar}
           - {name: override, data_type: varchar}
           - {name: systems, data_type: "varchar[]"}
+          - {name: river_reach_id, data_type: bigint, description: "largest HydroRIVERS reach within river_reach_radius_km of the river point"}
+          - {name: river_reach_cms, data_type: double, description: "its long-term average discharge (DIS_AV_CMS)"}
+          - {name: river_reach_km, data_type: double}
       - name: jrc
         description: JRC Global Surface Water seasonality (1984–2021) around each point; written by atlas/seasonality.py.
         config:

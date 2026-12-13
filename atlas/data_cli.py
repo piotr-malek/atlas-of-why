@@ -417,15 +417,33 @@ def hydro_cmd(root: Root, hydro_dir: HydroDir) -> None:
             for s in seasons
             for system in hydro.systems_for(place, p.pin.lat, p.pin.lon, p.country, s, anchors[s.id])
         ]
-        rows.append((p.id, *vars(place).values(), systems))
+        reach = data.largest_reach(*river_cell(root, p)) if p.river else None
+        reach_values = (reach.reach_id, reach.discharge_cms, reach.km) if reach else (None, None, None)
+        rows.append((p.id, *vars(place).values(), systems, *reach_values))
     path = root / "raw" / "hydro" / "points.parquet"
     path.parent.mkdir(parents=True, exist_ok=True)
-    columns = ", ".join(["point_id VARCHAR", *HYDRO_COLUMNS, "systems VARCHAR[]"])
+    columns = ", ".join(["point_id VARCHAR", *HYDRO_COLUMNS, "systems VARCHAR[]", *REACH_COLUMNS])
     with duckdb.connect() as con:
         con.execute(f"CREATE TABLE points ({columns})")
-        con.executemany(f"INSERT INTO points VALUES ({', '.join('?' * (len(HYDRO_COLUMNS) + 2))})", rows)
+        con.executemany(
+            f"INSERT INTO points VALUES ({', '.join('?' * (len(HYDRO_COLUMNS) + len(REACH_COLUMNS) + 2))})", rows
+        )
         con.execute(f"COPY (SELECT * FROM points ORDER BY point_id) TO '{path}' (FORMAT parquet)")
     typer.echo(f"hydro: {len(rows)} points")
+
+
+def river_cell(root: Path, point: config.Point) -> tuple[float, float]:
+    import duckdb
+
+    from atlas.contracts.glofas import point_dir as glofas_dir
+
+    history = glofas_dir(root, point.id) / "history.parquet"
+    if history.exists():
+        with duckdb.connect() as con:
+            row = con.execute(f"SELECT api_latitude, api_longitude FROM read_parquet('{history}') LIMIT 1").fetchone()
+        if row:
+            return float(row[0]), float(row[1])
+    return point.river.lat, point.river.lon
 
 
 HYDRO_COLUMNS = [
@@ -439,6 +457,7 @@ HYDRO_COLUMNS = [
     "half VARCHAR",
     "override VARCHAR",
 ]
+REACH_COLUMNS = ["river_reach_id BIGINT", "river_reach_cms DOUBLE", "river_reach_km DOUBLE"]
 
 
 if __name__ == "__main__":

@@ -27,7 +27,6 @@ release = "hydro-v1"
 bbox = [60.0, -12.0, 150.0, 55.0]
 river_min_discharge_cms = 5.0
 river_reach_radius_km = 5.0
-river_ratio_max = 3.0
 halves_check_min_agreement = 0.95
 
 [publish]

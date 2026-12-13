@@ -98,6 +98,13 @@ class Place:
     override: str | None = None
 
 
+@dataclass(frozen=True)
+class Reach:
+    reach_id: int
+    discharge_cms: float
+    km: float
+
+
 class Hydro:
     def __init__(self, folder: Path):
         self.folder = folder
@@ -123,6 +130,32 @@ class Hydro:
         frame = frame[frame["name"].map(norm).isin(sea_halves())].reset_index(drop=True)
         _ = frame.sindex
         return frame
+
+    @cached_property
+    def rivers(self):
+        import geopandas as gpd
+
+        frame = gpd.read_parquet(self.folder / FILES["rivers"])
+        _ = frame.sindex
+        return frame
+
+    def largest_reach(self, lat: float, lon: float) -> Reach | None:
+        import geopandas as gpd
+        from shapely.geometry import Point as ShapelyPoint
+
+        radius_km = config.settings()["hydro"]["river_reach_radius_km"]
+        pad = radius_km / 100
+        candidates = self.rivers.cx[lon - pad : lon + pad, lat - pad : lat + pad]
+        if candidates.empty:
+            return None
+        aeqd = f"+proj=aeqd +lat_0={lat} +lon_0={lon} +datum=WGS84 +units=m"
+        target = gpd.GeoSeries([ShapelyPoint(lon, lat)], crs="EPSG:4326").to_crs(aeqd).iloc[0]
+        km = candidates.to_crs(aeqd).distance(target) / 1000
+        near = candidates[km <= radius_km]
+        if near.empty:
+            return None
+        best = near["DIS_AV_CMS"].idxmax()
+        return Reach(int(near.loc[best, "HYRIV_ID"]), float(near.loc[best, "DIS_AV_CMS"]), round(float(km[best]), 2))
 
     def _nearest_sea(self, geometry, lon: float, lat: float) -> tuple[str, float]:
         import geopandas as gpd

@@ -14,3 +14,7 @@ models:
     +materialized: table
     staging:
       +materialized: view
+
+vars:
+  climatology_window_days: 7
+  river_ratio_max: 3.0  # [C40]: GloFAS mean within 3x of the HydroRIVERS reach

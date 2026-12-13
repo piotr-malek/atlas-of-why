@@ -185,3 +185,51 @@ export function rainyMonthsLine(row: ClimateRow): string {
   const list = runs.length === 1 ? runs[0] : `${runs.slice(0, -1).join(', ')} and ${runs[runs.length - 1]}`;
   return `Rainy months (${CLIMATE.rainyMonthMm} mm or more): ${list}. Driest: ${driest}.`;
 }
+
+export interface PulseRow {
+  point_id: string;
+  curve: { day: number; p10: number; p50: number; p90: number }[];
+  recent: { date: string; cms: number }[];
+  forecast: { date: string; cms: number }[];
+  latest_date: string;
+  latest_cms: number;
+  band: 'low' | 'usual' | 'high';
+  trend_7d: 'rising' | 'falling' | 'steady';
+  forecast_trend: 'rising' | 'falling' | 'steady' | null;
+  this_week: string;
+  years: number;
+  as_of: string;
+}
+
+interface RiverSnapRow {
+  point_id: string;
+  ok: boolean;
+}
+
+const pulseRows = readJson<PulseRow[]>('marts/mart_entry_pulse.json', []);
+const snapRows = readJson<RiverSnapRow[]>('marts/mart_entry_river_snap.json', []);
+
+export function pulseFor(pointId: string | undefined): PulseRow | null {
+  if (!snapRows.some((r) => r.point_id === pointId && r.ok)) return null;
+  return pulseRows.find((r) => r.point_id === pointId) ?? null;
+}
+
+const MONTH_STARTS = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
+
+export function day365(iso: string): number {
+  const d = new Date(iso);
+  const month = d.getUTCMonth();
+  return MONTH_STARTS[month] + Math.min(d.getUTCDate(), month === 1 ? 28 : 31) - 1;
+}
+
+export function dayName(day: number): string {
+  const month = MONTH_STARTS.findLastIndex((start) => start <= day);
+  const date = day - MONTH_STARTS[month] + 1;
+  return `${date <= 10 ? 'early' : date <= 20 ? 'mid' : 'late'} ${MONTHS[month]}`;
+}
+
+export function riverPeakLine(row: PulseRow): string {
+  const peak = row.curve.reduce((a, b) => (b.p50 > a.p50 ? b : a), row.curve[0]);
+  const low = row.curve.reduce((a, b) => (b.p50 < a.p50 ? b : a), row.curve[0]);
+  return `The river typically runs highest in ${dayName(peak.day)} and lowest in ${dayName(low.day)}.`;
+}

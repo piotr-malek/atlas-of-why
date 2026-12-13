@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-13, Claude's half of step 8 built; step 21 live check running. Read this first; it is enough to resume without reading the code.
 
 ## Current state
 
@@ -29,6 +29,13 @@ Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this fir
     - Both publish `raw/era5` + `state`, dispatch `build-site` when something was published, and report failure/success.
     - A dispatched `entry-assets` run (49012199471) went green: skip notice, nothing published.
   - Step 6 is done when Piotr's extractor lands and a dispatch writes Salt Lake Parquet to `data`.
+
+- **Step 8 (Claude's half): done; waiting on Piotr's task 2 (issue #5, needs task 1 for real data).**
+  - Contract: `dbt/models/_climate.yml` (stg_era5_daily, int_climate_normals, mart_entry_climate, mart_entry_facts; 4 unit tests with `enabled: false` until his models exist); row contracts `atlas/contracts/marts.py`; fixture marts `tests/fixtures/marts/` from real ERA5 (1991–2020 + Dec 2025–Dec 2026), made by a throwaway reference implementation that passed all 4 unit tests (not committed).
+  - Season start [C42] = month after the driest normal month (Salt Lake Jan, Kuttanad Feb); season and 90-day figures are null until recent data reaches back to the span start.
+  - `export-marts` validates contracted marts and skips marts not built yet (or no dbt DB). `entry-assets` and `weekly-refresh` build + export + publish both marts (weekly-refresh now publishes `marts`).
+  - Site: `ClimatePanel.astro` ("The year here": rain bars, night-low to day-high ranges, rain-year-to-date line, table, as-of and stale note, Open-Meteo/Copernicus credit) and the rainy-months line in "When to see it" (`rainyMonthsLine`, ≥ 150 mm = `CLIMATE` in `site.ts`). Shows once `marts/mart_entry_climate.json` exists on the data branch.
+  - `atlas sync [--no-push]` (`atlas/sync.py`): commits and pushes `config/points.yaml` alone when changed (refuses off main or over unpushed commits), fetches the data branch into `data/databranch` (shallow, reset to origin), loads `marts/*.parquet` as tables, copies facts into `data_facts`, mirrors points, lists warn/error sources from `freshness.json`.
 
 - **Step 11 (Seen from space): built and live on the data branch.** First run 49014150206 backfilled Salt Lake (136 scenes, clear image in 80 of 96 months) and Kuttanad (166 scenes, 60 months); release `space-latest` holds both WebPs. Run 49014933843 dispatched for Sri Lanka. CI fixture `tests/fixtures/raw/s2/point=salt-lake/scenes.parquet` is now the real Salt Lake file. Piotr asked (2026-12-12) for all Claude steps that don't wait on his modules, done straight away and in track order.
   - Details: `docs/handoff_archive.md`.
@@ -73,7 +80,7 @@ Last updated: 2026-12-12, step 16 built; first heartbeat run next. Read this fir
 
 ## Next step
 
-1. Finish the step 21 live check: `uv run python -m atlas dig gold-kuttanad` (gather, then chunk); look at the source mix and the kept-chunk count, and tune `[gather]` if references are thin. Then Claude's halves of 8, 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
+1. Finish the step 21 live check: `uv run python -m atlas dig gold-kuttanad` (gather, then chunk); look at the source mix and the kept-chunk count, and tune `[gather]` if references are thin. Then Claude's halves of 12, 15, 17, 19, 22, 23, 26, built against fixtures. Track 2 content after.
 2. Glance at the 4-week clock each Monday's heartbeat comment; it ends 2027-01-09.
 3. Piotr's one-time setup (plan section 12): pin the "Weekly heartbeat" issue; add the Actions secrets `NTFY_TOPIC` (any hard-to-guess topic name; subscribe in the ntfy app), and `HC_HEARTBEAT`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (healthchecks.io ping URLs: weekly checks, grace about 1 day). Task 1 (issue #3); confirm the halves labels.
 
@@ -95,7 +102,7 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 5 | Gold #1 write + minimal publish | Claude; Piotr reviews | — |
 | 6 | Data branch, `atlas-data publish`, dbt skeleton; task 1 ERA5 extractor | Claude + Piotr | Claude's half done; task 1 open (#3) |
 | 7 | Gold #2 Kuttanad | Claude (track 2) | — |
-| 8 | Task 2 climate dbt; climate panel | Piotr + Claude | — |
+| 8 | Task 2 climate dbt; climate panel | Piotr + Claude | Claude's half done; task 2 open (#5) |
 | 9 | Gold #3 Sri Lanka tanks | Claude (track 2) | — |
 | 10 | Judgment pack | Claude (track 2) | — |
 | 11 | Seen from space | Claude | done except the gold-entry check (needs track 2 entries) |

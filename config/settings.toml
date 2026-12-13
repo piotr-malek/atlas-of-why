@@ -1,6 +1,7 @@
 [http]
 user_agent = "AtlasOfWhy/0.1 (+https://github.com/piotr-malek/atlas-of-why)"
 retries = 4
+max_retry_after_s = 120
 min_seconds_between_requests = { default = 0.2, "overpass-api.de" = 2.0, "query.wikidata.org" = 1.0, "qlever.dev" = 1.0, "web.archive.org" = 5.0 }
 
 [sparql]
@@ -25,6 +26,8 @@ image_quality = 80
 release = "hydro-v1"
 bbox = [60.0, -12.0, 150.0, 55.0]
 river_min_discharge_cms = 5.0
+river_reach_radius_km = 5.0
+river_ratio_max = 3.0
 halves_check_min_agreement = 0.95
 
 [publish]
@@ -86,6 +89,8 @@ min_text_chars = 600
 max_download_mb = 25
 gazetteer_window_chars = 3000
 robots_max_age_days = 7
+web_retries = 1
+web_timeout_s = 20
 
 [models]
 ollama_url = "http://localhost:11434"

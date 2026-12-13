@@ -29,11 +29,16 @@ class Page:
     kind: str
 
 
+def web_limits() -> dict:
+    settings = config.settings()["gather"]
+    return {"retries": settings["web_retries"], "timeout_s": settings["web_timeout_s"]}
+
+
 def robots_ok(http: Http, url: str) -> bool:
     parts = urlsplit(url)
     max_age = config.settings()["gather"]["robots_max_age_days"] * 86400
     try:
-        response = http.get(f"{parts.scheme}://{parts.netloc}/robots.txt", max_age_s=max_age)
+        response = http.get(f"{parts.scheme}://{parts.netloc}/robots.txt", max_age_s=max_age, **web_limits())
     except httpx.HTTPError:
         return True
     if response.status_code in (401, 403):
@@ -71,7 +76,7 @@ def html_text(content: bytes, url: str) -> tuple[str | None, str]:
 def fetch(http: Http, url: str) -> Page | None:
     settings = config.settings()["gather"]
     try:
-        response = http.get(url)
+        response = http.get(url, **web_limits())
     except httpx.HTTPError:
         return None
     if response.status_code != 200:

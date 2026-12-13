@@ -168,3 +168,21 @@ def dig_cmd(
             return
         total, kept = chunk.chunk_and_embed(con, question)
         typer.echo(f"chunk: kept {kept} of {total} chunks")
+
+
+@app.command("sync")
+def sync_cmd(
+    push: Annotated[bool, typer.Option(help="Commit and push config/points.yaml to main when it changed.")] = True,
+) -> None:
+    """Push new points, pull the data branch into data/databranch and load its marts, data facts and points."""
+    from atlas import sync
+
+    with db.connect() as con:
+        result = sync.sync(con, db.data_dir() / "databranch", config.ROOT, push=push)
+    if result.points_pushed:
+        typer.echo(f"pushed config/points.yaml ({result.points_pushed}); entry-assets will backfill the new points")
+    typer.echo(f"data branch {result.commit}")
+    typer.echo("marts: " + (", ".join(f"{name} {n}" for name, n in result.marts.items()) or "none"))
+    typer.echo(f"data facts {result.facts}, points {result.points}")
+    if result.not_fresh:
+        typer.echo("not fresh: " + ", ".join(result.not_fresh))

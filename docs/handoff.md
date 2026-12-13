@@ -34,19 +34,7 @@ Last updated: 2026-12-13, step 21 live check done; Claude's halves of steps 8 an
 - **Step 14 (water seasonality): done.** entry-assets run 49015541056 published `raw/hydro`, `raw/jrc`, `mart_entry_place` and `mart_entry_water_seasonality` to the data branch (ERA5 soft-skipped).
   - Details: `docs/handoff_archive.md`.
 
-- **Step 16 (heartbeat): done; 4-week unattended clock started 2026-12-12 (ends 2027-01-09).** First run 49015942715: "stale: none; failing: 0; re-enabled: 0", created issue #4 "Weekly heartbeat". Live site checked 2026-12-12: the Kuttanad sample shows the drains line (Laccadive Sea), the space panel and the water line; `overlays/kuttanad.webp`, the space image and `/dbt/` return 200. The overlay on the WebGL map is still unchecked by eye (headless Chrome draws no map): Piotr, open the sample page once.
-  - Freshness (`atlas/freshness.py`): per weekly or quarterly source in `[freshness.sources]` (settings.toml), it reads the data branch's own Parquet. The age is for the stalest point. Status is ok / warn (> 8 d) / error (> 10 d; quarterly 95 / 100); "not started" when no files exist yet.
-  - `atlas-data freshness --root R` writes `freshness.json`, `marts/mart_freshness.json` and `STATUS.md` on the data branch. Freshness is Python rather than a dbt model, so sources nobody has written yet can't break it; the dbt sources also carry `freshness:` configs.
-  - `atlas-data heartbeat --root R --main .`:
-    - re-enables only workflows in state `disabled_inactivity`;
-    - comments the table, re-enabled workflows, open failure issues and days since the last commit on the "Weekly heartbeat" issue (label `heartbeat`, created if missing);
-    - pushes a summary via ntfy;
-    - outputs `commit_status=true` when `main` has been quiet ≥ 45 days. The workflow then commits `STATUS.md` to `main` (C6).
-  - `atlas/notify.py`: Apprise; targets from `NTFY_TOPIC` (→ `ntfys://topic`) and/or `APPRISE_URLS`. It sends nothing when unset. `report-failure` now pushes too and returns the new issue number.
-  - `heartbeat.yml` (Mon 07:21 UTC). Scheduled workflows (weekly-refresh, seen-from-space, heartbeat) ping healthchecks.io `/start`, success and `/fail` when their `HC_*` secret is set.
-  - `build-site` builds static dbt docs (`dbt docs generate --static --empty-catalog --target ci`) to `/dbt/`; it now also triggers on `dbt/**`.
-  - README: mermaid architecture diagram, links (site, dbt docs, STATUS.md on the data branch), workflow table, data credits.
-  - Fixed: the build-site overlay copy failed when no overlays existed (`[ -f ] &&` as the loop's last command).
+- **Step 16 (heartbeat): done; 4-week unattended clock 2026-12-12 → 2027-01-09.** `atlas/freshness.py` + `atlas-data freshness` (freshness.json, mart_freshness, STATUS.md on the data branch), `atlas-data heartbeat` (re-enables workflows disabled for inactivity, comments on issue #4 "Weekly heartbeat", ntfy push via `atlas/notify.py`, commits STATUS.md to main after 45 quiet days), `heartbeat.yml` Mon 07:21 UTC, healthchecks.io pings when `HC_*` secrets exist, dbt docs at `/dbt/`. Piotr: open the Kuttanad sample page once to check the water overlay on the map by eye. Details: `docs/handoff_archive.md`.
 
 - **Step 20 (travel advice): done.**
   - `atlas/advice.py`: GOV.UK content API (`/api/content/foreign-travel-advice/<slug>`); `config/scope.yaml` `govuk_slug` where the slug isn't the country name (MO → `macao`). Stores alert_status, the "Areas where FCDO advises against travel" summary and the URL in the `advice` table.
@@ -131,6 +119,8 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - Confirm the 58 halves labels in `evals/halves_check.yaml` (Dieng Plateau is the one miss; its pin sits on the divide).
 
 - Review `config/forces.yaml`: 20 forces drafted by Claude (the brief's list was never saved). Rename, merge or add freely.
+- "When to see it": a month counts as rainy at a normal of ≥ 150 mm (`CLIMATE.rainyMonthMm` in `site/src/site.ts`): Salt Lake "Jun–Sep", Kuttanad "Apr–Nov". Keep 150?
+- The plan puts the "When to see it" text in `mart_entry_facts` (task 2). Claude built it in the site (`rainyMonthsLine`, `riverPeakLine` in `site/src/data.ts`), like the existing water and drains lines; the draft can't cite it until the same rule is in the facts mart. Keep it site-side, or move it into task 2?
 - Review `config/scope.yaml`: 24 core countries (South, Southeast, East Asia incl. HK, MO); out: Central Asia and Mongolia (northern season), Afghanistan and North Korea.
 
 ## Icebox (commercial ideas, 2026-12-13; nothing scheduled)
@@ -145,6 +135,11 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 - **Later:** mobile app, cloud models (they don't test demand).
 
 ## Facts a new session needs
+
+- Site preview with data: copy `tests/fixtures/marts/*.json` (and `data/databranch/marts`, `state`) into a scratch folder, `ATLAS_DATA_BRANCH=<folder> npm run build` in `site/`, then serve a folder holding a symlink `atlas-of-why → site/dist` and open `/atlas-of-why/stories/layout-sample/` (the CSS is an external file under the base path, so serving `dist` at `/` shows unstyled charts). Headless Chrome screenshots work for SVG panels, not the WebGL map.
+- Piotr's dbt specs live in `dbt/models/_climate.yml` and `_pulse.yml` with `config: {enabled: false}` on unit tests (and `{{ config(enabled=false) }}` in `mart_entry_river_snap.sql`) until his models exist; dbt only warns about the missing models. dbt unit tests can't take Parquet sources as input.
+- The throwaway reference implementations for tasks 1–3 (used to prove the tests pass and to make the fixture marts) were deliberately not kept.
+- Step 15 needs a claims contract first (`claims/<slug>.json`, written at publish, step 27): source watch checks the quotes listed there. Define it as part of Claude's half of 15.
 
 - Local folder: `~/Documents/Code/projects/atlas_of_why`, its own git repo (remote `piotr-malek/atlas-of-why`) inside Piotr's projects workspace, which is a different repo. The Phase 0 test repo `atlas-phase0-test` was deleted after A11/A12.
 - Laptop: M4 Air, 32 GB, macOS; `uv` 0.13.7, Python 3.13.7, `gh` logged in as piotr-malek, Ollama installed. Models pulled: gemma4:26b, bge-m3, qwen3-embedding:0.6b.

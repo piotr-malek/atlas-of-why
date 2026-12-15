@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-12T19:24:59.181551+00:00",
+ "checked_at": "2026-12-15T03:42:25.714529+00:00",
  "sources": [
   {
    "source": "era5",
@@ -27,7 +27,7 @@
    "status": "ok",
    "latest_fetch": "2026-12-12T19:15:17.264591+00:00",
    "stalest_point_fetch": "2026-12-12T19:07:41.738469+00:00",
-   "age_days": 0.0,
+   "age_days": 2.4,
    "warn_days": 8,
    "error_days": 10
   },

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block body %}
+<p class="counts">
+  <span>untriaged {{ counts.untriaged }}</span><span>kept {{ counts.keep }}</span>
+  <span>skipped {{ counts.skip }}</span><span>later {{ counts.later }}</span>
+</p>
+<form method="get" action="/table">
+  <select name="country"><option value="">all countries</option>
+    {% for c in countries %}<option {% if c == filters.country %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <select name="system"><option value="">all systems</option>
+    {% for s in systems %}<option {% if s == filters.system %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="decision"><option value="">any decision</option>
+    {% for d in ["untriaged", "keep", "skip", "later"] %}
+    <option {% if d == filters.decision %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+  <input name="min_score" size="5" placeholder="min score" value="{{ filters.min_score }}">
+  <button>Filter</button>
+</form>
+<form method="post" action="/bulk">
+  <input type="hidden" name="back" value="{{ request.url.path }}?{{ request.url.query }}">
+  <p>Selected:
+    <button name="decision" value="keep">keep</button>
+    <button name="decision" value="skip">skip</button>
+    <button name="decision" value="later">later</button></p>
+  <table>
+    <tr><th></th><th>Score</th><th>Question</th><th>Place</th><th>System</th><th>Decision</th></tr>
+    {% for card in cards %}
+    <tr>
+      <td><input type="checkbox" name="ids" value="{{ card.id }}"></td>
+      <td>{{ "%.2f" | format(card.score or 0) }}</td>
+      <td>{{ card.text }}{% if card.note %}<br><small>{{ card.note }}</small>{% endif %}</td>
+      <td>{{ card.place }} ({{ card.country }})</td>
+      <td>{{ card.system_id or "" }}</td>
+      <td>{{ card.decision or "" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</form>
+{% endblock %}

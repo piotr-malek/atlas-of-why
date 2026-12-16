@@ -379,3 +379,17 @@ def questions_cmd(
     with db.connect() as con:
         made, dropped = questions.generate(con, season_id, limit=limit, progress=progress)
     typer.echo(f"{season_id}: {made} cards written, {dropped} near-duplicates dropped")
+
+
+@app.command("triage")
+def triage_cmd(
+    season_id: Annotated[str, typer.Argument(help="A season id, e.g. s01.")] = "s01",
+    port: Annotated[int, typer.Option(help="Port on localhost.")] = 8765,
+) -> None:
+    """Open the triage page on localhost: keep, skip or set aside question cards."""
+    import uvicorn
+
+    from atlas import triage
+
+    typer.echo(f"http://127.0.0.1:{port}/")
+    uvicorn.run(triage.create_app(season_id), host="127.0.0.1", port=port, log_level="warning")

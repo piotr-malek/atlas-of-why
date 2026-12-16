@@ -1,0 +1,32 @@
+<p class="counts">
+  <span>untriaged {{ counts.untriaged }}</span><span>kept {{ counts.keep }}</span>
+  <span>skipped {{ counts.skip }}</span><span>later {{ counts.later }}</span>
+</p>
+{% if message %}<p class="message">{{ message }}</p>{% endif %}
+{% if card %}
+<form class="card" method="post" action="/decide" hx-post="/decide" hx-target="#main">
+  <input type="hidden" name="question_id" value="{{ card.id }}">
+  {% if card.image %}<img src="{{ card.image.url }}" alt="" title="{{ card.image.license }}">{% endif %}
+  <div class="meta">{{ card.place }} · {{ card.country }}{% if card.system_id %} · {{ card.system_id }}{% endif %}
+    · <span class="advice-{{ card.advice }}">advice: {{ card.advice }}</span>
+    {% if card.wikipedia %}· <a href="{{ card.wikipedia }}" target="_blank" rel="noopener">Wikipedia</a>{% endif %}</div>
+  <h2>{{ card.text }}</h2>
+  {% if card.hook %}<p>{{ card.hook }}</p>{% endif %}
+  <p>{% for force in card.forces %}<span class="chip">{{ force }}</span>{% endfor %}</p>
+  {% if card.embedded_assumptions %}<p class="meta">Assumes: {{ card.embedded_assumptions | join("; ") }}</p>{% endif %}
+  <p class="scores">score {{ "%.2f" | format(card.score or 0) }} · positivity {{ card.positivity }} · depth {{ card.est_depth }}
+    · novelty {{ "%.2f" | format(card.novelty or 0) }}</p>
+  {% if card.lead %}<p class="lead">{{ card.lead }}</p>{% endif %}
+  <textarea name="note" placeholder="Note (n to focus, Esc to leave)"></textarea>
+  <p>
+    <button name="decision" value="keep"><kbd>k</kbd> keep</button>
+    <button name="decision" value="skip"><kbd>s</kbd> skip</button>
+    <button name="decision" value="later"><kbd>l</kbd> later</button>
+  </p>
+</form>
+{% else %}
+<p>No untriaged cards in {{ season }}.</p>
+{% endif %}
+<form method="post" action="/undo" hx-post="/undo" hx-target="#main">
+  <button id="undo"><kbd>u</kbd> undo last</button>
+</form>

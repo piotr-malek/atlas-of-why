@@ -199,6 +199,16 @@ def run_dig_tail(con, question, steps: list[str], refresh: bool) -> None:
 
         kept, rejected = extract.extract(con, question, refresh=refresh, progress=progress)
         typer.echo(f"extract: {kept} claims kept, {rejected} rejected")
+    if "consolidate" in steps:
+        from atlas import consolidate
+
+        counts = consolidate.consolidate(con, question, refresh=refresh)
+        typer.echo("consolidate: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    if "dossier" in steps:
+        from atlas import dossier
+
+        path = dossier.write_dossier(con, question, refresh=refresh)
+        typer.echo(f"dossier: {path}")
 
 
 @app.command("sync")
@@ -217,3 +227,122 @@ def sync_cmd(
     typer.echo(f"data facts {result.facts}, points {result.points}")
     if result.not_fresh:
         typer.echo("not fresh: " + ", ".join(result.not_fresh))
+
+
+def _known_refs(con, question_id: str, point_id: str | None) -> set[str]:
+    from atlas.draft import fact_marker
+
+    groups = con.execute("SELECT position FROM claim_groups WHERE question_id = ?", [question_id]).fetchall()
+    facts = con.execute("SELECT id FROM data_facts WHERE point_id = ?", [point_id]).fetchall() if point_id else []
+    return {f"g{g[0]}" for g in groups} | {fact_marker(f[0]) for f in facts}
+
+
+def _place_names(con, question_id: str, point_id: str | None) -> list[str]:
+    from atlas import dig
+
+    names = [dig.load(con, question_id).place]
+    point = next((p for p in config.points() if p.id == point_id), None)
+    if point:
+        names += [point.name, point.name.split(",")[0], point.name.split(" and ")[0]]
+    return [n for n in dict.fromkeys(names) if n]
+
+
+@app.command("draft")
+def draft_cmd(
+    question_id: Annotated[str, typer.Argument(help="A question with a dossier.")],
+    angle: Annotated[int, typer.Option(help="Which of the dossier's angles to take (0-based).")] = 0,
+    slug: Annotated[str | None, typer.Option(help="Entry slug; defaults to the point id.")] = None,
+    refresh: Annotated[bool, typer.Option(help="Call the model again even if this draft was made before.")] = False,
+) -> None:
+    """Draft an entry from a dossier into the workbench; an edited draft is never overwritten."""
+    from atlas import dig, draft
+
+    with db.connect() as con:
+        path = draft.write_draft(con, dig.load(con, question_id), angle=angle, slug=slug, refresh=refresh)
+    typer.echo(f"draft: {path}")
+
+
+@app.command("lint")
+def lint_cmd(slug: Annotated[str, typer.Argument(help="Entry slug.")]) -> None:
+    """Deterministic checks before verify [C33]: template, word counts, banned phrases, title, claim ids, NEEDs."""
+    from atlas import entries, lint
+
+    with db.connect() as con:
+        entry = entries.get(con, slug)
+        problems = lint.lint(
+            entry.path.read_text(),
+            _place_names(con, entry.question_id, entry.point_id),
+            _known_refs(con, entry.question_id, entry.point_id),
+        )
+    for p in problems:
+        typer.echo(f"{p.level:5} {p.where}: {p.message}")
+    errors = sum(p.level == "error" for p in problems)
+    typer.echo(f"lint: {errors} errors, {len(problems) - errors} warnings")
+    if errors:
+        raise typer.Exit(1)
+
+
+@app.command("verify")
+def verify_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    refresh: Annotated[bool, typer.Option(help="Re-check sentences already checked.")] = False,
+) -> None:
+    """Check every sentence against the claims it cites; writes a report to the workbench."""
+    from atlas import entries, verify
+
+    with db.connect() as con:
+        path = verify.verify(con, slug, refresh=refresh)
+        status = entries.refresh(con, slug)
+    typer.echo(f"verify report: {path}\nstatus: {status}")
+
+
+@app.command("approve")
+def approve_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    read_sensitivity: Annotated[bool, typer.Option(help="You read the high-sensitivity note.")] = False,
+) -> None:
+    """Approve the entry's current text (its hash); any later change drops it back to edited [C34]."""
+    from atlas import entries
+
+    with db.connect() as con:
+        try:
+            entries.approve(con, slug, read_sensitivity=read_sensitivity, now=datetime.now(UTC).replace(tzinfo=None))
+        except entries.StatusError as error:
+            typer.echo(str(error), err=True)
+            raise typer.Exit(1) from error
+    typer.echo(f"{slug} approved")
+
+
+@app.command("publish")
+def publish_cmd(
+    slug: Annotated[str, typer.Argument(help="An approved entry.")],
+    out: Annotated[str | None, typer.Option(help="Write into this folder instead of the repo (a dry run).")] = None,
+    wayback: Annotated[
+        bool, typer.Option(help="Ask the Wayback Machine to save each cited non-Wikipedia source.")
+    ] = True,
+    push: Annotated[bool, typer.Option(help="Commit and push the entry and its claims file.")] = True,
+) -> None:
+    """Publish an approved entry: footnotes, claims/<slug>.json, Wayback saves, commit and push."""
+    from pathlib import Path
+
+    from atlas import entries
+
+    with db.connect() as con:
+        try:
+            paths = entries.publish(
+                con, slug, out=Path(out) if out else None, wayback=wayback and out is None, push=push and out is None
+            )
+        except entries.StatusError as error:
+            typer.echo(str(error), err=True)
+            raise typer.Exit(1) from error
+    typer.echo("wrote " + ", ".join(map(str, paths)))
+
+
+@app.command("entries")
+def entries_cmd() -> None:
+    """List entries with their status, refreshed from their files."""
+    from atlas import entries
+
+    with db.connect() as con:
+        for (slug,) in con.execute("SELECT slug FROM entries ORDER BY slug").fetchall():
+            typer.echo(f"{slug}: {entries.refresh(con, slug)}")

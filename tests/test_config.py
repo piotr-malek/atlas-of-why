@@ -70,3 +70,10 @@ def test_place_kinds_map_each_class_once_and_exclude_non_places():
     assert kinds.kind_of(["Q7944"]) == "event" and "event" in kinds.excluded
     assert kinds.kind_of(["Q4022", "Q515"]) == "water_body"
     assert kinds.kind_of(["Q999999999"]) == "other"
+
+
+def test_every_season_1_system_has_a_brief():
+    systems = {s.id for s in config.season("s01").systems}
+    briefed = {s for b in config.briefs() for s in b.systems}
+    assert systems <= briefed
+    assert all(b.leads for b in config.briefs())

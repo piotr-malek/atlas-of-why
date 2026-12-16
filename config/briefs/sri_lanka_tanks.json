@@ -1,0 +1,26 @@
+{
+  "id": "sri_lanka_tanks",
+  "title": "Sri Lanka dry zone: tanks and cascades",
+  "countries": [],
+  "systems": ["sri_lanka_tanks"],
+  "leads": [
+    "The two rain seasons (maha from the northeast monsoon, yala from the southwest) and why the dry zone gets little of the southwest monsoon.",
+    "Tank cascades (ellangawa): how water passes from one tank to the next, and the parts of a tank (forest tank, tree belt, interceptor strip, sluice).",
+    "The great reservoirs and canals of Anuradhapura and Polonnaruwa (Kala Wewa, Yoda Ela, Parakrama Samudra, Minneriya) and the kings who built them.",
+    "Why the dry zone was largely abandoned after the 13th century, and how the British restored tanks from the late 1800s.",
+    "The Mahaweli diversion since the 1970s: what it added to the old tanks and where its water goes.",
+    "Village practices for scarce water: bethma, kekulama, the water controller.",
+    "Chronic kidney disease in the dry zone and the debate about its causes.",
+    "Elephants and people around tanks, and tanks as wildlife water in the dry season.",
+    "Sinhala sources (si.wikipedia, the Mahavamsa) for tank names, dates and builders."
+  ],
+  "sources": [
+    {"url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf", "title": "GIAHS proposal: The Cascaded Tank-Village System in the Dry Zone of Sri Lanka (2017)", "why": "The fullest single source on climate, cascades and village water practice."},
+    {"url": "https://whc.unesco.org/en/list/200/", "title": "UNESCO: Sacred City of Anuradhapura", "why": "Dates of the city that the tanks supplied."},
+    {"url": "https://whc.unesco.org/en/list/201/", "title": "UNESCO: Ancient City of Polonnaruwa", "why": "The second capital and its great reservoir."}
+  ],
+  "gazetteers": [
+    {"archive_id": "ancientceylonacc00park", "title": "Ancient Ceylon (H. Parker)", "year": 1909},
+    {"archive_id": "ceylonaccountofi01tenn", "title": "Ceylon: an account of the island, vol. 1 (J. E. Tennent)", "year": 1860}
+  ]
+}

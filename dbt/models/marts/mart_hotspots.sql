@@ -39,6 +39,8 @@ select
     is_whs,
     lang_gap,
     gap_wiki,
+    local_wikis,
+    local_titles,
     round(pageviews_pct, 4) as pageviews_pct,
     round(sitelinks_pct, 4) as sitelinks_pct,
     round(lang_gap_pct, 4) as lang_gap_pct,

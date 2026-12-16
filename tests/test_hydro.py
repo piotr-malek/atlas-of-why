@@ -135,3 +135,23 @@ def test_river_cell_prefers_the_cell_the_flood_api_snapped_to(tmp_path):
 
 def test_great_circle_km_matches_a_degree_of_latitude():
     assert hydro.great_circle_km(10, 80, 11, 80) == pytest.approx(111.2, abs=0.1)
+
+
+def test_hotspots_place_writes_one_row_per_qid_like_stg_hotspots(data, tmp_path):
+    import duckdb
+    from typer.testing import CliRunner
+
+    from atlas import data_cli
+
+    root = tmp_path / "root"
+    for country, fetched in [("IN", "2026-12-01"), ("LK", "2026-12-02")]:
+        folder = root / "raw" / "wikidata" / f"country={country}"
+        folder.mkdir(parents=True)
+        duckdb.sql(
+            f"COPY (SELECT 'Q9' AS qid, '{country}' AS country, 10.5 AS lat, 80.5 AS lon, ['Q4022'] AS p31, "
+            f"TIMESTAMP '{fetched}' AS fetched_at) TO '{folder / 'hotspots.parquet'}' (FORMAT parquet)"
+        )
+    result = CliRunner().invoke(data_cli.app, ["hotspots-place", "--root", str(root), "--hydro-dir", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    rows = duckdb.sql(f"SELECT qid FROM '{root / 'raw' / 'wikidata' / 'place.parquet'}'").fetchall()
+    assert rows == [("Q9",)]

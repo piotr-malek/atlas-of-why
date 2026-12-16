@@ -521,7 +521,8 @@ def hotspots_place(root: Root, hydro_dir: HydroDir) -> None:
         return
     with duckdb.connect() as con:
         spots = con.execute(
-            f"SELECT qid, country, lat, lon, p31 FROM read_parquet({[str(f) for f in files]}) ORDER BY qid"
+            f"SELECT qid, country, lat, lon, p31 FROM read_parquet({[str(f) for f in files]}, union_by_name = true) "
+            "QUALIFY row_number() OVER (PARTITION BY qid ORDER BY fetched_at DESC, country) = 1 ORDER BY qid"
         ).fetchall()
         rows = []
         for qid, country, lat, lon, p31 in spots:

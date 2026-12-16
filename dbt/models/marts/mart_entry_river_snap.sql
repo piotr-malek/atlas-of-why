@@ -1,4 +1,3 @@
-{{ config(enabled=false) }}
 {% set ratio_max = var('river_ratio_max') %}
 
 with glofas as (

@@ -25,12 +25,6 @@ def calls(monkeypatch):
     return log
 
 
-def test_era5_soft_skips_while_the_extractor_is_a_stub(tmp_path):
-    out = invoke("era5", "--root", str(tmp_path), "--new-only")
-    assert "::notice title=era5::skipped: task 1" in out
-    assert not pointstate.state_path(tmp_path, "era5").exists()
-
-
 def test_era5_new_only_backfills_new_points_and_marks_them(tmp_path, calls):
     invoke("era5", "--root", str(tmp_path), "--new-only")
     ids = [p.id for p in config.points()]
@@ -231,12 +225,6 @@ def glofas_calls(monkeypatch):
     monkeypatch.setattr(glofas, "refresh_recent", lambda http, p, root, today, at: log.append(("recent", p.id)) or [])
     monkeypatch.setattr(glofas, "refresh_forecast", lambda http, p, root, today, at: log.append(("forecast", p.id)))
     return log
-
-
-def test_glofas_soft_skips_while_the_extractor_is_a_stub(tmp_path):
-    out = invoke("glofas", "--root", str(tmp_path), "--new-only")
-    assert "::notice title=glofas::skipped: task 3" in out
-    assert not pointstate.state_path(tmp_path, "glofas").exists()
 
 
 def test_glofas_backfills_river_points_then_refreshes_them_weekly(tmp_path, glofas_calls):

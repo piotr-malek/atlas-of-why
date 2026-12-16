@@ -1,0 +1,24 @@
+{
+  "id": "kerala_backwaters",
+  "title": "Kerala backwaters: Vembanad, Kuttanad and the coast",
+  "countries": [],
+  "systems": ["kerala_backwaters"],
+  "leads": [
+    "Land reclaimed from Vembanad Lake (kayal) for rice: who reclaimed it, when, and how the fields are pumped dry.",
+    "The Thanneermukkom bund and Thottappally spillway: what they hold back, when they open, and what changed for fish and weeds.",
+    "Salt water entering in the dry season and fresh floods in the monsoon; the timing of the rice crop between them.",
+    "Pokkali rice and prawn farming in alternating seasons on saline fields near Kochi.",
+    "Kettuvallam boats: from rice barges to houseboats, and what tourism does to the lake.",
+    "Coir retting in the backwaters and Chinese fishing nets at Kochi.",
+    "The 2018 flood: how deep, for how long, and why the low fields drained so slowly.",
+    "Sand and clay mining, shrinking lake area, and silt from the rivers."
+  ],
+  "sources": [
+    {"url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en", "title": "FAO GIAHS: Kuttanad below sea level farming system", "why": "Official description of farming below sea level."},
+    {"url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf", "title": "Ramsar information sheet: Vembanad-Kol Wetland", "why": "Area, hydrology, fisheries and threats of the lake system."}
+  ],
+  "gazetteers": [
+    {"archive_id": "travancorestate00aiyagoog", "title": "The Travancore State Manual (Nagam Aiya)", "year": 1906},
+    {"archive_id": "rbanms.767.imperialgazettee0000henr", "title": "Imperial Gazetteer of India, vol. 24 (Travancore)", "year": 1908}
+  ]
+}

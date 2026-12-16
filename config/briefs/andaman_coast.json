@@ -1,0 +1,24 @@
+{
+  "id": "andaman_coast",
+  "title": "Andaman coast: southern Thailand and the Malaysian west coast",
+  "countries": [],
+  "systems": ["andaman_coast"],
+  "leads": [
+    "Limestone karst islands and towers in Phang Nga Bay and Krabi: how they formed and why they are undercut at sea level.",
+    "Mangrove estuaries, charcoal and shrimp farms, and mangrove replanting.",
+    "Tin mining on land and offshore around Phuket and the Malay coast, and the mining ponds left behind.",
+    "Sea nomads (Moken, Urak Lawoi) and their villages and boats.",
+    "The 2004 tsunami: run-up heights, what the reefs and mangroves did, and what was rebuilt where.",
+    "The southwest monsoon season and its effect on fishing and boats.",
+    "Langkawi and the Kedah coast: rice plains, karst and geopark.",
+    "Rubber and oil palm replacing forest on the coastal hills."
+  ],
+  "sources": [
+    {"url": "https://rsis.ramsar.org/RISapp/files/RISrep/TH1185RIS.pdf", "title": "Ramsar information sheet: Phang Nga Bay Marine National Park", "why": "Karst islands, mangroves and fisheries of the bay."},
+    {"url": "https://rsis.ramsar.org/RISapp/files/RISrep/TH1100RIS.pdf", "title": "Ramsar information sheet: Krabi Estuary", "why": "Mangrove estuary, tides and land use."}
+  ],
+  "gazetteers": [
+    {"archive_id": "cu31924023134368", "title": "Twentieth Century Impressions of British Malaya", "year": 1908},
+    {"archive_id": "twentiethcentury00wrigrich", "title": "Twentieth Century Impressions of Siam", "year": 1908}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "maldives_atolls",
+  "title": "Maldives atolls",
+  "countries": [],
+  "systems": ["maldives_atolls"],
+  "leads": [
+    "How atolls form on sinking volcanic foundations, and why Maldivian atolls are rings of faro reefs.",
+    "Island height: most land within a metre or two of sea level, and what sea level rise and swell waves do to it.",
+    "Freshwater lenses under islands: how rain recharges them and what pumping, sewage and the 2004 tsunami did to them.",
+    "Land reclamation and artificial islands (Hulhumalé), and coral mining for building in the past.",
+    "Coral bleaching events (1998, 2016) and how reefs recovered.",
+    "Fishing by pole and line for tuna, and the dhoni boats.",
+    "The two monsoons (iruvai and hulhangu) and how they set sailing and fishing seasons.",
+    "Mangrove and wetland islands in the south (Addu, Fuvahmulah) and protected areas such as Baa Atoll."
+  ],
+  "sources": [
+    {"url": "https://www.unesco.org/en/mab/baa-atoll", "title": "UNESCO Biosphere Reserve: Baa Atoll", "why": "Short official description of an atoll ecosystem and its people."}
+  ],
+  "gazetteers": [
+    {"archive_id": "faunaandgeograp00gardgoog", "title": "The Fauna and Geography of the Maldive and Laccadive Archipelagoes (J. S. Gardiner, ed.)", "year": 1903}
+  ]
+}

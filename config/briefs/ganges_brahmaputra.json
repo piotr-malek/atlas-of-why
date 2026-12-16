@@ -1,0 +1,25 @@
+{
+  "id": "ganges_brahmaputra",
+  "title": "Ganges-Brahmaputra: plains, Kolkata's wetlands and the delta",
+  "countries": [],
+  "systems": ["ganges_brahmaputra"],
+  "leads": [
+    "Rivers that changed course or died (the Bhagirathi-Hooghly, the Bidyadhari, the old Brahmaputra) and what the change did to towns on their banks.",
+    "Char land: sandbars that appear and vanish, who farms them, and how land on them is claimed.",
+    "Sewage-fed fish ponds (bheri) east of Kolkata, and the city's eastward growth over the wetland.",
+    "Embanked islands (polders) in the Bangladesh and Indian Sundarbans, waterlogging inside them, and tidal river management.",
+    "Salt water creeping inland in the dry season, and shrimp farming on former rice land.",
+    "Farakka Barrage: what it changed upstream and downstream, and the water-sharing treaty.",
+    "Cyclones (Aila 2009, Amphan 2020) and embankment breaches.",
+    "Arsenic in shallow groundwater, and dry-season boro rice irrigated by tube wells."
+  ],
+  "sources": [
+    {"url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf", "title": "Ramsar information sheet: East Kolkata Wetlands", "why": "Area, sewage-fed fisheries and threats of the wetland east of Kolkata."},
+    {"url": "https://rsis.ramsar.org/RISapp/files/RISrep/BD560RIS.pdf", "title": "Ramsar information sheet: Sundarbans Reserved Forest (Bangladesh)", "why": "Tides, salinity, mangroves and livelihoods in the delta's seaward edge."},
+    {"url": "https://whc.unesco.org/en/list/798/", "title": "UNESCO: The Sundarbans", "why": "Short, reliable summary of the mangrove delta."}
+  ],
+  "gazetteers": [
+    {"archive_id": "bwb_C0-BXM-621", "title": "Imperial Gazetteer of India, vol. 23 (Sundarbans)", "year": 1908},
+    {"archive_id": "rbanms.767.imperialgazettee0000henr", "title": "Imperial Gazetteer of India, vol. 24 (Twenty-four Parganas)", "year": 1908}
+  ]
+}

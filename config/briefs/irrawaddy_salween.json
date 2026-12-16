@@ -1,0 +1,22 @@
+{
+  "id": "irrawaddy_salween",
+  "title": "Irrawaddy and Salween: dry zone, Inle and the delta",
+  "countries": [],
+  "systems": ["irrawaddy_salween"],
+  "leads": [
+    "The central dry zone in the Irrawaddy's rain shadow, and how Bagan and Mandalay fed themselves (weirs, canals, Kyaukse).",
+    "Floating gardens (kyun-hpo) on Inle Lake, sediment filling the lake, and leg-rowing fishermen.",
+    "Delta rice frontier: how the Irrawaddy delta was cleared for rice in the late 1800s and who did the work.",
+    "Cyclone Nargis (2008): storm surge, why it reached so far inland, and the loss of mangroves before it.",
+    "River transport on the Irrawaddy, low water in the dry season, and sandbars.",
+    "The Salween (Thanlwin) at Hpa-An and Mawlamyine: limestone karst, caves and flooded plains.",
+    "Monsoon flood seasons and their timing at Mandalay and Pyay."
+  ],
+  "sources": [
+    {"url": "https://whc.unesco.org/en/list/1588/", "title": "UNESCO: Bagan", "why": "Dates and setting of the dry-zone capital."}
+  ],
+  "gazetteers": [
+    {"archive_id": "britishburmagaze02spea", "title": "The British Burma Gazetteer, vol. 2", "year": 1879},
+    {"archive_id": "imperialgazettee13grea", "title": "Imperial Gazetteer of India, vol. 13 (Irrawaddy)", "year": 1908}
+  ]
+}

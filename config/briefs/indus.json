@@ -1,0 +1,23 @@
+{
+  "id": "indus",
+  "title": "Indus: Sindh plains and delta",
+  "countries": [],
+  "systems": ["indus"],
+  "leads": [
+    "How barrages and canals (Sukkur, Kotri, Guddu) changed how much water and silt reach the delta, and when each was built.",
+    "Sea water moving up the delta creeks: land lost around Thatta and Keti Bandar, and what people there moved to.",
+    "Inundation canals that ran only in flood season, against the perennial canals that replaced them.",
+    "Riverine forest and floodplain land (kacho, bela) that floods most years, and who farms or grazes it.",
+    "Manchar Lake and other dhands: where their water comes from and why their water quality changed.",
+    "Large floods (2010, 2022): where the water went, why it stayed, and which embankments failed.",
+    "Mangroves of the Indus delta, and the creeks fishing villages use.",
+    "Older settlement on raised ground, from Mohenjo-daro onward, and how the river has shifted its course."
+  ],
+  "sources": [
+    {"url": "https://rsis.ramsar.org/RISapp/files/RISrep/PK1284RIS.pdf", "title": "Ramsar information sheet: Indus Delta", "why": "Physical description, mangroves, fisheries and threats of the delta in one document."},
+    {"url": "https://whc.unesco.org/en/list/138/", "title": "UNESCO: Archaeological Ruins at Moenjodaro", "why": "Dates and setting of the oldest river city on the plain."}
+  ],
+  "gazetteers": [
+    {"archive_id": "imperialgazettee22greauoft", "title": "Imperial Gazetteer of India, vol. 22 (Sind)", "year": 1908}
+  ]
+}

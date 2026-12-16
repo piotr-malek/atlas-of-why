@@ -1,6 +1,6 @@
 # Wikidata P31 classes → place kind; the first kind that matches wins. Built from the 150 most frequent P31
 # values of the 2026-12-16 discovery run (PK BD MM MY MV).
-excluded: [airport, university, stadium, company, hotel, government_building, event, language, abstract, organisation]
+excluded: [airport, university, stadium, company, hotel, government_building, event, language, abstract, organisation, out_of_area]
 
 kinds:
   event:  # earthquakes, battles and attacks carry coordinates in Wikidata

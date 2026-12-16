@@ -503,6 +503,9 @@ if __name__ == "__main__":
     app(prog_name="atlas-data")
 
 
+OUT_OF_AREA_KM = 20  # Wikidata places items with headquarters or reference coordinates far outside the country
+
+
 @app.command("hotspots-place")
 def hotspots_place(root: Root, hydro_dir: HydroDir) -> None:
     """Kind, basin, outlet sea, half and Season systems for every hotspot → raw/wikidata/place.parquet."""
@@ -527,6 +530,9 @@ def hotspots_place(root: Root, hydro_dir: HydroDir) -> None:
                 rows.append((qid, kind, None, None, None, None, None, []))
                 continue
             place = data.locate(lat, lon)
+            if place.basin_id is None and (place.km_to_sea or 0) > OUT_OF_AREA_KM:
+                rows.append((qid, "out_of_area", None, None, None, None, None, []))
+                continue
             systems = [
                 f"{s.id}/{system}"
                 for s in seasons

@@ -7,5 +7,8 @@
 	{"point_id":"salt-lake","fact_id":"salt-lake:climate_wettest_month","kind":"climate_wettest_month","dataset":"climate_year","text":"July is the wettest month.","as_of":"2026-12-16"},
 	{"point_id":"kuttanad","fact_id":"kuttanad:climate_season_to_date","kind":"climate_season_to_date","dataset":"climate_year","text":"Rain since 1 February 2026: 2,580 mm, 90% of normal for the same dates.","as_of":"2026-12-16"},
 	{"point_id":"sri-lanka-tanks","fact_id":"sri-lanka-tanks:climate_season_to_date","kind":"climate_season_to_date","dataset":"climate_year","text":"Rain since 1 July 2026: 580 mm, 88% of normal for the same dates.","as_of":"2026-12-16"},
-	{"point_id":"salt-lake","fact_id":"salt-lake:climate_season_to_date","kind":"climate_season_to_date","dataset":"climate_year","text":"Rain since 1 January 2026: 1,830 mm, 113% of normal for the same dates.","as_of":"2026-12-16"}
+	{"point_id":"salt-lake","fact_id":"salt-lake:climate_season_to_date","kind":"climate_season_to_date","dataset":"climate_year","text":"Rain since 1 January 2026: 1,830 mm, 113% of normal for the same dates.","as_of":"2026-12-16"},
+	{"point_id":"salt-lake","fact_id":"salt-lake:climate_rainy_months","kind":"climate_rainy_months","dataset":"climate_year","text":"Rainy months (150 mm or more): Jun–Sep. Driest: December.","as_of":"2026-12-16"},
+	{"point_id":"kuttanad","fact_id":"kuttanad:climate_rainy_months","kind":"climate_rainy_months","dataset":"climate_year","text":"Rainy months (150 mm or more): Apr–Nov. Driest: January.","as_of":"2026-12-16"},
+	{"point_id":"sri-lanka-tanks","fact_id":"sri-lanka-tanks:climate_rainy_months","kind":"climate_rainy_months","dataset":"climate_year","text":"Rainy months (150 mm or more): Oct–Dec. Driest: June.","as_of":"2026-12-16"}
 ]

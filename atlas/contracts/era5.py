@@ -31,6 +31,7 @@ PARQUET_COLUMNS = {
 NORMALS_START = date(1991, 1, 1)
 NORMALS_END = date(2020, 12, 31)
 RECENT_DAYS = 90
+SEASON_DAYS = 400  # covers a season that started up to 12 months ago [C42]
 
 
 def point_dir(root: Path, point_id: str) -> Path:

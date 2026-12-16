@@ -21,7 +21,9 @@ def invoke(*args):
 def calls(monkeypatch):
     log = []
     monkeypatch.setattr(era5, "backfill_normals", lambda http, p, root, at: log.append(("normals", p.id)))
-    monkeypatch.setattr(era5, "refresh_recent", lambda http, p, root, today, at: log.append(("recent", p.id)) or [])
+    monkeypatch.setattr(
+        era5, "refresh_recent", lambda http, p, root, today, at, days=90: log.append(("recent", p.id)) or []
+    )
     return log
 
 

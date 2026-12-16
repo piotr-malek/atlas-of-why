@@ -102,6 +102,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pypdf" },
     { name = "pyyaml" },
+    { name = "rapidfuzz" },
     { name = "trafilatura" },
     { name = "typer" },
 ]
@@ -134,6 +135,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.10" },
     { name = "pypdf", specifier = ">=7.3.1" },
     { name = "pyyaml", specifier = ">=6.0" },
+    { name = "rapidfuzz", specifier = ">=3.10" },
     { name = "trafilatura", specifier = ">=2.4.0" },
     { name = "typer", specifier = ">=0.15" },
 ]

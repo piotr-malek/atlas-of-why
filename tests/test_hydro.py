@@ -131,3 +131,7 @@ def test_river_cell_prefers_the_cell_the_flood_api_snapped_to(tmp_path):
         f"COPY (SELECT 9.375::DOUBLE AS api_latitude, 76.525::DOUBLE AS api_longitude) TO '{target}' (FORMAT parquet)"
     )
     assert data_cli.river_cell(tmp_path, point) == (9.375, 76.525)
+
+
+def test_great_circle_km_matches_a_degree_of_latitude():
+    assert hydro.great_circle_km(10, 80, 11, 80) == pytest.approx(111.2, abs=0.1)

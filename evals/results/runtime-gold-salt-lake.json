@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-17",
+ "eval": "runtime",
+ "question_id": "gold-salt-lake",
+ "minutes": 31.7,
+ "seconds_by_step": {
+  "consolidate_embed": 9,
+  "dossier": 97,
+  "dossier_embed": 0,
+  "gather": 46,
+  "chunk_embed": 65,
+  "expand": 13,
+  "consolidate": 164,
+  "extract": 1507
+ }
+}

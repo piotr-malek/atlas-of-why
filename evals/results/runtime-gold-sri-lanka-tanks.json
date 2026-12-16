@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-16",
+ "eval": "runtime",
+ "question_id": "gold-sri-lanka-tanks",
+ "minutes": 17.9,
+ "seconds_by_step": {
+  "extract": 796,
+  "gather": 95,
+  "chunk_embed": 41,
+  "consolidate_embed": 6,
+  "dossier": 83,
+  "dossier_embed": 0,
+  "expand": 11,
+  "consolidate": 42
+ }
+}

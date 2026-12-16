@@ -1,14 +1,17 @@
-# Eval results (2026-12-16, Kuttanad gold question)
+# Eval results (2026-12-16/17, the 3 gold questions)
 
-Run with `uv run python -m atlas eval <recall|precision|sensitivity|runtime>`; each writes a JSON file here. Model: gemma4:26b and bge-m3 on Ollama.
+Run with `uv run python -m atlas eval <recall|precision|sensitivity|runtime> --slug <slug>`; each writes a JSON file here. Model: gemma4:26b and bge-m3 on Ollama.
 
-| Eval | Result | Target | Pass |
-| --- | --- | --- | --- |
-| gold_claim_recall | 19% of 48 gold claims matched in the dossier; 38% among all 265 extracted claims (cosine ≥ 0.75) | ≥ 60% | no |
-| extraction_precision | 22/30 supported, 8 partly, 0 unsupported | ≥ 90% | no |
-| verify_sensitivity | 10/10 planted errors flagged; the 10 unchanged sentences all supported | ≥ 9 | yes |
-| runtime | 52 min for the dig (expand to dossier), including one extract re-run | < 45 min | no |
-| halves_check | 57/58 (see `halves_check.md`) | ≥ 95% | yes |
+| Eval | Kuttanad | Salt Lake | Sri Lanka tanks | Target | Pass |
+| --- | --- | --- | --- | --- | --- |
+| gold_claim_recall, in the dossier | 19% of 48 | 15% of 61 | 22% of 68 | ≥ 60% | no |
+| gold_claim_recall, among all extracted claims | 38% (265 claims) | 33% (304) | 25% (152) | | |
+| extraction_precision (30 random claims) | 22/30 | 23/30 | 24/30 | ≥ 90% | no |
+| verify_sensitivity (10 planted errors) | 10/10, all 10 originals supported | | | ≥ 9 | yes |
+| runtime, expand to dossier | 52 min (one extract re-run included) | 32 min (plus a 10 min runaway answer, now capped) | 18 min | < 45 min | 2 of 3 |
+| halves_check | 57/58 (`halves_check.md`) | | | ≥ 95% | yes |
+
+A gold claim counts as found when a pipeline claim scores bge-m3 cosine ≥ 0.75 against it.
 
 ## What the misses say
 

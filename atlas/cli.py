@@ -296,6 +296,38 @@ def verify_cmd(
     typer.echo(f"verify report: {path}\nstatus: {status}")
 
 
+@app.command("eval")
+def eval_cmd(
+    name: Annotated[str, typer.Argument(help="recall, precision, sensitivity or runtime.")],
+    slug: Annotated[str, typer.Option(help="Gold slug, e.g. kuttanad.")] = "kuttanad",
+    question_id: Annotated[str, typer.Option(help="Dug question id; default gold-<slug>.")] = "",
+) -> None:
+    """Run one eval and write its result to evals/results/."""
+    from atlas import evals
+
+    question_id = question_id or f"gold-{slug}"
+    with db.connect() as con:
+        if name == "recall":
+            result = evals.claim_recall(con, slug, question_id)
+            summary = (
+                f"recall {result['recall_dossier']:.0%} in the dossier, {result['recall_extracted']:.0%} extracted"
+            )
+        elif name == "precision":
+            result = evals.extraction_precision(con, question_id)
+            summary = f"precision {result['supported']}/{result['sample']}"
+        elif name == "sensitivity":
+            result = evals.verify_sensitivity(con, slug)
+            summary = (
+                f"flagged {result['flagged']}/{result['plants']}, originals supported {result['originals_supported']}"
+            )
+        elif name == "runtime":
+            result = evals.runtime(con, question_id)
+            summary = f"runtime {result['minutes']} min"
+        else:
+            raise typer.BadParameter("name must be recall, precision, sensitivity or runtime")
+    typer.echo(f"{summary}\nresult: {evals.write_result(result)}")
+
+
 @app.command("approve")
 def approve_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],

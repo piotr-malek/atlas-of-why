@@ -75,7 +75,9 @@ DRAFT = {
     "dek": "A delta where the fields sit lower than the sea.",
     "opening": "You stand on a mud bank. The canal water is higher than the rice beside you. " + WORDS.strip() + ".",
     "land_and_water": "Kuttanad lies 1.2 to 3.0 metres below sea level [c:g1]. " + "The ground is low. " * 2,
-    "people": "Farmers built bunds of mud and coconut trunks [c:g2]. A bund finished in 1975 keeps out the salt [c:g3].",
+    "people": (
+        "Farmers built bunds of mud and coconut trunks [c:g2]. A bund finished in 1975 keeps out the salt [c:g3]."
+    ),
     "change": "The rains peak in June [c:d.kuttanad.climate_wettest_month].",
     "notice": ["The water is higher than the fields.", "Look for coconut-trunk bunds.", "Watch the pumps."],
 }
@@ -135,11 +137,13 @@ def fake_model() -> llm.Ollama:
 @pytest.fixture
 def question(con):
     con.execute(
-        "INSERT INTO hotspots (qid, country, label, enwiki_title, lat, lon) VALUES ('Q1', 'IN', 'Kuttanad', 'Kuttanad', 9.4, 76.4)"
+        "INSERT INTO hotspots (qid, country, label, enwiki_title, lat, lon) "
+        "VALUES ('Q1', 'IN', 'Kuttanad', 'Kuttanad', 9.4, 76.4)"
     )
     con.execute(
         "INSERT INTO questions (id, qid, season_id, system_id, text, forces) VALUES "
-        "('q1', 'Q1', 's01', 'kerala_backwaters', 'Why do farmers in Kuttanad grow rice below sea level?', ['reclamation'])"
+        "('q1', 'Q1', 's01', 'kerala_backwaters', "
+        "'Why do farmers in Kuttanad grow rice below sea level?', ['reclamation'])"
     )
     con.execute("INSERT INTO subquestions VALUES ('q1:s0', 'q1', 'sub', 0, 'How low is the land?')")
     for sid, family, url, text in [
@@ -147,12 +151,14 @@ def question(con):
         ("s2", "official", "https://agri.kerala.gov.in/report", SECOND),
     ]:
         con.execute(
-            "INSERT INTO sources (id, question_id, url, title, lang, family, fetched_at) VALUES (?, 'q1', ?, ?, 'en', ?, ?)",
+            "INSERT INTO sources (id, question_id, url, title, lang, family, fetched_at) "
+            "VALUES (?, 'q1', ?, ?, 'en', ?, ?)",
             [sid, url, f"Title {sid}", family, datetime(2026, 12, 13)],
         )
         con.execute("INSERT INTO chunks VALUES (?, ?, 0, NULL, ?, 50, 0.9, NULL)", [f"{sid}#0", sid, text])
     con.execute(
-        "INSERT INTO data_facts VALUES ('kuttanad:climate_wettest_month', 'kuttanad', 'June is the wettest month.', 'climate_year', DATE '2026-12-12')"
+        "INSERT INTO data_facts VALUES ('kuttanad:climate_wettest_month', 'kuttanad', "
+        "'June is the wettest month.', 'climate_year', DATE '2026-12-12')"
     )
     return dig.load(con, "q1")
 

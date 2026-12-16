@@ -4,7 +4,7 @@ from atlas import config, db
 def test_init_is_idempotent(data_dir):
     first = db.init()
     second = db.init()
-    assert first == ["001_initial"]
+    assert first[0] == "001_initial" and len(first) == len(db.migrations())
     assert second == []
     with db.connect() as con:
         counts = db.table_counts(con)

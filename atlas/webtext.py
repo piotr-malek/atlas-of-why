@@ -97,8 +97,19 @@ def fetch(http: Http, url: str) -> Page | None:
     return Page(response.url, title, text, "pdf" if is_pdf else "html")
 
 
+INLINE_TAGS = re.compile(r"</?(?:sup|sub|b|i|em|strong|span|small|br)\b[^>]*>", re.I)
+LEGACY_FONT_MARKS = re.compile(r"[\u00a1-\u00bf]")
+
+
+def garbled(paragraph: str) -> bool:
+    letters = len(paragraph) - paragraph.count(" ")
+    return letters >= 20 and len(LEGACY_FONT_MARKS.findall(paragraph)) / letters > 0.15  # legacy Indic font PDFs
+
+
 def clean(text: str) -> str:
-    text = text.replace("\r\n", "\n").replace("­", "")
+    text = text.replace("\r\n", "\n").replace("\u00ad", "")
+    text = INLINE_TAGS.sub("", text)
     text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
     text = re.sub(r"[ \t]+", " ", text)
+    text = "\n\n".join(p for p in re.split(r"\n{2,}", text) if not garbled(p))
     return re.sub(r"\n{3,}", "\n\n", text).strip()

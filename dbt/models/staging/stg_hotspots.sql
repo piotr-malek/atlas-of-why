@@ -12,6 +12,7 @@ select
     en_len,
     coalesce(en_views_60d, 0) as en_views_60d,
     local_wikis,
+    local_titles,
     local_lens,
     lastrevid,
     fetched_at

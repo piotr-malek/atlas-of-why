@@ -1,7 +1,8 @@
 import hashlib
 
 import duckdb
-from pydantic import BaseModel, Field
+import httpx
+from pydantic import BaseModel, Field, ValidationError
 
 from atlas import config, dig, llm, quotes
 
@@ -52,16 +53,26 @@ def extract(
             "heading": heading or "(none)",
             "text": text,
         }
-        result, run = llm.chat_json(
-            con,
-            llm.prompt("extract"),
-            variables,
-            Extraction,
-            step="extract",
-            entity=chunk_id,
-            refresh=refresh,
-            client=client,
-        )
+        try:
+            result, run = llm.chat_json(
+                con,
+                llm.prompt("extract"),
+                variables,
+                Extraction,
+                step="extract",
+                entity=chunk_id,
+                refresh=refresh,
+                client=client,
+            )
+        except (httpx.HTTPError, ValidationError) as e:
+            rejected += 1
+            con.execute(
+                "INSERT INTO claim_rejections (question_id, chunk_id, claim, reason) VALUES (?, ?, '', ?)",
+                [question.id, chunk_id, f"model error: {type(e).__name__}"],
+            )
+            if progress:
+                progress(n, len(chunks), kept, rejected)
+            continue
         seen: set[str] = set()
         for item in result.claims:
             match = quotes.find(item.quote, text, thresholds["quote_fuzzy_min"])

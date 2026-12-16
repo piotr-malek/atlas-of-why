@@ -235,3 +235,17 @@ def test_lint_catches_the_template_rules():
     assert ("notice", "1 bullets") in problems
     assert any(where == "need" for where, _ in problems)
     assert any(where == "sections" for where, _ in problems)
+
+
+def test_extract_skips_a_chunk_whose_answer_stays_invalid(con, question):
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        assert body["options"]["num_predict"] > 0
+        if "agriculture department" in body["messages"][-1]["content"]:
+            return httpx.Response(200, json={"message": {"content": '{"claims": [{"claim": "cut off'}})
+        return httpx.Response(200, json={"message": {"content": json.dumps(EXTRACTION)}})
+
+    kept, rejected = extract.extract(con, question, client=llm.Ollama(transport=httpx.MockTransport(handler)))
+    reasons = [r[0] for r in con.execute("SELECT reason FROM claim_rejections").fetchall()]
+    assert "model error: ValidationError" in reasons
+    assert kept > 0

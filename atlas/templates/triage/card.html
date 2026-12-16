@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<div id="main">{% include "_main.html" %}</div>
+<script>
+document.addEventListener("keydown", (event) => {
+  if (event.target.tagName === "TEXTAREA" || event.metaKey || event.ctrlKey) {
+    if (event.key === "Escape") event.target.blur();
+    return;
+  }
+  const keys = {k: "keep", s: "skip", l: "later"};
+  if (keys[event.key]) document.querySelector(`button[value=${keys[event.key]}]`)?.click();
+  else if (event.key === "n") { event.preventDefault(); document.querySelector("textarea[name=note]")?.focus(); }
+  else if (event.key === "u") document.querySelector("#undo")?.click();
+});
+</script>
+{% endblock %}

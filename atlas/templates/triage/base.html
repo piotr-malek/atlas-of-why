@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Triage · {{ season }}</title>
+<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; color: #222; }
+  nav a { margin-right: 1rem; }
+  .counts span { margin-right: 1rem; font-variant-numeric: tabular-nums; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1rem; }
+  .card h2 { margin: .2rem 0 .5rem; font-size: 1.35rem; }
+  .meta, .scores { color: #555; font-size: .9rem; }
+  .chip { display: inline-block; background: #eef; border-radius: 4px; padding: 0 .4rem; margin-right: .3rem; }
+  .advice-parts, .advice-whole_country { color: #a40; font-weight: 600; }
+  .lead { color: #444; font-size: .92rem; }
+  .card img { float: right; max-width: 220px; max-height: 160px; margin: 0 0 .5rem 1rem; border-radius: 4px; }
+  textarea { width: 100%; height: 3.2rem; }
+  button { font-size: 1rem; margin-right: .4rem; }
+  kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 .25rem; font-size: .8rem; }
+  .message { color: #070; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  td, th { border-bottom: 1px solid #ddd; padding: .3rem; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<nav><a href="/">Cards</a><a href="/table">Table</a></nav>
+{% block body %}{% endblock %}
+</body>
+</html>

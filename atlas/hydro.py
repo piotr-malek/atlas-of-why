@@ -1,3 +1,4 @@
+import math
 import unicodedata
 import zipfile
 from dataclasses import dataclass, replace
@@ -158,20 +159,18 @@ class Hydro:
         return Reach(int(near.loc[best, "HYRIV_ID"]), float(near.loc[best, "DIS_AV_CMS"]), round(float(km[best]), 2))
 
     def _nearest_sea(self, geometry, lon: float, lat: float) -> tuple[str, float]:
-        import geopandas as gpd
+        import shapely
+        from shapely.ops import nearest_points
 
-        aeqd = f"+proj=aeqd +lat_0={lat} +lon_0={lon} +datum=WGS84 +units=m"
-        candidates = self.marine
-        for pad in (3, 10, 40):
-            near = self.marine.cx[lon - pad : lon + pad, lat - pad : lat + pad]
-            if len(near):
-                candidates = near
-                break
-        local = candidates.to_crs(aeqd)
-        target = gpd.GeoSeries([geometry], crs="EPSG:4326").to_crs(aeqd).iloc[0]
-        distances = local.distance(target)
-        best = distances.idxmin()
-        return str(candidates.loc[best, "name"]), float(distances[best]) / 1000
+        seas = self.marine.geometry.values
+        best: tuple[float, int] | None = None
+        for i in shapely.distance(seas, geometry).argsort()[:3]:
+            here, there = nearest_points(geometry, seas[i])
+            km = great_circle_km(here.y, here.x, there.y, there.x)
+            if best is None or km < best[0]:
+                best = (km, int(i))
+        assert best is not None
+        return str(self.marine.loc[best[1], "name"]), best[0]
 
     def _outlet_sea(self, main_basin_id: int) -> str:
         if main_basin_id not in self.outlet_seas:
@@ -203,6 +202,12 @@ class Hydro:
             return Place(basin_id, main_id, endo, coast, None, nearest_sea, km, "inland")
         outlet_sea = nearest_sea if coast == 1 else self._outlet_sea(main_id)
         return Place(basin_id, main_id, endo, coast, outlet_sea, nearest_sea, km, sea_halves()[norm(outlet_sea)])
+
+
+def great_circle_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371.0088 * math.asin(math.sqrt(a))
 
 
 def resolve_anchors(season: config.Season, hydro: Hydro) -> dict[str, set[int]]:

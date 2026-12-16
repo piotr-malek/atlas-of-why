@@ -343,5 +343,6 @@ def test_gather_reads_expansion_titles_before_admin_area_articles(con, question,
     monkeypatch.setitem(ARTICLES, ("en.wikipedia.org", "Alappuzha district"), (106, "A district.\n" + FILLER))
     http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
     gather.gather(con, question, http)
-    titles = [r[0] for r in con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()]
+    rows = con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()
+    titles = [r[0] for r in rows]
     assert titles.index("Kari land") < titles.index("Alappuzha district")

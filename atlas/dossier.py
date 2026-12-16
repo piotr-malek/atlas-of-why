@@ -52,7 +52,7 @@ def workbench() -> Path:
 def point_for(question: dig.Question) -> str | None:
     slug = re.sub(r"[^a-z0-9]+", "-", question.place.lower()).strip("-")
     for point in config.points():
-        if point.id == slug or point.name.lower() == question.place.lower():
+        if point.id == slug or question.place.lower() in point.name.lower():
             return point.id
     return None
 

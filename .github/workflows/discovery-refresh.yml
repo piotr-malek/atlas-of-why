@@ -1,0 +1,101 @@
+name: discovery-refresh
+on:
+  schedule:
+    - cron: "7 0 3 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: "Space-separated ISO2 codes; empty = every core country"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: discovery-refresh
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      countries: ${{ steps.list.outputs.countries }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          ONLY: ${{ github.event.inputs.countries }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          text = open("config/scope.yaml").read()
+          codes = re.findall(r"iso2: ([A-Z]{2}), qid", text)
+          only = os.environ.get("ONLY", "").split()
+          print("countries=" + json.dumps([c for c in codes if not only or c in only]))
+          PY
+  country:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        country: ${{ fromJson(needs.plan.outputs.countries) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run atlas-data discovery --root out --country ${{ matrix.country }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hotspots-${{ matrix.country }}
+          path: out/raw/wikidata/
+          retention-days: 7
+  merge:
+    needs: country
+    if: always() && needs.country.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
+      ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --group dbt
+      - run: |
+          git -C data-branch config user.name "github-actions[bot]"
+          git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hotspots-*
+          path: data-branch/raw/wikidata
+          merge-multiple: true
+      - run: gh release download hydro-v1 --dir hydro --pattern "*.parquet"
+      - run: uv run atlas-data hotspots-place --root data-branch --hydro-dir hydro
+      - run: uv run dbt build --profiles-dir . --select +mart_hotspots
+        working-directory: dbt
+      - run: |
+          uv run atlas-data export-marts --root data-branch --db "$ATLAS_DBT_DB" --mart mart_hotspots
+          rm -f data-branch/marts/mart_hotspots.json
+      - run: >-
+          uv run atlas-data publish --root data-branch --path raw/wikidata --path marts
+          --message "discovery-refresh (run ${{ github.run_id }})"
+      - if: failure() || needs.country.result == 'failure'
+        run: uv run atlas-data report-failure --workflow discovery-refresh --run-url "$RUN_URL"
+      - if: success() && needs.country.result == 'success'
+        run: uv run atlas-data report-success --workflow discovery-refresh --run-url "$RUN_URL"

@@ -305,6 +305,15 @@ def source_watch(
     typer.echo(f"source watch: {len(checks)} quotes checked, {gone} missing")
 
 
+@app.command("discovery")
+def discovery_cmd(root: Root, country: Annotated[str, typer.Option(help="ISO2 code of a core country.")]) -> None:
+    """Wikidata hotspots of one country (≥ 8 sitelinks), with English pageviews and article lengths per language."""
+    from atlas import discovery
+
+    path, count = discovery.run_country(Http(), country.upper(), root, datetime.now(UTC))
+    typer.echo(f"discovery {country}: {count} hotspots → {path}")
+
+
 @app.command("seasonality")
 def seasonality_cmd(
     root: Root,
@@ -492,3 +501,45 @@ REACH_COLUMNS = ["river_reach_id BIGINT", "river_reach_cms DOUBLE", "river_reach
 
 if __name__ == "__main__":
     app(prog_name="atlas-data")
+
+
+@app.command("hotspots-place")
+def hotspots_place(root: Root, hydro_dir: HydroDir) -> None:
+    """Kind, basin, outlet sea, half and Season systems for every hotspot → raw/wikidata/place.parquet."""
+    import duckdb
+
+    data = hydro.Hydro(hydro_dir)
+    kinds = config.place_kinds()
+    seasons = [config.season(sid) for sid in config.season_ids()]
+    anchors = {s.id: hydro.resolve_anchors(s, data) for s in seasons}
+    files = sorted((root / "raw" / "wikidata").glob("country=*/hotspots.parquet"))
+    if not files:
+        notice("hotspots-place", "no hotspot files")
+        return
+    with duckdb.connect() as con:
+        spots = con.execute(
+            f"SELECT qid, country, lat, lon, p31 FROM read_parquet({[str(f) for f in files]}) ORDER BY qid"
+        ).fetchall()
+        rows = []
+        for qid, country, lat, lon, p31 in spots:
+            kind = kinds.kind_of(p31 or [])
+            if kind in kinds.excluded:
+                rows.append((qid, kind, None, None, None, None, None, []))
+                continue
+            place = data.locate(lat, lon)
+            systems = [
+                f"{s.id}/{system}"
+                for s in seasons
+                for system in hydro.systems_for(place, lat, lon, country, s, anchors[s.id])
+            ]
+            rows.append(
+                (qid, kind, place.basin_id, place.main_basin_id, place.outlet_sea, place.half, place.endo, systems)
+            )
+        con.execute(
+            "CREATE TABLE place (qid VARCHAR, kind VARCHAR, basin_id BIGINT, main_basin_id BIGINT, outlet_sea VARCHAR, "
+            "half VARCHAR, endo INTEGER, systems VARCHAR[])"
+        )
+        con.executemany("INSERT INTO place VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+        path = root / "raw" / "wikidata" / "place.parquet"
+        con.execute(f"COPY (SELECT * FROM place ORDER BY qid) TO '{path}' (FORMAT parquet)")
+    typer.echo(f"hotspots-place: {len(rows)} hotspots")

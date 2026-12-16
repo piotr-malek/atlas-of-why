@@ -1,0 +1,540 @@
+{
+  "slug": "kuttanad",
+  "question": "Why do farmers in Kuttanad grow rice below sea level?",
+  "qid": "Q1435109",
+  "system": "kerala_backwaters",
+  "forces": [
+    "reclamation",
+    "salinity",
+    "flood_pulse"
+  ],
+  "researched": "2026-12-16",
+  "sources": [
+    {
+      "id": "kuttanad-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1391778436",
+      "title": "Kuttanad",
+      "family": "wikipedia",
+      "revid": 1391778436
+    },
+    {
+      "id": "kuttanad-ml",
+      "url": "https://ml.wikipedia.org/w/index.php?title=%E0%B4%95%E0%B5%81%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B5%8D%E2%80%8C&oldid=4593243",
+      "title": "കുട്ടനാട്‌",
+      "family": "wikipedia",
+      "revid": 4593243
+    },
+    {
+      "id": "mongabay-abandon",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "family": "press"
+    },
+    {
+      "id": "vembanad-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vembanad&oldid=1391420794",
+      "title": "Vembanad",
+      "family": "wikipedia",
+      "revid": 1391420794
+    },
+    {
+      "id": "scroll-2018",
+      "url": "https://scroll.in/article/888460/scroll_in",
+      "title": "In Kerala’s monsoon-ravaged Kuttanad, recalling a failed project to make the region flood-free",
+      "family": "press"
+    },
+    {
+      "id": "dc-salinity",
+      "url": "https://www.deccanchronicle.com/nation/current-affairs/160318/thanneermukkam-bund-fails-to-control-saline-intrusion.html",
+      "title": "Thanneermukkam bund fails to control saline intrusion",
+      "family": "other"
+    },
+    {
+      "id": "giahs",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en",
+      "title": "Kuttanad System| Globally Important Agricultural Heritage Systems | Food and Agriculture Organization of the United Nations",
+      "family": "official"
+    },
+    {
+      "id": "tbund-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thanneermukkom_Bund&oldid=1369025823",
+      "title": "Thanneermukkom Bund",
+      "family": "wikipedia",
+      "revid": 1369025823
+    },
+    {
+      "id": "springer-tbund",
+      "url": "https://link.springer.com/article/10.1007/s10666-022-09832-7",
+      "title": "Are Artificial Barrages Necessary to Prevent Saline Incursion? A Modelling Approach to Restore the Healthy Ecosystem of the Vembanad Lake",
+      "family": "scholarly"
+    },
+    {
+      "id": "tnm-2018",
+      "url": "https://www.thenewsminute.com/kerala/kerala-floods-water-not-receding-kuttanad-cut-rest-state-87439",
+      "title": "Kerala floods: With water not receding, Kuttanad is cut off from the rest of state",
+      "family": "other"
+    }
+  ],
+  "claims": [
+    {
+      "id": "k01",
+      "claim": "Kuttanad is a river delta in Kerala, spread over Alappuzha, Kottayam and Pathanamthitta districts.",
+      "source": "kuttanad-en",
+      "quote": "Kuttanad (Malayalam: [kuʈːɐnaːɖə̆]) is a river delta landscape region in the state of Kerala, India",
+      "span": "Kuttanad (Malayalam: [kuʈːɐnaːɖə̆]) is a river delta landscape region in the state of Kerala, India",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k02",
+      "claim": "Farming in Kuttanad happens about 1.2 to 3.0 m below sea level, on rice paddies largely on reclaimed land.",
+      "source": "kuttanad-en",
+      "quote": "one of the few places in the world where farming is carried on around 1.2 to 3.0 metres (4 to 10 ft) below sea level, using rice paddies largely located on reclaimed land amid the delta.",
+      "span": "one of the few places in the world where farming is carried on around 1.2 to 3.0 metres (4 to 10 ft) below sea level, using rice paddies largely located on reclaimed land amid the delta",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k03",
+      "claim": "Malayalam Wikipedia puts the land between 2.2 m below and 0.6 m above sea level, with about 500 km2 below sea level.",
+      "source": "kuttanad-ml",
+      "quote": "500 ച.കി.മീ ഓളം പ്രദേശം സമുദ്രനിരപ്പിനേക്കാൾ താഴെയാണ് സ്ഥിതിചെയ്യുന്നത് എന്നത് ഈ പ്രദേശത്തിന്റെ സവിശേഷതയാണ്. സമുദ്രനിരപ്പിൽ നിന്നും 2.2 മീ താഴെ മുതൽ 0.6 മീ മുകളിൽ വരെയാണ് ഈ പ്രദേശത്തിന്റെ ഉയര വ്യത്യാസം.",
+      "span": "500 ച.കി.മീ ഓളം പ്രദേശം സമുദ്രനിരപ്പിനേക്കാൾ താഴെയാണ് സ്ഥിതിചെയ്യുന്നത് എന്നത് ഈ പ്രദേശത്തിന്റെ സവിശേഷതയാണ്. സമുദ്രനിരപ്പിൽ നിന്നും 2.2 മീ താഴെ മുതൽ 0.6 മീ മുകളിൽ വരെയാണ് ഈ പ്രദേശത്തിന്റെ ഉയര വ്യത്യാസം",
+      "quote_en": "A special feature of the region is that about 500 sq km lies below sea level. Its height ranges from 2.2 m below sea level to 0.6 m above.",
+      "section": "land_and_water"
+    },
+    {
+      "id": "k04",
+      "claim": "Mongabay describes the region as lying more than two metres below sea level.",
+      "source": "mongabay-abandon",
+      "quote": "lies more than two metres below sea level and has the lowest altitude in India",
+      "span": "lies more than two metres below sea level and has the lowest altitude in India",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k05",
+      "claim": "Of the Vembanad wetland system, 398 km2 lies below mean sea level.",
+      "source": "vembanad-en",
+      "quote": "Of this, an area of 398.12 km2 (153.71 sq mi) is located below the mean sea level (MSL)",
+      "span": "Of this, an area of 398.12 km2 (153.71 sq mi) is located below the mean sea level (MSL)",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k06",
+      "claim": "Four of Kerala's major rivers, the Pamba, Meenachil, Achankovil and Manimala, flow into Kuttanad.",
+      "source": "kuttanad-en",
+      "quote": "Four of Kerala's major rivers, the Pamba, Meenachil, Achankovil and Manimala flow into the region.",
+      "span": "Four of Kerala's major rivers, the Pamba, Meenachil, Achankovil and Manimala flow into the region",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k07",
+      "claim": "Vembanad Lake sits at sea level, separated from the sea by a narrow barrier island.",
+      "source": "vembanad-en",
+      "quote": "It is situated at sea level and is separated from the Laccadive Sea by a narrow barrier island.",
+      "span": "It is situated at sea level and is separated from the Laccadive Sea by a narrow barrier island",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k08",
+      "claim": "In the monsoon, rivers bring fresh water down; in summer, the sea pushes salt water into the low-lying region.",
+      "source": "kuttanad-en",
+      "quote": "During the monsoon seasons, the water from the mountains flows through the rivers to the sea, bringing potable water to Kuttanadu. But during summer, due to the low level of the region, seawater enters Kuttanadu, significantly increasing the salinity of the water and making it unpotable.",
+      "span": "During the monsoon seasons, the water from the mountains flows through the rivers to the sea, bringing potable water to Kuttanadu. But during summer, due to the low level of the region, seawater enters Kuttanadu, significantly increasing the salinity of the water and making it unpotable",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k09",
+      "claim": "Kuttanad floods when the Pampa, Achenkoil, Manimala and Meenachil rise in the monsoon.",
+      "source": "scroll-2018",
+      "quote": "Floods affect Kuttanad when water levels in four rivers – the Pampa, Achenkoil, Manimala and Meenachil – rise during monsoon.",
+      "span": "Floods affect Kuttanad when water levels in four rivers – the Pampa, Achenkoil, Manimala and Meenachil – rise during monsoon",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k10",
+      "claim": "The Swaminathan report called floods essential to Kuttanad's ecology, a natural cleanser and replenisher.",
+      "source": "scroll-2018",
+      "quote": "The report went on to state that floods, as a natural phenomenon, are essential to Kuttanad’s ecology, acting as a natural cleanser and replenisher.",
+      "span": "The report went on to state that floods, as a natural phenomenon, are essential to Kuttanad’s ecology, acting as a natural cleanser and replenisher",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k11",
+      "claim": "Rice can be destroyed if salinity rises above 2 parts per thousand.",
+      "source": "dc-salinity",
+      "quote": "The crop may get destroyed if the salinity level is more than 2 PPT",
+      "span": "The crop may get destroyed if the salinity level is more than 2 PPT",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k12",
+      "claim": "Kuttanad covers about 110,000 ha, of which over 50,000 ha stay under water most of the year.",
+      "source": "mongabay-abandon",
+      "quote": "Kuttanad is a waterlogged region that spreads over about 110,000 hectares. Of it, more than 50,000 hectares remain submerged in water for most of the year.",
+      "span": "Kuttanad is a waterlogged region that spreads over about 110,000 hectares. Of it, more than 50,000 hectares remain submerged in water for most of the year",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "k13",
+      "claim": "FAO describes the Kuttanad system as farming below sea level on land made by draining delta swamps in brackish water.",
+      "source": "giahs",
+      "quote": "Kuttanad Wetland Agriculture System is below sea-level, created by draining delta swamps in brackish waters.",
+      "span": "Kuttanad Wetland Agriculture System is below sea-level, created by draining delta swamps in brackish waters",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k14",
+      "claim": "Large farming areas near Vembanad Lake were reclaimed from the lake.",
+      "source": "kuttanad-en",
+      "quote": "Large farming areas near Vembanad Lake were reclaimed from the lake.",
+      "span": "Large farming areas near Vembanad Lake were reclaimed from the lake",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k15",
+      "claim": "Early reclamations were small fields called padasekharams, bailed out by hand with water wheels called chakram.",
+      "source": "kuttanad-en",
+      "quote": "These reclamations constituted small areas of paddy fields called padasekharams. Bailing out of water from the fields was done manually using water wheels called chakram.",
+      "span": "These reclamations constituted small areas of paddy fields called padasekharams. Bailing out of water from the fields was done manually using water wheels called chakram",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k16",
+      "claim": "Bunds are built from coconut products, sand, twigs and good clay, and strengthened to match the floods.",
+      "source": "giahs",
+      "quote": "Bunds are constructed thanks to coconut coproducts, sand, twigs and high quality clay. These bunds are often strengthened in accordance with the level and force of floodwaters.",
+      "span": "Bunds are constructed thanks to coconut coproducts, sand, twigs and high quality clay. These bunds are often strengthened in accordance with the level and force of floodwaters",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k17",
+      "claim": "Once the bund is built, the enclosed polder is pumped dry with oil engines or electric motors before rice is sown.",
+      "source": "giahs",
+      "quote": "After constructing the bund, the polder area is dewatered. The water is generally pumped out thanks to oil engines or electric motors. Once the dewatering is completed rice cultivation process starts.",
+      "span": "After constructing the bund, the polder area is dewatered. The water is generally pumped out thanks to oil engines or electric motors. Once the dewatering is completed rice cultivation process starts",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k18",
+      "claim": "Large-scale reclamation of the kayal lands began after the 1865 Pattom Proclamation; only about 250 ha were reclaimed by hand by 1888.",
+      "source": "kuttanad-en",
+      "quote": "The Pattom Proclamation made by the Travencore Kingdom in 1865, gave a great fillip to reclamation activities between 1865 and 1888. During this period de-watering of the polders was done manually using chakram, which restricted large-scale reclamation. Only about 250 hectares of land were reclaimed during this period.",
+      "span": "The Pattom Proclamation made by the Travencore Kingdom in 1865, gave a great fillip to reclamation activities between 1865 and 1888. During this period de-watering of the polders was done manually using chakram, which restricted large-scale reclamation. Only about 250 hectares of land were reclaimed during this period",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k19",
+      "claim": "Kerosene engines for dewatering let farmers reclaim deeper parts of the lake.",
+      "source": "kuttanad-en",
+      "quote": "The introduction of kerosene engines for dewatering resulted in the reclamation of wider areas of the lake for cultivation. This made farmers consider venturing into the deeper parts of the lake.",
+      "span": "The introduction of kerosene engines for dewatering resulted in the reclamation of wider areas of the lake for cultivation. This made farmers consider venturing into the deeper parts of the lake",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k20",
+      "claim": "Of 19,500 acres of kayal land, 12,000 acres were reclaimed between 1913 and 1920.",
+      "source": "kuttanad-en",
+      "quote": "Out of the total area of 19,500 acres of kayal land, 12,000 acres were reclaimed between 1913 and 1920.",
+      "span": "Out of the total area of 19,500 acres of kayal land, 12,000 acres were reclaimed between 1913 and 1920",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k21",
+      "claim": "Electric motors made reclamation easier, cheaper and less risky than before.",
+      "source": "kuttanad-en",
+      "quote": "The advent of electric motors made reclamation relatively easier, cheaper, and less risky as compared to earlier periods.",
+      "span": "The advent of electric motors made reclamation relatively easier, cheaper, and less risky as compared to earlier periods",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k22",
+      "claim": "The director of Kuttanad's below-sea-level farming research centre says the swamps were drained by hand over 500 years by Dalit workers held by landlords.",
+      "source": "mongabay-abandon",
+      "quote": "The whole Kuttanad has over 500 years of history of draining delta swamps manually by poor Dalit workers who remained slaves of powerful landlords.",
+      "span": "The whole Kuttanad has over 500 years of history of draining delta swamps manually by poor Dalit workers who remained slaves of powerful landlords",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k23",
+      "claim": "Padasekharam committees maintain the bunds each year; farmers share the cost by area owned.",
+      "source": "giahs",
+      "quote": "the padasekhara (field) committees are made responsible for the annual maintenance of bunds. Individual farmers of each padasekharam, on the basis of the area they own, share the cost of the maintenance work of the bunds.",
+      "span": "the padasekhara (field) committees are made responsible for the annual maintenance of bunds. Individual farmers of each padasekharam, on the basis of the area they own, share the cost of the maintenance work of the bunds",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k24",
+      "claim": "Ducks are brought into the fields straight after the rice harvest.",
+      "source": "giahs",
+      "quote": "Immediately after harvesting the rice, ducks are brought in even from distant places to the fields insuring a direct food and manure supply for the farmers but also as a source of income.",
+      "span": "Immediately after harvesting the rice, ducks are brought in even from distant places to the fields insuring a direct food and manure supply for the farmers but also as a source of income",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k25",
+      "claim": "Kuttanad grows about 25% of Kerala's rice.",
+      "source": "giahs",
+      "quote": "the Kuttanadan rice production share about 25% io the State’s total rice production",
+      "span": "the Kuttanadan rice production share about 25% io the State’s total rice production",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k26",
+      "claim": "Kuttanad is called the rice bowl of Kerala.",
+      "source": "kuttanad-en",
+      "quote": "This activity gives the area its moniker of \"The Rice Bowl of Kerala\".",
+      "span": "This activity gives the area its moniker of \"The Rice Bowl of Kerala",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k27",
+      "claim": "FAO named the Kuttanad farming system a Globally Important Agricultural Heritage System in 2013.",
+      "source": "kuttanad-en",
+      "quote": "The United Nations Food and Agriculture Organization (FAO) has declared the Kuttanad Farming System as a Globally Important Agricultural Heritage System (GIAHS) in 2013.",
+      "span": "The United Nations Food and Agriculture Organization (FAO) has declared the Kuttanad Farming System as a Globally Important Agricultural Heritage System (GIAHS) in 2013",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k28",
+      "claim": "The Thanneermukkom bund across Vembanad Lake keeps tides and salt water out of the Kuttanad lowlands.",
+      "source": "tbund-en",
+      "quote": "was constructed as a part of the Kuttanad Development Scheme to prevent tidal action and intrusion of salt water into the Kuttanad low-lands across Vembanad Lake between Thannermukkom on west and Vechur on east.",
+      "span": "was constructed as a part of the Kuttanad Development Scheme to prevent tidal action and intrusion of salt water into the Kuttanad low-lands across Vembanad Lake between Thannermukkom on west and Vechur on east",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k29",
+      "claim": "The bund was built in 1974 and has worked since 1976.",
+      "source": "tbund-en",
+      "quote": "Thanneermukkom Bund was constructed in 1974 and is functional since 1976.",
+      "span": "Thanneermukkom Bund was constructed in 1974 and is functional since 1976",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k30",
+      "claim": "Deccan Chronicle dates the bund to 1975.",
+      "source": "dc-salinity",
+      "quote": "The Thanneermukkam bund constructed in 1975",
+      "span": "The Thanneermukkam bund constructed in 1975",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k31",
+      "claim": "When the money ran out before the last phase, farmers filled the gap in the bund with earth one night in 1972.",
+      "source": "kuttanad-en",
+      "quote": "one night in 1972, a large group of farmers filled the gap between the north and the south side with earth.",
+      "span": "one night in 1972, a large group of farmers filled the gap between the north and the south side with earth",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k32",
+      "claim": "The bund splits the lake into a brackish half and a freshwater half fed by the rivers.",
+      "source": "tbund-en",
+      "quote": "This barrier essentially divides the lake into two parts - one with brackish water perennially and the other half with fresh water fed by the rivers draining into the lake.",
+      "span": "This barrier essentially divides the lake into two parts - one with brackish water perennially and the other half with fresh water fed by the rivers draining into the lake",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k33",
+      "claim": "The shutters open in the monsoon to pass floodwater and stay shut for about six months.",
+      "source": "tbund-en",
+      "quote": "The shutters are opened during monsoon to pass the flood waters and are closed later for six months approximately.",
+      "span": "The shutters are opened during monsoon to pass the flood waters and are closed later for six months approximately",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k34",
+      "claim": "The bund allows two rice crops a year; without it, only one.",
+      "source": "springer-tbund",
+      "quote": "which increase the paddy cultivation twice in a year. Without it, paddy cultivation would be limited to once a year.",
+      "span": "which increase the paddy cultivation twice in a year. Without it, paddy cultivation would be limited to once a year",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k35",
+      "claim": "The Thottappally Spillway, commissioned in 1955, diverts river floods to the sea before they reach Vembanad Lake.",
+      "source": "kuttanad-en",
+      "quote": "This programme was envisaged in such a way that floodwaters from Pamba, Manimalayar, and Achankovil were diverted to the sea before they reached Vembanad Lake. The spillway was commissioned in 1955.",
+      "span": "This programme was envisaged in such a way that floodwaters from Pamba, Manimalayar, and Achankovil were diverted to the sea before they reached Vembanad Lake. The spillway was commissioned in 1955",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "k36",
+      "claim": "The barrier has caused weed growth, pollution build-up and smaller fish catches.",
+      "source": "springer-tbund",
+      "quote": "This barrier has created many adverse environmental effects such as the proliferation of aquatic weeds, pollution accumulation and deterioration in fishery catch.",
+      "span": "This barrier has created many adverse environmental effects such as the proliferation of aquatic weeds, pollution accumulation and deterioration in fishery catch",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k37",
+      "claim": "Backwater fish need some salt water to breed, so the barrier has hurt the catch.",
+      "source": "tbund-en",
+      "quote": "The backwaters which were abundant with fish and part of the staple food of the people of the region require a small amount of salt water for their breeding.",
+      "span": "The backwaters which were abundant with fish and part of the staple food of the people of the region require a small amount of salt water for their breeding",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k38",
+      "claim": "Fish diversity in the region fell from 150 species to 36 over thirty years.",
+      "source": "giahs",
+      "quote": "over the last thirty years, the fish diversity has reduced from 150 spp. to 36 spp.",
+      "span": "over the last thirty years, the fish diversity has reduced from 150 spp. to 36 spp",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k39",
+      "claim": "Salinity at the Vaikom jetty rose from 0.9 PPT in 1988 to 22.72 in February 2018.",
+      "source": "dc-salinity",
+      "quote": "It was .9 PPT per 1,000 in January 1988, 9.2 in 2000, 14.11 in 2013 and 22. 72 in February this year.",
+      "span": "It was .9 PPT per 1,000 in January 1988, 9.2 in 2000, 14.11 in 2013 and 22. 72 in February this year",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k40",
+      "claim": "The Swaminathan report blamed lake encroachment, roads, bridges, silting and weeds for blocking floodwater.",
+      "source": "scroll-2018",
+      "quote": "Lake encroachments, unscientific construction of roads, bridges and culverts, silting and aggressive spread of waterweeds block free flow of water, resulting in flooding to water logging.",
+      "span": "Lake encroachments, unscientific construction of roads, bridges and culverts, silting and aggressive spread of waterweeds block free flow of water, resulting in flooding to water logging",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k41",
+      "claim": "Before the 1970s major floods were rare; only two were recorded.",
+      "source": "scroll-2018",
+      "quote": "Prior to 1970s, major floods used to be rare and there were only two recorded major floods",
+      "span": "Prior to 1970s, major floods used to be rare and there were only two recorded major floods",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k42",
+      "claim": "Unplanned road building has led to at least four or five flash floods a year, each lasting seven to ten days.",
+      "source": "scroll-2018",
+      "quote": "leading to at least four to five or even more flash floods in a year, each lasting seven days to 10 days",
+      "span": "leading to at least four to five or even more flash floods in a year, each lasting seven days to 10 days",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k43",
+      "claim": "In 2018 the bunds breached as the Manimala and Achankovil rose, and the water would not recede.",
+      "source": "tnm-2018",
+      "quote": "The paddy fields that the region is known for are devastated owing to the bunds getting breached as the levels in the Manimala and Achankovil Rivers rose above the danger mark. And now because the bunds have been breached, the water isn’t receding from the area.",
+      "span": "The paddy fields that the region is known for are devastated owing to the bunds getting breached as the levels in the Manimala and Achankovil Rivers rose above the danger mark. And now because the bunds have been breached, the water isn’t receding from the area",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k44",
+      "claim": "The state estimates over 6,000 families left Kuttanad in two years.",
+      "source": "mongabay-abandon",
+      "quote": "As per the state government’s estimate, over 6000 families of Kuttanad have abandoned their houses and properties in the last two years.",
+      "span": "As per the state government’s estimate, over 6000 families of Kuttanad have abandoned their houses and properties in the last two years",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k45",
+      "claim": "Vembanad's open water shrank from 290.85 km2 in 1917 to 213.28 km2 in 1990.",
+      "source": "vembanad-en",
+      "quote": "with the water spread area reducing from 290.85 km2 (112.30 sq mi) in 1917 to 227 km2 (88 sq mi) in 1971 and 213.28 km2 (82.35 sq mi) in 1990.",
+      "span": "with the water spread area reducing from 290.85 km2 (112.30 sq mi) in 1917 to 227 km2 (88 sq mi) in 1971 and 213.28 km2 (82.35 sq mi) in 1990",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k46",
+      "claim": "In 2008 the central government sanctioned Rs 2,139.8 crore for the Kuttanad package.",
+      "source": "scroll-2018",
+      "quote": "the Central government had in 2008 sanctioned Rs 2,139.8 crore to revive agriculture in the region, restore its ecology and make it flood-free.",
+      "span": "the Central government had in 2008 sanctioned Rs 2,139.8 crore to revive agriculture in the region, restore its ecology and make it flood-free",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k47",
+      "claim": "Water hyacinth has spread through the fresh water behind the barrier.",
+      "source": "tbund-en",
+      "quote": "primarily, the rampant propagation of the Water Hyacinth in fresh water.",
+      "span": "primarily, the rampant propagation of the Water Hyacinth in fresh water",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "k48",
+      "claim": "FAO says Kuttanad is the only system in India that grows rice below sea level.",
+      "source": "giahs",
+      "quote": "it is the only system in India that favours rice cultivation below sea level in the land created by draining delta swamps in brackish waters.",
+      "span": "it is the only system in India that favours rice cultivation below sea level in the land created by draining delta swamps in brackish waters",
+      "quote_en": null,
+      "section": "people"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "how far below sea level",
+      "claims": [
+        "k02",
+        "k03",
+        "k04"
+      ],
+      "note": "English Wikipedia 1.2 to 3.0 m below; Malayalam Wikipedia 2.2 m below to 0.6 m above; Mongabay \"more than two metres\". Say \"up to about 2 m below sea level\" and cite all."
+    },
+    {
+      "topic": "area below sea level",
+      "claims": [
+        "k03",
+        "k05"
+      ],
+      "note": "About 500 km2 (Malayalam Wikipedia) against 398 km2 of the wider Vembanad wetland (English Wikipedia)."
+    },
+    {
+      "topic": "when the Thanneermukkom bund was finished",
+      "claims": [
+        "k29",
+        "k30",
+        "k31"
+      ],
+      "note": "Built 1974 and working from 1976 (Wikipedia), 1975 (Deccan Chronicle); farmers closed the last gap with earth in 1972. Say \"in the mid-1970s\"."
+    }
+  ]
+}

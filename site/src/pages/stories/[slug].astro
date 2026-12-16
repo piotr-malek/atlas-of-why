@@ -6,6 +6,7 @@ import RiverPanel from '../../components/RiverPanel.astro';
 import SpacePanel from '../../components/SpacePanel.astro';
 import {
   climateFor,
+  factFor,
   lastVerified,
   overlayFor,
   placeLine,
@@ -37,7 +38,7 @@ const correctionHref = SITE.correctionsEmail
   ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Correction: ${d.title}`)}`
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
 const climate = climateFor(d.point_id);
-const rainy = climate ? rainyMonthsLine(climate) : null;
+const rainy = factFor(d.point_id, 'climate_rainy_months') ?? (climate ? rainyMonthsLine(climate) : null);
 const pulse = pulseFor(d.point_id);
 const riverPeak = pulse ? riverPeakLine(pulse) : null;
 const space = spaceFor(d.point_id);

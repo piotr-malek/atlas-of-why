@@ -16,5 +16,6 @@ models:
       +materialized: view
 
 vars:
+  rainy_month_mm: 150  # a month counts as rainy at a normal of 150 mm or more (site CLIMATE.rainyMonthMm)
   climatology_window_days: 7
   river_ratio_max: 3.0  # [C40]: GloFAS mean within 3x of the HydroRIVERS reach

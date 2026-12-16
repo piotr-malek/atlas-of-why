@@ -292,6 +292,19 @@ def export_marts(
             typer.echo(f"exported {name}")
 
 
+@app.command("source-watch")
+def source_watch(
+    root: Root,
+    claims: Annotated[Path, typer.Option(help="Folder of published claims/<slug>.json files.")] = Path("claims"),
+) -> None:
+    """Re-fetch every cited source and check each cited quote is still there [C25]; re-verify issues per entry."""
+    from atlas import sourcewatch
+
+    checks = sourcewatch.run(root, claims, Http())
+    gone = sum(c.status != "present" for c in checks)
+    typer.echo(f"source watch: {len(checks)} quotes checked, {gone} missing")
+
+
 @app.command("seasonality")
 def seasonality_cmd(
     root: Root,

@@ -1,0 +1,697 @@
+{
+  "slug": "salt-lake",
+  "question": "Why does Kolkata send its sewage to the fish ponds beyond Salt Lake?",
+  "qid": "Q3348702",
+  "system": "ganges_brahmaputra",
+  "forces": [
+    "wetland_ecology",
+    "reclamation",
+    "urban_growth"
+  ],
+  "researched": "2026-12-16",
+  "sources": [
+    {
+      "id": "ramsar-ris",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf",
+      "title": "Microsoft Word - IN013RIS E.doc",
+      "family": "official"
+    },
+    {
+      "id": "dte-maps",
+      "url": "https://www.downtoearth.org.in/urbanisation/kolkatas-rain-sponges-seven-painted-maps-show-how-citys-waterscape-changed-since-the-1500s",
+      "title": "Kolkata’s rain sponges: Seven painted maps show how city’s waterscape changed since the 1500s",
+      "family": "press"
+    },
+    {
+      "id": "iwp",
+      "url": "https://www.indiawaterportal.org/articles/ingenious-system-manage-sewage-kolkata",
+      "title": "Ingenious system to manage sewage in Kolkata",
+      "family": "other"
+    },
+    {
+      "id": "medium-bmc",
+      "url": "https://medium.com/@anjan.chatterjee/an-overview-the-drainage-aspect-of-bidhannagar-municipal-corporation-area-bidhannagar-kolkata-fe0982c8060",
+      "title": "An overview — the drainage aspect of Bidhannagar Municipal Corporation area, Bidhannagar, Kolkata :",
+      "family": "other"
+    },
+    {
+      "id": "bidyadhari-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bidyadhari_River&oldid=1388046209",
+      "title": "Bidyadhari River",
+      "family": "wikipedia",
+      "revid": 1388046209
+    },
+    {
+      "id": "aljazeera",
+      "url": "https://www.aljazeera.com/gallery/2023/7/18/kidneys-of-kolkata-how-urbanisation-is-killing-indian-wetlands",
+      "title": "‘Kidneys of Kolkata’: How urbanisation is killing Indian wetlands",
+      "family": "press"
+    },
+    {
+      "id": "mongabay-carbon",
+      "url": "https://india.mongabay.com/2018/04/east-kolkata-wetlands-lock-down-over-60-percent-carbon-from-sewage-study/",
+      "title": "East Kolkata Wetlands lock down over 60 percent carbon from sewage: Study",
+      "family": "press"
+    },
+    {
+      "id": "ekw-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=East_Calcutta_Wetlands&oldid=1391425659",
+      "title": "East Calcutta Wetlands",
+      "family": "wikipedia",
+      "revid": 1391425659
+    },
+    {
+      "id": "ekw-bn",
+      "url": "https://bn.wikipedia.org/w/index.php?title=%E0%A6%AA%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AC_%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%BE%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF&oldid=7939981",
+      "title": "পূর্ব কলকাতা জলাভূমি",
+      "family": "wikipedia",
+      "revid": 7939981
+    },
+    {
+      "id": "stir-uam14",
+      "url": "https://papussa.stir.ac.uk/publications/ua_magazine_14/uam14_article7.pdf",
+      "title": "UA-Mag 14_def",
+      "family": "scholarly"
+    },
+    {
+      "id": "bidhannagar-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bidhannagar&oldid=1389521081",
+      "title": "Bidhannagar",
+      "family": "wikipedia",
+      "revid": 1389521081
+    },
+    {
+      "id": "bidhannagar-bn",
+      "url": "https://bn.wikipedia.org/w/index.php?title=%E0%A6%AC%E0%A6%BF%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%A8%E0%A6%97%E0%A6%B0&oldid=8896044",
+      "title": "বিধাননগর",
+      "family": "wikipedia",
+      "revid": 8896044
+    }
+  ],
+  "claims": [
+    {
+      "id": "s01",
+      "claim": "The East Kolkata Wetlands are part of what was once called the Salt Lake, an inter-distributary marsh of the Hooghly-Bidyadhari river system.",
+      "source": "ramsar-ris",
+      "quote": "Geomorphologically the east Calcutta wetlands (a part of what was previously known as a Salt Lake) form an interdistributory marsh of the Hoogly – Bidyadhari system.",
+      "span": "Geomorphologically the east Calcutta wetlands (a part of what was previously known as a Salt Lake)\nform an interdistributory marsh of the Hoogly – Bidyadhari system",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s02",
+      "claim": "The marshy tract slopes to the south-east.",
+      "source": "ramsar-ris",
+      "quote": "The general slope of this marshy tract is towards south-east.",
+      "span": "The general slope of this marshy tract is towards\nsouth-east",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s03",
+      "claim": "Kolkata's land slopes mainly north to south, with slopes towards the east on top of that.",
+      "source": "dte-maps",
+      "quote": "The major slopes have been from north to south; superimposed on these, are slopes towards the east.",
+      "span": "The major slopes have been from north to south; superimposed on these, are slopes towards the east",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s04",
+      "claim": "Because the land slopes east, the city's canals carried wastewater to the salt lakes in the east and on to the Bay of Bengal through the Bidyadhari.",
+      "source": "dte-maps",
+      "quote": "Due to the eastward slope of the land, the canals used to carry the wastewater to the salt water lakes in the east and from there to the Bay of Bengal through the River Bidyadhari.",
+      "span": "Due to the eastward slope of the land, the canals used to carry the wastewater to the salt water lakes in the east and from there to the Bay of Bengal through the River Bidyadhari",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s05",
+      "claim": "Draining sewage west into the Hooghly worked against the natural slope of the land.",
+      "source": "dte-maps",
+      "quote": "The then government devised elementary measures to drain wastewater and sewage to the Hooghly which was against the natural slope of the land.",
+      "span": "The then government devised elementary measures to drain wastewater and sewage to the Hooghly which was against the natural slope of the land",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s06",
+      "claim": "The lakes received the tidal spill of the Bidyadhari, which opened into the Bay of Bengal, so they suited brackish-water fishing.",
+      "source": "iwp",
+      "quote": "They received the tidal spill over of the Bidyadhari river that opened into the Bay of Bengal. Thus the lakes were a perfect place for brackish water fisheries",
+      "span": "They received the tidal spill over of the Bidyadhari river that opened into the Bay of Bengal. Thus the lakes were a perfect place for brackish water fisheries",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s07",
+      "claim": "The Lake Channel, a tributary link of the Bidyadhari, silted up heavily in 1897.",
+      "source": "medium-bmc",
+      "quote": "The Lake Channel** was however **heavily silted up in 1897",
+      "span": "The Lake Channel** was however **heavily silted up in 1897",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s08",
+      "claim": "The Bidyadhari and similar channels now carry little fresh water because they are mostly cut off from the Ganges.",
+      "source": "bidyadhari-en",
+      "quote": "The Bidyadhari and other such channels now carry little freshwater as they are mostly cut off from the Ganges, the main source of fresh water.",
+      "span": "The Bidyadhari and other such channels now carry little freshwater as they are mostly cut off from the Ganges, the main source of fresh water",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s09",
+      "claim": "The earliest accounts, from 1748, describe salt lakes of about 20,000 acres stretching 5-6 km east from near the Hooghly.",
+      "source": "iwp",
+      "quote": "The earliest known accounts from 1748 show that these wetlands or salt lakes were spread over a vast area of about 20,000 acres stretching from near the river Hooghly for about 5-6 km to the east.",
+      "span": "The earliest known accounts from 1748 show that these wetlands or salt lakes were spread over a vast area of about 20,000 acres stretching from near the river Hooghly for about 5-6 km to the east",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s10",
+      "claim": "In the mid-18th century the western edge of the Salt Lake lay within 3 km of the Hooghly.",
+      "source": "ramsar-ris",
+      "quote": "Early records show that even in the middle of the 18th century the western margin of the Salt Lake was within 3 km from the river Hooghly.",
+      "span": "Early records show that even in the middle of the 18th century the western margin of\nthe Salt Lake was within 3 km from the river Hooghly",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s11",
+      "claim": "The ponds are rarely more than one metre deep.",
+      "source": "ramsar-ris",
+      "quote": "Depth of water in the water bodies (268 in number) is rarely more than one metre",
+      "span": "Depth of water in the water bodies (268 in number) is rarely more than one metre",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s12",
+      "claim": "The shallow wastewater ponds work as solar reactors, completing most of their biochemical reactions with sunlight.",
+      "source": "ramsar-ris",
+      "quote": "The wastewater ponds act basically as solar reactors and complete most of their bio-chemical reactions with the help of solar energy.",
+      "span": "The\nwastewater ponds act basically as solar reactors and complete most of their bio-chemical reactions with\nthe help of solar energy",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s13",
+      "claim": "Sunlight and sewage produce a plankton bloom that feeds carp and tilapia.",
+      "source": "aljazeera",
+      "quote": "Sunlight and the sewage create a massive plankton boom",
+      "span": "Sunlight and the sewage create a massive plankton boom",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s14",
+      "claim": "The wetlands can treat 1,000 million litres of sewage with at least 30 days' detention, without outside funds.",
+      "source": "ramsar-ris",
+      "quote": "It can, without requiring any external institutional support in the form of fund/skill, treat 1000 million litters of city sewage by allowing at least 30 days detention time.",
+      "span": "It can, without requiring any external institutional support in the form of fund/skill, treat 1000 million\nlitters of city sewage by allowing at least 30 days detention time",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s15",
+      "claim": "About 1,000 million litres of wastewater a day flow into the wetlands and leave for the Bay of Bengal three or four weeks later.",
+      "source": "mongabay-carbon",
+      "quote": "About 1,000 million litres of wastewater each day is funneled into the wetlands that filter it and discharge it in the Bay of Bengal some three or four weeks later.",
+      "span": "About 1,000 million litres of wastewater each day is funneled into the wetlands that filter it and discharge it in the Bay of Bengal some three or four weeks later",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s16",
+      "claim": "910 million litres of sewage flow into the wetland each day, feeding about 250 ponds.",
+      "source": "aljazeera",
+      "quote": "Every day, 910 million litres of nutrient-rich sewage flow into the wetland, feeding a network of about 250 hyacinth-covered ponds.",
+      "span": "Every day, 910 million litres of nutrient-rich sewage flow into the wetland, feeding a network of about 250 hyacinth-covered ponds",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s17",
+      "claim": "The state Department of Environment put the city's sewage at about 800 million litres a day.",
+      "source": "ramsar-ris",
+      "quote": "capability to treat the entire city sewage of about 800 million litters per day",
+      "span": "capability to treat the entire city sewage of about 800 million litters per day",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s18",
+      "claim": "Wastewater fisheries and farms cover about 12,500 hectares, a conservation area set by the Calcutta High Court.",
+      "source": "ramsar-ris",
+      "quote": "wastewater is used in fisheries and agriculture covering an area of about 12,500 hectares which has been designated as conservation area by an order of the Calcutta High Court.",
+      "span": "wastewater is used in fisheries and agriculture\ncovering an area of about 12,500 hectares which has been designated as conservation area by an order of\nthe Calcutta High Court",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s19",
+      "claim": "English Wikipedia also gives the Ramsar site as 8,000 hectares.",
+      "source": "ekw-en",
+      "quote": "But the 8,000-hectare East Kolkata Wetlands Ramsar Site",
+      "span": "But the 8,000-hectare East Kolkata Wetlands Ramsar Site",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s20",
+      "claim": "Monsoon rain raises the pond water by only 10-15 cm, and the area is no longer affected by tides.",
+      "source": "ramsar-ris",
+      "quote": "The depth of water increases by about 10 to 15 cm during monsoon and the area is now uneffected by the tidal variation.",
+      "span": "The depth of water increases by about 10 to 15\ncm during monsoon and the area is now uneffected by the tidal variation",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s21",
+      "claim": "The wetlands were declared a wetland of international importance under the Ramsar Convention on 19 August 2002.",
+      "source": "ekw-bn",
+      "quote": "২০০২ সালের ১৯ অগস্ট রামসার কনভেনশন অনুসারে পূর্ব কলকাতা জলাভূমি “আন্তর্জাতিক গুরুত্বসম্পন্ন জলাভূমি” হিসেবে ঘোষিত হয়।",
+      "span": "২০০২ সালের ১৯ অগস্ট রামসার কনভেনশন অনুসারে পূর্ব কলকাতা জলাভূমি “আন্তর্জাতিক গুরুত্বসম্পন্ন জলাভূমি” হিসেবে ঘোষিত হয়।",
+      "quote_en": "On 19 August 2002 the East Kolkata Wetlands were declared a 'wetland of international importance' under the Ramsar Convention.",
+      "section": "land_and_water"
+    },
+    {
+      "id": "s22",
+      "claim": "In August 2002 the wetlands were added to the Ramsar list as site no. 1208.",
+      "source": "stir-uam14",
+      "quote": "In August 2002, the EKW area was included in the list maintained by the Ramsar Bureau established under Article 8 (site no.1208) of the Ramsar Convention",
+      "span": "In August 2002, the EKW area was\nincluded in the list maintained by the\nRamsar Bureau established under Article\n8 (site no.1208) of the Ramsar\nConvention",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s23",
+      "claim": "When the lakes lost their link to the sea, the fishers adapted and turned them into sewage-fed fisheries.",
+      "source": "iwp",
+      "quote": "When this connection with the sea was lost due to human interventions, the fishermen adapted. These water bodies were turned into sewage water fisheries.",
+      "span": "When this connection with the sea was lost due to human interventions, the fishermen adapted. These water bodies were turned into sewage water fisheries",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s24",
+      "claim": "Dhrubajyoti Ghosh renamed the area East Calcutta Wetlands because the water bodies no longer held any salt.",
+      "source": "iwp",
+      "quote": "He renamed it to East Calcutta (Kolkata) Wetlands as he felt it was meaningless to call it ‘salt lakes’ because there was no trace of salinity in these water bodies now.",
+      "span": "He renamed it to East Calcutta (Kolkata) Wetlands as he felt it was meaningless to call it ‘salt lakes’ because there was no trace of salinity in these water bodies now",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s25",
+      "claim": "Ghosh, an engineer with the state government, found that the wetlands worked as the city's natural sewage treatment plant.",
+      "source": "ekw-en",
+      "quote": "while working as an engineer for the Government of West Bengal's Water & Sanitation Department, discovered that the wetlands served, in effect, as a natural sewage treatment plant for the city.",
+      "span": "while working as an engineer for the Government of West Bengal's Water & Sanitation Department, discovered that the wetlands served, in effect, as a natural sewage treatment plant for the city",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s26",
+      "claim": "About 4,000 hectares of fish ponds have the city's wastewater flowing through them.",
+      "source": "ramsar-ris",
+      "quote": "In the fish ponds covering about 4000 hectares, city’s wastewater is made to flow through.",
+      "span": "In the fish ponds covering about 4000 hectares, city’s wastewater is made to flow through",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s27",
+      "claim": "Sewage-fed fisheries cover about 3,900 ha; privately owned bheris hold 93% of that.",
+      "source": "stir-uam14",
+      "quote": "The total area of sewage-fed fisheries is around 3,900 ha, privately owned bheris account for 93% of this area",
+      "span": "The total area of sewage-fed\nfisheries is around 3,900 ha, privately\nowned bheris account for 93% of this\narea",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s28",
+      "claim": "Sewage canals feed the fisheries by gravity, siphoning or pumping.",
+      "source": "stir-uam14",
+      "quote": "Various sewage canals supply water to these fisheries, and the water enters the fisheries either via gravity, by siphoning or pumping.",
+      "span": "Various sewage\ncanals supply water to these fisheries,\nand the water enters the fisheries either\nvia gravity, by siphoning or pumping",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s29",
+      "claim": "After the fish ponds, the run-off waters rice paddies and the leftover organic waste fertilises vegetable fields.",
+      "source": "aljazeera",
+      "quote": "Once the fish have had their fill, the water run-off irrigates surrounding rice paddies and the remaining organic waste fertilises vegetable fields.",
+      "span": "Once the fish have had their fill, the water run-off irrigates surrounding rice paddies and the remaining organic waste fertilises vegetable fields",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s30",
+      "claim": "Garbage farming is centred on Dhapa, the city's dump, where garbage has been used as fertiliser since the 18th century.",
+      "source": "stir-uam14",
+      "quote": "This area is the disposal site for garbage from the city of Kolkata, which has been used as fertiliser since cultivation began here in the 18th century.",
+      "span": "This area is\nthe disposal site for garbage from the city\nof Kolkata, which has been used as\nfertiliser since cultivation began here in\nthe 18th century",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s31",
+      "claim": "Fishers drain a pond and dry its bed for 3-4 weeks before letting water back in.",
+      "source": "ramsar-ris",
+      "quote": "except when these are drained out for the drying of the bed which takes about 3 to 4 weeks time before water is again introduced.",
+      "span": "except when these are drained out for the drying of the bed which takes\nabout 3 to 4 weeks time before water is again introduced",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s32",
+      "claim": "In the core fish ponds, fishers allow no plant except water hyacinth, besides plankton.",
+      "source": "ramsar-ris",
+      "quote": "usually the fishermen do not accept any plant other than Eichhornia crassipes and naturally developed plankton like algae around (20 species).",
+      "span": "usually the fishermen do not accept any plant other than\nEichhornia crassipes and naturally developed plankton like algae around (20 species)",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s33",
+      "claim": "Farmers and fishers use water hyacinth as a buffer between land and water against erosion.",
+      "source": "ekw-en",
+      "quote": "Local farmers and fisher folk use water hyacinth to create a buffer between land and water to minimise erosion.",
+      "span": "Local farmers and fisher folk use water hyacinth to create a buffer between land and water to minimise erosion",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s34",
+      "claim": "The wetlands supply about 10,500 tonnes of fish a year.",
+      "source": "ramsar-ris",
+      "quote": "It provides about 10,500 tonnes of table fish per year",
+      "span": "It provides about 10,500 tonnes of table fish per year",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s35",
+      "claim": "They supply about 150 tonnes of fresh vegetables a day to the city.",
+      "source": "ramsar-ris",
+      "quote": "The wetland ecosystem provides about 150 tonnes of fresh vegetable everyday",
+      "span": "The wetland ecosystem provides about 150 tonnes of fresh vegetable everyday",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s36",
+      "claim": "The wetlands supply about one-third of Kolkata's fish.",
+      "source": "ekw-en",
+      "quote": "supplying about one-third of Kolkata's fish requirement",
+      "span": "supplying about one-third of Kolkata's fish requirement",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s37",
+      "claim": "The fisheries give work to about 50,000 people directly and as many again indirectly.",
+      "source": "ramsar-ris",
+      "quote": "The fisheries provide livelihood for about 50,000 persons directly and nearly the same number indirectly.",
+      "span": "The fisheries provide livelihood for about 50,000 persons directly and nearly the same number\nindirectly",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s38",
+      "claim": "A field survey counted 8,500 people directly working in the sewage-fed fisheries.",
+      "source": "stir-uam14",
+      "quote": "Recent field surveys showed that 8,500 people are directly engaged in sewagefed fisheries",
+      "span": "Recent field surveys showed that 8,500\npeople are directly engaged in sewagefed fisheries",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s39",
+      "claim": "Nearly all the fish is sold through four wholesale markets inside the wetlands.",
+      "source": "stir-uam14",
+      "quote": "almost without exception the total production is sold through wholesale markets at Bantala, Bamanghata, Choubaga and Chingrighata located in the wetlands.",
+      "span": "almost\nwithout exception the total production is\nsold through wholesale markets at\nBantala, Bamanghata, Choubaga and\nChingrighata located in the wetlands",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s40",
+      "claim": "Kolkata's core area has no sewage treatment plant.",
+      "source": "mongabay-carbon",
+      "quote": "The megacity’s core area does not have a sewage treatment plant.",
+      "span": "The megacity’s core area does not have a sewage treatment plant",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s41",
+      "claim": "The wetlands treat about 60-80% of Kolkata's sewage.",
+      "source": "ekw-en",
+      "quote": "EKW treats about 60–80% of Kolkata's sewage naturally",
+      "span": "EKW treats about 60–80% of Kolkata's sewage naturally",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s42",
+      "claim": "The wetlands handle more than 80% of the city's sewage.",
+      "source": "mongabay-carbon",
+      "quote": "It takes care of more than 80 percent of the metropolis’s sewage",
+      "span": "It takes care of more than 80 percent of the metropolis’s sewage",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s43",
+      "claim": "The wetlands process about 60% of Kolkata's sewage free of charge.",
+      "source": "aljazeera",
+      "quote": "The wetlands system processes about 60 percent of Kolkata’s sewage free of charge",
+      "span": "The wetlands system processes about 60 percent of Kolkata’s sewage free of charge",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s44",
+      "claim": "Refugee crowding led Chief Minister B. C. Roy to plan reclaiming the salt lakes east of the city.",
+      "source": "bidhannagar-en",
+      "quote": "This overcrowding led Roy to conceive a reclamation project on the marshy salt lakes to the east of the city, with the aim of relieving population pressure on Kolkata.",
+      "span": "This overcrowding led Roy to conceive a reclamation project on the marshy salt lakes to the east of the city, with the aim of relieving population pressure on Kolkata",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s45",
+      "claim": "A Yugoslav firm filled the swamp with sand pumped through five-mile pipes, a job of at least seven years.",
+      "source": "medium-bmc",
+      "quote": "Five-mile long pipes were laid down from Ghushuri to Salt Lake for sand filling. It took not less than 7 years to fill up the 15 sq. km. of land with sand water",
+      "span": "Five-mile long pipes were laid down from Ghushuri to Salt Lake for sand filling. It took not less than 7 years to fill up the 15 sq. km. of land with sand water",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s46",
+      "claim": "Roy inaugurated the landfill project on 16 April 1962.",
+      "source": "bidhannagar-en",
+      "quote": "The landfill project was inaugurated on 16 April 1962 by Roy",
+      "span": "The landfill project was inaugurated on 16 April 1962 by Roy",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s47",
+      "claim": "Sectors II and III were reclaimed by 1969.",
+      "source": "bidhannagar-en",
+      "quote": "Sectors II and III were reclaimed by 1969.",
+      "span": "Sectors II and III were reclaimed by 1969",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s48",
+      "claim": "Bengali Wikipedia says Salt Lake was built between 1958 and 1965.",
+      "source": "bidhannagar-bn",
+      "quote": "১৯৫৮ থেকে ১৯৬৫ খ্রিস্টাব্দের মধ্যবর্তী সময়ে পরিকল্পিতভাবে সল্ট লেক গড়ে তোলা হয়।",
+      "span": "১৯৫৮ থেকে ১৯৬৫ খ্রিস্টাব্দের মধ্যবর্তী সময়ে পরিকল্পিতভাবে সল্ট লেক গড়ে তোলা হয়।",
+      "quote_en": "Salt Lake was built to a plan in the period between 1958 and 1965.",
+      "section": "people"
+    },
+    {
+      "id": "s49",
+      "claim": "A Calcutta Gazette circular of 5 April 1973 renamed Salt Lake City Bidhannagar.",
+      "source": "bidhannagar-en",
+      "quote": "On 5 April 1973, a circular published in the Calcutta Gazette officially changed the name of Salt Lake City to \"Bidhannagar\"",
+      "span": "On 5 April 1973, a circular published in the Calcutta Gazette officially changed the name of Salt Lake City to \"Bidhannagar",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s50",
+      "claim": "Bengali Wikipedia dates the renaming to 1972.",
+      "source": "bidhannagar-bn",
+      "quote": "১৯৭২ সালে বিধানচন্দ্র রায়ের নামানুসারে শহরটির নাম হয় বিধাননগর।",
+      "span": "১৯৭২ সালে বিধানচন্দ্র রায়ের নামানুসারে শহরটির নাম হয় বিধাননগর।",
+      "quote_en": "In 1972 the town was named Bidhannagar after Bidhan Chandra Roy.",
+      "section": "people"
+    },
+    {
+      "id": "s51",
+      "claim": "The CMPO plan turned the north-western part of the wetlands into Salt Lake City.",
+      "source": "ramsar-ris",
+      "quote": "plan converted the north-western part of the wetlands adjacent to the city into what is now known as Salt Lake City or Bidhnnagar.",
+      "span": "plan converted the north-western part of the wetlands adjacent to the city into what is now\nknown as Salt Lake City or Bidhnnagar",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s52",
+      "claim": "Of 20,000 acres of wetland recorded in 1945, under 10,000 acres remained as wastewater fish ponds by 2002.",
+      "source": "ramsar-ris",
+      "quote": "Thus out of 20,000 acres of wetlands recorded in 1945 we now have less than 10,000 acres left as wastewater fish ponds.",
+      "span": "Thus out of 20,000 acres of wetlands recorded in 1945 we now\nhave less than 10,000 acres left as wastewater fish ponds",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s53",
+      "claim": "Between 1972 and 2011 about 38.6 km2 of wetland became built-up land.",
+      "source": "mongabay-carbon",
+      "quote": "over four decades (between 1972 and 2011), about 38.6 square km of wetlands were converted to built-up areas.",
+      "span": "over four decades (between 1972 and 2011), about 38.6 square km of wetlands were converted to built-up areas",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s54",
+      "claim": "The wetland area shrank from about 65 to 41 km2 in thirty years.",
+      "source": "ekw-en",
+      "quote": "their total area declined from approximately 65 sq km to 41 sq km within just thirty years.",
+      "span": "their total area declined from approximately 65 sq km to 41 sq km within just thirty years",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s55",
+      "claim": "Untreated industrial effluent in the storm sewers has deposited metals in the canal sludge.",
+      "source": "ramsar-ris",
+      "quote": "This has caused substantial amount of metal deposition in the canal sludge",
+      "span": "This has caused substantial amount of metal deposition in the canal sludge",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s56",
+      "claim": "Fishing and farming are losing appeal for young people who have other options.",
+      "source": "mongabay-carbon",
+      "quote": "with scope for better education and lure of modern employment opportunities, fishing and farming have started losing appeal among the young generation.",
+      "span": "with scope for better education and lure of modern employment opportunities, fishing and farming have started losing appeal among the young generation",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s57",
+      "claim": "The state passed the East Kolkata Wetlands Act in 2006.",
+      "source": "ekw-en",
+      "quote": "Finally, in 2006, as a reflection of state and civil society partnership, the East Kolkata Wetlands (Management & Conservation) Act was passed",
+      "span": "Finally, in 2006, as a reflection of state and civil society partnership, the East Kolkata Wetlands (Management & Conservation) Act was passed",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s58",
+      "claim": "A 1992 Calcutta High Court order protects the area and bans changes in land use.",
+      "source": "ramsar-ris",
+      "quote": "This wetland area is protected by order of the Calcutta High Court in 1992, which prohibits change in land use.",
+      "span": "This wetland area is protected by order of the Calcutta High Court in 1992, which prohibits change in\nland use",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s59",
+      "claim": "The wetlands also act as flood defences for low-lying Kolkata.",
+      "source": "aljazeera",
+      "quote": "act as valuable flood defences for low-lying Kolkata.",
+      "span": "act as valuable flood defences for low-lying Kolkata",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s60",
+      "claim": "Researchers found the wetlands lock in over 60% of the carbon in the wastewater.",
+      "source": "mongabay-carbon",
+      "quote": "researchers have shown that the internationally recognised EKW locks-in over 60 percent of carbon from the wastewater it encounters",
+      "span": "researchers have shown that the internationally recognised EKW locks-in over 60 percent of carbon from the wastewater it encounters",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s61",
+      "claim": "Many birdwatchers visit, especially in winter.",
+      "source": "ramsar-ris",
+      "quote": "Large number of bird watchers visit the place especially during the winter.",
+      "span": "Large number of bird watchers visit the place especially during the winter",
+      "quote_en": null,
+      "section": "notice"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "sewage entering the wetlands per day",
+      "claims": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "note": "800 (state Department of Environment, 2002), 910 (Al Jazeera, 2023) and about 1,000 million litres a day (Ramsar sheet capacity, Mongabay 2018). Different years and different measures; give a range or the newest figure with its year."
+    },
+    {
+      "topic": "share of the city's sewage treated",
+      "claims": [
+        "s41",
+        "s42",
+        "s43"
+      ],
+      "note": "60% (Al Jazeera, citing a 2017 University of Calcutta study), 60-80% (Wikipedia), over 80% (Mongabay). Say \"most of\"."
+    },
+    {
+      "topic": "area of the Ramsar site",
+      "claims": [
+        "s18",
+        "s19"
+      ],
+      "note": "The Ramsar sheet gives 12,500 ha; a Wikipedia sentence gives 8,000 ha (it matches the sheet's buffer zone, not the whole site). Use 12,500 ha."
+    },
+    {
+      "topic": "people working in the fisheries",
+      "claims": [
+        "s37",
+        "s38"
+      ],
+      "note": "50,000 directly (Ramsar sheet) against 8,500 directly in sewage-fed fisheries (field survey, Stirling/IESWM). The 50,000 likely counts farming and garbage farming too."
+    },
+    {
+      "topic": "when Salt Lake was built",
+      "claims": [
+        "s45",
+        "s46",
+        "s47",
+        "s48"
+      ],
+      "note": "Bengali Wikipedia gives 1958-1965; English Wikipedia gives inauguration in 1962 and sectors II and III by 1969. Use the 1962 start and the late 1960s."
+    },
+    {
+      "topic": "year of renaming to Bidhannagar",
+      "claims": [
+        "s49",
+        "s50"
+      ],
+      "note": "1973 (English Wikipedia, citing the Calcutta Gazette circular) against 1972 (Bengali Wikipedia). Prefer 1973."
+    }
+  ]
+}

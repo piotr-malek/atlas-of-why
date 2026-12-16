@@ -7,7 +7,7 @@ from atlas import config
 
 MARKER = re.compile(r"\[c:([^\]]+)\]")
 NEED = re.compile(r"\[\[NEED:?[^\]]*\]\]")
-SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z“\"(])")
+SENTENCE = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+(?=[A-Z“\"(])")
 FOOTNOTE_LIKE = re.compile(r"\[\^\d+\]")
 
 

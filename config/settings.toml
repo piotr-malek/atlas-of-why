@@ -98,6 +98,7 @@ chat = "gemma4:26b"
 embed = "bge-m3"
 num_ctx = 12288
 num_ctx_draft = 16384
+num_predict = 4096  # longest JSON answer seen so far: 1,654 tokens (dossier); a runaway answer otherwise runs to the HTTP timeout
 temperature = 0.2
 embed_batch = 16
 

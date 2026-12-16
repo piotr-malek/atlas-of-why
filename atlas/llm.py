@@ -58,7 +58,11 @@ class Ollama:
                 "stream": False,
                 "think": False,
                 "format": schema,
-                "options": {"num_ctx": num_ctx, "temperature": temperature},
+                "options": {
+                    "num_ctx": num_ctx,
+                    "temperature": temperature,
+                    "num_predict": self.settings["num_predict"],
+                },
             },
         )
         response.raise_for_status()

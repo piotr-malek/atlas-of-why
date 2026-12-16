@@ -9,7 +9,7 @@ from typing import Annotated
 import typer
 
 from atlas import __version__, alerts, config, databranch, freshness, hydro, notify, pointstate, seasonality, space
-from atlas.contracts.era5 import point_dir
+from atlas.contracts.era5 import RECENT_DAYS, SEASON_DAYS, point_dir
 from atlas.http import Http
 
 app = typer.Typer(help="Atlas of Why: data jobs run by GitHub Actions.", no_args_is_help=True)
@@ -81,7 +81,7 @@ def era5(
         for point in todo:
             shutil.rmtree(point_dir(root, point.id), ignore_errors=True)
             extractor.backfill_normals(http, point, root, now)
-            extractor.refresh_recent(http, point, root, now.date(), now)
+            extractor.refresh_recent(http, point, root, now.date(), now, days=SEASON_DAYS)
             pointstate.mark(root, "era5", point, era5_key)
             typer.echo(f"era5 backfilled {point.id}")
         left = len(pointstate.pending(config.points(), pointstate.load(root, "era5"), era5_key))
@@ -89,7 +89,9 @@ def era5(
             notice("era5", f"{left} new points left for the next run (cap {cap})")
     else:
         for point in pointstate.current(config.points(), state, era5_key):
-            extractor.refresh_recent(http, point, root, now.date(), now)
+            since = now.date() - timedelta(days=SEASON_DAYS)
+            days = RECENT_DAYS if extractor.recent_reaches(root, point.id, since) else SEASON_DAYS
+            extractor.refresh_recent(http, point, root, now.date(), now, days=days)
             typer.echo(f"era5 refreshed {point.id}")
 
 

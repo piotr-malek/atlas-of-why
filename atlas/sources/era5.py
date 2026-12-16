@@ -79,6 +79,11 @@ def write(rows: list[Era5Row], path: Path) -> None:
     parquet.write(rows, path, PARQUET_COLUMNS)
 
 
+def recent_reaches(root: Path, point_id: str, since: date) -> bool:
+    years = sorted(point_dir(root, point_id).glob("year=*.parquet"))
+    return bool(years) and min(r.date for r in parquet.read(years[0], Era5Row)) <= since
+
+
 def backfill_normals(http: Http, point: Point, root: Path, fetched_at: datetime) -> Path | None:
     path = point_dir(root, point.id) / "normals.parquet"
     if path.exists():
@@ -87,8 +92,10 @@ def backfill_normals(http: Http, point: Point, root: Path, fetched_at: datetime)
     return path
 
 
-def refresh_recent(http: Http, point: Point, root: Path, today: date, fetched_at: datetime) -> list[Path]:
-    rows = parse(fetch(http, point, today - timedelta(days=RECENT_DAYS), today), point.id, fetched_at)
+def refresh_recent(
+    http: Http, point: Point, root: Path, today: date, fetched_at: datetime, days: int = RECENT_DAYS
+) -> list[Path]:
+    rows = parse(fetch(http, point, today - timedelta(days=days), today), point.id, fetched_at)
     return parquet.merge_by_year(
         rows, point_dir(root, point.id), Era5Row, PARQUET_COLUMNS, lambda y: f"year={y}.parquet"
     )

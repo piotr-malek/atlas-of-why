@@ -140,14 +140,16 @@ def advice_cmd(
 @app.command("dig")
 def dig_cmd(
     question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
-    until: Annotated[str, typer.Option(help="Last step to run: expand, gather or chunk.")] = "chunk",
+    until: Annotated[
+        str, typer.Option(help="Last step to run: expand, gather, chunk, extract, consolidate or dossier.")
+    ] = "dossier",
     refresh: Annotated[bool, typer.Option(help="Redo the steps even when their output exists.")] = False,
 ) -> None:
-    """Expand a kept question into sub-questions, gather up to 25 sources, and keep the relevant chunks."""
+    """Dig a kept question: expand, gather, chunk, extract claims, consolidate them, write the dossier."""
     from atlas import chunk, dig, gather
     from atlas.http import Http
 
-    steps = ["expand", "gather", "chunk"]
+    steps = ["expand", "gather", "chunk", "extract", "consolidate", "dossier"]
     if until not in steps:
         raise typer.BadParameter(f"--until must be one of {', '.join(steps)}")
     with db.connect() as con:
@@ -158,16 +160,45 @@ def dig_cmd(
             typer.echo(f"expand: {len(expansion.sub_questions)} sub-questions, {len(question.assumptions)} assumptions")
         if until == "expand":
             return
-        http = Http(cache_dir=db.data_dir() / "cache" / "http")
-        count = gather.gather(con, question, http, refresh=refresh)
-        families = con.execute(
-            "SELECT family, count(*) FROM sources WHERE question_id = ? GROUP BY 1 ORDER BY 2 DESC", [question.id]
-        ).fetchall()
-        typer.echo(f"gather: {count} sources ({', '.join(f'{f} {n}' for f, n in families)})")
+        has_sources = con.execute("SELECT count(*) FROM sources WHERE question_id = ?", [question.id]).fetchone()[0]
+        if refresh or not has_sources:
+            http = Http(cache_dir=db.data_dir() / "cache" / "http")
+            count = gather.gather(con, question, http, refresh=refresh)
+            families = con.execute(
+                "SELECT family, count(*) FROM sources WHERE question_id = ? GROUP BY 1 ORDER BY 2 DESC", [question.id]
+            ).fetchall()
+            typer.echo(f"gather: {count} sources ({', '.join(f'{f} {n}' for f, n in families)})")
         if until == "gather":
             return
-        total, kept = chunk.chunk_and_embed(con, question)
-        typer.echo(f"chunk: kept {kept} of {total} chunks")
+        has_chunks = con.execute(
+            "SELECT count(*) FROM chunks WHERE source_id IN (SELECT id FROM sources WHERE question_id = ?)",
+            [question.id],
+        ).fetchone()[0]
+        if refresh or not has_chunks:
+            total, kept = chunk.chunk_and_embed(con, question)
+            typer.echo(f"chunk: kept {kept} of {total} chunks")
+        if until == "chunk":
+            return
+        run_dig_tail(con, question, steps[steps.index("extract") : steps.index(until) + 1], refresh)
+
+
+def run_dig_tail(con, question, steps: list[str], refresh: bool) -> None:
+    import time
+
+    from atlas import extract
+
+    if "extract" in steps:
+        started = time.monotonic()
+
+        def progress(n: int, total: int, kept: int, rejected: int) -> None:
+            if n % 10 == 0 or n == total:
+                typer.echo(
+                    f"  extract {n}/{total} chunks: {kept} claims, {rejected} rejected, "
+                    f"{time.monotonic() - started:.0f} s"
+                )
+
+        kept, rejected = extract.extract(con, question, refresh=refresh, progress=progress)
+        typer.echo(f"extract: {kept} claims kept, {rejected} rejected")
 
 
 @app.command("sync")

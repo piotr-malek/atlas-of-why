@@ -178,3 +178,10 @@ def test_refresh_twice_is_idempotent(tmp_path):
     before = read(path)
     era5.refresh_recent(http, salt_lake(), tmp_path, date(2026, 12, 12), FETCHED)
     assert read(path) == before
+
+
+def test_recent_reaches_tells_whether_the_year_files_cover_a_date(tmp_path):
+    era5.refresh_recent(fake_http(fixture("recent_2026-12-12"), []), salt_lake(), tmp_path, date(2026, 12, 12), FETCHED)
+    assert era5.recent_reaches(tmp_path, "salt-lake", date(2026, 9, 13))
+    assert not era5.recent_reaches(tmp_path, "salt-lake", date(2026, 9, 12))
+    assert not era5.recent_reaches(tmp_path, "kuttanad", date(2026, 9, 12))

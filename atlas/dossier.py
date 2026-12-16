@@ -88,13 +88,14 @@ def _clean(refs: list[str], known: set[str], dropped: list[str]) -> list[str]:
 
 
 def render_md(question: dig.Question, dossier: Dossier, groups: dict[str, tuple], facts: dict[str, str]) -> str:
-    def cite(refs: list[str]) -> str:
-        return f" [{', '.join(refs)}]" if refs else ""
+    def cite(refs: list[str], text: str = "") -> str:
+        missing = [r for r in refs if not re.search(rf"\b{re.escape(r)}\b", text)]
+        return f" [{', '.join(missing)}]" if missing else ""
 
     lines = [f"# {question.text}", "", f"Place: {question.place} · question `{question.id}`", "", "## Answer", ""]
-    lines += [dossier.answer + cite(dossier.answer_groups), "", "## Key points", ""]
+    lines += [dossier.answer + cite(dossier.answer_groups, dossier.answer), "", "## Key points", ""]
     for p in dossier.points:
-        lines += [f"### {p.heading}", "", p.text + cite(p.groups), ""]
+        lines += [f"### {p.heading}", "", p.text + cite(p.groups, p.text), ""]
     lines += ["## Angles", ""] + [f"- **{a.title}**: {a.pitch}" for a in dossier.angles] + [""]
     if dossier.assumption_checks:
         lines += ["## Assumptions", ""]

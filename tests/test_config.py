@@ -61,3 +61,12 @@ def test_points_have_unique_ids_and_stable_hashes():
     assert len({p.id for p in points}) == len(points)
     assert all(p.content_hash() == p.content_hash() for p in points)
     assert {p.id for p in points} >= {"salt-lake", "kuttanad", "sri-lanka-tanks"}
+
+
+def test_place_kinds_map_each_class_once_and_exclude_non_places():
+    kinds = config.place_kinds()
+    qids = [q for members in kinds.kinds.values() for q in members]
+    assert len(qids) == len(set(qids))
+    assert kinds.kind_of(["Q7944"]) == "event" and "event" in kinds.excluded
+    assert kinds.kind_of(["Q4022", "Q515"]) == "water_body"
+    assert kinds.kind_of(["Q999999999"]) == "other"

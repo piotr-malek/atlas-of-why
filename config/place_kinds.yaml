@@ -1,0 +1,174 @@
+# Wikidata P31 classes → place kind; the first kind that matches wins. Built from the 150 most frequent P31
+# values of the 2026-12-16 discovery run (PK BD MM MY MV).
+excluded: [airport, university, stadium, company, hotel, government_building, event, language, abstract, organisation]
+
+kinds:
+  event:  # earthquakes, battles and attacks carry coordinates in Wikidata
+    - Q7944      # earthquake
+    - Q3839081   # disaster
+    - Q8065      # natural disaster
+    - Q744913    # aviation accident
+    - Q217327    # suicide attack
+    - Q178561    # battle
+    - Q188055    # siege
+    - Q168983    # conflagration
+    - Q3199915   # massacre
+    - Q2223653   # terrorist attack
+    - Q20893947  # suicide car bombing
+    - Q3241045   # disease outbreak
+    - Q114609228 # recurring sporting event edition
+    - Q8082      # Malaysian Grand Prix
+  language:
+    - Q1288568   # modern language
+    - Q33742     # natural language
+    - Q399495    # standard language
+    - Q152559    # macrolanguage
+    - Q20162172  # human language
+    - Q1097949   # literary language
+    - Q33384     # dialect
+  abstract:
+    - Q146591    # circle of latitude
+    - Q32099     # meridian
+    - Q12413618  # international border
+    - Q133346    # border
+    - Q15104814  # land boundary
+    - Q3089219   # maritime boundary
+    - Q6256      # country
+    - Q3624078   # sovereign state
+    - Q3024240   # historical country
+    - Q6617741   # WWF ecoregion
+    - Q295469    # ecoregion
+  organisation:
+    - Q45400320  # open-access publisher
+    - Q163740    # nonprofit organization
+    - Q3146899   # Diocese of the Catholic Church
+  airport:
+    - Q1248784   # airport
+    - Q94993988  # commercial traffic aerodrome
+    - Q644371    # international airport
+    - Q62447     # aerodrome
+  university:
+    - Q3918      # university
+    - Q875538    # public university
+    - Q62078547  # public research university
+    - Q6082807   # Islamic university
+    - Q189004    # college
+    - Q233324    # seminary
+  stadium:
+    - Q483110    # stadium
+    - Q682943    # cricket field
+    - Q1154710   # association football venue
+    - Q1049757   # multi-purpose stadium
+  water_body:
+    - Q4022      # river
+    - Q23397     # lake
+    - Q131681    # reservoir
+    - Q47521     # stream
+    - Q39594     # bay
+    - Q37901     # strait
+    - Q35666     # glacier
+  island:
+    - Q23442     # island
+    - Q757549    # atoll of the Maldives
+    - Q42523     # atoll
+    - Q1402592   # island group
+  landform:
+    - Q8502      # mountain
+    - Q46831     # mountain range
+    - Q133056    # mountain pass
+    - Q39816     # valley
+    - Q35509     # cave
+    - Q207326    # summit
+    - Q8514      # desert
+    - Q4421      # forest
+    - Q34763     # peninsula
+    - Q1437459   # non-geologically related mountain range
+    - Q618123    # geographical feature
+    - Q12018180  # geomorphological system
+  protected_area:
+    - Q46169     # national park
+    - Q473972    # protected area
+    - Q22698     # park
+    - Q43501     # zoo
+  water_works:
+    - Q12323     # dam
+    - Q350495    # barrage
+    - Q15911738  # hydroelectric power station
+  religious_site:
+    - Q32815     # mosque
+    - Q842402    # Hindu temple
+    - Q44539     # temple
+    - Q5393308   # Buddhist temple
+    - Q199451    # pagoda
+    - Q2977      # cathedral
+    - Q16970     # church building
+    - Q180987    # stupa
+    - Q337986    # gurdwara
+  heritage:
+    - Q839954    # archaeological site
+    - Q1785071   # fort
+    - Q4989906   # monument
+    - Q16560     # palace
+    - Q15661340  # ancient city
+    - Q162875    # mausoleum
+    - Q109607    # ruins
+    - Q381885    # tomb
+    - Q82117     # city gate
+    - Q853854    # clock tower
+  museum:
+    - Q33506     # museum
+    - Q207694    # art museum
+    - Q17431399  # national museum
+    - Q22806     # national library
+  infrastructure:
+    - Q55488     # railway station
+    - Q11670533  # elevated station
+    - Q22808404  # station located on surface
+    - Q22808403  # underground station
+    - Q928830    # metro station
+    - Q537127    # road bridge
+    - Q1210334   # railway bridge
+    - Q44782     # port
+    - Q34442     # road
+  building:
+    - Q11303     # skyscraper
+    - Q41176     # building
+    - Q11315     # shopping center
+    - Q811979    # built structure
+    - Q174782    # square
+  settlement:
+    - Q486972    # human settlement
+    - Q515       # city
+    - Q3957      # town
+    - Q134587884 # town in Myanmar
+    - Q1549591   # big city
+    - Q902814    # border city
+    - Q188509    # suburb
+    - Q532       # village
+    - Q34986717  # city of Malaysia
+    - Q123705    # neighborhood
+    - Q7311182   # royal town
+    - Q51929311  # largest city
+    - Q23759397  # municipality of Bangladesh
+  admin_area:
+    - Q620471    # upazila of Bangladesh
+    - Q2379075   # district of Pakistan
+    - Q1994931   # district of Malaysia
+    - Q7830262   # township of Myanmar
+    - Q152732    # district of Bangladesh
+    - Q5283500   # district of Myanmar
+    - Q4814017   # division of Pakistan
+    - Q82794     # region
+    - Q56061     # administrative territorial entity
+    - Q18670606  # tehsil of Pakistan
+    - Q4329280   # division of Malaysia
+    - Q2592651   # union council of Pakistan
+    - Q67925073  # mukim of Malaysia
+    - Q15063586  # state of Malaysia
+    - Q878040    # division of Bangladesh
+    - Q15072454  # region of Myanmar
+    - Q17315624  # state of Myanmar
+    - Q1620908   # historical region
+    - Q19953632  # former administrative territorial entity
+    - Q7448010   # self-administered zone of Burma
+    - Q15058985  # province of Pakistan

@@ -7,7 +7,7 @@ import duckdb
 import yaml
 from pydantic import BaseModel, Field
 
-from atlas import config, db, dig, llm
+from atlas import config, db, dig, lint, llm
 from atlas.dossier import workbench
 
 SECTIONS = {"opening": "Opening", "land_and_water": "Land and water", "people": "People", "change": "Change"}
@@ -28,6 +28,16 @@ BARE_MARKER = re.compile(r"\[\s*((?:g\d+|d\.[\w.:-]+)(?:\s*,\s*(?:g\d+|d\.[\w.:-
 
 def normalise_markers(text: str) -> str:
     return BARE_MARKER.sub(lambda m: "[c:" + re.sub(r"\s*,\s*", ",", m.group(1)) + "]", text)
+
+
+def short_sections(draft: Draft) -> list[tuple[str, int, int]]:
+    rules = config.settings()["entry"]
+    out = []
+    for key, name in SECTIONS.items():
+        least = rules[f"{key}_words"][0]
+        if (n := lint.words(getattr(draft, key))) < least:
+            out.append((name, n, least))
+    return out
 
 
 def content_hash(text: str) -> str:
@@ -89,6 +99,7 @@ def write_draft(
         "example": gold_example(point_id),
     }
     settings = config.settings()["models"]
+    variables["feedback"] = ""
     draft, run = llm.chat_json(
         con,
         llm.prompt("draft"),
@@ -100,6 +111,23 @@ def write_draft(
         refresh=refresh,
         client=client,
     )
+    if short := short_sections(draft):
+        variables["feedback"] = (
+            "Your first draft was too short: "
+            + "; ".join(f"{name} had {n} words, it needs at least {least}" for name, n, least in short)
+            + ". Write the whole entry again at full length, using more of the dossier's points and groups."
+        )
+        draft, run = llm.chat_json(
+            con,
+            llm.prompt("draft"),
+            variables,
+            Draft,
+            step="draft",
+            entity=f"{question.id}:{angle}",
+            num_ctx=settings["num_ctx_draft"],
+            refresh=refresh,
+            client=client,
+        )
     draft = Draft(
         **{
             k: [normalise_markers(n) for n in v] if isinstance(v, list) else normalise_markers(v)

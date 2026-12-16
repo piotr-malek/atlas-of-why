@@ -1,0 +1,35 @@
+# Phrases a draft must not use (lint [C33]); matched case-insensitively on word boundaries.
+banned:
+  # travel-brochure filler
+  - nestled
+  - hidden gem
+  - bustling
+  - vibrant
+  - breathtaking
+  - stunning
+  - picturesque
+  - paradise
+  - untouched
+  - off the beaten path
+  - must-see
+  - exotic
+  - timeless
+  # model filler
+  - a testament to
+  - rich tapestry
+  - tapestry of
+  - boasts
+  - delve
+  - in conclusion
+  - it is worth noting
+  - it's worth noting
+  - navigating the
+  - plays a crucial role
+  - a unique blend
+  # poverty framing (plan section 4)
+  - impoverished
+  - backward
+  - primitive
+  - poverty-stricken
+  - third world
+sections: [Opening, Land and water, People, Change]

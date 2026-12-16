@@ -1,0 +1,280 @@
+import json
+import re
+import subprocess
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import duckdb
+import yaml
+
+from atlas import advice, config, db, lint
+from atlas.draft import content_hash
+from atlas.verify import overrides
+
+FACT_SOURCES = {
+    "climate_year": (
+        "ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus",
+        "https://open-meteo.com/en/docs/historical-weather-api",
+    ),
+    "river_pulse": (
+        "GloFAS v4 river discharge via Open-Meteo (CC BY 4.0), Copernicus",
+        "https://open-meteo.com/en/docs/flood-api",
+    ),
+    "seen_from_space": (
+        "Copernicus Sentinel-2 L2A (modified Copernicus Sentinel data)",
+        "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    ),
+    "surface_water_seasonality": (
+        "JRC Global Surface Water (Source: EC JRC/Google)",
+        "https://global-surface-water.appspot.com/",
+    ),
+}
+
+
+class StatusError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Entry:
+    slug: str
+    question_id: str | None
+    point_id: str | None
+    status: str
+    path: Path
+    content_hash: str | None
+    verified_hash: str | None
+    approved_hash: str | None
+
+
+def get(con: duckdb.DuckDBPyConnection, slug: str) -> Entry:
+    row = con.execute(
+        "SELECT slug, question_id, point_id, status, path, content_hash, verified_hash, approved_hash "
+        "FROM entries WHERE slug = ?",
+        [slug],
+    ).fetchone()
+    if not row:
+        raise KeyError(f"no entry {slug}")
+    return Entry(row[0], row[1], row[2], row[3], db.data_dir() / row[4], row[5], row[6], row[7])
+
+
+def _move(con: duckdb.DuckDBPyConnection, entry: Entry, to: str, digest: str, reason: str) -> None:
+    con.execute("UPDATE entries SET status = ?, content_hash = ? WHERE slug = ?", [to, digest, entry.slug])
+    con.execute(
+        "INSERT INTO entry_events (slug, from_status, to_status, content_hash, reason) VALUES (?, ?, ?, ?, ?)",
+        [entry.slug, entry.status, to, digest, reason],
+    )
+
+
+def open_unsupported(con: duckdb.DuckDBPyConnection, slug: str, digest: str) -> int | None:
+    row = con.execute("SELECT path FROM verify_reports WHERE slug = ? AND content_hash = ?", [slug, digest]).fetchone()
+    if not row:
+        return None
+    results = json.loads((db.data_dir() / row[0]).with_suffix(".json").read_text())
+    written = overrides(slug)
+    return sum(1 for r in results if r["verdict"] in ("unsupported", "partly") and r["key"] not in written)
+
+
+def refresh(con: duckdb.DuckDBPyConnection, slug: str) -> str:
+    """Recompute an entry's status from its file, its verify report and its overrides [C34]."""
+    entry = get(con, slug)
+    digest = content_hash(entry.path.read_text())
+    if entry.status == "re-verify" and digest == entry.content_hash:
+        return entry.status
+    if digest != entry.content_hash:
+        _move(con, entry, "edited", digest, "file changed")
+        entry = get(con, slug)
+    if entry.status in ("approved", "published") and digest == entry.approved_hash:
+        return entry.status
+    open_items = open_unsupported(con, slug, digest)
+    if open_items == 0 and entry.status not in ("verified",):
+        _move(con, entry, "verified", digest, "verify report clean or every open sentence has an override")
+        con.execute("UPDATE entries SET verified_hash = ? WHERE slug = ?", [digest, slug])
+    return get(con, slug).status
+
+
+def approve(con: duckdb.DuckDBPyConnection, slug: str, *, read_sensitivity: bool, now: datetime) -> None:
+    status = refresh(con, slug)
+    entry = get(con, slug)
+    if status != "verified":
+        raise StatusError(f"{slug} is {status}; it must be verified for its current text before approval")
+    front, _ = lint.split_entry(entry.path.read_text())
+    if front.get("sensitivity") == "high" and not read_sensitivity:
+        raise StatusError(f"{slug} is high sensitivity: read its note, then approve with --read-sensitivity")
+    point = next((p for p in config.points() if p.id == entry.point_id), None)
+    if point:
+        effect = advice.effect(con, slug, point.country, now)
+        if not effect.go_with_locals and "decision" in effect.reason:
+            raise StatusError(f"travel advice: {effect.reason} (atlas advice {point.country} --entry {slug} ...)")
+    _move(con, entry, "approved", entry.content_hash, "approved")
+    con.execute("UPDATE entries SET approved_hash = ? WHERE slug = ?", [entry.content_hash, slug])
+
+
+def _claims_for(con: duckdb.DuckDBPyConnection, question_id: str, ref: str) -> list[dict]:
+    rows = con.execute(
+        """
+        SELECT cl.id, cl.text, cl.source_span, cl.quote_en, s.title, s.url, s.family, s.oldid, s.lang,
+               s.fetched_at, s.wayback_url
+        FROM claims AS cl
+        JOIN chunks AS ch ON ch.id = cl.chunk_id
+        JOIN sources AS s ON s.id = ch.source_id
+        WHERE cl.group_id = ?
+        ORDER BY cl.relevance DESC, cl.id
+        """,
+        [f"{question_id}:{ref}"],
+    ).fetchall()
+    return [
+        {
+            "claim_id": r[0],
+            "claim": r[1],
+            "quote": r[2],
+            "quote_en": r[3],
+            "source": {
+                "title": r[4],
+                "url": r[5],
+                "family": r[6],
+                "oldid": r[7],
+                "lang": r[8],
+                "accessed": r[9].date().isoformat() if r[9] else None,
+                "archived_url": r[10],
+            },
+        }
+        for r in rows
+    ]
+
+
+def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, dict]:
+    """Turn an approved entry into the site file (markers → numbered footnotes) and its public claims file."""
+    entry = get(con, slug)
+    front, body = lint.split_entry(entry.path.read_text())
+    numbers: dict[str, int] = {}
+    notes: list[str] = []
+    claims_out: list[dict] = []
+    sources: dict[str, dict] = {}
+
+    def footnote(ref: str) -> str:
+        if ref not in numbers:
+            numbers[ref] = len(numbers) + 1
+            if ref.startswith("d."):
+                fact_id = ref[2:].replace(".", ":", 1)
+                row = con.execute("SELECT text, dataset, as_of FROM data_facts WHERE id = ?", [fact_id]).fetchone()
+                title, url = FACT_SOURCES.get(row[1] if row else "", ("dataset", "https://open-meteo.com/"))
+                notes.append(f"[^{numbers[ref]}]: {title}, as of {row[2] if row else '?'}. <{url}>")
+                sources.setdefault(
+                    url, {"title": title, "url": url, "family": "dataset", "accessed": today.isoformat()}
+                )
+                claims_out.append({"ref": ref, "data_fact": fact_id, "text": row[0] if row else None})
+            else:
+                claims = _claims_for(con, entry.question_id, ref)
+                parts = []
+                for c in claims:
+                    src = c["source"]
+                    url = src["url"]
+                    sources.setdefault(
+                        url,
+                        {
+                            k: v
+                            for k, v in {
+                                "title": src["title"] or url,
+                                "url": url,
+                                "archived_url": src["archived_url"],
+                                "family": src["family"],
+                                "accessed": src["accessed"] or today.isoformat(),
+                            }.items()
+                            if v
+                        },
+                    )
+                    quote = " ".join(c["quote"].split())
+                    gloss = f' (machine translation: "{c["quote_en"]}")' if c["quote_en"] else ""
+                    parts.append(f'{src["title"] or url}: "{quote}"{gloss} <{url}>')
+                notes.append(
+                    f"[^{numbers[ref]}]: " + " · ".join(dict.fromkeys(parts))
+                    if parts
+                    else f"[^{numbers[ref]}]: (no source)"
+                )
+                claims_out.append({"ref": ref, "group_id": f"{entry.question_id}:{ref}", "claims": claims})
+        return f"[^{numbers[ref]}]"
+
+    def replace(match: re.Match) -> str:
+        return "".join(footnote(r.strip()) for r in match.group(1).split(",") if r.strip())
+
+    out_body = lint.MARKER.sub(replace, body).rstrip() + "\n\n" + "\n".join(notes) + "\n"
+    place = (
+        con.execute("SELECT half, basin_id FROM mart_entry_place WHERE point_id = ?", [entry.point_id]).fetchone()
+        if _has_table(con, "mart_entry_place")
+        else None
+    )
+    site_front = {k: v for k, v in front.items() if k not in ("question_id", "angle", "draft_run")}
+    site_front.update(
+        {
+            "half": place[0] if place else site_front.get("half", "indian_ocean"),
+            "basin_id": str(place[1]) if place and place[1] else None,
+            "sources": list(sources.values())
+            or [
+                {
+                    "title": "Atlas of Why",
+                    "url": "https://piotr-malek.github.io/atlas-of-why/",
+                    "family": "other",
+                    "accessed": today.isoformat(),
+                }
+            ],
+            "published": front.get("published") or today.isoformat(),
+            "last_verified": today.isoformat(),
+        }
+    )
+    site_front = {k: v for k, v in site_front.items() if v is not None}
+    text = "---\n" + yaml.safe_dump(site_front, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + out_body
+    claims_file = {
+        "slug": slug,
+        "title": front.get("title"),
+        "question_id": entry.question_id,
+        "content_hash": entry.approved_hash,
+        "published": site_front["published"],
+        "citations": claims_out,
+    }
+    return text, claims_file
+
+
+def _has_table(con: duckdb.DuckDBPyConnection, name: str) -> bool:
+    return bool(
+        con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]).fetchone()[0]
+    )
+
+
+def publish(
+    con: duckdb.DuckDBPyConnection, slug: str, *, out: Path | None, wayback: bool, push: bool, today: date | None = None
+) -> list[Path]:
+    """Write the site entry and claims/<slug>.json. Without out, writes into the repo; push commits and pushes."""
+    refresh(con, slug)
+    entry = get(con, slug)
+    if entry.status not in ("approved", "published") or entry.content_hash != entry.approved_hash:
+        raise StatusError(f"{slug} is {entry.status}; approve its current text first")
+    today = today or datetime.now(UTC).date()
+    text, claims_file = build(con, slug, today)
+    root = out or config.ROOT
+    site_path = root / "site" / "src" / "content" / "stories" / f"{slug}.md"
+    claims_path = root / "claims" / f"{slug}.json"
+    for path in (site_path, claims_path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    site_path.write_text(text)
+    claims_path.write_text(json.dumps(claims_file, ensure_ascii=False, indent=1) + "\n")
+    if wayback:
+        from atlas.http import Http
+
+        http = Http()
+        for url in {c["source"]["url"] for cit in claims_file["citations"] for c in cit.get("claims", [])}:
+            if "wikipedia.org" in url:
+                continue
+            try:
+                http.get(f"https://web.archive.org/save/{url}", cache=False, retries=0, timeout_s=60)
+            except Exception as error:
+                print(f"wayback failed for {url}: {error}")
+    if out is None:
+        _move(con, entry, "published", entry.content_hash, "published")
+        con.execute("UPDATE entries SET published_at = ? WHERE slug = ?", [datetime.now(UTC), slug])
+        if push:
+            subprocess.run(["git", "add", str(site_path), str(claims_path)], cwd=config.ROOT, check=True)
+            subprocess.run(["git", "commit", "-m", f"Publish {slug}"], cwd=config.ROOT, check=True)
+            subprocess.run(["git", "push"], cwd=config.ROOT, check=True)
+    return [site_path, claims_path]

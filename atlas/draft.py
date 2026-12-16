@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import duckdb
@@ -20,6 +21,13 @@ class Draft(BaseModel):
     people: str
     change: str
     notice: list[str] = Field(min_length=1, max_length=8)
+
+
+BARE_MARKER = re.compile(r"\[\s*((?:g\d+|d\.[\w.:-]+)(?:\s*,\s*(?:g\d+|d\.[\w.:-]+))*)\s*\]")
+
+
+def normalise_markers(text: str) -> str:
+    return BARE_MARKER.sub(lambda m: "[c:" + re.sub(r"\s*,\s*", ",", m.group(1)) + "]", text)
 
 
 def content_hash(text: str) -> str:
@@ -66,7 +74,9 @@ def write_draft(
     slug = slug or point_id or question.id
     countries = {c.iso2: c.name for c in config.scope().countries}
     chosen = dossier["angles"][min(angle, len(dossier["angles"]) - 1)]
-    points = "\n".join(f"- {p['heading']}: {p['text']} [{', '.join(p['groups'])}]" for p in dossier["points"])
+    points = "\n".join(
+        f"- {p['heading']}: {normalise_markers(p['text'])} [c:{','.join(p['groups'])}]" for p in dossier["points"]
+    )
     variables = {
         "question": question.text,
         "place": question.place,
@@ -90,10 +100,16 @@ def write_draft(
         refresh=refresh,
         client=client,
     )
+    draft = Draft(
+        **{
+            k: [normalise_markers(n) for n in v] if isinstance(v, list) else normalise_markers(v)
+            for k, v in draft.model_dump().items()
+        }
+    )
     point = next((p for p in config.points() if p.id == point_id), None)
     threads: dict[str, list[str]] = {"deeper": [], "wider": [], "upstream": [], "downstream": []}
     for f in dossier.get("follow_ups", []):
-        threads[f["kind"]].append(f["question"])
+        threads[f["kind"]].append(re.sub(rf"\s*\({f['kind']}\)\s*$", "", f["question"]))
     frontmatter = {
         "title": draft.title,
         "dek": draft.dek,

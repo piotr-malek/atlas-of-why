@@ -1,0 +1,719 @@
+{
+  "slug": "sri-lanka-tanks",
+  "question": "Why is the dry zone around Anuradhapura dotted with thousands of tanks?",
+  "qid": "Q20823336",
+  "system": "sri_lanka_tanks",
+  "forces": [
+    "monsoon",
+    "drought",
+    "water_storage"
+  ],
+  "researched": "2026-12-16",
+  "sources": [
+    {
+      "id": "giahs-proposal",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "title": "None",
+      "family": "official"
+    },
+    {
+      "id": "cascade-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_cascade_system&oldid=1372321006",
+      "title": "Tank cascade system",
+      "family": "wikipedia",
+      "revid": 1372321006
+    },
+    {
+      "id": "mongabay-tanks",
+      "url": "https://news.mongabay.com/2023/04/sri-lanka-aims-to-restore-ancient-irrigation-tanks-in-climate-change-plan/",
+      "title": "Sri Lanka aims to restore ancient irrigation tanks in climate change plan",
+      "family": "press"
+    },
+    {
+      "id": "tissa-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613",
+      "title": "Tissa Wewa (Anuradhapura)",
+      "family": "wikipedia",
+      "revid": 1366775613
+    },
+    {
+      "id": "tissa-si",
+      "url": "https://si.wikipedia.org/w/index.php?title=%E0%B6%AD%E0%B7%92%E0%B7%83%E0%B7%8F_%E0%B7%80%E0%B7%90%E0%B7%80&oldid=542634",
+      "title": "තිසා වැව",
+      "family": "wikipedia",
+      "revid": 542634
+    },
+    {
+      "id": "kalawewa-en",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kala_Wewa&oldid=1366035177",
+      "title": "Kala Wewa",
+      "family": "wikipedia",
+      "revid": 1366035177
+    },
+    {
+      "id": "unesco-anu",
+      "url": "https://whc.unesco.org/en/list/200/",
+      "title": "Sacred City of Anuradhapura",
+      "family": "official"
+    }
+  ],
+  "claims": [
+    {
+      "id": "s01",
+      "claim": "The dry zone gets under 1,750 mm of rain a year on average and has a distinct dry season from May to September.",
+      "source": "giahs-proposal",
+      "quote": "The Dry Zone (DZ) is the area, which receives a mean annual rainfall of less than 1 750 mm with a distinct dry season from May to September.",
+      "span": "The Dry Zone (DZ) is the area, \nwhich receives a mean annual rainfall of less than 1 750 mm with a distinct dry season from \nMay to September",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s02",
+      "claim": "The dry zone lies in the lowlands, below 300 m.",
+      "source": "giahs-proposal",
+      "quote": "The DZ is confined to the lowcountry, which is the area below 300 m elevation.",
+      "span": "The DZ is confined to the lowcountry, which is the area below 300 m elevation",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s03",
+      "claim": "The dry zone's climate is set mainly by the Northeast and Southwest monsoons.",
+      "source": "giahs-proposal",
+      "quote": "The climate of the area as well as the entire dry zone is mainly decided by the Northeast and Southwest monsoons.",
+      "span": "The climate of the area as well as the entire dry zone is mainly decided by the \nNortheast and Southwest monsoons",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s04",
+      "claim": "The rain falls in a bimodal pattern that gives two growing seasons, yala (minor) and maha (major).",
+      "source": "giahs-proposal",
+      "quote": "The rainfalls received during each season vary making a bimodal distribution pattern and give rise to two distinct growing seasons namely yala (minor) season and maha (major) season.",
+      "span": "The rainfalls \nreceived during each season vary making a bimodal distribution pattern and give rise to two \ndistinct growing seasons namely yala (minor) season and maha (major) season",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s05",
+      "claim": "Southwest monsoon rain does little in the dry zone, so yala rain lasts about a month and is followed by a long dry spell.",
+      "source": "giahs-proposal",
+      "quote": "As SWM rains are not very effective in the dry zone the yala season rains confine to one month showing a subsequent longer dry period.",
+      "span": "As SWM rains are not very effective in the dry zone the yala \nseason rains confine to one month showing a subsequent longer dry period",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s06",
+      "claim": "The maha season, the main growing season, has enough rain from October to January.",
+      "source": "giahs-proposal",
+      "quote": "The maha season is the main growing season with sufficient rainfall extending from October to January.",
+      "span": "The maha season is \nthe main growing season with sufficient rainfall extending from October to January",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s07",
+      "claim": "The same proposal elsewhere puts the maha season from October to February, with Northeast Monsoon rain.",
+      "source": "giahs-proposal",
+      "quote": "The maha season (October to February with Northeast Monsoon rains) is the main season where lowland paddy is cultivated in the paddy fields under the tank",
+      "span": "The maha season (October \nto February with Northeast Monsoon rains) is the main season where lowland paddy is \ncultivated in the paddy fields under the tank",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s08",
+      "claim": "Around the GIAHS site the annual mean rainfall is about 1,400 mm.",
+      "source": "giahs-proposal",
+      "quote": "The annual mean rainfall in the area is about 1,400 mm.",
+      "span": "The annual mean rainfall in the area is about 1,400 mm",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s09",
+      "claim": "The site's agro-ecological zone has a bimodal rainfall pattern and about 900 mm of rain in three years out of four.",
+      "source": "giahs-proposal",
+      "quote": "characterized by undulating terrain and bimodal rainfall pattern with 75 percent expectancy annual rainfall of about 900 mm.",
+      "span": "characterized by undulating terrain and bimodal rainfall pattern with 75 percent expectancy \nannual rainfall of about 900 mm",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s10",
+      "claim": "Potential evapotranspiration at the site runs from 42 to 122 mm a month through the year.",
+      "source": "giahs-proposal",
+      "quote": "Potential evapo-transpiration varies from 42 to 122 mm/month during the year.",
+      "span": "Potential evapo-transpiration varies from 42 to 122 mm/month during the year",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s11",
+      "claim": "The cascades lie mostly in the semi-arid north-central part of the island, with heat, little fresh water and erratic rain.",
+      "source": "cascade-en",
+      "quote": "The tank cascade system is largely located in the semi-arid north-central section of the island, which experiences equatorial heat, limited freshwater, and erratic rainfall patterns.",
+      "span": "The tank cascade system is largely located in the semi-arid north-central section of the island, which experiences equatorial heat, limited freshwater, and erratic rainfall patterns",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s12",
+      "claim": "Monsoon rain and soils that hold little water leave the region with little groundwater and high evaporation.",
+      "source": "cascade-en",
+      "quote": "The monsoon cycle in the region, coupled with low water retention in the soils of the region, results in minimal groundwater storage capacity, high rates of evaporation, and low or variable precipitation",
+      "span": "The monsoon cycle in the region, coupled with low water retention in the soils of the region, results in minimal groundwater storage capacity, high rates of evaporation, and low or variable precipitation",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s13",
+      "claim": "Granite and charnockite under the area reduce permeability.",
+      "source": "cascade-en",
+      "quote": "Granite and charnockite underlie in this area, decreasing permeability.",
+      "span": "Granite and charnockite underlie in this area, decreasing permeability",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s14",
+      "claim": "The dry zone's undulating ground suits reservoirs, as small dams can create large ones.",
+      "source": "cascade-en",
+      "quote": "The \"undulating topography\" of the island's dry zone is also appropriate for pond or reservoir construction, with small dams being able to create large reservoirs.",
+      "span": "The \"undulating topography\" of the island's dry zone is also appropriate for pond or reservoir construction, with small dams being able to create large reservoirs",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s15",
+      "claim": "The terrain and the rainfall are the two factors that made tank building possible in the dry zone.",
+      "source": "giahs-proposal",
+      "quote": "The terrain condition and the rainfall are the two significant factors, which enabled construction of tanks in the DZ that augment water supply for crop production.",
+      "span": "The terrain condition and the rainfall are the two significant factors, which enabled \nconstruction of tanks in the DZ that augment water supply for crop production",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s16",
+      "claim": "In Sinhala a tank is a wewa, and the English word used for it is \"tank\".",
+      "source": "cascade-en",
+      "quote": "A catchment site within the system is referred to as a wewa (වැව) in Sinhala, and this term is translated into English as \"tank\".",
+      "span": "A catchment site within the system is referred to as a wewa (වැව) in Sinhala, and this term is translated into English as \"tank",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s17",
+      "claim": "A tank cascade is a linked series of tanks within small catchments, where water released from one tank to its fields flows on to the next.",
+      "source": "mongabay-tanks",
+      "quote": "A tank cascade system is a hydrologically interconnected series of tanks organized within micro-catchments in the dry zone landscape. The water released to paddy fields from one tank flows to the next, effectively sharing water from the top to the bottom and feeding many paddy lands.",
+      "span": "A tank cascade system is a hydrologically interconnected series of tanks organized within micro-catchments in the dry zone landscape. The water released to paddy fields from one tank flows to the next, effectively sharing water from the top to the bottom and feeding many paddy lands",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s18",
+      "claim": "Excess water and water used in one tank's fields is caught by the next tank downstream and used again.",
+      "source": "giahs-proposal",
+      "quote": "The advantage of such a system is that excess water from a reservoir along with the water used in its command area is captured by the next downstream reservoir, and is thus put to use again in the command area of the second reservoir.",
+      "span": "The advantage of such a system is that excess water from a \nreservoir along with the water used in its command area is captured by the next downstream \nreservoir, and is thus put to use again in the command area of the second reservoir",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s19",
+      "claim": "The cascade works around uneven rain, small catchments and the difficulty of building large reservoirs.",
+      "source": "giahs-proposal",
+      "quote": "This system helps to surmount irregularly distributed rainfall, non-availability of large catchment areas and the difficulty of constructing large reservoirs.",
+      "span": "This system helps to surmount irregularly distributed \nrainfall, non-availability of large catchment areas and the difficulty of constructing large \nreservoirs",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s20",
+      "claim": "Water from the two monsoons was reused several times before it reached the sea.",
+      "source": "giahs-proposal",
+      "quote": "In this manner water receive from the two monsoons was reused several times before it ultimately drained to the sea.",
+      "span": "In this manner water receive from the two \nmonsoons was reused several times before it ultimately drained to the sea",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s21",
+      "claim": "The Sinhala word for a cascade, ellangava, joins \"hanging\" and \"next to one another\".",
+      "source": "cascade-en",
+      "quote": "The native term in Sinhala for a cascade is ellaṅgāva, which is a compound word combining ellaṁ (\"hanging\") and gāva (\"next to one another\").",
+      "span": "The native term in Sinhala for a cascade is ellaṅgāva, which is a compound word combining ellaṁ (\"hanging\") and gāva (\"next to one another\")",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s22",
+      "claim": "Mongabay says the system has no single name and that experts coined \"Ellangava\".",
+      "source": "mongabay-tanks",
+      "quote": "As this system doesn’t have a single name, experts have coined the name *Ellangava*, with *ellan* meaning hanging and *gava* meaning next to one another.",
+      "span": "As this system doesn’t have a single name, experts have coined the name *Ellangava*, with *ellan* meaning hanging and *gava* meaning next to one another",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s23",
+      "claim": "Forest tanks (kulu wew) in the upper catchment hold back excess water in the rainy season.",
+      "source": "mongabay-tanks",
+      "quote": "A cascade system also has tanks called *kulu wew, or* forest tanks, usually located in the upper catchment wilderness around the village, which can effectively retain excess water during rainy seasons.",
+      "span": "A cascade system also has tanks called *kulu wew, or* forest tanks, usually located in the upper catchment wilderness around the village, which can effectively retain excess water during rainy seasons",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s24",
+      "claim": "Forest tanks filter debris and silt and give wild animals water, keeping them away from village tanks.",
+      "source": "mongabay-tanks",
+      "quote": "These forest tanks can filter debris and silt. They also provide water to wild animals, and the availability of forest tanks helps reduce the number of wild animals from reaching village tanks",
+      "span": "These forest tanks can filter debris and silt. They also provide water to wild animals, and the availability of forest tanks helps reduce the number of wild animals from reaching village tanks",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s25",
+      "claim": "A tree belt called gasgommana along the upper edges of each tank cuts the dry wind and reduces evaporation.",
+      "source": "mongabay-tanks",
+      "quote": "the naturally growing tree belt on both sides of the uppermost areas of each tank known as *gasgommana*, which acts as a windshield and is able to cut off the dry wind and reduce water evaporation",
+      "span": "the naturally growing tree belt on both sides of the uppermost areas of each tank known as *gasgommana*, which acts as a windshield and is able to cut off the dry wind and reduce water evaporation",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s26",
+      "claim": "Below the bund, kattakaduwa vegetation traps salts and other contaminants.",
+      "source": "cascade-en",
+      "quote": "the downstream edge is planted with biodiverse \"interceptor\" vegetation called kattakaduwa, intended as a bioremediation trap for salts and other contaminants.",
+      "span": "the downstream edge is planted with biodiverse \"interceptor\" vegetation called kattakaduwa, intended as a bioremediation trap for salts and other contaminants",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s27",
+      "claim": "A tank raises the groundwater nearby, and farmers dig wells near it for drinking and washing water.",
+      "source": "cascade-en",
+      "quote": "the existence of a small to moderately sized tank raises the groundwater levels in the immediate environment. Farmers capitalise on this by digging a series of wells near the tank body, which they use to extract water for drinking and washing.",
+      "span": "the existence of a small to moderately sized tank raises the groundwater levels in the immediate environment. Farmers capitalise on this by digging a series of wells near the tank body, which they use to extract water for drinking and washing",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s28",
+      "claim": "The system can absorb floods by storing water and droughts by limiting water loss.",
+      "source": "mongabay-tanks",
+      "quote": "The system can absorb shocks of natural disasters such as floods, which can be controlled by storing water, and drought impact, by reducing water loss from tanks through absorption in the surrounding environment.",
+      "span": "The system can absorb shocks of natural disasters such as floods, which can be controlled by storing water, and drought impact, by reducing water loss from tanks through absorption in the surrounding environment",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s29",
+      "claim": "Early Sinhalese farmers grew wet rice on unreliable monsoon rain and built canals and tanks against periodic droughts.",
+      "source": "giahs-proposal",
+      "quote": "primarily the cultivation of wet rice was dependent on unreliable monsoon rains, the Sinhalese constructed canals, channels, waterstorage tanks, and reservoirs to provide an elaborate irrigation system to counter the risks posed by periodic droughts.",
+      "span": "primarily the cultivation of wet rice was \ndependent on unreliable monsoon rains, the Sinhalese constructed canals, channels, waterstorage tanks, and reservoirs to provide an elaborate irrigation system to counter the risks \nposed by periodic droughts",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s30",
+      "claim": "The proposal says small irrigation systems were working by the time of Vijaya's arrival around 500 BC.",
+      "source": "giahs-proposal",
+      "quote": "By the arrival of Vijaya around 500 BC, small scale irrigation systems were already operational.",
+      "span": "By the arrival of Vijaya around 500 BC, small scale \nirrigation systems were already operational",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s31",
+      "claim": "Some tank cascades were likely built around 500 BCE and still work, though not at full capacity.",
+      "source": "mongabay-tanks",
+      "quote": "Some of the tank cascade systems are likely to have been built around 500 BCE and continue to function sustainably, though not at full capacity",
+      "span": "Some of the tank cascade systems are likely to have been built around 500 BCE and continue to function sustainably, though not at full capacity",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s32",
+      "claim": "Rainwater reservoirs were being built on the island as early as 300 BCE.",
+      "source": "cascade-en",
+      "quote": "Rainwater reservoirs were being constructed on the island as early as 300 BCE",
+      "span": "Rainwater reservoirs were being constructed on the island as early as 300 BCE",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s33",
+      "claim": "The valve pit (bisokotuwa) for regulating outflow is credited to Sinhalese builders more than 2,000 years ago.",
+      "source": "giahs-proposal",
+      "quote": "The discovery of the principle of the valve tower, or valve pit (bisokotuwa), for regulating the escape of water is credited to Sinhalese ingenuity more than 2 000 years ago",
+      "span": "The \ndiscovery of the principle of the valve tower, or valve pit (bisokotuwa), for regulating the \nescape of water is credited to Sinhalese ingenuity more than 2 000 years ago",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s34",
+      "claim": "Devanampiya Tissa built Tissa Wewa in the 3rd century BC to increase the water supply to Anuradhapura.",
+      "source": "tissa-en",
+      "quote": "Tissa Wewa, an artificial reservoir, was built by Devanampiya Tissa (3rd century BC) in order to increase the water supply to his capital city of Anuradhapura.",
+      "span": "Tissa Wewa, an artificial reservoir, was built by Devanampiya Tissa (3rd century BC) in order to increase the water supply to his capital city of Anuradhapura",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s35",
+      "claim": "Sinhala Wikipedia says King Devanampiya Tissa built the tank in the 3rd century BC.",
+      "source": "tissa-si",
+      "quote": "තිසා වැව, ක්‍රිස්තු පූර්ව 3 වන සියවසේ දී දේවානම්පිය තිස්ස රජ විසින් සාදන ලද වැව කි.",
+      "span": "තිසා වැව, ක්‍රිස්තු පූර්ව 3 වන සියවසේ දී දේවානම්පිය තිස්ස රජ විසින් සාදන ලද වැව කි",
+      "quote_en": "Tissa Wewa is a tank built by King Devanampiya Tissa in the 3rd century BC.",
+      "section": "people"
+    },
+    {
+      "id": "s36",
+      "claim": "Tissa Wewa's embankment is about 3.2 km long and 7.6 m high.",
+      "source": "tissa-en",
+      "quote": "The embankment of Tissa Wewa is 2 miles (3.2 km) long and 25 feet (7.6 m) high.",
+      "span": "The embankment of Tissa Wewa is 2 miles (3.2 km) long and 25 feet (7.6 m) high",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s37",
+      "claim": "The reservoir also watered Tissa's Royal Gardens.",
+      "source": "tissa-en",
+      "quote": "Among other uses, the reservoir supplied water to Tissa's Royal Gardens.",
+      "span": "Among other uses, the reservoir supplied water to Tissa's Royal Gardens",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s38",
+      "claim": "Later, Tissa Wewa and the other lakes were enlarged and joined into a regional canal network.",
+      "source": "tissa-en",
+      "quote": "In later centuries, Tissa Wewa and the other lakes were enlarged and integrated into a regional network of irrigation canals.",
+      "span": "In later centuries, Tissa Wewa and the other lakes were enlarged and integrated into a regional network of irrigation canals",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s39",
+      "claim": "Kala Wewa was built by King Dhatusena in 460 CE.",
+      "source": "kalawewa-en",
+      "quote": "built by King Datusena in 460 CE",
+      "span": "built by King Datusena in 460 CE",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s40",
+      "claim": "Kala Wewa's water reached Tissa Wewa along the 87 km Yodha Ela canal, which falls about 9.5 cm per km over its first 27 km.",
+      "source": "kalawewa-en",
+      "quote": "Water of the tank was transferred to Tissa Wewa (Sinhala: තිසා වැව) in Anuradhapura by an ancient 54-mile (86.9 km) canal, Yodha Ela (Sinhala: යෝධ ඇල), with an average gradient of 6 inches per mile (9.5 cm/km) over the first 17 miles (27 km).",
+      "span": "Water of the tank was transferred to Tissa Wewa (Sinhala: තිසා වැව) in Anuradhapura by an ancient 54-mile (86.9 km) canal, Yodha Ela (Sinhala: යෝධ ඇල), with an average gradient of 6 inches per mile (9.5 cm/km) over the first 17 miles (27 km)",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s41",
+      "claim": "Without its tanks, ancient Anuradhapura could not have grown in such a dry area.",
+      "source": "cascade-en",
+      "quote": "Without these tanks, ancient Anuradhapura would not have been able to develop and flourish, as it is located in a dry area.",
+      "span": "Without these tanks, ancient Anuradhapura would not have been able to develop and flourish, as it is located in a dry area",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s42",
+      "claim": "About 15,000 tanks were built between 300 and 1300 CE, in the Anuradhapura and Polonnaruwa eras.",
+      "source": "cascade-en",
+      "quote": "An estimated 15,000 tanks were built between 300 and 1300 CE, during the Anuradhapura Kingdom (437 BCE–845 CE) and Polonnaruwa kingdom (846 CE–1302 CE) eras.",
+      "span": "An estimated 15,000 tanks were built between 300 and 1300 CE, during the Anuradhapura Kingdom (437 BCE–845 CE) and Polonnaruwa kingdom (846 CE–1302 CE) eras",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s43",
+      "claim": "Building ponds, reservoirs and irrigation was counted a great act of merit in Buddhism.",
+      "source": "giahs-proposal",
+      "quote": "The establishment of forests and construction of ponds, reservoirs and irrigation systems were considered great meritorious acts in accordance with popular Buddhism",
+      "span": "The establishment of forests and construction of ponds, reservoirs and \nirrigation systems were considered great meritorious acts in accordance with popular \nBuddhism",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s44",
+      "claim": "Thousands of village tanks were built alongside the kings' large irrigation works.",
+      "source": "cascade-en",
+      "quote": "Thousands of modest tanks with hyperlocal catchment areas were built at the same time as \"the larger and more impressive network of irrigation systems that [were]…controlled and directed by the kings and other higher echelons of the irrigation bureaucracy.\"",
+      "span": "Thousands of modest tanks with hyperlocal catchment areas were built at the same time as \"the larger and more impressive network of irrigation systems that [were]…controlled and directed by the kings and other higher echelons of the irrigation bureaucracy",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s45",
+      "claim": "In a dry year farmers sow early on dry ground (kekulama) to catch the first rains.",
+      "source": "giahs-proposal",
+      "quote": "When farmers expect low rainfall during the season they adopt a practice called ‗Kekulama‘. In this method farmers advance the cultivation time practicing dry sowing to capture early seasonal rains",
+      "span": "When farmers expect low rainfall during the season they adopt a practice called \n‗Kekulama‘. In this method farmers advance the cultivation time practicing dry \nsowing to capture early seasonal rains",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s46",
+      "claim": "When a tank is low, bethma temporarily shares part of the irrigated land among the landowners.",
+      "source": "giahs-proposal",
+      "quote": "When farmers find limited storage in the tank they adopt ‗Bethma‘ practice, where people temporarily redistribute plots of land among shareholders (paddy landowners) in part of the command area (territory) of a tank (reservoir) during drought periods.",
+      "span": "When farmers find limited storage in the tank they adopt ‗Bethma‘ practice, where \npeople temporarily redistribute plots of land among shareholders (paddy landowners) \nin part of the command area (territory) of a tank (reservoir) during drought periods",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s47",
+      "claim": "Paddy is grown in yala too if water is left after the maha harvest and the yala rain comes.",
+      "source": "giahs-proposal",
+      "quote": "If the water is left in the tank after the harvest of maha crop and yala rains are received as usual to collect sufficient water in the tank, paddy is also grown during yala season.",
+      "span": "If the water is left in the tank after \nthe harvest of maha crop and yala rains are received as usual to collect sufficient water in the \ntank, paddy is also grown during yala season",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s48",
+      "claim": "Farmers Organizations appoint a water controller (Jala Palaka) who releases water and keeps some back for household use.",
+      "source": "cascade-en",
+      "quote": "Locals coordinate water use through Farmers Organizations and \"appoint a person called Jala Palaka [water controller], who is supposed to release water according to the requirement of the farmers and the domestic users. The normal practice is that the water controller retains some water in the tank for domestic purposes.",
+      "span": "Locals coordinate water use through Farmers Organizations and \"appoint a person called Jala Palaka [water controller], who is supposed to release water according to the requirement of the farmers and the domestic users. The normal practice is that the water controller retains some water in the tank for domestic purposes",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s49",
+      "claim": "UNESCO says Anuradhapura flourished for 1,300 years and was abandoned after an invasion in 993.",
+      "source": "unesco-anu",
+      "quote": "Anuradhapura, a Ceylonese political and religious capital that flourished for 1,300 years, was abandoned after an invasion in 993.",
+      "span": "Anuradhapura, a Ceylonese political and religious capital that flourished for 1,300 years, was abandoned after an invasion in 993",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s50",
+      "claim": "The GIAHS proposal says 122 kings reigned at Anuradhapura until 1040 AD, when the kingdom moved to Polonnaruwa.",
+      "source": "giahs-proposal",
+      "quote": "122 kings reigned for 1 477 years up to 1 040 AD, until the kingdom was moved to Polonnnaruwa",
+      "span": "122 kings \nreigned for 1 477 years up to 1 040 AD, until the kingdom was moved to Polonnnaruwa",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s51",
+      "claim": "The ancient hydraulic civilisation of the dry zone disappeared after the 12th century.",
+      "source": "giahs-proposal",
+      "quote": "This ancient hydraulic civilization of the dry zone disappeared after the twelfth century AD.",
+      "span": "This ancient hydraulic civilization of the dry zone disappeared after the twelfth century AD",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s52",
+      "claim": "Under British rule the Rājākariya labour system was abolished, and the cascades seem to have suffered.",
+      "source": "cascade-en",
+      "quote": "During the British colonial period, the Rājākariya system was abolished and the tank cascade system seemingly suffered as a result.",
+      "span": "During the British colonial period, the Rājākariya system was abolished and the tank cascade system seemingly suffered as a result",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s53",
+      "claim": "In the late 1800s sluices were replaced on several hundred tanks, and large works including Yodha Ela and Kala Wewa were restored.",
+      "source": "cascade-en",
+      "quote": "In the late 1800s CE an effort was made to reclaim and reorganise the surviving remnants of the tank cascade system; water sluices were replaced on several hundred tanks, and restoration projects were initiated for larger elements including Yodha Ela canal, Kala Wewa tank",
+      "span": "In the late 1800s CE an effort was made to reclaim and reorganise the surviving remnants of the tank cascade system; water sluices were replaced on several hundred tanks, and restoration projects were initiated for larger elements including Yodha Ela canal, Kala Wewa tank",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s54",
+      "claim": "Since 1976 Kala Wewa has been one of the main reservoirs of the Mahaweli scheme.",
+      "source": "kalawewa-en",
+      "quote": "Being one of main storages in the Mahaweli Irrigation Scheme since 1976",
+      "span": "Being one of main storages in the Mahaweli Irrigation Scheme since 1976",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s55",
+      "claim": "The system was named a Globally Important Agricultural Heritage System by FAO in 2017.",
+      "source": "cascade-en",
+      "quote": "the system was designated as a Globally Important Agricultural Heritage System by the United Nations Food and Agriculture Organization in 2017.",
+      "span": "the system was designated as a Globally Important Agricultural Heritage System by the United Nations Food and Agriculture Organization in 2017",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s56",
+      "claim": "Mongabay puts the dry zone's small ancient village tanks at more than 14,000, watering 246,000 ha, about 39% of the irrigable area.",
+      "source": "mongabay-tanks",
+      "quote": "It is estimated that Sri Lanka’s dry zone is dotted with more than 14,000 small ancient village tanks and many are still in good shape, supporting 246,000 hectares (608,000 acres), making up about 39% of the total irrigable area.",
+      "span": "It is estimated that Sri Lanka’s dry zone is dotted with more than 14,000 small ancient village tanks and many are still in good shape, supporting 246,000 hectares (608,000 acres), making up about 39% of the total irrigable area",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s57",
+      "claim": "Wikipedia counts 18,000 tanks today, down from about 30,000, with 10,000 to 14,000 in active use.",
+      "source": "cascade-en",
+      "quote": "Overall, Sri Lanka has 80 major dams and 18,000 extant tanks, down from an estimated 30,000 tanks in ancient times. Between 10,000 and 14,000 tanks are in active use as irrigation sources",
+      "span": "Overall, Sri Lanka has 80 major dams and 18,000 extant tanks, down from an estimated 30,000 tanks in ancient times. Between 10,000 and 14,000 tanks are in active use as irrigation sources",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s58",
+      "claim": "Elsewhere the same article counts more than 7,500 village-scale tanks in use.",
+      "source": "cascade-en",
+      "quote": "There are more than 7,500 village-scale tanks in use today",
+      "span": "There are more than 7,500 village-scale tanks in use today",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s59",
+      "claim": "Climate models suggest the dry zone is likely to become drier.",
+      "source": "mongabay-tanks",
+      "quote": "Current climate models forewarn that Sri Lanka’s dry zone is likely to become drier due to climate change, resulting in water shortages for agriculture.",
+      "span": "Current climate models forewarn that Sri Lanka’s dry zone is likely to become drier due to climate change, resulting in water shortages for agriculture",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s60",
+      "claim": "Sri Lanka plans to revive the village tank cascades as part of its climate adaptation strategy.",
+      "source": "mongabay-tanks",
+      "quote": "Sri Lanka intends to revive its village tank cascade systems, a neglected but highly efficient series of ancient irrigation systems as part of its climate adaptation strategy.",
+      "span": "Sri Lanka intends to revive its village tank cascade systems, a neglected but highly efficient series of ancient irrigation systems as part of its climate adaptation strategy",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s61",
+      "claim": "Madduma Bandara, who first described the cascades in 1985, warns that restoration must be done with care.",
+      "source": "mongabay-tanks",
+      "quote": "“There is a science behind the functionality of a tank cascade system, and restoration should be done with great care,” said C.M. Madduma Bandara, emeritus professor of the University of Peradeniya who first described the tank cascade systems through his 1985 research.",
+      "span": "There is a science behind the functionality of a tank cascade system, and restoration should be done with great care,” said C.M. Madduma Bandara, emeritus professor of the University of Peradeniya who first described the tank cascade systems through his 1985 research",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s62",
+      "claim": "Once the forest tanks are restored, the main tank below can stay intact and work.",
+      "source": "mongabay-tanks",
+      "quote": "As these tanks are restored, the main tank is able to remain intact and become effective",
+      "span": "As these tanks are restored, the main tank is able to remain intact and become effective",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s63",
+      "claim": "In the Mahakanumulla cascade the runoff coefficient rose from 0.29 to 0.45 as paddy and settlements spread and forest shrank.",
+      "source": "mongabay-tanks",
+      "quote": "Researchers studied the Mahakanumulla tanks system in Anuradhapura district in the island’s North Central province, where the runoff coefficient has changed from 0.29 to 0.45 indicating high outflow from the system together with less water retention.",
+      "span": "Researchers studied the Mahakanumulla tanks system in Anuradhapura district in the island’s North Central province, where the runoff coefficient has changed from 0.29 to 0.45 indicating high outflow from the system together with less water retention",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s64",
+      "claim": "Wrong land use is bringing more sediment and siltation into the small tanks.",
+      "source": "mongabay-tanks",
+      "quote": "Wrong land use patterns are impacting the small tanks as they experience more sedimentation and increased tank siltation.",
+      "span": "Wrong land use patterns are impacting the small tanks as they experience more sedimentation and increased tank siltation",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s65",
+      "claim": "Village livestock gather on the dry bed of the tank (wew pitiya) in the dry season.",
+      "source": "cascade-en",
+      "quote": "Village livestock congregate at the wew pitiya in the dry season.",
+      "span": "Village livestock congregate at the wew pitiya in the dry season",
+      "quote_en": null,
+      "section": "land_and_water"
+    },
+    {
+      "id": "s66",
+      "claim": "The fields closest to the water gate are the old fields, purana wela, which were originally communal.",
+      "source": "cascade-en",
+      "quote": "the fields closest to the water gate are called purara wela or purana vela, depending on transliteration (meaning old fields). The purara wela were originally communal.",
+      "span": "the fields closest to the water gate are called purara wela or purana vela, depending on transliteration (meaning old fields). The purara wela were originally communal",
+      "quote_en": null,
+      "section": "people"
+    },
+    {
+      "id": "s67",
+      "claim": "Small systems were well maintained until compulsory labour was abolished under British rule.",
+      "source": "cascade-en",
+      "quote": "Small-scale systems continued to be well-maintained up until the abolishment of compulsory labor, following British consolidation of control over the island.",
+      "span": "Small-scale systems continued to be well-maintained up until the abolishment of compulsory labor, following British consolidation of control over the island",
+      "quote_en": null,
+      "section": "change"
+    },
+    {
+      "id": "s68",
+      "claim": "Paddy fields and settlements around the cascades have grown while forest has shrunk, disturbing how the cascades work.",
+      "source": "mongabay-tanks",
+      "quote": "the 2022 research has highlighted how the paddy fields and human settlements around tank cascades have expanded in recent years, while forest areas have shrunk dramatically, disturbing the proper functionality of the tank cascades.",
+      "span": "the 2022 research has highlighted how the paddy fields and human settlements around tank cascades have expanded in recent years, while forest areas have shrunk dramatically, disturbing the proper functionality of the tank cascades",
+      "quote_en": null,
+      "section": "change"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "when the maha season ends",
+      "claims": [
+        "s06",
+        "s07"
+      ],
+      "note": "The same GIAHS proposal gives October to January in one place and October to February in another. Say \"from October into the new year\"."
+    },
+    {
+      "topic": "how many tanks there are",
+      "claims": [
+        "s56",
+        "s57",
+        "s58"
+      ],
+      "note": "More than 14,000 small village tanks (Mongabay); 18,000 extant with 10,000-14,000 in use (Wikipedia); more than 7,500 village-scale tanks in use (Wikipedia, another section). Say \"well over ten thousand\" and cite all."
+    },
+    {
+      "topic": "whether ellangava is a native word",
+      "claims": [
+        "s21",
+        "s22"
+      ],
+      "note": "Wikipedia calls it the native Sinhala term; Mongabay says experts coined it because the system had no single name. Say \"a Sinhala word now used for a cascade\"."
+    },
+    {
+      "topic": "when Anuradhapura was abandoned as capital",
+      "claims": [
+        "s42",
+        "s49",
+        "s50"
+      ],
+      "note": "UNESCO says after an invasion in 993; Wikipedia ends the Anuradhapura Kingdom in 845 CE; the GIAHS proposal says 1040 AD. Avoid a single date."
+    },
+    {
+      "topic": "how old the first tanks are",
+      "claims": [
+        "s30",
+        "s31",
+        "s32"
+      ],
+      "note": "Small systems working by about 500 BC (GIAHS proposal), some cascades likely around 500 BCE (Mongabay), reservoirs as early as 300 BCE (Wikipedia). Say \"more than two thousand years\"."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+models:
+  - name: stg_source_checks
+    description: Every weekly quote check from raw.source_checks (one row per published claim per run, kept a year).
+  - name: mart_source_status
+    description: >-
+      Per published entry and cited claim, the latest source-watch result (present, gone or dead) and the last day
+      its quote was found [C25]. Exported to marts/mart_source_status.json.
+    columns:
+      - {name: slug, data_tests: [not_null]}
+      - {name: status, data_tests: [{accepted_values: {arguments: {values: [present, gone, dead]}}}]}
+    data_tests:
+      - unique:
+          column_name: "slug || claim_id"
+  - name: mart_entry_verified
+    description: Per published entry, when its quotes were last checked and whether all were present; the site shows "last verified" from it.
+    columns:
+      - {name: slug, data_tests: [unique, not_null]}
+
+unit_tests:
+  - name: source_status_keeps_the_latest_check_and_the_last_present_day
+    model: mart_source_status
+    given:
+      - input: ref('stg_source_checks')
+        rows:
+          - {slug: e, claim_id: c1, url: u, status: present, checked_at: "2026-12-07 01:00:00+00"}
+          - {slug: e, claim_id: c1, url: u, status: gone, checked_at: "2026-12-14 01:00:00+00"}
+          - {slug: e, claim_id: c2, url: v, status: present, checked_at: "2026-12-14 01:00:00+00"}
+    expect:
+      rows:
+        - {slug: e, claim_id: c1, status: gone, last_checked: 2026-12-14, last_present: 2026-12-07}
+        - {slug: e, claim_id: c2, status: present, last_checked: 2026-12-14, last_present: 2026-12-14}

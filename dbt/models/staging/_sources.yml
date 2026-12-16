@@ -81,6 +81,22 @@ sources:
           - {name: river_reach_id, data_type: bigint, description: "largest HydroRIVERS reach within river_reach_radius_km of the river point"}
           - {name: river_reach_cms, data_type: double, description: "its long-term average discharge (DIS_AV_CMS)"}
           - {name: river_reach_km, data_type: double}
+      - name: source_checks
+        description: Weekly source-watch results per published claim; written by atlas/sourcewatch.py.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/sources/checks.parquet')"
+          loaded_at_field: checked_at
+          freshness:
+            warn_after: {count: 8, period: day}
+            error_after: {count: 15, period: day}
+        columns:
+          - {name: slug, data_type: varchar}
+          - {name: claim_id, data_type: varchar}
+          - {name: url, data_type: varchar}
+          - {name: status, data_type: varchar}
+          - {name: match_score, data_type: double}
+          - {name: checked_at, data_type: timestamptz}
       - name: jrc
         description: JRC Global Surface Water seasonality (1984–2021) around each point; written by atlas/seasonality.py.
         config:

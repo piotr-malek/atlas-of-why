@@ -1,0 +1,68 @@
+name: source-watch
+on:
+  schedule:
+    - cron: "17 1 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: source-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      HC_URL: ${{ secrets.HC_SOURCE_WATCH }}
+      ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
+      ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb
+    steps:
+      - if: env.HC_URL != ''
+        run: curl -fsS -m 10 --retry 3 "$HC_URL/start" > /dev/null
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --group dbt
+      - run: |
+          git -C data-branch config user.name "github-actions[bot]"
+          git -C data-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: watch
+        run: |
+          if ls claims/*.json > /dev/null 2>&1; then
+            uv run atlas-data source-watch --root data-branch --claims claims
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=source-watch::no published entries yet"
+          fi
+      - if: steps.watch.outputs.ran == 'true'
+        run: uv run dbt build --profiles-dir . --select +mart_source_status +mart_entry_verified
+        working-directory: dbt
+      - if: steps.watch.outputs.ran == 'true'
+        run: >-
+          uv run atlas-data export-marts --root data-branch --db "$ATLAS_DBT_DB"
+          --mart mart_source_status --mart mart_entry_verified
+      - if: steps.watch.outputs.ran == 'true'
+        run: >-
+          uv run atlas-data publish --root data-branch --path raw/sources --path marts
+          --message "source-watch (run ${{ github.run_id }})"
+      - if: steps.watch.outputs.ran == 'true'
+        run: gh workflow run build-site.yml --ref main
+      - if: failure()
+        run: |
+          uv run atlas-data report-failure --workflow source-watch --run-url "$RUN_URL"
+          if [ -n "$HC_URL" ]; then curl -fsS -m 10 --retry 3 "$HC_URL/fail" > /dev/null; fi
+      - if: success()
+        run: |
+          uv run atlas-data report-success --workflow source-watch --run-url "$RUN_URL"
+          if [ -n "$HC_URL" ]; then curl -fsS -m 10 --retry 3 "$HC_URL" > /dev/null; fi

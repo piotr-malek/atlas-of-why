@@ -148,6 +148,23 @@ export interface ClimateRow {
 
 const climateRows = readJson<ClimateRow[]>('marts/mart_entry_climate.json', []);
 
+interface VerifiedRow {
+  slug: string;
+  last_checked: string;
+  missing: number;
+  all_present: boolean;
+}
+
+const verifiedRows = readJson<VerifiedRow[]>('marts/mart_entry_verified.json', []);
+
+/** The weekly source watch's last check, when it found every cited quote [C25]; else the date in the entry. */
+export function lastVerified(slug: string, fromEntry: Date): Date {
+  const row = verifiedRows.find((r) => r.slug === slug);
+  if (!row || !row.all_present) return fromEntry;
+  const checked = new Date(row.last_checked);
+  return checked > fromEntry ? checked : fromEntry;
+}
+
 export function climateFor(pointId: string | undefined): ClimateRow | null {
   return climateRows.find((r) => r.point_id === pointId) ?? null;
 }

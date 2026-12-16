@@ -6,6 +6,7 @@ import RiverPanel from '../../components/RiverPanel.astro';
 import SpacePanel from '../../components/SpacePanel.astro';
 import {
   climateFor,
+  lastVerified,
   overlayFor,
   placeLine,
   pulseFor,
@@ -51,7 +52,7 @@ const jsonLd = {
   headline: d.title,
   description: d.dek,
   datePublished: d.published.toISOString().slice(0, 10),
-  dateModified: d.last_verified.toISOString().slice(0, 10),
+  dateModified: lastVerified(story.id, d.last_verified).toISOString().slice(0, 10),
   license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
   contentLocation: { '@type': 'Place', geo: { '@type': 'GeoCoordinates', latitude: d.pin.lat, longitude: d.pin.lon } },
 };
@@ -218,7 +219,7 @@ const jsonLd = {
     }
 
     <p class="meta">
-      Last verified {fmt(d.last_verified)}. <a href={correctionHref}>Suggest a correction</a>.
+      Last verified {fmt(lastVerified(story.id, d.last_verified))}. <a href={correctionHref}>Suggest a correction</a>.
     </p>
   </article>
 </Base>

@@ -109,11 +109,37 @@ def push_points(repo: Path) -> str | None:
     return databranch.git(repo, "rev-parse", "--short", "HEAD").stdout.strip()
 
 
+def mark_reverify(con: duckdb.DuckDBPyConnection) -> list[str]:
+    """Published entries whose source watch found a quote gone or a page dead move to re-verify."""
+    tables = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
+    if "mart_entry_verified" not in tables:
+        return []
+    slugs = [
+        r[0]
+        for r in con.execute(
+            """
+            SELECT e.slug
+            FROM entries AS e
+            JOIN mart_entry_verified AS v ON v.slug = e.slug
+            WHERE e.status = 'published' AND NOT v.all_present
+            """
+        ).fetchall()
+    ]
+    for slug in slugs:
+        con.execute("UPDATE entries SET status = 're-verify' WHERE slug = ?", [slug])
+        con.execute(
+            "INSERT INTO entry_events (slug, from_status, to_status, reason) VALUES (?, 'published', 're-verify', ?)",
+            [slug, "source watch: a cited quote is missing"],
+        )
+    return slugs
+
+
 def sync(con: duckdb.DuckDBPyConnection, checkout: Path, repo: Path, *, push: bool = True) -> SyncResult:
     remote = databranch.git(repo, "remote", "get-url", "origin").stdout.strip()
     pushed = push_points(repo) if push else None
     commit = pull(checkout, remote)
     marts = load_marts(con, checkout)
+    mark_reverify(con)
     return SyncResult(
         commit=commit,
         marts=marts,

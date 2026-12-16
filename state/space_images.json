@@ -1,15 +1,15 @@
 {
  "kuttanad": {
-  "file": "kuttanad_20261208.webp",
-  "scene_id": "S2B_43PFL_20261208_0_L2A",
-  "datetime": "2026-12-08T05:26:23.838000+00:00",
-  "water_fraction": 0.0873
+  "file": "kuttanad_20261213.webp",
+  "scene_id": "S2C_43PFL_20261213_0_L2A",
+  "datetime": "2026-12-13T05:26:20.476000+00:00",
+  "water_fraction": 0.0422
  },
  "salt-lake": {
-  "file": "salt-lake_20261209.webp",
-  "scene_id": "S2B_45QXE_20261209_0_L2A",
-  "datetime": "2026-12-09T04:52:31.995000+00:00",
-  "water_fraction": 0.2526
+  "file": "salt-lake_20261216.webp",
+  "scene_id": "S2A_45QXE_20261216_1_L2A",
+  "datetime": "2026-12-16T04:52:27.986000+00:00",
+  "water_fraction": 0.2721
  },
  "sri-lanka-tanks": {
   "file": "sri-lanka-tanks_20261120.webp",

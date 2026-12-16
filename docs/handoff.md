@@ -1,6 +1,14 @@
 # Handoff
 
-Last updated: 2026-12-13, step 21 live check done; Claude's halves of steps 8 and 12 built. Read this first; it is enough to resume without reading the code.
+Last updated: 2026-12-16, Piotr's handover: Claude now builds all remaining code (tasks 1–9 included), then the content. Read this first; it is enough to resume without reading the code.
+
+## Decisions of 2026-12-16 (Piotr, before a long time off)
+
+- **All of Piotr's coding tasks are Claude's now** (tasks 1–9: extractors, dbt, extract, consolidate, verify, triage page). Piotr stays approver and editor of all content.
+- **Gold stories stay drafts** in the workbench; nothing goes public, no Wayback saves, until Piotr approves.
+- **Text licence: CC BY-NC-SA 4.0** (the project may carry ads one day; NC can be loosened later, never tightened). Code stays MIT.
+- **Pipeline LLM: local Ollama only.** No paid Claude API. A `claude -p` (subscription) backend may be added, off by default. Long overnight Ollama runs are approved (caffeinate).
+- **Open handoff items: Claude decides** and lists each decision under "Decisions for Piotr to veto".
 
 ## Current state
 
@@ -101,6 +109,8 @@ Track 3, Piotr: review content; his tasks 1–9; triage; step 28.
 | 28 | Ship 7 pipeline entries | Piotr | — |
 
 ## Plan changes from Phase 0 (not yet in the plan text)
+
+- Text licence CC BY-NC-SA 4.0 (Piotr, 2026-12-16), not CC BY-SA; images policy unchanged.
 
 - River points are set by hand and must pass the 3× HydroRIVERS ratio before the river panel shows (GloFAS put the Hooghly ~5 km west of its channel).
 - GloFAS via Open-Meteo starts 1997-01-01 (nulls before): backfill from 1997, climatology 1997–2021 instead of 1991–2020.

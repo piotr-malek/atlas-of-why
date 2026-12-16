@@ -52,7 +52,7 @@ const jsonLd = {
   description: d.dek,
   datePublished: d.published.toISOString().slice(0, 10),
   dateModified: d.last_verified.toISOString().slice(0, 10),
-  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
   contentLocation: { '@type': 'Place', geo: { '@type': 'GeoCoordinates', latitude: d.pin.lat, longitude: d.pin.lon } },
 };
 ---

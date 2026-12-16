@@ -161,9 +161,11 @@ class Hydro:
         import geopandas as gpd
 
         aeqd = f"+proj=aeqd +lat_0={lat} +lon_0={lon} +datum=WGS84 +units=m"
+        candidates = self.marine
         for pad in (3, 10, 40):
-            candidates = self.marine.cx[lon - pad : lon + pad, lat - pad : lat + pad]
-            if len(candidates):
+            near = self.marine.cx[lon - pad : lon + pad, lat - pad : lat + pad]
+            if len(near):
+                candidates = near
                 break
         local = candidates.to_crs(aeqd)
         target = gpd.GeoSeries([geometry], crs="EPSG:4326").to_crs(aeqd).iloc[0]

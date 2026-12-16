@@ -1,0 +1,38 @@
+models:
+  - name: stg_hotspots
+    description: Wikidata hotspots (≥ 8 sitelinks, with coordinates) of every core country, one row per item.
+    columns:
+      - {name: qid, data_tests: [unique, not_null]}
+  - name: int_lang_gap
+    description: >-
+      [C26] For each local language L, r = len_L / max(len_en, var('lang_gap_min_en_bytes')); k(L) = the median r over
+      hotspots with both articles; lang_gap = clip(log2(max over L of r / k(L)), 0, var('lang_gap_clip')). Bot wikis
+      never reach this model (left out at extraction).
+  - name: mart_hotspots
+    description: >-
+      Hotspots with percentile ranks within their country [C27], lang_gap, base_score (weights mirror
+      config/settings.toml [scoring.base]), kind [C29] and basin, half and Season systems. Read by `atlas season`.
+    columns:
+      - {name: qid, data_tests: [unique, not_null]}
+      - name: base_score
+        data_tests:
+          - not_null
+
+unit_tests:
+  - name: lang_gap_divides_by_each_languages_median_ratio
+    model: int_lang_gap
+    given:
+      - input: ref('stg_hotspots')
+        rows:
+          - {qid: a, en_len: 1000, local_wikis: [ml], local_lens: [3000]}
+          - {qid: b, en_len: 2000, local_wikis: [ml], local_lens: [6000]}
+          - {qid: c, en_len: 500, local_wikis: [ml], local_lens: [12000]}
+          - {qid: d, en_len: 4000, local_wikis: [ml, ta], local_lens: [3000, 4000]}
+          - {qid: e, en_len: 4000, local_wikis: [ta], local_lens: [4000]}
+    expect:
+      rows:
+        - {qid: a, lang_gap: 0.0}
+        - {qid: b, lang_gap: 0.0}
+        - {qid: c, lang_gap: 2.0}
+        - {qid: d, lang_gap: 0.0}
+        - {qid: e, lang_gap: 0.0}

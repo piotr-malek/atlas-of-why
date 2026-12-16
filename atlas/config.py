@@ -215,6 +215,24 @@ def source_families() -> SourceFamilies:
     return SourceFamilies(**_yaml(CONFIG / "source_families.yaml"))
 
 
+class PlaceKinds(BaseModel):
+    excluded: list[str]
+    kinds: dict[str, list[str]]
+
+    def kind_of(self, p31: list[str]) -> str:
+        for kind, qids in self.kinds.items():
+            if set(p31) & set(qids):
+                return kind
+        return "other"
+
+
+def place_kinds() -> PlaceKinds:
+    path = ROOT / "config" / "place_kinds.yaml"
+    if not path.exists():
+        return PlaceKinds(excluded=[], kinds={})
+    return PlaceKinds.model_validate(_yaml(path))
+
+
 def briefs() -> list[Brief]:
     return [Brief(**json.loads(p.read_text())) for p in sorted((CONFIG / "briefs").glob("*.json"))]
 

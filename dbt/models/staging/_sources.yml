@@ -97,6 +97,20 @@ sources:
           - {name: status, data_type: varchar}
           - {name: match_score, data_type: double}
           - {name: checked_at, data_type: timestamptz}
+      - name: hotspots
+        description: Wikidata hotspots per core country with pageviews and article lengths; written by atlas/discovery.py (quarterly).
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/wikidata/country=*/hotspots.parquet', union_by_name = true)"
+          loaded_at_field: fetched_at
+          freshness:
+            warn_after: {count: 100, period: day}
+            error_after: {count: 120, period: day}
+      - name: hotspot_place
+        description: Kind, basin, half and Season systems per hotspot; written by `atlas-data hotspots-place`.
+        config:
+          meta:
+            external_location: "read_parquet('{{ env_var('ATLAS_RAW', '../tests/fixtures/raw') }}/wikidata/place.parquet')"
       - name: jrc
         description: JRC Global Surface Water seasonality (1984–2021) around each point; written by atlas/seasonality.py.
         config:

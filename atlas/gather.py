@@ -87,12 +87,14 @@ def wikipedia_docs(ctx: Context) -> Iterator[Doc]:
     local = [(f"{w}.wikipedia.org", own[f"{w}.wikipedia.org"]) for w in country.wikis if f"{w}.wikipedia.org" in own]
     local.sort(key=lambda item: wiki.page_length(ctx.http, *item), reverse=True)
     wanted += [(item, True) for item in local[:2]]
-    wanted += [
+    linked = [
         (("en.wikipedia.org", title), qid in topical)
         for qid, entity in ctx.linked.items()
         if (title := wiki.sitelinks(entity).get("en.wikipedia.org"))
     ]
+    wanted += [item for item in linked if item[1]]
     wanted += [(title, False) for title in ctx.titles]
+    wanted += [item for item in linked if not item[1]]
     for item, references in wanted:
         if isinstance(item, str):
             confirmed = wiki.exists(ctx.http, "en.wikipedia.org", item)

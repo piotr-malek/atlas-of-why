@@ -333,3 +333,15 @@ def test_chunk_and_embed_caps_chunks_per_source(con, question, monkeypatch):
     )
     assert chunk.chunk_and_embed(con, question, client=client) == (3, 2)
     assert sorted(r[0] for r in con.execute("SELECT source_id FROM chunks").fetchall()) == ["q1:a", "q1:b"]
+
+
+def test_gather_reads_expansion_titles_before_admin_area_articles(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    claims = {**ENTITIES["Q1"]["claims"], "P131": [{"mainsnak": {"datavalue": {"value": {"id": "Q3"}}}}]}
+    monkeypatch.setitem(ENTITIES, "Q1", {**ENTITIES["Q1"], "claims": claims})
+    monkeypatch.setitem(ENTITIES, "Q3", {"claims": {}, "sitelinks": {"enwiki": {"title": "Alappuzha district"}}})
+    monkeypatch.setitem(ARTICLES, ("en.wikipedia.org", "Alappuzha district"), (106, "A district.\n" + FILLER))
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    gather.gather(con, question, http)
+    titles = [r[0] for r in con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()]
+    assert titles.index("Kari land") < titles.index("Alappuzha district")

@@ -165,6 +165,18 @@ export function lastVerified(slug: string, fromEntry: Date): Date {
   return checked > fromEntry ? checked : fromEntry;
 }
 
+interface FactRow {
+  point_id: string;
+  kind: string;
+  text: string;
+}
+
+const factRows = readJson<FactRow[]>('marts/mart_entry_facts.json', []);
+
+export function factFor(pointId: string | undefined, kind: string): string | null {
+  return factRows.find((r) => r.point_id === pointId && r.kind === kind)?.text ?? null;
+}
+
 export function climateFor(pointId: string | undefined): ClimateRow | null {
   return climateRows.find((r) => r.point_id === pointId) ?? null;
 }

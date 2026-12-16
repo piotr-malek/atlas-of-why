@@ -36,7 +36,7 @@ def style_guide() -> str:
 
 
 def gold_example(exclude_point: str | None) -> str:
-    for path in sorted((config.ROOT / "evals" / "gold").glob("*/entry.md")):
+    for path in sorted((workbench() / "gold").glob("*/entry.md")):
         if path.parent.name != exclude_point:
             return path.read_text()
     return "(none yet)"

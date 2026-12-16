@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-16 late evening. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
+Last updated: 2026-12-16 night. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
 
 ## Decisions of 2026-12-16 (Piotr, before a long time off)
 
@@ -18,27 +18,30 @@ Last updated: 2026-12-16 late evening. Claude builds all remaining code (Piotr's
 4. **Scope** (`config/scope.yaml`): the 24 countries kept.
 5. **"When to see it"**: the rainy-months line moved into `mart_entry_facts` (`climate_rainy_months`, citable by drafts); the site reads it and falls back to its own rule. The river peak line stays site-side for now.
 6. **Place kinds** (`config/place_kinds.yaml`, step 10): built from the 150 most frequent P31 classes. Excluded: events, languages, abstract (parallels, borders, ecoregions), organisations, airports, universities, stadiums, out_of_area. `admin_area` (districts, upazilas) is kept, not excluded.
-7. **Gold questions** (one per gold story): Salt Lake "Why does Kolkata send its sewage to the fish ponds beyond Salt Lake?"; Kuttanad "Why do farmers in Kuttanad grow rice below sea level?"; Sri Lanka tanks (in progress).
+7. **Gold questions** (one per gold story): Salt Lake "Why does Kolkata send its sewage to the fish ponds beyond Salt Lake?"; Kuttanad "Why do farmers in Kuttanad grow rice below sea level?"; Sri Lanka tanks "Why is the dry zone around Anuradhapura dotted with thousands of tanks?" (pin: Tissa Wewa, Q20823336).
+8. **Region briefs** (`config/briefs/*.json`): one per Season 1 system, matched by system only (a country match would give Kerala leads to Ganges questions). Gazetteers are public-domain Internet Archive scans whose `_djvu.txt` downloads; Digital Library of India scans were dropped because their text files are named differently.
+9. **Style guide v2** (`docs/style_guide.md`), fed to the draft prompt.
+10. **Eval matching:** gold claim recall counts a gold claim as found at bge-m3 cosine ≥ 0.75 (`[evals] recall_cosine`). Planted errors for verify_sensitivity stay in the private workbench because they quote the unpublished entry.
 
 ## Current state
 
-- **Every code step is built** except evals (step 24) and briefs/style guide (step 10). Tests: 187 pytest + dbt CI build (PASS 72) green. `scratchpad check.sh` runs ruff, pytest and the dbt CI build: CI broke once because only pytest ran locally.
+- **Every code step is built**, evals included (`atlas eval recall|precision|sensitivity|runtime --slug S`). Tests: 192 pytest + dbt CI build green. `scratchpad check.sh` runs ruff, pytest and the dbt CI build: CI broke once because only pytest ran locally.
 - **Tasks 1–3 (ERA5, climate dbt, GloFAS + pulse dbt): done** (`atlas/sources/{era5,glofas,rows}.py`, `dbt/models/*/stg_era5_daily…mart_entry_pulse`). entry-assets run 49907826361 backfilled all 3 points; ERA5 recent data reaches back 400 days (`SEASON_DAYS`) so season-to-date facts exist. Facts live: Salt Lake 1,620 mm/yr, July wettest; Kuttanad 2,900 mm, June; Sri Lanka 1,190 mm, November.
 - **Task 4 (source watch): done.** `atlas/sourcewatch.py`, `atlas-data source-watch`, `source-watch.yml` (Mon 01:17), marts `mart_source_status`, `mart_entry_verified`; one "Re-verify: <slug>" issue per entry; `atlas sync` marks entries re-verify. Site shows the last-verified date from the mart.
 - **Task 5 (discovery): done.** `atlas/discovery.py` (QLever first, WDQS fallback; MediaWiki API by POST), `discovery-refresh.yml` (matrix per country, merge job: `hotspots-place` → dbt `+mart_hotspots` → publish). Run 49911271547 failed in the merge (Wikidata items placed abroad or at longitude 0); fixed (kind `out_of_area`); **run 49916786941 (all 24 countries) in progress.** Locally on 5 countries: 3,850 places; systems indus 840, ganges_brahmaputra 760, irrawaddy_salween 315, andaman_coast 213, maldives_atolls 187.
 - **Step 18 (season + questions): code done, not yet run.** `atlas season s01` (shortlist 300 of the top 400: season_fit, Wikipedia/Wikivoyage leads, Commons licence, OSM feature count, OpenAlex depth, theme cosine) and `atlas questions s01` (prompt `questions` v1: 3–5 cards per hotspot, dedupe at cosine ≥ 0.9, score 0.4 season + 0.2 positivity + 0.2 depth + 0.2 novelty). Needs `atlas sync` after the discovery run publishes `mart_hotspots`.
 - **Task 9 (triage page): done.** `atlas triage [s01] [--port 8765]` → http://127.0.0.1:8765/. Card view keys: k keep, s skip, l later, n note, u undo; no more than 2 cards in a row from one system; novelty re-rank after every keep. Table view `/table` with country/system/decision/min-score filters and bulk keep/skip/later.
 - **Tasks 6–8 + steps 24/25/27 (extract, consolidate, dossier, draft, lint, verify, approve, publish): done.** `atlas dig Q [--until expand|gather|chunk|extract|consolidate|dossier]`, `atlas draft Q`, `atlas lint SLUG`, `atlas verify SLUG`, `atlas approve SLUG`, `atlas publish SLUG --out DIR` (dry run), `atlas entries`. Quotes match by NFKC normalisation + rapidfuzz ≥ 95 + unchanged numbers (`atlas/quotes.py`); rejected claims go to `claim_rejections`. Overrides in `workbench/overrides/<slug>.yaml` (`key: reason`).
-- **Kuttanad live run (gold-kuttanad):** extract 120 chunks in 25 min → 265 claims, 49 rejected (most from a PDF in a legacy Malayalam font: such paragraphs are now dropped at fetch); consolidate → 222 groups (78 solid); dossier OK (9 points, 0 dropped refs). First draft cited `[g50]` without `c:` so lint/verify saw nothing: fixed (markers normalised, prompt draft v2, sentences split after a marker). **Redraft + verify running** (`data/logs/kuttanad-redraft.log`).
-- **Gold content (track 2):** Salt Lake: 61 claims, 12 sources, 6 conflicts; entry draft 607 words, lint clean. Kuttanad: 48 claims, 10 sources (English + Malayalam), 3 conflicts; entry draft 621 words, lint clean. Sri Lanka tanks: next. Claims are built by a check that every quote matches its source text exactly.
+- **Kuttanad live run (gold-kuttanad):** extract 120 chunks in 25 min → 265 claims, 49 rejected (most from a PDF in a legacy Malayalam font: such paragraphs are now dropped at fetch); consolidate → 222 groups (78 solid); dossier OK (9 points, 0 dropped refs). Pipeline draft v3 (markers normalised, one retry when a section is short): 543 words, lint 0 errors; verify 17 of 34 sentences supported, 14 open (mostly uncited scene sentences). In the workbench: `drafts/kuttanad.md`, `verify/`.
+- **Evals on Kuttanad** (`evals/results/README.md`): recall 19% in the dossier / 38% extracted (target 60%: the dig misses the press and bund sources the gold uses); precision 22/30 (most "partly" add a year or actor from outside the span); verify sensitivity 10/10 with all originals supported; runtime 52 min.
+- **Gold content (track 2):** Salt Lake: 61 claims, 12 sources, 6 conflicts; entry draft 607 words, lint clean. Kuttanad: 48 claims, 10 sources (English + Malayalam), 3 conflicts; entry draft 621 words, lint clean. Sri Lanka tanks: 68 claims, 7 sources (English + Sinhala), 5 conflicts; entry 713 words, lint clean. Claims are built by a check that every quote matches its source text exactly.
 - **Public history note:** commit 80eb66a briefly put the Salt Lake draft in `evals/gold/salt-lake/entry.md` (removed in the next commit). Purging it needs a force-push: Piotr's call.
 
 ## Next step
 
-1. Sri Lanka tanks gold (claims + entry), then step 10 judgment pack: 7 region briefs `config/briefs/*.json`, `docs/style_guide.md` v2.
-2. After discovery run 49916786941: `atlas sync --no-push`, `atlas season s01`, `atlas questions s01` (about 2.5 h of gemma), check 150+ cards.
-3. Evals (step 24): gold_claim_recall on Kuttanad, extraction_precision (30 claims), verify_sensitivity (10 planted errors), runtime. Results in `evals/results/`.
-4. Gold questions for Salt Lake and Sri Lanka tanks in the local DB, then their pipeline digs (overnight, caffeinate).
+1. **Running:** digs + evals for gold-sri-lanka-tanks then gold-salt-lake (`data/logs/gold-digs.log`; the DB is locked meanwhile).
+2. After discovery run 49916786941 and the digs: `atlas sync --no-push`, `atlas season s01`, `atlas questions s01` (about 2.5 h of gemma), check 150+ cards.
+3. Raise recall: widen gather (pages linked from the main article, press), then tighten the extract prompt to the span.
 
 ## Piotr's one-time setup (still open)
 
@@ -58,15 +61,15 @@ Track 1 code: all Claude's. Track 2 content: Claude researches and drafts; Piotr
 | 3, 5 | Gold #1 Salt Lake: research + draft | claims + draft done; publish waits for Piotr |
 | 6, 8, 12 | ERA5, climate dbt, GloFAS + pulse dbt | done (live on the data branch) |
 | 7 | Gold #2 Kuttanad | claims + draft done |
-| 9 | Gold #3 Sri Lanka tanks | in progress |
-| 10 | Judgment pack | place kinds done; briefs, style guide v2, prompt tuning open |
+| 9 | Gold #3 Sri Lanka tanks | claims + draft done |
+| 10 | Judgment pack | done (place kinds, briefs, style guide v2); prompt tuning follows the evals |
 | 15 | Source watch | done |
 | 17 | Discovery | done; full run in progress |
 | 18 | Season shortlist + questions | code done; run after discovery |
 | 19 | Triage page | done |
 | 22, 23 | Extract, consolidate | done (live on Kuttanad) |
-| 24 | Dossier, twins, evals | dossier + twins done; evals open |
-| 25, 26 | Draft + lint, verify | done; Kuttanad redraft running |
+| 24 | Dossier, twins, evals | done; recall and precision under target |
+| 25, 26 | Draft + lint, verify | done |
 | 27 | Approve + publish | done (dry run only until Piotr approves) |
 | 28 | Ship 7 pipeline entries | Piotr |
 

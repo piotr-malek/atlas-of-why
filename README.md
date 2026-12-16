@@ -68,6 +68,6 @@ The full plan is in [docs/plan.md](docs/plan.md); progress is in [docs/handoff.m
 
 ## Licences and data credits
 
-Code: MIT ([LICENSE](LICENSE)). Story text and claim files: CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+Code: MIT ([LICENSE](LICENSE)). Story text and claim files: CC BY-NC-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
 
 Data: ERA5 and GloFAS via Open-Meteo (CC BY 4.0); contains modified Copernicus Sentinel data; JRC Global Surface Water (source: EC JRC/Google); HydroSHEDS (Lehner and Grill 2013); Natural Earth; maps © OpenStreetMap contributors (ODbL) via OpenFreeMap.

@@ -75,25 +75,22 @@ def era5(
     http = Http()
     now = datetime.now(UTC)
     state = pointstate.load(root, "era5")
-    try:
-        if new_only:
-            cap = config.settings()["open_meteo"]["max_new_points_per_run"]
-            todo = pointstate.pending(config.points(), state, era5_key, cap)
-            for point in todo:
-                shutil.rmtree(point_dir(root, point.id), ignore_errors=True)
-                extractor.backfill_normals(http, point, root, now)
-                extractor.refresh_recent(http, point, root, now.date(), now)
-                pointstate.mark(root, "era5", point, era5_key)
-                typer.echo(f"era5 backfilled {point.id}")
-            left = len(pointstate.pending(config.points(), pointstate.load(root, "era5"), era5_key))
-            if left:
-                notice("era5", f"{left} new points left for the next run (cap {cap})")
-        else:
-            for point in pointstate.current(config.points(), state, era5_key):
-                extractor.refresh_recent(http, point, root, now.date(), now)
-                typer.echo(f"era5 refreshed {point.id}")
-    except NotImplementedError as error:
-        notice("era5", f"skipped: {error}")
+    if new_only:
+        cap = config.settings()["open_meteo"]["max_new_points_per_run"]
+        todo = pointstate.pending(config.points(), state, era5_key, cap)
+        for point in todo:
+            shutil.rmtree(point_dir(root, point.id), ignore_errors=True)
+            extractor.backfill_normals(http, point, root, now)
+            extractor.refresh_recent(http, point, root, now.date(), now)
+            pointstate.mark(root, "era5", point, era5_key)
+            typer.echo(f"era5 backfilled {point.id}")
+        left = len(pointstate.pending(config.points(), pointstate.load(root, "era5"), era5_key))
+        if left:
+            notice("era5", f"{left} new points left for the next run (cap {cap})")
+    else:
+        for point in pointstate.current(config.points(), state, era5_key):
+            extractor.refresh_recent(http, point, root, now.date(), now)
+            typer.echo(f"era5 refreshed {point.id}")
 
 
 def glofas_key(point: config.Point) -> object:
@@ -115,26 +112,23 @@ def glofas(
     now = datetime.now(UTC)
     rivers = [p for p in config.points() if p.river]
     state = pointstate.load(root, "glofas")
-    try:
-        if new_only:
-            cap = config.settings()["open_meteo"]["max_new_points_per_run"]
-            for point in pointstate.pending(rivers, state, glofas_key, cap):
-                shutil.rmtree(glofas_dir(root, point.id), ignore_errors=True)
-                extractor.backfill_history(http, point, root, now.date(), now)
-                extractor.refresh_recent(http, point, root, now.date(), now)
-                extractor.refresh_forecast(http, point, root, now.date(), now)
-                pointstate.mark(root, "glofas", point, glofas_key)
-                typer.echo(f"glofas backfilled {point.id}")
-            left = len(pointstate.pending(rivers, pointstate.load(root, "glofas"), glofas_key))
-            if left:
-                notice("glofas", f"{left} new river points left for the next run (cap {cap})")
-        else:
-            for point in pointstate.current(rivers, state, glofas_key):
-                extractor.refresh_recent(http, point, root, now.date(), now)
-                extractor.refresh_forecast(http, point, root, now.date(), now)
-                typer.echo(f"glofas refreshed {point.id}")
-    except NotImplementedError as error:
-        notice("glofas", f"skipped: {error}")
+    if new_only:
+        cap = config.settings()["open_meteo"]["max_new_points_per_run"]
+        for point in pointstate.pending(rivers, state, glofas_key, cap):
+            shutil.rmtree(glofas_dir(root, point.id), ignore_errors=True)
+            extractor.backfill_history(http, point, root, now.date(), now)
+            extractor.refresh_recent(http, point, root, now.date(), now)
+            extractor.refresh_forecast(http, point, root, now.date(), now)
+            pointstate.mark(root, "glofas", point, glofas_key)
+            typer.echo(f"glofas backfilled {point.id}")
+        left = len(pointstate.pending(rivers, pointstate.load(root, "glofas"), glofas_key))
+        if left:
+            notice("glofas", f"{left} new river points left for the next run (cap {cap})")
+    else:
+        for point in pointstate.current(rivers, state, glofas_key):
+            extractor.refresh_recent(http, point, root, now.date(), now)
+            extractor.refresh_forecast(http, point, root, now.date(), now)
+            typer.echo(f"glofas refreshed {point.id}")
 
 
 def space_key(point: config.Point) -> object:

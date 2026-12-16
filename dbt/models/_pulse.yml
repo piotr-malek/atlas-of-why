@@ -80,7 +80,6 @@ models:
 unit_tests:
   - name: climatology_takes_the_window_around_each_day
     model: int_discharge_climatology
-    config: {enabled: false}
     overrides:
       vars: {climatology_window_days: 1}
     given:
@@ -99,7 +98,6 @@ unit_tests:
 
   - name: climatology_drops_29_february_and_wraps_over_new_year
     model: int_discharge_climatology
-    config: {enabled: false}
     overrides:
       vars: {climatology_window_days: 1}
     given:
@@ -117,7 +115,6 @@ unit_tests:
 
   - name: pulse_states_band_trend_and_forecast_in_words
     model: mart_entry_pulse
-    config: {enabled: false}
     given:
       - input: ref('int_discharge_climatology')
         rows:
@@ -154,7 +151,6 @@ unit_tests:
 
   - name: river_snap_flags_a_river_more_than_3x_off
     model: mart_entry_river_snap
-    config: {enabled: false}
     given:
       - input: ref('stg_glofas_daily')
         rows:

@@ -29,7 +29,7 @@ models:
   - name: mart_entry_climate
     description: >-
       "The year here" panel per point; exported to marts/mart_entry_climate.json. Contract for the JSON rows:
-      atlas/contracts/climate.py. Season start [C42]: the month after the driest normal month (ties: the earlier month).
+      atlas/contracts/marts.py. Season start [C42]: the month after the driest normal month (ties: the earlier month).
       A span's normal sums the rain of normal-period days whose month and day fall inside the span, divided by
       the number of normal years. Season and 90-day figures are null unless the earliest recent (post-2020) day is on or before the span's first day.
     columns:
@@ -71,7 +71,6 @@ models:
 unit_tests:
   - name: normals_average_monthly_totals_over_normal_years_only
     model: int_climate_normals
-    config: {enabled: false}
     given:
       - input: ref('stg_era5_daily')
         rows:
@@ -85,7 +84,6 @@ unit_tests:
 
   - name: mart_compares_the_season_and_the_last_90_days_with_their_normals
     model: mart_entry_climate
-    config: {enabled: false}
     given:
       - input: ref('int_climate_normals')
         rows:
@@ -129,7 +127,6 @@ unit_tests:
 
   - name: mart_leaves_the_season_null_when_recent_data_starts_after_it
     model: mart_entry_climate
-    config: {enabled: false}
     given:
       - input: ref('int_climate_normals')
         rows:
@@ -146,7 +143,6 @@ unit_tests:
 
   - name: facts_state_the_climate_in_plain_words
     model: mart_entry_facts
-    config: {enabled: false}
     given:
       - input: ref('mart_entry_climate')
         rows:

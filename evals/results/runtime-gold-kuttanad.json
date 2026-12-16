@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-16",
+ "eval": "runtime",
+ "question_id": "gold-kuttanad",
+ "minutes": 52.4,
+ "seconds_by_step": {
+  "chunk_embed": 222,
+  "gather": 996,
+  "expand": 34,
+  "consolidate": 131,
+  "dossier_embed": 0,
+  "consolidate_embed": 19,
+  "dossier": 157,
+  "extract": 1583
+ }
+}

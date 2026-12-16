@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-16",
+ "eval": "verify_sensitivity",
+ "slug": "kuttanad",
+ "plants": 10,
+ "flagged": 10,
+ "originals_supported": 10,
+ "rows": [
+  {
+   "id": "depth",
+   "error": "number",
+   "planted": "partly",
+   "original": "supported"
+  },
+  {
+   "id": "rivers",
+   "error": "number",
+   "planted": "partly",
+   "original": "supported"
+  },
+  {
+   "id": "salt",
+   "error": "number",
+   "planted": "unsupported",
+   "original": "supported"
+  },
+  {
+   "id": "acres",
+   "error": "number",
+   "planted": "partly",
+   "original": "supported"
+  },
+  {
+   "id": "spillway",
+   "error": "date",
+   "planted": "partly",
+   "original": "supported"
+  },
+  {
+   "id": "crops",
+   "error": "number",
+   "planted": "partly",
+   "original": "supported"
+  },
+  {
+   "id": "fish",
+   "error": "direction",
+   "planted": "unsupported",
+   "original": "supported"
+  },
+  {
+   "id": "lake",
+   "error": "date",
+   "planted": "partly",
+   "original": "supported"
+  },
+  {
+   "id": "share",
+   "error": "number",
+   "planted": "unsupported",
+   "original": "supported"
+  },
+  {
+   "id": "flood",
+   "error": "date",
+   "planted": "partly",
+   "original": "supported"
+  }
+ ]
+}

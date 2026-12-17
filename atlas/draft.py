@@ -8,9 +8,15 @@ import yaml
 from pydantic import BaseModel, Field
 
 from atlas import config, db, dig, lint, llm
-from atlas.dossier import workbench
+from atlas.dossier import facts_for, point_for, workbench
 
 SECTIONS = {"opening": "Opening", "land_and_water": "Land and water", "people": "People", "change": "Change"}
+QUESTIONS = "Questions readers ask"
+
+
+class ReaderQuestion(BaseModel):
+    q: str
+    a: str
 
 
 class Draft(BaseModel):
@@ -20,10 +26,12 @@ class Draft(BaseModel):
     land_and_water: str
     people: str
     change: str
+    questions: list[ReaderQuestion] = Field(default_factory=list, max_length=8)
     notice: list[str] = Field(min_length=1, max_length=8)
+    open_questions: list[str] = Field(default_factory=list, max_length=8)
 
 
-BARE_MARKER = re.compile(r"\[\s*((?:g\d+|d\.[\w.:-]+)(?:\s*,\s*(?:g\d+|d\.[\w.:-]+))*)\s*\]")
+BARE_MARKER = re.compile(r"\[\s*((?:[grx]\d+|d\.[\w.:-]+)(?:\s*,\s*(?:[grx]\d+|d\.[\w.:-]+))*)\s*\]")
 
 
 def normalise_markers(text: str) -> str:
@@ -53,21 +61,40 @@ def style_guide() -> str:
     return path.read_text() if path.exists() else "(none yet)"
 
 
-def gold_example(exclude_point: str | None) -> str:
-    for path in sorted((workbench() / "gold").glob("*/entry.md")):
-        if path.parent.name != exclude_point:
-            return path.read_text()
-    return "(none yet)"
-
-
 def entry_path(slug: str) -> Path:
     return workbench() / "drafts" / f"{slug}.md"
 
 
 def render(frontmatter: dict, draft: Draft) -> str:
     body = "\n\n".join(f"## {name}\n\n{getattr(draft, key).strip()}" for key, name in SECTIONS.items())
+    if draft.questions:
+        body += f"\n\n## {QUESTIONS}\n\n" + "\n\n".join(f"**{x.q.strip()}** {x.a.strip()}" for x in draft.questions)
     front = yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True, width=1000)
     return f"---\n{front}---\n\n{body}\n"
+
+
+def groups_text(con: duckdb.DuckDBPyConnection, question_id: str) -> str:
+    rows = con.execute(
+        """
+        SELECT g.id, g.status, g.families, g.summary, g.conflict_note, any_value(s.url), g.position
+        FROM claim_groups AS g
+        LEFT JOIN claims AS cl ON cl.group_id = g.id
+        LEFT JOIN chunks AS ch ON ch.id = cl.chunk_id
+        LEFT JOIN sources AS s ON s.id = ch.source_id
+        WHERE g.question_id = ?
+        GROUP BY g.id, g.status, g.families, g.summary, g.conflict_note, g.position
+        ORDER BY g.position
+        """,
+        [question_id],
+    ).fetchall()
+    lines = []
+    for gid, status, families, summary, conflict, url, _ in rows:
+        host = url.split("/")[2] if url and "//" in url else ""
+        note = f" (disagreement: {conflict})" if conflict else ""
+        lines.append(
+            f"- {gid.removeprefix(question_id + ':')} [{status}, {', '.join(families or [])}, {host}] {summary}{note}"
+        )
+    return "\n".join(lines) or "- (none)"
 
 
 def write_draft(
@@ -77,29 +104,37 @@ def write_draft(
     angle: int = 0,
     slug: str | None = None,
     refresh: bool = False,
+    take_over_draft: bool = False,
     client=None,
 ) -> Path:
-    dossier = json.loads((workbench() / "dossiers" / f"{question.id}.json").read_text())
-    point_id = dossier.get("point_id")
+    dossier_path = workbench() / "dossiers" / f"{question.id}.json"
+    dossier = json.loads(dossier_path.read_text()) if dossier_path.exists() else {}
+    point_id = dossier.get("point_id") or point_for(question)
     owners = dict(con.execute("SELECT slug, question_id FROM entries").fetchall())
     if slug and owners.get(slug, question.id) != question.id:
-        raise ValueError(f"entry {slug} belongs to {owners[slug]}")
+        status = con.execute("SELECT status FROM entries WHERE slug = ?", [slug]).fetchone()[0]
+        if not (take_over_draft and status == "draft"):
+            raise ValueError(f"entry {slug} belongs to {owners[slug]}")
     slug = slug or next(s for s in (point_id, question.id) if s and owners.get(s, question.id) == question.id)
     countries = {c.iso2: c.name for c in config.scope().countries}
-    chosen = dossier["angles"][min(angle, len(dossier["angles"]) - 1)]
-    points = "\n".join(
-        f"- {p['heading']}: {normalise_markers(p['text'])} [c:{','.join(p['groups'])}]" for p in dossier["points"]
-    )
+    angles = dossier.get("angles") or [{"title": question.hook or question.text, "pitch": ""}]
+    chosen = angles[min(angle, len(angles) - 1)]
+    if dossier:
+        points = "\n".join(
+            f"- {p['heading']}: {normalise_markers(p['text'])} [c:{','.join(p['groups'])}]" for p in dossier["points"]
+        )
+        dossier_text = f"Answer: {dossier['answer']}\n{points}"
+    else:
+        dossier_text = "(none: work from the claims below)"
     variables = {
         "question": question.text,
         "place": question.place,
         "country": countries.get(question.country, question.country),
-        "angle": f"{chosen['title']}: {chosen['pitch']}",
-        "dossier": f"Answer: {dossier['answer']}\n{points}",
-        "groups": "\n".join(f"- {gid} [{g['status']}] {g['summary']}" for gid, g in dossier["groups"].items()),
-        "facts": "\n".join(f"- [c:{fact_marker(fid)}] {text}" for fid, text in dossier["facts"].items()) or "- (none)",
+        "angle": f"{chosen['title']}: {chosen['pitch']}".rstrip(": "),
+        "dossier": dossier_text,
+        "groups": groups_text(con, question.id),
+        "facts": "\n".join(f"- [c:{fact_marker(fid)}] {text}" for fid, text in facts_for(con, point_id)) or "- (none)",
         "style": style_guide(),
-        "example": gold_example(point_id),
     }
     settings = config.settings()["models"]
     variables["feedback"] = ""
@@ -118,7 +153,7 @@ def write_draft(
         variables["feedback"] = (
             "Your first draft was too short: "
             + "; ".join(f"{name} had {n} words, it needs at least {least}" for name, n, least in short)
-            + ". Write the whole entry again at full length, using more of the dossier's points and groups."
+            + ". Write the whole entry again at full length, using more of the claims."
         )
         draft, run = llm.chat_json(
             con,
@@ -131,12 +166,17 @@ def write_draft(
             refresh=refresh,
             client=client,
         )
-    draft = Draft(
-        **{
-            k: [normalise_markers(n) for n in v] if isinstance(v, list) else normalise_markers(v)
-            for k, v in draft.model_dump().items()
-        }
-    )
+
+    def clean(value):
+        if isinstance(value, str):
+            return normalise_markers(value)
+        if isinstance(value, list):
+            return [clean(v) for v in value]
+        if isinstance(value, dict):
+            return {k: clean(v) for k, v in value.items()}
+        return value
+
+    draft = Draft(**clean(draft.model_dump()))
     point = next((p for p in config.points() if p.id == point_id), None)
     threads: dict[str, list[str]] = {"deeper": [], "wider": [], "upstream": [], "downstream": []}
     for f in dossier.get("follow_ups", []):
@@ -151,6 +191,7 @@ def write_draft(
         "point_id": point_id,
         "pin": {"lat": point.pin.lat, "lon": point.pin.lon} if point else None,
         "notice": draft.notice,
+        "open_questions": draft.open_questions,
         "threads": threads,
         "angle": chosen["title"],
         "draft_run": run.run_id,
@@ -158,10 +199,14 @@ def write_draft(
     text = render(frontmatter, draft)
     path = entry_path(slug)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() and content_hash(path.read_text()) != _recorded_hash(con, slug):
+    recorded = con.execute("SELECT content_hash, path FROM entries WHERE slug = ?", [slug]).fetchone()
+    if path.exists() and recorded and recorded[1] != str(path.relative_to(db.data_dir())):
+        path.rename(path.with_name(f"{slug}.previous.md"))
+    elif path.exists() and content_hash(path.read_text()) != (recorded[0] if recorded else None):
         path = path.with_name(f"{slug}.regenerated.md")
     path.write_text(text)
     if path.name == f"{slug}.md":
+        previous = con.execute("SELECT question_id, status FROM entries WHERE slug = ?", [slug]).fetchone()
         con.execute(
             "INSERT OR REPLACE INTO entries (slug, question_id, point_id, status, path, content_hash) "
             "VALUES (?, ?, ?, 'draft', ?, ?)",
@@ -169,12 +214,13 @@ def write_draft(
         )
         con.execute(
             "INSERT INTO entry_events (slug, from_status, to_status, content_hash, reason) "
-            "VALUES (?, NULL, 'draft', ?, ?)",
-            [slug, content_hash(text), f"draft run {run.run_id}"],
+            "VALUES (?, ?, 'draft', ?, ?)",
+            [
+                slug,
+                previous[1] if previous else None,
+                content_hash(text),
+                f"draft run {run.run_id}"
+                + (f" (was {previous[0]})" if previous and previous[0] != question.id else ""),
+            ],
         )
     return path
-
-
-def _recorded_hash(con: duckdb.DuckDBPyConnection, slug: str) -> str | None:
-    row = con.execute("SELECT content_hash FROM entries WHERE slug = ?", [slug]).fetchone()
-    return row[0] if row else None

@@ -72,8 +72,8 @@ def lint(text: str, place_names: list[str], known_refs: set[str]) -> list[Proble
 
     found = sections(body)
     names = [name for name, _ in found]
-    if names != style["sections"]:
-        err("sections", f"found {names}, want {style['sections']}")
+    if names not in (style["sections"], [*style["sections"], style["questions_section"]]):
+        err("sections", f"found {names}, want {style['sections']} (+ {style['questions_section']})")
     limits = {
         "Opening": rules["opening_words"],
         "Land and water": rules["land_and_water_words"],
@@ -82,18 +82,26 @@ def lint(text: str, place_names: list[str], known_refs: set[str]) -> list[Proble
     }
     total = 0
     for name, text_ in found:
-        n = words(text_)
-        total += n
-        if name in limits and not limits[name][0] <= n <= limits[name][1]:
-            warn(name, f"{n} words (want {limits[name][0]}–{limits[name][1]})")
+        if name == style["questions_section"]:
+            asked = len([p for p in text_.split("\n\n") if p.strip()])
+            lo, hi = rules["questions"]
+            if not lo <= asked <= hi:
+                warn(name, f"{asked} questions (want {lo}–{hi})")
+        else:
+            n = words(text_)
+            total += n
+            if name in limits and not limits[name][0] <= n <= limits[name][1]:
+                warn(name, f"{n} words (want {limits[name][0]}–{limits[name][1]})")
         for sentence in sentences(text_):
-            if name != "Opening" and not MARKER.search(sentence) and not sentence.endswith("?"):
+            if not MARKER.search(sentence) and not sentence.rstrip("*").endswith("?"):
                 warn(name, f"no citation: “{sentence[:90]}”")
     lo, hi = rules["body_words"]
     if not lo <= total <= hi:
         warn("body", f"{total} words (want {lo}–{hi})")
 
-    everything = " ".join([title, str(front.get("dek", "")), body, *map(str, notice)])
+    everything = " ".join(
+        [title, str(front.get("dek", "")), body, *map(str, notice), *map(str, front.get("open_questions") or [])]
+    )
     for phrase in style["banned"]:
         if re.search(rf"\b{re.escape(phrase)}\b", everything, flags=re.I):
             err("style", f"banned phrase “{phrase}”")

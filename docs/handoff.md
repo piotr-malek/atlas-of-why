@@ -50,7 +50,7 @@ Piotr found the Salt Lake gold story shallow (it scores 3 of his 17 review point
 
 **Chosen pipeline (similar quality → the simpler):** `atlas story Q` = research (Opus + web, one call; code checks every quote; claims load as claim groups `r001…`) → draft v4 (Opus; four sections + Questions readers ask + open_questions) → lint → review report for Piotr (Sonnet: checklist K1–K8 + reader questions; no loop) → verify (Sonnet, all sentences in one call). About 10 min per story. The local dig + gemma stay as `backend = "ollama"`.
 
-**Build list:** [x] backend setting + `ClaudeCode` client in `llm.py` · [ ] research step + loader · [ ] draft v4 (questions, open questions) · [ ] review step · [ ] batch verify on Claude · [ ] lint for the new sections · [ ] site: questions, open questions box + CTA, promise, help-us-answer page, science notes · [ ] Season 1 countries · [ ] regenerate cards with Claude · [ ] rewrite 3 gold stories · [ ] explainer doc + handoff.
+**Build list:** [x] backend setting + `ClaudeCode` client in `llm.py` · [x] research step + loader (`atlas research`) · [x] draft v4 (questions, open_questions; no gold example) · [x] review step (`atlas review`) · [x] batch verify on Claude · [x] lint for the new sections · [x] `atlas story Q` runs the chain · [ ] run it on the 3 gold questions · [ ] site: questions, open questions box + CTA, promise, help-us-answer page, science notes · [ ] Season 1 countries · [ ] regenerate cards with Claude · [ ] rewrite 3 gold stories · [ ] explainer doc + handoff.
 
 ## Current state
 

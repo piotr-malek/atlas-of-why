@@ -265,6 +265,73 @@ def draft_cmd(
     typer.echo(f"draft: {path}")
 
 
+@app.command("research")
+def research_cmd(
+    question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
+    refresh: Annotated[bool, typer.Option(help="Research again even if done before.")] = False,
+) -> None:
+    """Research a question with Claude Code on the web; code checks every quote; replaces the question's claims."""
+    from atlas import dig, research
+
+    with db.connect() as con:
+        result = research.research(con, dig.load(con, question_id), refresh=refresh)
+    typer.echo(
+        f"research: {result['claims']} claims kept from {result['sources']} sources, {result['rejected']} rejected"
+    )
+
+
+@app.command("review")
+def review_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    refresh: Annotated[bool, typer.Option(help="Review again even if this text was reviewed.")] = False,
+) -> None:
+    """A first reader's report: checklist K1-K8 and the questions the story leaves open."""
+    from atlas import review
+
+    with db.connect() as con:
+        path, _ = review.review(con, slug, refresh=refresh)
+    typer.echo(f"review: {path}")
+
+
+@app.command("story")
+def story_cmd(
+    question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
+    slug: Annotated[str | None, typer.Option(help="Entry slug; defaults to the point id.")] = None,
+    take_over_draft: Annotated[
+        bool, typer.Option(help="Replace another question's entry under this slug if it is still a draft.")
+    ] = False,
+    refresh: Annotated[bool, typer.Option(help="Redo research and drafting even if done before.")] = False,
+) -> None:
+    """Research, draft, lint, review and verify one story; rerun after a usage limit and finished steps are skipped."""
+    from atlas import dig, draft, entries, lint, llm, research, review, verify
+
+    try:
+        with db.connect() as con:
+            question = dig.load(con, question_id)
+            done = (db.data_dir() / "workbench" / "research" / f"{question.id}.json").exists()
+            if refresh or not done:
+                result = research.research(con, question, refresh=refresh)
+                typer.echo(f"research: {result['claims']} claims from {result['sources']} sources")
+            path = draft.write_draft(con, question, slug=slug, refresh=refresh, take_over_draft=take_over_draft)
+            typer.echo(f"draft: {path}")
+            entry = entries.get(con, path.stem.removesuffix(".regenerated"))
+            problems = lint.lint(
+                entry.path.read_text(),
+                _place_names(con, entry.question_id, entry.point_id),
+                _known_refs(con, entry.question_id, entry.point_id),
+            )
+            errors = sum(p.level == "error" for p in problems)
+            typer.echo(f"lint: {errors} errors, {len(problems) - errors} warnings")
+            report, result = review.review(con, entry.slug)
+            passed = sum(getattr(result.checklist, k).passed for k in review.CHECKLIST)
+            typer.echo(f"review: checklist {passed}/{len(review.CHECKLIST)}, {report}")
+            typer.echo(f"verify: {verify.verify(con, entry.slug)}")
+            typer.echo(f"status: {entries.refresh(con, entry.slug)}")
+    except llm.ClaudeLimit as e:
+        typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
+        raise typer.Exit(2) from e
+
+
 @app.command("gold-import")
 def gold_import_cmd(slug: Annotated[str, typer.Argument(help="Gold set slug (evals/gold/<slug>).")]) -> None:
     """Load a gold claim set and register its workbench story as an entry, ready for lint, verify and publish."""

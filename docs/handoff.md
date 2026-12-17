@@ -72,10 +72,10 @@ Assumption for Piotr's veto: Season 1 takes Thailand's Chao Phraya and Mekong pl
 
 ## Next step
 
-0. **Gold stories: Piotr reviews** `data/workbench/gold/<slug>/entry.md` next to its verify report `data/workbench/verify/<slug>-<hash>.md` (verify 2026-12-17, 4 min for all three: kuttanad 21/34 supported, 10 open; salt-lake 23/34, 8 open; sri-lanka-tanks 26/37, 10 open. Most ❌ are uncited Opening scene sentences, which lint allows: each needs a citation or an override; most 🟡 are wording the verifier finds stronger than the quote). He edits the file directly; questions as `<!-- Piotr: ... -->`. Then: re-run `atlas lint` + `atlas verify` (cached sentences reuse), Piotr writes overrides or fixes, `atlas approve <slug>`, confirm the byline (plan: "Pedro"), ask before `atlas publish <slug>`.
-1. **Recall gap is now gather/extract** (dossier = extracted). Salt Lake lowest (38%): "country first" in `gather.wikipedia_docs` promotes other Indian Ramsar sites over the place's own admin area (Bidhannagar, ranked 17th of 156 by cosine). Options: admin areas first (reverses `test_gather_reads_expansion_titles_before_admin_area_articles`), or a cosine floor for the country tier. Bidyadhari River and Thanneermukkom Bund are not linked from the main articles at all.
-2. **Draft recall:** measure which gold facts reach the draft (the dossier cites only 15–30 groups; the draft sees all). Check the draft prompt fits 16k with ~240 groups (dossier prompt 8.9k at 239 groups).
-3. Precision: Salt Lake 26/30 and Sri Lanka 26/30, one short of target; look at the 4 non-supported each.
+0. **Piotr reviews the v2 gold stories** (made by `atlas story`, 2026-12-17 evening): `data/workbench/drafts/<slug>.md` for salt-lake, kuttanad, sri-lanka-tanks, each next to `data/workbench/reviews/<slug>-<hash>.md` (checklist + questions a reader still has), `data/workbench/verify/<slug>-<hash>.md`, and its science notes in `data/workbench/notes/`. The old hand-written versions stay in `data/workbench/gold/<slug>/entry.md` (their entries now point at the drafts; `atlas gold-import <slug>` would switch back). He edits files directly; questions as `<!-- Piotr: ... -->`. Then `atlas lint` + `atlas verify` (one call), overrides or fixes, `atlas approve` each note and story, ask before `atlas publish <slug>` (it publishes the story's linked notes with it).
+1. **Piotr triages the regenerated cards** (`atlas triage`), written by Sonnet for the new Season 1 shortlist (Thailand's Chao Phraya and Mekong included).
+2. Then `atlas story <question>` for each kept card (about 10–15 min each on Claude; a full usage window stops it cleanly, rerun the same command later).
+3. Open (old pipeline, now the fallback only): dig recall gap in gather, draft recall, precision 26/30. Low priority while Claude does the research.
 
 ## Piotr's one-time setup (still open)
 

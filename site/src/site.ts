@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Atlas of Why',
   tagline: 'The geography behind the places you visit.',
   repo: 'https://github.com/piotr-malek/atlas-of-why',
-  correctionsEmail: null as string | null,
+  correctionsEmail: 'atlasofwhyhq@gmail.com' as string | null,
   mapStyle: 'https://tiles.openfreemap.org/styles/liberty',
 };
 

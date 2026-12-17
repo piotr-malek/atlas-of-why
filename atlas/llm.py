@@ -1,3 +1,6 @@
+import json
+import os
+import subprocess
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
@@ -68,10 +71,79 @@ class Ollama:
         response.raise_for_status()
         return response.json()
 
+    def model_for(self, step: str) -> str:
+        return self.settings["chat"]
+
     def embed(self, model: str, texts: list[str]) -> list[list[float]]:
         response = self.client.post("/api/embed", json={"model": model, "input": texts, "truncate": True})
         response.raise_for_status()
         return response.json()["embeddings"]
+
+
+class ClaudeLimit(RuntimeError):
+    """Claude Code refused a call because a usage window is full; rerun later and cached steps are skipped."""
+
+
+class ClaudeCode:
+    """Claude Code in headless mode (`claude -p`) on the user's subscription: no API key, no tools unless asked."""
+
+    def __init__(self, runner=subprocess.run):
+        self.settings = config.settings()["models"]
+        self.claude = config.settings()["claude"]
+        self.runner = runner
+
+    def model_for(self, step: str) -> str:
+        return self.claude["models"].get(step, self.claude["models"]["default"])
+
+    def chat(
+        self,
+        model: str,
+        system: str,
+        user: str,
+        schema: dict,
+        num_ctx: int = 0,
+        temperature: float = 0,
+        tools: list[str] | None = None,
+        allowed: list[str] | None = None,
+    ) -> dict:
+        cmd = [self.claude["bin"], "-p", "--model", model, "--tools", ",".join(tools or [])]
+        cmd += ["--strict-mcp-config", "--setting-sources", "", "--no-session-persistence"]
+        cmd += ["--system-prompt", system, "--output-format", "json", "--json-schema", json.dumps(schema)]
+        if tools:
+            cmd += ["--allowedTools", " ".join(allowed or tools)]
+        workdir = config.ROOT / "data" / "claude"
+        workdir.mkdir(parents=True, exist_ok=True)
+        done = self.runner(
+            cmd,
+            input=user,
+            capture_output=True,
+            text=True,
+            cwd=workdir,
+            env={**os.environ, **self.claude.get("env", {})},
+            timeout=self.claude["timeout_s"],
+        )
+        try:
+            reply = json.loads(done.stdout)
+        except json.JSONDecodeError as e:
+            raise RuntimeError(f"claude -p gave no JSON (exit {done.returncode}): {done.stderr[-500:]}") from e
+        if reply.get("is_error") or reply.get("structured_output") is None:
+            message = str(reply.get("result", ""))
+            if "limit" in message.lower():
+                raise ClaudeLimit(message)
+            raise RuntimeError(f"claude -p failed: {message[:500]}")
+        usage = reply.get("usage", {})
+        prompt_tokens = sum(
+            usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        )
+        return {
+            "message": {"content": json.dumps(reply["structured_output"])},
+            "prompt_eval_count": prompt_tokens,
+            "eval_count": usage.get("output_tokens", 0),
+        }
+
+
+def default_client() -> "Ollama | ClaudeCode":
+    return ClaudeCode() if config.settings()["models"]["backend"] == "claude" else Ollama()
 
 
 def chat_json[T: BaseModel](
@@ -85,10 +157,12 @@ def chat_json[T: BaseModel](
     model: str | None = None,
     num_ctx: int | None = None,
     refresh: bool = False,
-    client: Ollama | None = None,
+    client: "Ollama | ClaudeCode | None" = None,
+    tools: list[str] | None = None,
+    allowed: list[str] | None = None,
 ) -> tuple[T, runs.RunResult]:
-    client = client or Ollama()
-    model = model or client.settings["chat"]
+    client = client or default_client()
+    model = model or client.model_for(step)
     num_ctx = num_ctx or client.settings["num_ctx"]
     user = p.render(variables)
     json_schema = schema.model_json_schema()
@@ -98,7 +172,8 @@ def chat_json[T: BaseModel](
         prompt_tokens = output_tokens = 0
         message = user
         for attempt in range(2):
-            reply = client.chat(model, p.system, message, json_schema, num_ctx, client.settings["temperature"])
+            extra = {"tools": tools, "allowed": allowed} if tools else {}
+            reply = client.chat(model, p.system, message, json_schema, num_ctx, client.settings["temperature"], **extra)
             prompt_tokens += reply.get("prompt_eval_count", 0)
             output_tokens += reply.get("eval_count", 0)
             content = reply["message"]["content"]

@@ -46,6 +46,7 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 
 ## Next step
 
+0. **Gold stories cannot be published yet:** their drafts cite gold claim ids (`[c:k02]`, from `evals/gold/<slug>/claims.json`), but `entries`/`lint`/`verify`/`publish` only resolve pipeline claim groups (`<question>:gN`), and no entry row exists for salt-lake or sri-lanka-tanks (`kuttanad` is a pipeline draft). Build a gold import before Piotr's review ends; confirm the byline (plan: "Pedro") before the first publish.
 1. **Recall gap is now gather/extract** (dossier = extracted). Salt Lake lowest (38%): "country first" in `gather.wikipedia_docs` promotes other Indian Ramsar sites over the place's own admin area (Bidhannagar, ranked 17th of 156 by cosine). Options: admin areas first (reverses `test_gather_reads_expansion_titles_before_admin_area_articles`), or a cosine floor for the country tier. Bidyadhari River and Thanneermukkom Bund are not linked from the main articles at all.
 2. **Draft recall:** measure which gold facts reach the draft (the dossier cites only 15–30 groups; the draft sees all). Check the draft prompt fits 16k with ~240 groups (dossier prompt 8.9k at 239 groups).
 3. Precision: Salt Lake 26/30 and Sri Lanka 26/30, one short of target; look at the 4 non-supported each.
@@ -106,5 +107,6 @@ Track 1 code: all Claude's. Track 2 content: Claude researches and drafts; Piotr
 - Logs of long runs: `data/logs/`. Start long runs with `nohup caffeinate -i …` (the hold ends with the run; see CLAUDE.md).
 - Site preview with data: see `docs/handoff_archive.md` (Step 2/11 detail). `npx astro check` in `site/` (Node 24 via asdf), `ASTRO_TELEMETRY_DISABLED=1`.
 - Laptop: M4 Air 32 GB; Ollama models gemma4:26b, bge-m3, qwen3-embedding:0.6b. `OPENALEX_API_KEY` in `~/.zshrc` (never read or print it).
+- Human-readable explainer for Piotr (how everything works, choices, science, status): Claude Doc https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a (2026-12-17); keep it in step when the architecture or the numbers change.
 - Plan master: Claude Doc https://claude.ai/artifact/11Cqh3EmNgzPRTfVoC5Epw, mirrored in `docs/plan.md`.
 - 4-week unattended clock 2026-12-12 → 2027-01-09 (heartbeat comments on issue #4).

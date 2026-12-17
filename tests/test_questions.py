@@ -89,11 +89,11 @@ def test_prune_drops_untriaged_cards_of_dropped_hotspots_and_old_prompts_but_kee
     boats = con.execute("SELECT id FROM questions WHERE text LIKE '%boats%'").fetchone()[0]
     con.execute("INSERT INTO triage (question_id, decision) VALUES (?, 'keep')", [boats])
     con.execute("UPDATE hotspot_season SET shortlisted = FALSE")
-    assert questions.prune(con, "s01") == 1
+    assert questions.prune(con, "s01", client=fake_model([])) == 1
     con.execute("UPDATE hotspot_season SET shortlisted = TRUE")
     assert questions.generate(con, "s01", client=fake_model([]))[0] == 1
     con.execute("UPDATE runs SET prompt_version = 'questions-0' WHERE step = 'questions'")
-    assert questions.prune(con, "s01") == 1
+    assert questions.prune(con, "s01", client=fake_model([])) == 1
     assert [r[0] for r in con.execute("SELECT id FROM questions").fetchall()] == [boats]
 
 

@@ -112,7 +112,7 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600  # one research call read 30+ pages in 7 min (2026-12-17)
-models = { default = "sonnet", research = "opus", gap = "opus", draft = "opus", questions = "opus" }
+models = { default = "sonnet", research = "opus", gap = "opus", draft = "opus", questions = "sonnet" }
 gap_max_questions = 14
 review_open_importance = ["high", "medium"]
 

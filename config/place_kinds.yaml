@@ -1,6 +1,7 @@
 # Wikidata P31 classes → place kind; the first kind that matches wins. Built from the 150 most frequent P31
-# values of the 2026-12-16 discovery run (PK BD MM MY MV).
-excluded: [airport, university, stadium, company, hotel, government_building, event, language, abstract, organisation, out_of_area]
+# values of the 2026-12-16 discovery run (PK BD MM MY MV), extended 2026-12-17 with the most frequent unmapped classes
+# of the full run (all core countries).
+excluded: [airport, university, stadium, company, hotel, government_building, event, language, abstract, organisation, province, out_of_area]
 
 kinds:
   event:  # earthquakes, battles and attacks carry coordinates in Wikidata
@@ -18,6 +19,25 @@ kinds:
     - Q3241045   # disease outbreak
     - Q114609228 # recurring sporting event edition
     - Q8082      # Malaysian Grand Prix
+    - Q26132862  # Olympic sports discipline event
+    - Q47345468  # tennis tournament edition
+    - Q1261499   # naval battle
+    - Q27020041  # sports season
+    - Q18536594  # Olympic sporting event
+    - Q3002150   # aircraft crash
+    - Q750215    # mass murder
+    - Q47443726  # recurring tennis tournament
+    - Q27968055  # recurring event edition
+    - Q891854    # bomb attack
+    - Q7692360   # volcanic eruption
+    - Q1078765   # railway accident
+    - Q7625093   # structure fire
+    - Q124757    # riot
+    - Q124734    # rebellion
+    - Q12890393  # incident
+    - Q220505    # film festival
+    - Q15275719  # recurring event
+    - Q18608583  # recurring sporting event
   language:
     - Q1288568   # modern language
     - Q33742     # natural language
@@ -38,15 +58,52 @@ kinds:
     - Q3024240   # historical country
     - Q6617741   # WWF ecoregion
     - Q295469    # ecoregion
+    - Q47481352  # Lok Sabha constituency
+    - Q12143     # time zone
+    - Q637846    # upper house
+    - Q41710     # ethnic group
+    - Q28171280  # ancient civilization
+    - Q465299    # archaeological culture
+    - Q568683    # age
+    - Q46865913  # geography of geographic location
+    - Q2221906   # geographic location
+    - Q15642541  # human-geographic territorial entity
+    - Q15239622  # disputed territory
+    - Q1336152   # princely state
   organisation:
     - Q45400320  # open-access publisher
     - Q163740    # nonprofit organization
     - Q3146899   # Diocese of the Catholic Church
+    - Q43229     # organization
+    - Q7278      # political party
+    - Q31855     # research institute
+    - Q105390172 # Roman Catholic metropolitan archdiocese
+    - Q20725872  # Catholic eparchy
+  company:
+    - Q4830453   # business
+    - Q891723    # public company
+    - Q6881511   # enterprise
+    - Q1107679   # animation studio
+    - Q210167    # video game developer
+    - Q2085381   # publishing house
+    - Q96888669  # academic publisher
+    - Q786820    # automobile manufacturer
+    - Q1616075   # television station
+  hotel:
+    - Q27686     # hotel
+  government_building:
+    - Q190752    # supreme court
+    - Q4959031   # appellate court
+    - Q327333    # government agency
+    - Q1220959   # building of public administration
+    - Q481289    # official residence
+    - Q40357     # prison
   airport:
     - Q1248784   # airport
     - Q94993988  # commercial traffic aerodrome
     - Q644371    # international airport
     - Q62447     # aerodrome
+    - Q695850    # airbase
   university:
     - Q3918      # university
     - Q875538    # public university
@@ -54,11 +111,29 @@ kinds:
     - Q6082807   # Islamic university
     - Q189004    # college
     - Q233324    # seminary
+    - Q902104    # private university
+    - Q7603893   # state public university
+    - Q47531586  # Institute of National Importance
+    - Q265662    # national university
+    - Q1371037   # university of technology
+    - Q3351682   # central university
+    - Q15936437  # research university
+    - Q3520135   # deemed university
+    - Q494230    # medical school
+    - Q557206    # Catholic university
+    - Q4671277   # academic institution
+    - Q2385804   # educational institution
+    - Q917182    # military academy
   stadium:
     - Q483110    # stadium
     - Q682943    # cricket field
     - Q1154710   # association football venue
     - Q1049757   # multi-purpose stadium
+    - Q1076486   # sports venue
+    - Q641226    # arena
+    - Q2338524   # motorsport racing track
+    - Q7579839   # sports complex
+    - Q926439    # street circuit
   water_body:
     - Q4022      # river
     - Q23397     # lake
@@ -67,11 +142,23 @@ kinds:
     - Q39594     # bay
     - Q37901     # strait
     - Q35666     # glacier
+    - Q34038     # waterfall
+    - Q165       # sea
+    - Q1322134   # gulf
+    - Q187223    # lagoon
+    - Q204894    # marginal sea
+    - Q204324    # volcanic crater lake
   island:
     - Q23442     # island
     - Q757549    # atoll of the Maldives
     - Q42523     # atoll
     - Q1402592   # island group
+    - Q33837     # archipelago
+    - Q1161185   # volcanic island
+    - Q162602    # river island
+    - Q207524    # islet
+    - Q1065592   # uninhabited island
+    - Q13691     # artificial island
   landform:
     - Q8502      # mountain
     - Q46831     # mountain range
@@ -85,15 +172,31 @@ kinds:
     - Q1437459   # non-geologically related mountain range
     - Q618123    # geographical feature
     - Q12018180  # geomorphological system
+    - Q169358    # stratovolcano
+    - Q8072      # volcano
+    - Q40080     # beach
+    - Q54050     # hill
+    - Q185113    # cape
+    - Q160091    # plain
+    - Q75520     # plateau
+    - Q2232001   # show cave
+    - Q184358    # reef
   protected_area:
     - Q46169     # national park
     - Q473972    # protected area
     - Q22698     # park
     - Q43501     # zoo
+    - Q95080679  # national park of Thailand
+    - Q11832860  # quasi-national park of Japan
+    - Q393259    # national park of Indonesia
+    - Q1071482   # national park
+    - Q179049    # nature reserve
+    - Q1377575   # wildlife refuge
   water_works:
     - Q12323     # dam
     - Q350495    # barrage
     - Q15911738  # hydroelectric power station
+    - Q12284     # canal
   religious_site:
     - Q32815     # mosque
     - Q842402    # Hindu temple
@@ -104,6 +207,30 @@ kinds:
     - Q16970     # church building
     - Q180987    # stupa
     - Q337986    # gurdwara
+    - Q845945    # Shinto shrine
+    - Q427287    # wat
+    - Q54074585  # Tibetan Buddhist monastery
+    - Q56242215  # Catholic cathedral
+    - Q134917286 # Shikinaisha
+    - Q135419779 # Shikinai Supershrine
+    - Q4588528   # sacred place
+    - Q1566035   # Korean Buddhist temple
+    - Q44613     # monastery
+    - Q120560    # minor basilica
+    - Q120680118 # jingū
+    - Q175288    # chokusaisha
+    - Q11438310  # taisha
+    - Q135022904 # Shikinai Ronsha
+    - Q135160342 # Kokuhei-sha
+    - Q55876909  # Catholic parish church
+    - Q844619    # vihāra
+    - Q2613100   # Jain temple
+    - Q1559394   # Gompa
+    - Q3124902   # Balinese temple
+    - Q618618    # temple of Confucius
+    - Q1010155   # ghat
+    - Q2736554   # Candi
+    - Q135009132 # Shrines receiving Tsukinami-sai and Niiname-sai offerings
   heritage:
     - Q839954    # archaeological site
     - Q1785071   # fort
@@ -115,11 +242,32 @@ kinds:
     - Q381885    # tomb
     - Q82117     # city gate
     - Q853854    # clock tower
+    - Q10300916  # cultural heritage of China
+    - Q92026     # Japanese castle
+    - Q1497364   # building complex
+    - Q12057999  # fortification system
+    - Q48356     # minaret
+    - Q57831     # fortress
+    - Q15710038  # hill castle
+    - Q11482300  # hirajiro
+    - Q11482498  # hirayamajiro
+    - Q1081138   # historic site
+    - Q57821     # fortification
+    - Q210272    # cultural heritage
+    - Q1497375   # architectural ensemble
+    - Q18247357  # group of structures or buildings
+    - Q3042249   # dzong in Tibet
   museum:
     - Q33506     # museum
     - Q207694    # art museum
     - Q17431399  # national museum
     - Q22806     # national library
+    - Q16735822  # history museum
+    - Q2772772   # military museum
+    - Q4409567   # prefectural museum
+    - Q10624527  # biographical museum
+    - Q3329412   # archaeological museum
+    - Q2281788   # public aquarium
   infrastructure:
     - Q55488     # railway station
     - Q11670533  # elevated station
@@ -130,12 +278,72 @@ kinds:
     - Q1210334   # railway bridge
     - Q44782     # port
     - Q34442     # road
+    - Q5503      # rapid transit
+    - Q124416148 # underground metro station
+    - Q1147171   # interchange station
+    - Q728937    # railway line
+    - Q1112477   # narrow-gauge railway
+    - Q1497019   # mountain railway
+    - Q420962    # heritage railway
+    - Q12280     # bridge
+    - Q12570     # suspension bridge
+    - Q6636777   # road-rail bridge
+    - Q158555    # cable-stayed bridge
+    - Q158218    # truss bridge
+    - Q1068842   # footbridge
+    - Q2354973   # road tunnel
+    - Q1311958   # railway tunnel
+    - Q46622     # controlled-access highway
+    - Q134447    # nuclear power plant
+    - Q63125083  # monorail station
+    - Q2175765   # tram stop
+    - Q4663385   # former railway station
+    - Q4312270   # railway station above ground
+    - Q142031    # funicular
+    - Q11166728  # television tower
+    - Q79007     # street
+    - Q83620     # thoroughfare
   building:
     - Q11303     # skyscraper
     - Q41176     # building
     - Q11315     # shopping center
     - Q811979    # built structure
     - Q174782    # square
+    - Q22746     # urban park
+    - Q167346    # botanical garden
+    - Q95977092  # Tokyo metropolitan park
+    - Q62832     # observatory
+    - Q1254933   # astronomical observatory
+    - Q24354     # theatre building
+    - Q1060829   # concert hall
+    - Q153562    # opera house
+    - Q18142     # tower block
+    - Q118896406 # twin towers
+    - Q1378975   # convention center
+    - Q16917     # hospital
+    - Q7075      # library
+    - Q194195    # amusement park
+    - Q2416723   # theme park
+    - Q39614     # cemetery
+    - Q179700    # statue
+    - Q1779653   # colossal statue
+    - Q860861    # sculpture
+    - Q53060     # gate
+    - Q1440300   # observation tower
+    - Q12518     # tower
+    - Q1123245   # stage
+    - Q1107656   # garden
+    - Q47692     # Chinese garden
+    - Q11433351  # daimyō garden
+    - Q875157    # resort
+    - Q130003    # ski resort
+    - Q820477    # mine
+    - Q1763828   # multi-purpose hall
+    - Q17350442  # venue
+    - Q19860854  # destroyed building or structure
+    - Q811430    # fixed construction
+    - Q194188    # spaceport
+    - Q6838244   # Chinese AAAAA-rated tourist attraction
   settlement:
     - Q486972    # human settlement
     - Q515       # city
@@ -150,6 +358,69 @@ kinds:
     - Q7311182   # royal town
     - Q51929311  # largest city
     - Q23759397  # municipality of Bangladesh
+    - Q26211545  # desa
+    - Q24764     # municipality of the Philippines
+    - Q56436498  # village in India
+    - Q1059478   # town of Japan
+    - Q494721    # city of Japan
+    - Q965568    # kelurahan
+    - Q1070990   # county-level city of China
+    - Q16830604  # census town of India
+    - Q4174776   # village of Japan
+    - Q3147563   # capital of regency
+    - Q58339518  # town in India
+    - Q106078286 # component city
+    - Q2112349   # district-level town of Vietnam
+    - Q735428    # town of China
+    - Q3199141   # city of Indonesia
+    - Q3249005   # provincial city of Vietnam
+    - Q18918041  # municipality of West Bengal
+    - Q5327369   # chōchō
+    - Q13025342  # thesaban mueang
+    - Q57178953  # cantonment town
+    - Q29946056  # highly urbanized city
+    - Q15141632  # thesaban nakhon
+    - Q29045252  # city of South Korea
+    - Q748149    # prefecture-level city of China
+    - Q3492039   # municipality of Nepal
+    - Q29467088  # rural municipality of Nepal
+    - Q2393184   # hill station
+    - Q15284     # municipality
+    - Q2322432   # Nagar Panchayat government
+    - Q2264924   # port city
+    - Q1044880   # subprefecture-level city
+    - Q713146    # county-administered city
+    - Q112684326 # municipality of India
+    - Q257391    # federal capital
+    - Q6958514   # Municipal council (India)
+    - Q7130304   # town panchayat
+    - Q13100073  # village of the People's Republic of China
+    - Q3257686   # locality
+    - Q1907114   # metropolitan area
+    - Q738570    # central business district
+    - Q18663566  # dissolved municipality of Japan
+    - Q12039044  # urban township of Taiwan
+    - Q2367508   # township of Taiwan
+  province:
+    - Q12443800  # state of India
+    - Q24746     # province of the Philippines
+    - Q50198     # province of Thailand
+    - Q860290    # province of Japan
+    - Q50337     # prefecture of Japan
+    - Q2824648   # province of Vietnam
+    - Q5098      # province of Indonesia
+    - Q7252589   # province of Cambodia
+    - Q1615742   # province of China
+    - Q15673297  # province of Laos
+    - Q861559    # province of Sri Lanka
+    - Q24698     # region of the Philippines
+    - Q3455658   # region of Vietnam
+    - Q207520    # region of Japan
+    - Q15063586  # state of Malaysia
+    - Q878040    # division of Bangladesh
+    - Q15058985  # province of Pakistan
+    - Q15072454  # region of Myanmar
+    - Q17315624  # state of Myanmar
   admin_area:
     - Q620471    # upazila of Bangladesh
     - Q2379075   # district of Pakistan
@@ -164,11 +435,57 @@ kinds:
     - Q4329280   # division of Malaysia
     - Q2592651   # union council of Pakistan
     - Q67925073  # mukim of Malaysia
-    - Q15063586  # state of Malaysia
-    - Q878040    # division of Bangladesh
-    - Q15072454  # region of Myanmar
-    - Q17315624  # state of Myanmar
     - Q1620908   # historical region
     - Q19953632  # former administrative territorial entity
     - Q7448010   # self-administered zone of Burma
-    - Q15058985  # province of Pakistan
+    - Q3700011   # kecamatan
+    - Q1530705   # ward of Nepal
+    - Q1289426   # county of China
+    - Q1065118   # Municipal district
+    - Q475061    # amphoe
+    - Q1149652   # district of India
+    - Q2582669   # district of Vietnam
+    - Q1122846   # district of Japan
+    - Q137773    # ward of Japan
+    - Q705296    # district of Taiwan
+    - Q14846918  # district of Cambodia
+    - Q1336099   # autonomous county
+    - Q17143371  # county of South Korea
+    - Q5283521   # district of Laos
+    - Q2537537   # district of Nepal
+    - Q490329    # dong of South Korea
+    - Q12479774  # second-level administrative country subdivision in Indonesia
+    - Q138800280 # kapanewon
+    - Q6644510   # urban district of Vietnam
+    - Q12357832  # second-level administrative division
+    - Q15634531  # district of Bangkok
+    - Q806869    # banner
+    - Q60047     # mukim of Brunei Darussalam
+    - Q126896673 # district of South Korea (non-autonomous)
+    - Q788104    # autonomous prefecture
+    - Q15901936  # district of South Korea  (autonomous)
+    - Q1230110   # district of Sri Lanka
+    - Q18657584  # provincial directly controlled county-level division
+    - Q15634846  # district of Seoul
+    - Q5327704   # special ward of Japan
+    - Q831889    # district of Bhutan
+    - Q850450    # subprefecture of Japan
+    - Q125907346 # division of Uttar Pradesh
+    - Q124669069 # division of Madhya Pradesh
+    - Q125907353 # division of Bihar
+    - Q125907368 # division of Uttarakhand
+    - Q986065    # subdistrict in China
+    - Q50256     # districts of Hong Kong
+    - Q706447    # county of Taiwan
+    - Q4200298   # distrik
+    - Q18545121  # district of Busan
+    - Q138800279 # kemantren
+    - Q2732840   # gram panchayat
+    - Q741821    # municipality of East Timor
+    - Q15634883  # district of Manila
+    - Q46426234  # former district of Japan
+    - Q2389082   # commune of Vietnam
+    - Q125310816 # kalurahan of Yogyakarta Province
+    - Q6763949   # dong of South Korea (legal)
+    - Q18545295  # district of Incheon
+    - Q1990968   # Divisional Secretariat of Sri Lanka

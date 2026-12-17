@@ -81,7 +81,10 @@ def write_draft(
 ) -> Path:
     dossier = json.loads((workbench() / "dossiers" / f"{question.id}.json").read_text())
     point_id = dossier.get("point_id")
-    slug = slug or point_id or question.id
+    owners = dict(con.execute("SELECT slug, question_id FROM entries").fetchall())
+    if slug and owners.get(slug, question.id) != question.id:
+        raise ValueError(f"entry {slug} belongs to {owners[slug]}")
+    slug = slug or next(s for s in (point_id, question.id) if s and owners.get(s, question.id) == question.id)
     countries = {c.iso2: c.name for c in config.scope().countries}
     chosen = dossier["angles"][min(angle, len(dossier["angles"]) - 1)]
     points = "\n".join(

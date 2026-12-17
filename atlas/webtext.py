@@ -1,3 +1,4 @@
+import html
 import io
 import logging
 import re
@@ -95,6 +96,25 @@ def fetch(http: Http, url: str) -> Page | None:
     if len(text) < settings["min_text_chars"]:
         return None
     return Page(response.url, title, text, "pdf" if is_pdf else "html")
+
+
+def wordpress_search(http: Http, site: str, query: str, per_page: int) -> list[tuple[str, str]]:
+    url = f"https://{site}/wp-json/wp/v2/posts"
+    if not robots_ok(http, url):
+        return []
+    params = {"search": query, "orderby": "relevance", "per_page": str(per_page), "_fields": "link,title,excerpt"}
+    try:
+        response = http.get(url, params=params, **web_limits())
+    except httpx.HTTPError:
+        return []
+    if response.status_code != 200 or "json" not in response.headers.get("content-type", ""):
+        return []
+    posts = []
+    for post in response.json():
+        title = html.unescape(post["title"]["rendered"])
+        excerpt = html.unescape(re.sub(r"<[^>]+>", "", post.get("excerpt", {}).get("rendered", ""))).strip()
+        posts.append((post["link"], f"{title}: {excerpt[:300]}".rstrip(": ")))
+    return posts
 
 
 INLINE_TAGS = re.compile(r"</?(?:sup|sub|b|i|em|strong|span|small|br)\b[^>]*>", re.I)

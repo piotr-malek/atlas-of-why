@@ -66,4 +66,22 @@ const stories = defineCollection({
   }),
 });
 
-export const collections = { stories };
+const source = z.object({
+  title: z.string(),
+  url: z.url(),
+  archived_url: z.url().optional(),
+  family: z.enum(['wikipedia', 'official', 'scholarly', 'historical', 'press', 'ngo', 'travel', 'other', 'dataset']),
+  accessed: z.coerce.date(),
+});
+
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
+  schema: z.object({
+    title: z.string().max(90),
+    sources: z.array(source).min(1),
+    published: z.coerce.date(),
+    last_verified: z.coerce.date(),
+  }),
+});
+
+export const collections = { stories, notes };

@@ -238,6 +238,30 @@ const jsonLd = {
       )
     }
 
+    <dialog class="note-panel" aria-label="Science note">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div class="note-content"></div>
+    </dialog>
+    <script>
+      const panel = document.querySelector<HTMLDialogElement>('dialog.note-panel');
+      const content = panel?.querySelector('.note-content');
+      document.querySelectorAll<HTMLAnchorElement>('.body a[href*="/notes/"]').forEach((link) => {
+        link.classList.add('note-link');
+        link.addEventListener('click', async (event) => {
+          if (!panel || !content || event.metaKey || event.ctrlKey) return;
+          event.preventDefault();
+          try {
+            const page = new DOMParser().parseFromString(await (await fetch(link.href)).text(), 'text/html');
+            const article = page.querySelector('article');
+            if (!article) throw new Error('no article');
+            content.replaceChildren(...Array.from(article.children));
+            panel.showModal();
+          } catch {
+            window.location.href = link.href;
+          }
+        });
+      });
+    </script>
     <p class="meta">
       {SITE.promise} <a href={url('open-questions/')}>Help us answer the open questions</a>.
     </p>
@@ -258,6 +282,38 @@ const jsonLd = {
   figure img {
     width: 100%;
     height: auto;
+  }
+  .body :global(a.note-link) {
+    text-decoration-style: dotted;
+  }
+  .body :global(a.note-link)::after {
+    content: ' ⓘ';
+    font-size: 0.8em;
+  }
+  .note-panel {
+    max-width: 36rem;
+    width: calc(100% - 2rem);
+    max-height: 80vh;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+  .note-panel form {
+    text-align: right;
+  }
+  .note-panel button {
+    font-size: 1.4rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    .note-panel {
+      margin: auto 0 0;
+      width: 100%;
+      max-width: none;
+      border-radius: 6px 6px 0 0;
+    }
   }
   .open-questions {
     border-left: 4px solid #c2702a;

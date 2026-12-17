@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../site';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const usedBy = (await getCollection('stories')).filter((s) => (s.body ?? '').includes(`/notes/${note.id}/`));
+const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<Base title={note.data.title} description={`Science note: ${note.data.title}`} noindex={note.id.startsWith('layout-sample')}>
+  <article class="note">
+    <p class="kicker">Science note</p>
+    <h1>{note.data.title}</h1>
+    <div class="body"><Content /></div>
+    {
+      usedBy.length > 0 && (
+        <section>
+          <h2>Stories that use this note</h2>
+          <ul>
+            {usedBy.map((s) => (
+              <li>
+                <a href={url(`stories/${s.id}/`)}>{s.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <section>
+      <h2>Sources</h2>
+      <ol class="sources">
+        {
+          note.data.sources.map((s) => (
+            <li>
+              <a href={s.url}>{s.title}</a>, accessed {fmt(s.accessed)}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <p class="meta">Last verified {fmt(note.data.last_verified)}.</p>
+  </article>
+</Base>
+
+<style>
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+  .sources,
+  .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>

@@ -213,6 +213,9 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
         return "".join(footnote(r.strip()) for r in match.group(1).split(",") if r.strip())
 
     out_body = collapse_questions(lint.MARKER.sub(replace, body).rstrip()) + "\n\n" + "\n".join(notes) + "\n"
+    out_body = re.sub(r"\]\(note:([a-z0-9-]+)\)", r"](../../notes/\1/)", out_body)
+    if front.get("kind") == "note":
+        out_body = out_body.replace("## Note\n\n", "", 1)
     place = (
         con.execute("SELECT half, basin_id FROM mart_entry_place WHERE point_id = ?", [entry.point_id]).fetchone()
         if _has_table(con, "mart_entry_place")
@@ -237,6 +240,8 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
         }
     )
     site_front = {k: v for k, v in site_front.items() if v is not None}
+    if front.get("kind") == "note":
+        site_front = {k: site_front[k] for k in ("title", "sources", "published", "last_verified")}
     text = "---\n" + yaml.safe_dump(site_front, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + out_body
     claims_file = {
         "slug": slug,
@@ -266,7 +271,14 @@ def publish(
     today = today or datetime.now(UTC).date()
     text, claims_file = build(con, slug, today)
     root = out or config.ROOT
-    site_path = root / "site" / "src" / "content" / "stories" / f"{slug}.md"
+    note = slug.startswith("note-")
+    folder = "notes" if note else "stories"
+    site_path = root / "site" / "src" / "content" / folder / f"{slug.removeprefix('note-')}.md"
+    linked = [] if note else re.findall(r"\]\(note:([a-z0-9-]+)\)", entry.path.read_text())
+    for name in dict.fromkeys(linked):
+        note_entry = get(con, f"note-{name}")
+        if note_entry.status not in ("approved", "published") or note_entry.content_hash != note_entry.approved_hash:
+            raise StatusError(f"{slug} links note-{name}, which is {note_entry.status}; approve the note first")
     claims_path = root / "claims" / f"{slug}.json"
     for path in (site_path, claims_path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -283,11 +295,14 @@ def publish(
                 http.get(f"https://web.archive.org/save/{url}", cache=False, retries=0, timeout_s=60)
             except Exception as error:
                 print(f"wayback failed for {url}: {error}")
+    paths = [site_path, claims_path]
+    for name in dict.fromkeys(linked):
+        paths += publish(con, f"note-{name}", out=out, wayback=wayback, push=False, today=today)
     if out is None:
         _move(con, entry, "published", entry.content_hash, "published")
         con.execute("UPDATE entries SET published_at = ? WHERE slug = ?", [datetime.now(UTC), slug])
         if push:
-            subprocess.run(["git", "add", str(site_path), str(claims_path)], cwd=config.ROOT, check=True)
+            subprocess.run(["git", "add", *map(str, paths)], cwd=config.ROOT, check=True)
             subprocess.run(["git", "commit", "-m", f"Publish {slug}"], cwd=config.ROOT, check=True)
             subprocess.run(["git", "push"], cwd=config.ROOT, check=True)
-    return [site_path, claims_path]
+    return paths

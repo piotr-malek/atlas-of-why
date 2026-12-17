@@ -7,6 +7,8 @@ from rapidfuzz import fuzz
 QUOTE_MARKS = str.maketrans({"‘": "'", "’": "'", "‚": "'", "‛": "'", "“": '"', "”": '"', "„": '"', "‟": '"', "´": "'"})
 DASHES = re.compile(r"[‐-―−]")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+KEY_WORD = re.compile(r"\d+(?:[.,]\d+)*|\w{4,}")
+SENTENCE_END = re.compile(r"[.!?][\"')\]]*\s+|\n\s*\n")
 
 
 @dataclass(frozen=True)
@@ -72,3 +74,21 @@ def find(quote: str, source: str, fuzzy_min: float) -> Match:
 
 def present(quote: str, source: str, fuzzy_min: float) -> bool:
     return find(quote, source, fuzzy_min).ok
+
+
+def widen(source: str, span: str, claim: str, max_sentences: int) -> str:
+    """Start the span at the furthest of max_sentences earlier sentences that holds a claim word it lacks."""
+    start = source.find(span)
+    end = start + len(span)
+    have = normalise(span)
+    missing = {w for w in KEY_WORD.findall(normalise(claim)) if w not in have}
+    widened = cursor = start
+    for _ in range(max_sentences if missing else 0):
+        head = source[:cursor].rstrip()
+        if not head or "\n\n" in source[len(head) : cursor].replace(" ", ""):
+            break
+        boundaries = [m.end() for m in SENTENCE_END.finditer(head[:-1])]
+        cursor = boundaries[-1] if boundaries else 0
+        if any(w in normalise(head[cursor:]) for w in missing):
+            widened = cursor
+    return source[widened:end]

@@ -271,8 +271,13 @@ def collect(ctx: Context) -> list[Doc]:
 
     for kind in KINDS:
         take(kind, settings["budget"][kind])
-    for kind in KINDS:
-        take(kind, settings["max_sources"])
+    open_kinds = list(KINDS)
+    while open_kinds and len(docs) < settings["max_sources"]:
+        for kind in list(open_kinds):
+            before = len(docs)
+            take(kind, 1)
+            if len(docs) == before:
+                open_kinds.remove(kind)
     return docs
 
 

@@ -408,3 +408,14 @@ def test_gather_reads_press_stories_found_by_wordpress_search_when_relevant(con,
     searches = [r for r in seen if r.url.path == "/wp-json/wp/v2/posts"]
     assert {r.url.host for r in searches} == {"news.mongabay.com", "india.mongabay.com"}
     assert searches[0].url.params["orderby"] == "relevance"
+
+
+def test_spare_slots_go_round_the_kinds(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    settings = config.settings()
+    budget = {kind: 0 for kind in gather.KINDS}
+    monkeypatch.setitem(settings, "gather", {**settings["gather"], "budget": budget, "max_sources": 4})
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
+    rows = con.execute("SELECT family FROM sources ORDER BY rowid").fetchall()
+    assert [r[0] for r in rows] == ["wikipedia", "travel", "official", "scholarly"]

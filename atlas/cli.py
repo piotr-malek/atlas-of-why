@@ -232,15 +232,18 @@ def sync_cmd(
 def _known_refs(con, question_id: str, point_id: str | None) -> set[str]:
     from atlas.draft import fact_marker
 
-    groups = con.execute("SELECT position FROM claim_groups WHERE question_id = ?", [question_id]).fetchall()
+    groups = con.execute("SELECT id FROM claim_groups WHERE question_id = ?", [question_id]).fetchall()
     facts = con.execute("SELECT id FROM data_facts WHERE point_id = ?", [point_id]).fetchall() if point_id else []
-    return {f"g{g[0]}" for g in groups} | {fact_marker(f[0]) for f in facts}
+    return {g[0].removeprefix(f"{question_id}:") for g in groups} | {fact_marker(f[0]) for f in facts}
 
 
 def _place_names(con, question_id: str, point_id: str | None) -> list[str]:
     from atlas import dig
 
-    names = [dig.load(con, question_id).place]
+    try:
+        names = [dig.load(con, question_id).place]
+    except KeyError:
+        names = []
     point = next((p for p in config.points() if p.id == point_id), None)
     if point:
         names += [point.name, point.name.split(",")[0], point.name.split(" and ")[0]]
@@ -260,6 +263,17 @@ def draft_cmd(
     with db.connect() as con:
         path = draft.write_draft(con, dig.load(con, question_id), angle=angle, slug=slug, refresh=refresh)
     typer.echo(f"draft: {path}")
+
+
+@app.command("gold-import")
+def gold_import_cmd(slug: Annotated[str, typer.Argument(help="Gold set slug (evals/gold/<slug>).")]) -> None:
+    """Load a gold claim set and register its workbench story as an entry, ready for lint, verify and publish."""
+    from atlas import gold
+
+    with db.connect() as con:
+        result = gold.import_entry(con, slug)
+    replaced = f"; replaced the {result['replaced'][0]} entry" if result["replaced"] else ""
+    typer.echo(f"{slug}: {result['claims']} claims, {result['sources']} sources, as {result['question_id']}{replaced}")
 
 
 @app.command("lint")

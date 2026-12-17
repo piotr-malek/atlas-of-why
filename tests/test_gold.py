@@ -1,0 +1,67 @@
+from datetime import date
+
+import pytest
+
+from atlas import cli, dig, draft, entries, gold
+
+ENTRY = """---
+title: Why do farmers in Kuttanad grow rice below sea level?
+question_id: gold-kuttanad
+point_id: kuttanad
+notice:
+- Stand on a bund. [c:k02]
+---
+
+## Opening
+
+Farming here happens below sea level. [c:k02,k04]
+
+## Land and water
+
+Kuttanad is a river delta. [c:k01]
+"""
+
+
+@pytest.fixture
+def imported(con):
+    path = gold.entry_path("kuttanad")
+    path.parent.mkdir(parents=True)
+    path.write_text(ENTRY)
+    con.execute(
+        "INSERT INTO entries (slug, question_id, point_id, status, path) "
+        "VALUES ('kuttanad', 'gold-kuttanad', 'kuttanad', 'draft', 'workbench/drafts/kuttanad.md')"
+    )
+    return gold.import_entry(con, "kuttanad")
+
+
+def test_import_registers_the_gold_story_and_its_claims_under_their_own_ids(con, imported):
+    assert imported["replaced"] == ("gold-kuttanad", "draft")
+    entry = entries.get(con, "kuttanad")
+    assert (entry.question_id, entry.status) == ("hand-kuttanad", "draft")
+    assert entry.path == gold.entry_path("kuttanad")
+    refs = cli._known_refs(con, "hand-kuttanad", None)
+    assert {"k01", "k02", "k04"} <= refs and len(refs) == imported["claims"]
+    conflict = con.execute("SELECT status, conflict_note FROM claim_groups WHERE id = 'hand-kuttanad:k02'").fetchone()
+    assert conflict[0] == "conflicting" and "1.2 to 3.0 m" in conflict[1]
+
+    gold.import_entry(con, "kuttanad")
+    assert con.execute("SELECT count(*) FROM claims WHERE question_id = 'hand-kuttanad'").fetchone()[0] == len(refs)
+    assert con.execute("SELECT count(*) FROM entry_events WHERE slug = 'kuttanad'").fetchone()[0] == 1
+
+
+def test_a_gold_story_builds_footnotes_from_the_gold_quotes(con, imported):
+    text, claims = entries.build(con, "kuttanad", date(2026, 12, 17))
+    assert "below sea level. [^1][^2]" in text
+    assert '[^1]: Kuttanad: "one of the few places in the world where farming' in text
+    assert "oldid=1391778436" in text
+    assert claims["citations"][0]["group_id"] == "hand-kuttanad:k02"
+    assert claims["citations"][0]["claims"][0]["source"]["oldid"] == 1391778436
+
+
+def test_a_pipeline_draft_leaves_the_gold_entry_alone(con, imported):
+    question = dig.Question("gold-kuttanad", "Q1", None, "Why?", "", [], [], "Kuttanad", "IN", None)
+    folder = gold.workbench() / "dossiers"
+    folder.mkdir(parents=True)
+    (folder / "gold-kuttanad.json").write_text('{"point_id": "kuttanad"}')
+    with pytest.raises(ValueError, match="belongs to hand-kuttanad"):
+        draft.write_draft(con, question, slug="kuttanad")

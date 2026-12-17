@@ -1,4 +1,5 @@
 import json
+import subprocess
 
 import httpx
 import pytest
@@ -90,3 +91,41 @@ def test_embed_batches_and_logs(con):
     assert len(vectors) == 40
     assert [len(b["input"]) for b in seen] == [16, 16, 8]
     assert con.execute("SELECT output FROM runs WHERE step = 'embed'").fetchone()[0] == '{"count": 40, "dims": 3}'
+
+
+def claude_runner(stdout: dict, seen: list[dict]):
+    def run(cmd, **kwargs):
+        seen.append({"cmd": cmd, **kwargs})
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(stdout), stderr="")
+
+    return run
+
+
+def test_claude_code_returns_structured_output_and_tokens(con):
+    seen: list[dict] = []
+    reply = {
+        "is_error": False,
+        "structured_output": {"river": "Pamba", "country": "India"},
+        "usage": {"input_tokens": 5, "cache_read_input_tokens": 30, "output_tokens": 7},
+    }
+    client = llm.ClaudeCode(runner=claude_runner(reply, seen))
+    answer, _ = llm.chat_json(
+        con, llm.prompt("smoke"), {"lake": "Vembanad"}, Answer, step="draft", entity="v", client=client
+    )
+    assert answer.river == "Pamba"
+    cmd = seen[0]["cmd"]
+    assert cmd[cmd.index("--model") + 1] == client.claude["models"]["draft"]
+    assert cmd[cmd.index("--tools") + 1] == ""
+    assert "--allowedTools" not in cmd
+    assert "Vembanad" in seen[0]["input"]
+    assert con.execute("SELECT prompt_tokens, output_tokens FROM runs").fetchone() == (35, 7)
+
+
+def test_claude_code_passes_tools_and_reports_a_full_usage_window(con):
+    seen: list[dict] = []
+    client = llm.ClaudeCode(runner=claude_runner({"is_error": True, "result": "5-hour limit reached"}, seen))
+    with pytest.raises(llm.ClaudeLimit):
+        client.chat("opus", "s", "u", {}, tools=["WebSearch", "Bash"], allowed=["WebSearch", "Bash(fetch:*)"])
+    cmd = seen[0]["cmd"]
+    assert cmd[cmd.index("--tools") + 1] == "WebSearch,Bash"
+    assert cmd[cmd.index("--allowedTools") + 1] == "WebSearch Bash(fetch:*)"

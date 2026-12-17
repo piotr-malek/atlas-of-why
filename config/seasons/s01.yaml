@@ -1,9 +1,9 @@
 id: s01
 name: Living with Water
-half: indian_ocean
+half: indian_ocean  # a label only since 2026-12-17: Season 1 is its countries' rivers, whichever sea they reach
 theme: >-
-  Monsoon deltas, backwaters, tanks, atolls and shores on the Indian Ocean side of Asia, from Pakistan to the
-  Andaman coast, and how people farm, build, fish and travel on land that floods, dries and shifts with the seasons.
+  Monsoon deltas, backwaters, tanks, atolls, rivers and shores from Pakistan to Thailand and the Andaman coast of
+  Malaysia, and how people farm, build, fish and travel on land that floods, dries and shifts with the seasons.
 
 excluded_kinds: [airport, university, stadium, company, hotel, government_building]
 
@@ -59,3 +59,20 @@ systems:
     match:
       seas: [Andaman Sea, Strait of Malacca]
       max_km_from_coast: 30
+  - id: chao_phraya
+    name: Chao Phraya
+    countries: [TH]
+    match:
+      - main_basins_of:
+          - {name: Nakhon Sawan, at: [15.700, 100.140]}
+          - {name: Ayutthaya, at: [14.355, 100.570]}
+          - {name: Bangkok, at: [13.750, 100.500]}
+      - bbox: [99.8, 13.2, 101.0, 14.1]  # the Chao Phraya delta's coastal outlets are separate small basins, like the other deltas
+  - id: mekong_thailand
+    name: Mekong (Thailand)
+    countries: [TH]
+    match:
+      - main_basins_of:
+          - {name: Chiang Saen, at: [20.270, 100.085]}
+          - {name: Nong Khai, at: [17.880, 102.745]}
+          - {name: Ubon Ratchathani, at: [15.245, 104.850]}

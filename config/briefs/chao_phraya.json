@@ -1,0 +1,25 @@
+{
+ "id": "chao_phraya",
+ "title": "Chao Phraya: Thailand's central plain and Bangkok's delta",
+ "countries": [],
+ "systems": [
+  "chao_phraya"
+ ],
+ "leads": [
+  "Bangkok on a delta a metre or two above the sea: land subsidence from groundwater pumping and how fast the city sinks.",
+  "Khlongs (canals): why old Bangkok and Ayutthaya were built on water, and which canals were filled in for roads.",
+  "Ayutthaya on an island made by three rivers, and the 2011 floods across the central plain.",
+  "Floating rice and the flood pulse of the central plain; dams upstream (Bhumibol, Sirikit) and what they changed.",
+  "Monkey cheeks (kaem ling): retention areas that hold flood water before it reaches Bangkok.",
+  "Salt water reaching up the river in the dry season, and the coast retreating at Samut Prakan.",
+  "Northern valleys (Chiang Mai, the Ping and Nan rivers) and their old irrigation weirs (muang fai)."
+ ],
+ "sources": [],
+ "gazetteers": [
+  {
+   "archive_id": "twentiethcentury00wrigrich",
+   "title": "Twentieth Century Impressions of Siam",
+   "year": 1908
+  }
+ ]
+}

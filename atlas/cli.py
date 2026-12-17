@@ -402,7 +402,7 @@ def questions_cmd(
     season_id: Annotated[str, typer.Argument(help="A season id, e.g. s01.")],
     limit: Annotated[int | None, typer.Option(help="Only the top N shortlisted hotspots.")] = None,
 ) -> None:
-    """Write 3-5 question cards per shortlisted hotspot, drop near-duplicates, score them."""
+    """Write 1-5 question cards per shortlisted hotspot, drop near-duplicates, score them."""
     from atlas import questions
 
     def progress(n: int, total: int, made: int, dropped: int) -> None:

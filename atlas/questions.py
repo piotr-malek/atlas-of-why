@@ -65,9 +65,26 @@ def score(season_score: float, card: Card, novel: float) -> tuple[float, dict]:
     return round(total, 4), parts
 
 
+def prune(con: duckdb.DuckDBPyConnection, season_id: str) -> int:
+    current = llm.prompt("questions").id
+    stale = """
+        FROM questions AS q
+        JOIN runs AS r ON r.id = q.run_id
+        LEFT JOIN hotspot_season AS hs ON hs.qid = q.qid AND hs.season_id = q.season_id
+        LEFT JOIN triage AS t ON t.question_id = q.id
+        WHERE q.season_id = ? AND t.question_id IS NULL
+          AND (r.prompt_version IS DISTINCT FROM ? OR NOT coalesce(hs.shortlisted, false))
+    """
+    ids = [row[0] for row in con.execute(f"SELECT q.id {stale}", [season_id, current]).fetchall()]
+    if ids:
+        con.execute("DELETE FROM questions WHERE id IN (SELECT unnest(?))", [ids])
+    return len(ids)
+
+
 def generate(
     con: duckdb.DuckDBPyConnection, season_id: str, *, limit: int | None = None, client=None, progress=None
 ) -> tuple[int, int]:
+    prune(con, season_id)
     season = config.season(season_id)
     systems = {s.id: s.name for s in season.systems}
     countries = {c.iso2: c.name for c in config.scope().countries}

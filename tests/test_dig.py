@@ -35,7 +35,11 @@ ARTICLES = {
     ("en.wikipedia.org", "Vembanad"): (103, "Vembanad is a lake.\n" + FILLER),
     ("en.wikipedia.org", "Kari land"): (104, "Kari soils are acid.\n" + FILLER),
     ("en.wikivoyage.org", "Kuttanad"): (105, "Understand\n" + FILLER),
+    ("en.wikipedia.org", "Coir"): (109, "Coir is a fibre.\n" + FILLER),
+    ("en.wikipedia.org", "Thottappally Spillway"): (110, "The spillway drains floods.\n" + FILLER),
 }
+MAIN_LINKS = ["Coir", "Thottappally Spillway", "Kuttanad"]
+DESCRIPTIONS: dict[str, str] = {}
 LINKS = [
     "https://geohack.toolforge.org/geohack.php?pagename=Kuttanad",
     "https://press.example.com/story",
@@ -70,6 +74,19 @@ def web(seen: list[httpx.Request]):
                 links = {"101": LINKS, "106": ["https://admin.example.gov.in/whos-who"]}.get(params["oldid"], [])
                 return httpx.Response(200, json={"parse": {"externallinks": links}})
             title = params["titles"]
+            if params.get("prop") == "links":
+                found = [{"title": t} for t in MAIN_LINKS] if (host, title) == ("en.wikipedia.org", "Kuttanad") else []
+                return httpx.Response(200, json={"query": {"pages": [{"title": title, "links": found}]}})
+            if params.get("prop") == "description|pageprops":
+                pages = [
+                    {"title": t, "pageprops": {"disambiguation": ""}}
+                    if t == "Delta"
+                    else {"title": t, "description": DESCRIPTIONS.get(t, f"about {t.lower()}")}
+                    if (host, t) in ARTICLES
+                    else {"title": t, "missing": True}
+                    for t in title.split("|")
+                ]
+                return httpx.Response(200, json={"query": {"pages": pages}})
             if params.get("prop") == "info":
                 length = len(ARTICLES[(host, title)][1].encode()) if (host, title) in ARTICLES else 0
                 return httpx.Response(200, json={"query": {"pages": [{"title": title, "length": length}]}})
@@ -217,13 +234,13 @@ def test_gather_follows_graph_references_openalex_and_gazetteer(con, question, m
     dig.expand(con, question, client=fake_ollama(EXPANSION, []))
     seen: list[httpx.Request] = []
     http = Http(transport=httpx.MockTransport(web(seen)), sleep=lambda s: None)
-    assert gather.gather(con, question, http) == 9
+    assert gather.gather(con, question, http, client=fake_ollama(EXPANSION, [])) == 11
     rows = con.execute(
         "SELECT url, family, oldid, license, wayback_url, text_path FROM sources ORDER BY url"
     ).fetchall()
     by_url = {r[0]: r for r in rows}
     wiki_titles = {r[0].split("title=")[1].split("&")[0] for r in rows if "title=" in r[0]}
-    assert wiki_titles == {"Kuttanad", quote("കുട്ടനാട്"), "Vembanad", "Kari_land"}
+    assert wiki_titles == {"Kuttanad", quote("കുട്ടനാട്"), "Vembanad", "Kari_land", "Coir", "Thottappally_Spillway"}
     assert by_url["https://dead.gov.in/report.html"][1:5] == (
         "official",
         None,
@@ -236,7 +253,7 @@ def test_gather_follows_graph_references_openalex_and_gazetteer(con, question, m
     assert by_url["https://archive.org/details/travancore1906"][3] == "Public domain"
     text = (db.data_dir() / by_url["https://doi.org/10.1/x"][5]).read_text()
     assert "Farming below sea level." in text and "polders" in text
-    assert gather.gather(con, question, http) == 9
+    assert gather.gather(con, question, http, client=fake_ollama(EXPANSION, [])) == 11
 
 
 def test_gather_respects_the_source_cap(con, question, monkeypatch):
@@ -244,7 +261,7 @@ def test_gather_respects_the_source_cap(con, question, monkeypatch):
     settings = config.settings()
     monkeypatch.setitem(settings, "gather", {**settings["gather"], "max_sources": 3})
     http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
-    assert gather.gather(con, question, http) == 3
+    assert gather.gather(con, question, http, client=fake_ollama(EXPANSION, [])) == 3
 
 
 def test_windows_keep_text_around_mentions():
@@ -298,7 +315,7 @@ def test_gather_takes_the_two_longest_local_articles(con, question, monkeypatch)
     monkeypatch.setitem(ARTICLES, ("ta.wikipedia.org", "குட்டநாடு"), (107, "குட்டநாடு " + FILLER[:700]))
     monkeypatch.setitem(ARTICLES, ("te.wikipedia.org", "కుట్టనాడు"), (108, "కుట్టనాడు " + FILLER + FILLER))
     http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
-    gather.gather(con, question, http)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
     hosts = {r[0].split("/")[2] for r in con.execute("SELECT url FROM sources WHERE url LIKE '%wikipedia%'").fetchall()}
     assert hosts == {"en.wikipedia.org", "ml.wikipedia.org", "te.wikipedia.org"}
 
@@ -310,7 +327,7 @@ def test_gather_reads_admin_area_articles_but_not_their_references(con, question
     monkeypatch.setitem(ENTITIES, "Q3", {"claims": {}, "sitelinks": {"enwiki": {"title": "Alappuzha district"}}})
     monkeypatch.setitem(ARTICLES, ("en.wikipedia.org", "Alappuzha district"), (106, "A district.\n" + FILLER))
     http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
-    gather.gather(con, question, http)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
     urls = [r[0] for r in con.execute("SELECT url FROM sources").fetchall()]
     assert any("Alappuzha_district" in u for u in urls)
     assert "https://admin.example.gov.in/whos-who" not in urls
@@ -342,7 +359,27 @@ def test_gather_reads_expansion_titles_before_admin_area_articles(con, question,
     monkeypatch.setitem(ENTITIES, "Q3", {"claims": {}, "sitelinks": {"enwiki": {"title": "Alappuzha district"}}})
     monkeypatch.setitem(ARTICLES, ("en.wikipedia.org", "Alappuzha district"), (106, "A district.\n" + FILLER))
     http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
-    gather.gather(con, question, http)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
     rows = con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()
     titles = [r[0] for r in rows]
     assert titles.index("Kari land") < titles.index("Alappuzha district")
+
+
+def test_gather_ranks_linked_articles_by_relevance(con, question):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
+    rows = con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()
+    titles = [r[0] for r in rows]
+    assert titles[0] == "Kuttanad" and titles.count("Kuttanad") == 1
+    assert titles.index("Thottappally Spillway") < titles.index("Coir")
+
+
+def test_gather_reads_articles_about_the_country_first(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    monkeypatch.setitem(DESCRIPTIONS, "Coir", "coir fibre made in India")
+    http = Http(transport=httpx.MockTransport(web([])), sleep=lambda s: None)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
+    rows = con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()
+    titles = [r[0] for r in rows]
+    assert titles.index("Coir") < titles.index("Thottappally Spillway")

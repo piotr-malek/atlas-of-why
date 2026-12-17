@@ -18,6 +18,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      APPRISE_URLS: ${{ secrets.APPRISE_URLS }}
       HC_URL: ${{ secrets.HC_WEEKLY_REFRESH }}
       ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
       ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb

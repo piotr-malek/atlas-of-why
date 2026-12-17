@@ -14,7 +14,13 @@ def send(title: str, body: str, click: str | None = None) -> bool:
         return False
     import apprise
 
-    sender = apprise.Apprise()
+    ok = True
     for url in urls:
-        sender.add(f"{url}{'&' if '?' in url else '?'}click={click}" if click and url.startswith("ntfy") else url)
-    return bool(sender.notify(title=title, body=body))
+        sender = apprise.Apprise()
+        if click and url.startswith("ntfy"):
+            sender.add(f"{url}{'&' if '?' in url else '?'}click={click}")
+            ok &= bool(sender.notify(title=title, body=body))
+        else:
+            sender.add(url)
+            ok &= bool(sender.notify(title=title, body=f"{body}\n{click}" if click else body))
+    return ok

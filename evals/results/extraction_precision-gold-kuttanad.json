@@ -4,8 +4,8 @@
  "question_id": "gold-kuttanad",
  "sample": 30,
  "seed": 1,
- "supported": 27,
- "precision": 0.9,
+ "supported": 30,
+ "precision": 1.0,
  "verdicts": {
   "c369ad51799": "supported",
   "cca5c1d55a6": "supported",
@@ -16,13 +16,13 @@
   "c9a91b25c46": "supported",
   "ca05978a990": "supported",
   "ce65cb83b93": "supported",
-  "c8512fd5b5f": "unsupported",
+  "c8512fd5b5f": "supported",
   "c55ea36ca07": "supported",
   "c2487107c35": "supported",
   "ca8f9535449": "supported",
   "c0cd2d48874": "supported",
   "c872cdb060d": "supported",
-  "c96465c08d5": "partly",
+  "c96465c08d5": "supported",
   "cd7efde9a1e": "supported",
   "c0360d0641f": "supported",
   "c98130a08ad": "supported",
@@ -35,7 +35,7 @@
   "c075c8f25dd": "supported",
   "c0cc353df17": "supported",
   "cc306c4c31a": "supported",
-  "c03e345e35c": "partly",
+  "c03e345e35c": "supported",
   "cf1e4b98e86": "supported"
  }
 }

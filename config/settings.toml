@@ -124,6 +124,7 @@ land_and_water_words = [150, 300]
 people_words = [150, 300]
 change_words = [80, 200]
 notice_bullets = [3, 5]
+questions = [6, 8]
 
 [evals]
 recall_cosine = 0.75  # bge-m3: same-fact paraphrases in the Kuttanad dig scored 0.73–0.97

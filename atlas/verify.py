@@ -18,6 +18,14 @@ class Verdict(BaseModel):
     fix: str | None = None
 
 
+class KeyedVerdict(Verdict):
+    key: str
+
+
+class Verdicts(BaseModel):
+    sentences: list[KeyedVerdict]
+
+
 def sentence_key(sentence: str) -> str:
     return hashlib.sha256(" ".join(sentence.split()).encode()).hexdigest()[:12]
 
@@ -64,11 +72,18 @@ def verify(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, 
     text = (db.data_dir() / rel_path).read_text()
     digest = content_hash(text)
     front, body = lint.split_entry(text)
-    results = []
-    for section, section_text in lint.sections(body):
-        for sentence in lint.sentences(section_text):
-            refs = lint.markers(sentence)
-            verdict, _ = llm.chat_json(
+    checked = [
+        (section, sentence, sentence_key(sentence), lint.markers(sentence))
+        for section, section_text in lint.sections(body)
+        for sentence in lint.sentences(section_text)
+    ]
+    client = client or llm.default_client()
+    if isinstance(client, llm.ClaudeCode):
+        verdicts = _batch(con, slug, front.get("title", slug), question_id, checked, refresh, client)
+    else:
+        verdicts = {}
+        for _, sentence, key, refs in checked:
+            verdicts[key], _ = llm.chat_json(
                 con,
                 llm.prompt("verify"),
                 {
@@ -78,13 +93,15 @@ def verify(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, 
                 },
                 Verdict,
                 step="verify",
-                entity=f"{slug}:{sentence_key(sentence)}",
+                entity=f"{slug}:{key}",
                 refresh=refresh,
                 client=client,
             )
-            results.append(
-                {"section": section, "sentence": sentence, "key": sentence_key(sentence), **verdict.model_dump()}
-            )
+    missing = Verdict(verdict="unsupported", problem="the checker returned no verdict for this sentence")
+    results = [
+        {"section": section, "sentence": sentence, "key": key, **verdicts.get(key, missing).model_dump()}
+        for section, sentence, key, _ in checked
+    ]
     written = overrides(slug)
     open_items = [r for r in results if r["verdict"] in ("unsupported", "partly") and r["key"] not in written]
     folder = workbench() / "verify"
@@ -119,3 +136,19 @@ def verify(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, 
         [f"{slug}-{digest}", slug, digest, str(path.relative_to(db.data_dir())), len(results), len(open_items)],
     )
     return path
+
+
+def _batch(con, slug: str, title: str, question_id: str, checked: list, refresh: bool, client) -> dict[str, Verdict]:
+    refs = list(dict.fromkeys(ref for *_, sentence_refs in checked for ref in sentence_refs))
+    sentences = "\n".join(f"- {key} [{', '.join(r) or 'no citation'}] {sentence}" for _, sentence, key, r in checked)
+    result, _ = llm.chat_json(
+        con,
+        llm.prompt("verify_batch"),
+        {"title": title, "evidence": evidence_for(con, question_id, refs), "sentences": sentences},
+        Verdicts,
+        step="verify",
+        entity=slug,
+        refresh=refresh,
+        client=client,
+    )
+    return {v.key: Verdict(**v.model_dump(exclude={"key"})) for v in result.sentences}

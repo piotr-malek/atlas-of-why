@@ -11,7 +11,7 @@ def test_forces_cover_every_layer():
     assert {f.layer for f in config.forces()} == {"land_water", "people", "change"}
 
 
-def test_season_1_has_its_seven_systems():
+def test_season_1_has_its_nine_systems():
     s01 = config.season("s01")
     assert s01.half == "indian_ocean"
     assert [s.id for s in s01.systems] == [
@@ -22,6 +22,8 @@ def test_season_1_has_its_seven_systems():
         "maldives_atolls",
         "irrawaddy_salween",
         "andaman_coast",
+        "chao_phraya",
+        "mekong_thailand",
     ]
 
 

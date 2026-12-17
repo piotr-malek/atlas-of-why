@@ -1,0 +1,24 @@
+{
+ "id": "mekong_thailand",
+ "title": "Mekong (Thailand): the Khorat Plateau and the Mekong border",
+ "countries": [],
+ "systems": [
+  "mekong_thailand"
+ ],
+ "leads": [
+  "The Mekong as Thailand's border with Laos: the yearly rise and fall of the river, and sandbanks used as farmland in the dry season.",
+  "Dams upstream in China and Laos: what they changed in the river's level, fish and sediment.",
+  "The Khorat Plateau: salty soils over rock salt, salt-making, and why the northeast is dry despite the monsoon.",
+  "The Mun and Chi rivers, the Pak Mun dam and its fish ladder.",
+  "Naga fireballs and other river festivals tied to the river's seasons (only as told by sources).",
+  "Rice and the rains on the plateau: why yields are low and droughts common."
+ ],
+ "sources": [],
+ "gazetteers": [
+  {
+   "archive_id": "twentiethcentury00wrigrich",
+   "title": "Twentieth Century Impressions of Siam",
+   "year": 1908
+  }
+ ]
+}

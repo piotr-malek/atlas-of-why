@@ -64,7 +64,7 @@ def candidates(con: duckdb.DuckDBPyConnection, season: config.Season) -> list[di
         distances = haversine_km(float(r["lat"]), float(r["lon"]), mlat, mlon) if matched and not systems else None
         if systems:
             r["season_fit"] = 1.0
-        elif distances is not None and r["half"] == season.half and distances.min() <= near_km:
+        elif distances is not None and distances.min() <= near_km:
             r["season_fit"] = 0.5
             nearest = int(np.argmin(distances))
             r["system_id"] = matched[nearest]["systems"][0].removeprefix(prefix)

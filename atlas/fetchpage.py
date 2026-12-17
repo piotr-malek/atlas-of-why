@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path[0] = str(Path(__file__).resolve().parents[1])  # else atlas/http.py shadows the stdlib http
 
 from atlas import db  # noqa: E402
 from atlas.http import Http  # noqa: E402

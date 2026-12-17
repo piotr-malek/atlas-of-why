@@ -2,7 +2,7 @@
 user_agent = "AtlasOfWhy/0.1 (+https://github.com/piotr-malek/atlas-of-why)"
 retries = 4
 max_retry_after_s = 120
-min_seconds_between_requests = { default = 0.2, "overpass-api.de" = 2.0, "query.wikidata.org" = 1.0, "qlever.dev" = 1.0, "web.archive.org" = 5.0 }
+min_seconds_between_requests = { default = 0.2, "overpass-api.de" = 2.0, "query.wikidata.org" = 1.0, "qlever.dev" = 1.0, "web.archive.org" = 5.0, "news.mongabay.com" = 10.0, "india.mongabay.com" = 10.0 }  # Mongabay robots.txt: Crawl-delay 10
 
 [sparql]
 primary = "https://qlever.dev/api/wikidata"
@@ -82,7 +82,10 @@ lang_gap_clip = 4
 
 [gather]
 max_sources = 25
-budget = { wikipedia = 8, wikivoyage = 1, references = 10, openalex = 4, gazetteer = 2 }
+budget = { wikipedia = 8, wikivoyage = 1, references = 8, press = 2, openalex = 4, gazetteer = 2 }
+press_sites = { all = ["news.mongabay.com"], IN = ["india.mongabay.com"], LK = ["groundviews.org"] }  # WordPress search API open to bots; Down To Earth, Dialogue Earth, The Diplomat answer 403
+press_per_query = 5
+press_min_cosine = 0.5  # gold digs: the cited Mongabay story scored 0.52-0.66, off-topic hits mostly below 0.5
 references_per_article = 15
 openalex_per_query = 3
 min_text_chars = 600

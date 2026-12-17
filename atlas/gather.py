@@ -11,7 +11,7 @@ import numpy as np
 from atlas import config, db, dig, embed, openalex, runs, webtext, wiki
 from atlas.http import Http
 
-KINDS = ["wikipedia", "wikivoyage", "references", "openalex", "gazetteer"]
+KINDS = ["wikipedia", "wikivoyage", "references", "press", "openalex", "gazetteer"]
 FAMILY_ORDER = ["official", "scholarly", "ngo", "historical", "press", "other", "travel", "wikipedia"]
 WIKI_LICENSE = "CC BY-SA 4.0"
 
@@ -164,6 +164,24 @@ def reference_docs(ctx: Context) -> Iterator[Doc]:
                 yield doc
 
 
+def press_docs(ctx: Context) -> Iterator[Doc]:
+    settings = config.settings()["gather"]
+    sites = settings["press_sites"].get("all", []) + settings["press_sites"].get(ctx.question.country, [])
+    hits: dict[str, str] = {}
+    for site in sites:
+        for query in [ctx.question.place, *ctx.queries]:
+            for url, text in webtext.wordpress_search(ctx.http, site, query, settings["press_per_query"]):
+                hits.setdefault(url, text)
+    urls = list(hits)
+    if ctx.rank and urls:
+        scores = ctx.rank([hits[url] for url in urls])
+        ranked = sorted(zip(scores, urls, strict=True), key=lambda pair: -pair[0])
+        urls = [url for score, url in ranked if score >= settings["press_min_cosine"]]
+    for url in urls:
+        if doc := _web_doc(ctx, "press", url, None):
+            yield doc
+
+
 def openalex_docs(ctx: Context) -> Iterator[Doc]:
     per_query = config.settings()["gather"]["openalex_per_query"]
     for query in ctx.queries:
@@ -227,6 +245,7 @@ GENERATORS = {
     "wikipedia": wikipedia_docs,
     "wikivoyage": wikivoyage_docs,
     "references": reference_docs,
+    "press": press_docs,
     "openalex": openalex_docs,
     "gazetteer": gazetteer_docs,
 }

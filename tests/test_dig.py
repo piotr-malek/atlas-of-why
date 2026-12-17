@@ -40,6 +40,7 @@ ARTICLES = {
 }
 MAIN_LINKS = ["Coir", "Thottappally Spillway", "Kuttanad"]
 DESCRIPTIONS: dict[str, str] = {}
+POSTS: dict[str, list[dict]] = {}
 LINKS = [
     "https://geohack.toolforge.org/geohack.php?pagename=Kuttanad",
     "https://press.example.com/story",
@@ -66,6 +67,8 @@ def web(seen: list[httpx.Request]):
         if request.url.path == "/robots.txt":
             body = "User-agent: *\nDisallow: /" if host == "blocked.ac.in" else "User-agent: *\nAllow: /"
             return httpx.Response(200, headers={"content-type": "text/plain"}, text=body)
+        if request.url.path == "/wp-json/wp/v2/posts":
+            return httpx.Response(200, json=POSTS.get(host, []))
         if host == "www.wikidata.org":
             ids = params["ids"].split("|")
             return httpx.Response(200, json={"entities": {i: ENTITIES.get(i, {"missing": ""}) for i in ids}})
@@ -106,7 +109,7 @@ def web(seen: list[httpx.Request]):
             return html("Archived report")
         if host == "dead.gov.in":
             return httpx.Response(404)
-        if host in ("press.example.com", "admin.example.gov.in"):
+        if host in ("press.example.com", "admin.example.gov.in", "india.mongabay.com"):
             return html("Press story")
         if host == "journal.example.org":
             return html("Full paper")
@@ -383,3 +386,25 @@ def test_gather_reads_articles_about_the_country_first(con, question, monkeypatc
     rows = con.execute("SELECT title FROM sources WHERE family = 'wikipedia' ORDER BY rowid").fetchall()
     titles = [r[0] for r in rows]
     assert titles.index("Coir") < titles.index("Thottappally Spillway")
+
+
+def test_gather_reads_press_stories_found_by_wordpress_search_when_relevant(con, question, monkeypatch):
+    dig.expand(con, question, client=fake_ollama(EXPANSION, []))
+    post = {"title": {"rendered": "Why Kuttanad&#8217;s farmers leave"}, "excerpt": {"rendered": "<p>Floods</p>"}}
+    monkeypatch.setitem(
+        POSTS,
+        "india.mongabay.com",
+        [
+            {**post, "link": "https://india.mongabay.com/2021/08/kuttanad"},
+            {**post, "link": "https://india.mongabay.com/2024/coir", "title": {"rendered": "A coir market"}},
+        ],
+    )
+    seen: list[httpx.Request] = []
+    http = Http(transport=httpx.MockTransport(web(seen)), sleep=lambda s: None)
+    gather.gather(con, question, http, client=fake_ollama(EXPANSION, []))
+    urls = {r[0]: r[1] for r in con.execute("SELECT url, family FROM sources").fetchall()}
+    assert urls["https://india.mongabay.com/2021/08/kuttanad"] == "press"
+    assert "https://india.mongabay.com/2024/coir" not in urls
+    searches = [r for r in seen if r.url.path == "/wp-json/wp/v2/posts"]
+    assert {r.url.host for r in searches} == {"news.mongabay.com", "india.mongabay.com"}
+    assert searches[0].url.params["orderby"] == "relevance"

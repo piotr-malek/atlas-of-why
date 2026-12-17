@@ -40,7 +40,7 @@ jobs:
               gh release download space-latest --pattern "$file" --dir site/public/space --clobber
             done
           fi
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - name: dbt docs for /dbt/

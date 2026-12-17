@@ -34,6 +34,10 @@ const points = [
   ...d.viewpoints.map((v) => ({ lat: v.lat, lon: v.lon, label: `${v.name}: ${v.note}`, colour: '#c2702a' })),
 ];
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const sourceHref = (question: string) =>
+  SITE.correctionsEmail
+    ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Source for: ${d.title}`)}&body=${encodeURIComponent(`Question: ${question}\n\nSource (link or reference):\n\nMay we credit you by name in the corrections log? (yes/no, name):\n`)}`
+    : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Source for: ${d.title}`)}&body=${encodeURIComponent(question)}`;
 const correctionHref = SITE.correctionsEmail
   ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Correction: ${d.title}`)}`
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
@@ -87,6 +91,21 @@ const jsonLd = {
     }
 
     <div class="body"><Content /></div>
+    {
+      d.open_questions.length > 0 && (
+        <section class="box open-questions">
+          <h2>Open questions</h2>
+          <p>We couldn't find a published source for these. If you know one, send it: we check it and update the story.</p>
+          <ul>
+            {d.open_questions.map((q) => (
+              <li>
+                {q} <a href={sourceHref(q)}>Know a source? Send it</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       (rainy || riverPeak || d.when_to_see) && (
@@ -220,6 +239,9 @@ const jsonLd = {
     }
 
     <p class="meta">
+      {SITE.promise} <a href={url('open-questions/')}>Help us answer the open questions</a>.
+    </p>
+    <p class="meta">
       Last verified {fmt(lastVerified(story.id, d.last_verified))}. <a href={correctionHref}>Suggest a correction</a>.
     </p>
   </article>
@@ -236,6 +258,26 @@ const jsonLd = {
   figure img {
     width: 100%;
     height: auto;
+  }
+  .open-questions {
+    border-left: 4px solid #c2702a;
+  }
+  .open-questions li {
+    margin-bottom: 0.4rem;
+  }
+  .open-questions a {
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+  .body :global(details.questions) {
+    margin: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0.5rem;
+  }
+  .body :global(details.questions summary) {
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
   }
   figcaption,
   .meta,

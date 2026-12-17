@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-17, 01:00. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
+Last updated: 2026-12-17, 10:30. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
 
 ## Decisions of 2026-12-16 (Piotr, before a long time off)
 
@@ -29,7 +29,7 @@ Last updated: 2026-12-17, 01:00. Claude builds all remaining code (Piotr's tasks
 - **Tasks 1–3 (ERA5, climate dbt, GloFAS + pulse dbt): done** (`atlas/sources/{era5,glofas,rows}.py`, `dbt/models/*/stg_era5_daily…mart_entry_pulse`). entry-assets run 49907826361 backfilled all 3 points; ERA5 recent data reaches back 400 days (`SEASON_DAYS`) so season-to-date facts exist. Facts live: Salt Lake 1,620 mm/yr, July wettest; Kuttanad 2,900 mm, June; Sri Lanka 1,190 mm, November.
 - **Task 4 (source watch): done.** `atlas/sourcewatch.py`, `atlas-data source-watch`, `source-watch.yml` (Mon 01:17), marts `mart_source_status`, `mart_entry_verified`; one "Re-verify: <slug>" issue per entry; `atlas sync` marks entries re-verify. Site shows the last-verified date from the mart.
 - **Task 5 (discovery): done.** `atlas/discovery.py` (QLever first, WDQS fallback; MediaWiki API by POST), `discovery-refresh.yml` (matrix per country, merge job: `hotspots-place` → dbt `+mart_hotspots` → publish). Fixed on 2026-12-16: places abroad or at longitude 0 (kind `out_of_area`), places listed under two countries (one row per qid, as `stg_hotspots`), and the nearest-sea lookup (10× faster). **Run 49928067062 published 49,827 places**; issue #7 closed itself.
-- **Step 18 (season + questions): running** (`data/logs/season-chain.log`: sync done, season, then questions). `atlas season s01` (shortlist 300 of the top 400: season_fit, Wikipedia/Wikivoyage leads, Commons licence, OSM feature count, OpenAlex depth, theme cosine) and `atlas questions s01` (prompt `questions` v1: 3–5 cards per hotspot, dedupe at cosine ≥ 0.9, score 0.4 season + 0.2 positivity + 0.2 depth + 0.2 novelty). Needs `atlas sync` after the discovery run publishes `mart_hotspots`.
+- **Step 18 (season + questions): done.** `atlas season s01` (shortlist 300 of the top 400: season_fit, Wikipedia/Wikivoyage leads, Commons licence, OSM feature count, OpenAlex depth, theme cosine) and `atlas questions s01` (prompt `questions` v1: 3–5 cards per hotspot, dedupe at cosine ≥ 0.9, score 0.4 season + 0.2 positivity + 0.2 depth + 0.2 novelty) finished 2026-12-17 02:03: **810 cards** for 300 hotspots (+3 gold, unscored), 67% Ganges–Brahmaputra. Quality of the top 100: ~25 concrete water/land puzzles, ~20 off theme (literacy, tourism, astronomy), the rest templates ("How did river X shape the identity of Y"); whole states are hotspots.
 - **Task 9 (triage page): done.** `atlas triage [s01] [--port 8765]` → http://127.0.0.1:8765/. Card view keys: k keep, s skip, l later, n note, u undo; no more than 2 cards in a row from one system; novelty re-rank after every keep. Table view `/table` with country/system/decision/min-score filters and bulk keep/skip/later.
 - **Tasks 6–8 + steps 24/25/27 (extract, consolidate, dossier, draft, lint, verify, approve, publish): done.** `atlas dig Q [--until expand|gather|chunk|extract|consolidate|dossier]`, `atlas draft Q`, `atlas lint SLUG`, `atlas verify SLUG`, `atlas approve SLUG`, `atlas publish SLUG --out DIR` (dry run), `atlas entries`. Quotes match by NFKC normalisation + rapidfuzz ≥ 95 + unchanged numbers (`atlas/quotes.py`); rejected claims go to `claim_rejections`. Overrides in `workbench/overrides/<slug>.yaml` (`key: reason`).
 - **Kuttanad live run (gold-kuttanad):** extract 120 chunks in 25 min → 265 claims, 49 rejected (most from a PDF in a legacy Malayalam font: such paragraphs are now dropped at fetch); consolidate → 222 groups (78 solid); dossier OK (9 points, 0 dropped refs). Pipeline draft v3 (markers normalised, one retry when a section is short): 543 words, lint 0 errors; verify 17 of 34 sentences supported, 14 open (mostly uncited scene sentences). In the workbench: `drafts/kuttanad.md`, `verify/`.
@@ -39,8 +39,8 @@ Last updated: 2026-12-17, 01:00. Claude builds all remaining code (Piotr's tasks
 
 ## Next step
 
-1. **Running:** `atlas season s01` then `atlas questions s01` (about 2.5 h of gemma; the DB is locked meanwhile). Then check 150+ cards.
-2. Measure extract prompt v2 (claims must keep numbers, dates and actors inside the quote): re-extract one gold question with `atlas dig gold-sri-lanka-tanks --refresh` is too broad (re-gathers); use `extract.extract(..., refresh=True)` then consolidate, dossier, `atlas eval precision/recall`.
+1. Questions prompt v2 (concrete puzzle, no templates, no off-theme), tested on a sample of hotspots before any full re-run (full run ~2.5 h of gemma, DB locked).
+2. Extract prompt v2 measured on Sri Lanka tanks: precision 24 → 25/30 (still 4 partly), dossier recall 22% → 25%. The prompt alone does not fix "partly"; next lever is widening the stored span.
 3. Raise recall: the digs miss the press and linked Wikipedia pages the gold entries use. Gather now reads the question's Wikipedia titles before district articles; next, follow links from the main article ranked by similarity to the sub-questions.
 
 ## Piotr's one-time setup (still open)

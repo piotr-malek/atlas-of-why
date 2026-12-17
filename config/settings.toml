@@ -77,6 +77,7 @@ chunk_cap_per_source = 12  # one district census PDF took 51 of 120 Kuttanad chu
 claim_cluster_cosine = 0.85
 quote_fuzzy_min = 95
 claim_relevance_min = 2
+dossier_max_groups = 300  # gold digs 2026-12-17: 168-246 groups; 90 groups made a 3.8k-token dossier prompt
 lang_gap_min_en_bytes = 1000
 lang_gap_clip = 4
 

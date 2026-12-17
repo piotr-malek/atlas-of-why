@@ -42,12 +42,17 @@ def claim_recall(con: duckdb.DuckDBPyConnection, slug: str, question_id: str, *,
     threshold = config.settings()["evals"]["recall_cosine"]
     claims = gold(slug)["claims"]
     gold_vectors = embed.embed(con, [c["claim"] for c in claims], step="eval_recall", entity=slug, client=client)
-    dossier_groups = set(json.loads(_dossier_json(con, question_id).read_text())["groups"])
+    dossier = json.loads(_dossier_json(con, question_id).read_text())
+    dossier_groups = set(dossier["groups"])
+    cited_groups = set(dossier["answer_groups"])
+    for part in dossier["points"] + dossier["assumption_checks"]:
+        cited_groups |= set(part["groups"])
     rows = con.execute(
         "SELECT group_id, embedding FROM claims WHERE question_id = ? AND embedding IS NOT NULL", [question_id]
     ).fetchall()
     in_dossier = [v for g, v in rows if g and g.split(":")[-1] in dossier_groups]
     to_dossier = best_matches(gold_vectors, in_dossier)
+    to_cited = best_matches(gold_vectors, [v for g, v in rows if g and g.split(":")[-1] in cited_groups])
     to_any = best_matches(gold_vectors, [v for _, v in rows])
     return {
         "eval": "gold_claim_recall",
@@ -57,6 +62,7 @@ def claim_recall(con: duckdb.DuckDBPyConnection, slug: str, question_id: str, *,
         "gold_claims": len(claims),
         "pipeline_claims": len(rows),
         "dossier_claims": len(in_dossier),
+        "recall_cited": float((to_cited >= threshold).mean()),
         "recall_dossier": float((to_dossier >= threshold).mean()),
         "recall_extracted": float((to_any >= threshold).mean()),
         "missed": [c["id"] for c, s in zip(claims, to_dossier, strict=True) if s < threshold],

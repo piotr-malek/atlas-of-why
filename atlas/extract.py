@@ -102,7 +102,7 @@ def extract(
                     chunk_id,
                     item.claim,
                     item.quote,
-                    match.span,
+                    quotes.widen(text, match.span, item.claim, thresholds["span_widen_sentences"]),
                     match.score,
                     item.quote_en,
                     item.relevance,

@@ -37,3 +37,19 @@ def test_an_invented_quote_is_rejected():
 
 def test_a_tiny_quote_is_rejected():
     assert not quotes.find("Kerala", SOURCE, 95).ok
+
+
+def test_widen_prepends_the_sentences_that_name_what_the_quote_leaves_out():
+    source = (
+        "Kerala has many lakes.\n\nAbhaya Wewa is a reservoir built by King Pandukabhaya. "
+        "It was constructed in 380 BC. The dam of the reservoir is 10 m high."
+    )
+    span = "The dam of the reservoir is 10 m high."
+    assert quotes.widen(source, span, "The dam of Abhaya Wewa is 10 m high.", 1) == span
+    assert quotes.widen(source, span, "The dam of Abhaya Wewa is 10 m high.", 2) == (
+        "Abhaya Wewa is a reservoir built by King Pandukabhaya. It was constructed in 380 BC. " + span
+    )
+    assert quotes.widen(source, span, "The dam of the reservoir is 10 m high.", 2) == span
+    assert quotes.widen(source, "Abhaya Wewa is a reservoir", "Kerala's Abhaya Wewa is a reservoir", 2) == (
+        "Abhaya Wewa is a reservoir"
+    )

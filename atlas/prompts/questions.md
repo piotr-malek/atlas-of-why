@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 system: |
   You find the questions that make a place in Asia worth explaining. A good question starts from something a visitor can see or a fact that seems strange, and its answer lies in geography: water, rain, slope, soil, the sea, and how people adapted to them. You only use what the context below says; you never invent facts about the place.
 ---
@@ -13,10 +13,23 @@ $context
 Forces the atlas explains (use these ids):
 $forces
 
-Write 3 to 5 question cards. Each:
+Write 1 to 5 question cards. Fewer good cards beat filler: write one card if the context holds only one puzzle.
 
-- text: a question a curious reader would ask, at most 20 words, naming the place. Ask "why" or "how", about something physical or a human adaptation to it, never about a person, a war or a scandal.
-- hook: the observation from the context that makes the question interesting, one sentence of at most 30 words. Use only the context.
+A card is good when the context states something concrete that seems strange, and the answer needs water, rain, slope, soil, the sea or rivers to explain it. Good:
+- "Why do farmers in Kuttanad grow rice below sea level?"
+- "Why does Kolkata send its sewage to the fish ponds beyond Salt Lake?"
+- "Why do the tanks of Polonnaruwa still hold water after a thousand years?"
+- "Why does the Ravi now flow eight kilometres from Harappa?"
+
+Not a card:
+- a template that fits any place: "How did the river shape the identity of X?", "How has the landscape of X supported its growth?", "How does the geography of X influence its culture?"
+- a question whose answer is not physical geography: literacy, tourism numbers, an industry ranking, inheritance customs, astronomy, architecture for its own sake
+- a question about a person, a war or a scandal
+
+Each card:
+
+- text: the question, at most 20 words, naming the place (or a place inside it that the context names). Ask "why" or "how" about one specific thing.
+- hook: the observation from the context that makes the question strange, one sentence of at most 30 words, with the concrete detail (a number, a feature, a practice). Use only the context.
 - forces: 1 to 3 force ids from the list.
 - embedded_assumptions: facts the question takes for granted (for "Why are the houses on stilts?": "the houses are on stilts"); an empty list if none.
 - positivity: 1 to 5, how far the answer would leave a reader admiring how people live with this place (5) rather than pitying them (1).

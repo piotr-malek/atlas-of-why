@@ -63,7 +63,7 @@ def facts_for(con: duckdb.DuckDBPyConnection, point_id: str | None) -> list[tupl
     return con.execute("SELECT id, text FROM data_facts WHERE point_id = ? ORDER BY id", [point_id]).fetchall()
 
 
-def groups_for(con: duckdb.DuckDBPyConnection, question_id: str, limit: int = 90) -> list[tuple]:
+def groups_for(con: duckdb.DuckDBPyConnection, question_id: str, limit: int) -> list[tuple]:
     return con.execute(
         """
         SELECT position, status, families, summary, conflict_note
@@ -121,7 +121,8 @@ def write_dossier(
     countries = {c.iso2: c.name for c in config.scope().countries}
     point_id = point_for(question)
     facts = dict(facts_for(con, point_id))
-    rows = groups_for(con, question.id)
+    settings = config.settings()
+    rows = groups_for(con, question.id, settings["thresholds"]["dossier_max_groups"])
     groups = {f"g{pos}": (status, list(fams or []), summary, note) for pos, status, fams, summary, note in rows}
     variables = {
         "place": question.place,
@@ -142,6 +143,7 @@ def write_dossier(
         Dossier,
         step="dossier",
         entity=question.id,
+        num_ctx=settings["models"]["num_ctx_draft"],
         refresh=refresh,
         client=client,
     )

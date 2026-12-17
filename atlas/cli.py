@@ -310,7 +310,8 @@ def eval_cmd(
         if name == "recall":
             result = evals.claim_recall(con, slug, question_id)
             summary = (
-                f"recall {result['recall_dossier']:.0%} in the dossier, {result['recall_extracted']:.0%} extracted"
+                f"recall {result['recall_cited']:.0%} cited, {result['recall_dossier']:.0%} in the dossier, "
+                f"{result['recall_extracted']:.0%} extracted"
             )
         elif name == "precision":
             result = evals.extraction_precision(con, question_id)

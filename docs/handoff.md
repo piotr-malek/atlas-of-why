@@ -12,6 +12,8 @@ Last updated: 2026-12-17, 09:35. Claude builds all remaining code (Piotr's tasks
 
 ## Decisions for Piotr to veto
 
+Piotr 2026-12-17: keep all as listed; tweak later if needed.
+
 1. **Halves labels** (`evals/halves_check.yaml`): kept as proposed; 57/58 pass, Dieng Plateau is a pin on the divide.
 2. **Forces** (`config/forces.yaml`): the 20 drafted forces kept unchanged.
 3. **Rainy month = normal ≥ 150 mm** kept (Salt Lake Jun–Sep, Kuttanad Apr–Nov); now a dbt var `rainy_month_mm`.
@@ -51,9 +53,10 @@ Last updated: 2026-12-17, 09:35. Claude builds all remaining code (Piotr's tasks
 
 ## Piotr's one-time setup (still open)
 
-- Actions secrets: `NTFY_TOPIC` (subscribe in the ntfy app), healthchecks.io ping URLs `HC_HEARTBEAT`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE`, `HC_SOURCE_WATCH` (weekly, grace 1 day).
-- Pin the "Weekly heartbeat" issue (#4). Project email (then set `correctionsEmail` in `site/src/site.ts`).
-- Review the gold drafts in the workbench and the vetoable decisions above.
+- **healthchecks.io** (account made 2026-12-17): 4 checks with cron schedules in UTC and 1-day grace (heartbeat `21 7 * * 1`, source-watch `17 1 * * 1`, weekly-refresh `43 2 * * 3`, seen-from-space `37 4 * * 6`); their ping URLs as Actions secrets `HC_HEARTBEAT`, `HC_SOURCE_WATCH`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (`gh secret set NAME`). Then Claude dispatches each workflow once to see the check go green.
+- **No ntfy** (Piotr 2026-12-17: the project stays on the laptop, no phone). Alerts are email only: GitHub issue notifications (failure issues, heartbeat comments on pinned #4) and healthchecks.io's email integration. `NTFY_TOPIC` stays unset; `notify.send` then does nothing.
+- Done 2026-12-17: project email atlasofwhyhq@gmail.com (site `correctionsEmail`, e384be1); issue #4 pinned.
+- Review the gold drafts in the workbench (Piotr will do it once the code work is finished).
 
 ## Build order (Piotr's decision, updated 2026-12-16)
 
@@ -82,6 +85,7 @@ Track 1 code: all Claude's. Track 2 content: Claude researches and drafts; Piotr
 ## Plan changes (not yet in the plan text)
 
 - Text licence CC BY-NC-SA 4.0. Gold entry drafts live in the workbench, not `evals/gold/`.
+- Alerts by email only (no ntfy push, [C14] and 5.6): healthchecks.io alerts through email, not ntfy.
 - River points set by hand, must pass the 3× HydroRIVERS ratio [C40]. GloFAS from 1997 (climatology 1997–2021).
 - ERA5 recent window 400 days (season-to-date needs up to 12 months back).
 - `entry-assets` caps new points per run (4). SPARQL: QLever first. Wikipedia cited by `oldid`.

@@ -17,7 +17,7 @@ Sourced geography stories for places in Asia: a data platform on GitHub Actions,
 - Commit and push without asking, small commits, one step at a time. Ask before: anything that publishes an entry, any dependency that needs an account, any cloud-model call (give a cost estimate). Local Ollama runs under ~1 h need no approval.
 - Python 3.13 with `uv`. `uv run ruff check . && uv run ruff format --check . && uv run pytest -q` before every push. Syntax-check with `ast.parse`, never `py_compile`.
 - Config over code: thresholds and weights live in `config/settings.toml`.
-- **Keep the laptop awake only while work runs.** Wrap a long run so the hold ends with it: `nohup caffeinate -i <command> > data/logs/<name>.log 2>&1 &`; for a process already running, `caffeinate -i -w <pid>`. Never a fixed long timer (`caffeinate -t 43200`): a run that ends at 2 am must let the Mac sleep at 2 am. To hold the Mac awake for a session's own work between runs, use `caffeinate -i -t 3600` and re-arm it each hour only while something still runs.
+- **Keep the laptop awake only while work runs.** Wrap a long run so the hold ends with it: `nohup caffeinate -i <command> > data/logs/<name>.log 2>&1 &`; for a process already running, `caffeinate -i -w <pid>`. Never a fixed long timer (`caffeinate -t 43200`): a run that ends at 2 am must let the Mac sleep at 2 am. To hold the Mac awake for a session's own work between runs, use `caffeinate -i -t 3600` and re-arm it each hour only while something still runs. caffeinate does not stop lid-close sleep: a run pauses while the lid is shut (2026-12-17: 33 min) and resumes on wake.
 
 ## Layout
 

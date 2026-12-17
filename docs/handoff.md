@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-17, 07:15. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
+Last updated: 2026-12-17, 07:45. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
 
 ## Decisions of 2026-12-16 (Piotr, before a long time off)
 
@@ -25,6 +25,7 @@ Last updated: 2026-12-17, 07:15. Claude builds all remaining code (Piotr's tasks
 11. **Place kinds v2** (2026-12-17): the list now covers the full run (462 classes; `other` 24,668 → 2,401 places). New excluded kind **`province`** (first-level divisions: Indian states, provinces, prefectures, Bangladesh divisions, Malaysian and Myanmar states): their pageviews put them in the top 400 but their cards were the vaguest. Non-places (time zone, ethnic group, civilisation, upper house, supreme court, constituencies) are excluded.
 12. **Questions prompt v2:** 1–5 cards (was 3–5), the hook must carry a concrete strange fact, template and off-theme questions are named as non-cards. Untriaged cards from an older prompt or a hotspot that left the shortlist are deleted when `atlas questions` runs; triaged and gold cards never.
 13. **Gather ranks linked Wikipedia pages** (graph, expand titles, admin areas, and now the main article's links) by bge-m3 cosine to the question + sub-questions, pages naming the country first.
+14. **Press source kind:** WordPress site search (`orderby=relevance`) on Mongabay (global; India for IN) and Groundviews (LK), queries = place + OpenAlex queries, ranked by bge-m3, cosine ≥ 0.5, budget 2 (references 10 → 8). Down To Earth, Dialogue Earth, The Diplomat, India Water Portal answer 403 to bots.
 
 ## Current state
 
@@ -43,7 +44,7 @@ Last updated: 2026-12-17, 07:15. Claude builds all remaining code (Piotr's tasks
 ## Next step
 
 1. When the chain finishes: check the new shortlist (no provinces or non-places) and the v2 cards; record the gold recall/precision after the gather change in `evals/results/README.md` (baseline: dossier recall Kuttanad 19%, Salt Lake 15%, Sri Lanka 25%).
-2. Recall, next levers: press. Mongabay (missed in all 3 digs, 15 gold claims for Sri Lanka), Scroll, Down To Earth, Al Jazeera carry most missed gold facts; Thanneermukkom Bund and Bidyadhari River are not linked from the main articles at all.
+2. Recall: press search (Mongabay, Groundviews) is in since 07:40 and runs in the chain's re-digs; Scroll, Down To Earth and Al Jazeera have no open search. Thanneermukkom Bund and Bidyadhari River are not linked from the main articles at all.
 3. Precision: extract prompt v2 left 4 "partly" claims of 30 on Sri Lanka; next lever is widening the stored span to the sentence before.
 
 ## Piotr's one-time setup (still open)

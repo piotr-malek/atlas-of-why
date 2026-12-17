@@ -69,6 +69,7 @@ def load(con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rej
     now = datetime.now()
     seen: set[str] = set()
     for position, c in enumerate(kept, start=1):
+        position = c.get("position", position)
         source_id = f"{question_id}:src-{hashlib.sha256(c['url'].encode()).hexdigest()[:10]}"
         if source_id not in seen:
             seen.add(source_id)

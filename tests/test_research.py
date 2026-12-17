@@ -66,3 +66,16 @@ def test_review_writes_the_checklist_and_open_questions(con, data_dir):
     text = report.read_text()
     assert "Checklist 7 of 8 passed" in text
     assert "❌ K5" in text and "high, answered no: Does it smell?" in text
+
+
+def test_link_wraps_the_anchor_once_and_build_points_it_at_the_note_page():
+    from atlas import entries, notes
+
+    body, done = notes.link("The ponds do not smell much. [c:r001]", "do not smell", "sewage-ponds")
+    assert done and body == "The ponds [do not smell](note:sewage-ponds) much. [c:r001]"
+    assert notes.link(body, "ponds", "sewage-ponds") == (body, False)
+    assert notes.linked(body) == ["sewage-ponds"]
+    assert entries.collapse_questions("## Change\n\nA.\n\n## Questions readers ask\n\n**Q?** A.\n\n**R?** B.") == (
+        '## Change\n\nA.\n\n<details class="questions">\n<summary>Questions readers ask (2)</summary>\n\n'
+        "**Q?** A.\n\n**R?** B.\n\n</details>"
+    )

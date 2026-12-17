@@ -47,7 +47,7 @@ This section covers what is changing now, and what drives it.
 
 **Where do the questions come from?** Each story ends with six to eight questions a first-time reader asks, folded until the reader opens them. Each answer is cited like the story.
 
-**Why folded?** The story stays short; the depth is one click away.
+**Why folded?** The story stays short; the depth is one click away. A general mechanism links to a [science note](../../notes/layout-sample-note/) that opens in a small panel.
 
 </details>
 

@@ -293,6 +293,22 @@ def review_cmd(
     typer.echo(f"review: {path}")
 
 
+@app.command("notes")
+def notes_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    refresh: Annotated[bool, typer.Option(help="Ask again even if done for this text.")] = False,
+) -> None:
+    """Write science notes for the general mechanisms a story relies on, verify them and link them in the story."""
+    from atlas import entries, notes, verify
+
+    with db.connect() as con:
+        for note in notes.write_notes(con, slug, refresh=refresh):
+            if note.get("new"):
+                verify.verify(con, f"note-{note['slug']}")
+                entries.refresh(con, f"note-{note['slug']}")
+            typer.echo(f"note: {note}")
+
+
 @app.command("story")
 def story_cmd(
     question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
@@ -303,7 +319,7 @@ def story_cmd(
     refresh: Annotated[bool, typer.Option(help="Redo research and drafting even if done before.")] = False,
 ) -> None:
     """Research, draft, lint, review and verify one story; rerun after a usage limit and finished steps are skipped."""
-    from atlas import dig, draft, entries, lint, llm, research, review, verify
+    from atlas import dig, draft, entries, lint, llm, notes, research, review, verify
 
     try:
         with db.connect() as con:
@@ -315,6 +331,12 @@ def story_cmd(
             path = draft.write_draft(con, question, slug=slug, refresh=refresh, take_over_draft=take_over_draft)
             typer.echo(f"draft: {path}")
             entry = entries.get(con, path.stem.removesuffix(".regenerated"))
+            for note in notes.write_notes(con, entry.slug):
+                typer.echo(f"note: {note}")
+                if note.get("new"):
+                    verify.verify(con, f"note-{note['slug']}")
+                    entries.refresh(con, f"note-{note['slug']}")
+            entry = entries.get(con, entry.slug)
             problems = lint.lint(
                 entry.path.read_text(),
                 _place_names(con, entry.question_id, entry.point_id),

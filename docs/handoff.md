@@ -53,8 +53,8 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 
 ## Piotr's one-time setup (still open)
 
-- **healthchecks.io** (account made 2026-12-17): 4 checks with cron schedules in UTC and 1-day grace (heartbeat `21 7 * * 1`, source-watch `17 1 * * 1`, weekly-refresh `43 2 * * 3`, seen-from-space `37 4 * * 6`); their ping URLs as Actions secrets `HC_HEARTBEAT`, `HC_SOURCE_WATCH`, `HC_WEEKLY_REFRESH`, `HC_SEEN_FROM_SPACE` (`gh secret set NAME`). Then Claude dispatches each workflow once to see the check go green.
-- **No ntfy** (Piotr 2026-12-17: the project stays on the laptop, no phone). Alerts are email only: GitHub issue notifications (failure issues, heartbeat comments on pinned #4) and healthchecks.io's email integration. `NTFY_TOPIC` stays unset; `notify.send` then does nothing.
+- **healthchecks.io: secrets set 2026-12-17.** 4 checks (cron in UTC, 1-day grace); weekly-refresh, seen-from-space and source-watch dispatched once to turn them green; heartbeat waits for `NTFY_TOPIC` so one run tests both.
+- **ntfy on the Mac, not the phone** (Piotr 2026-12-17: wants dev-style push, not email; laptop only). ntfy web app installed as a Mac app (Safari Share → Add to Dock, or Chrome install icon), subscribed to a random topic; same topic as Actions secret `NTFY_TOPIC` and as healthchecks.io's ntfy integration. Delivery needs the browser/app running; ntfy pauses background pushes if the app is not opened for a week. Then Claude dispatches the heartbeat to test.
 - Done 2026-12-17: project email atlasofwhyhq@gmail.com (site `correctionsEmail`, e384be1); issue #4 pinned.
 - Review the gold drafts in the workbench (Piotr will do it once the code work is finished).
 
@@ -85,7 +85,7 @@ Track 1 code: all Claude's. Track 2 content: Claude researches and drafts; Piotr
 ## Plan changes (not yet in the plan text)
 
 - Text licence CC BY-NC-SA 4.0. Gold entry drafts live in the workbench, not `evals/gold/`.
-- Alerts by email only (no ntfy push, [C14] and 5.6): healthchecks.io alerts through email, not ntfy.
+- ntfy pushes go to the ntfy web app on the Mac, not a phone.
 - River points set by hand, must pass the 3× HydroRIVERS ratio [C40]. GloFAS from 1997 (climatology 1997–2021).
 - ERA5 recent window 400 days (season-to-date needs up to 12 months back).
 - `entry-assets` caps new points per run (4). SPARQL: QLever first. Wikipedia cited by `oldid`.

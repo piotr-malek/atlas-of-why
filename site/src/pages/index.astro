@@ -19,7 +19,8 @@ const points = stories.map((s) => ({
   <h1>{SITE.tagline}</h1>
   <p>
     Atlas of Why explains the ordinary view in front of you, a lake, a canal, houses on stilts, a street grid, through
-    the land, the water and the people who adapted to them. Every factual sentence links to its source.
+    the land, the water and the people who adapted to them. {SITE.promise}
+    <a href={url('open-questions/')}>Help us answer</a> the questions no source covers yet.
   </p>
 
   <LazyMap points={points} label="Show the map of stories" />

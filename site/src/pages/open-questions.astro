@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../site';
+
+const stories = (await getCollection('stories')).filter((s) => !s.data.placeholder && s.data.open_questions.length);
+const href = (title: string, question: string) =>
+  SITE.correctionsEmail
+    ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Source for: ${title}`)}&body=${encodeURIComponent(`Question: ${question}\n\nSource (link or reference):\n`)}`
+    : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Source for: ${title}`)}&body=${encodeURIComponent(question)}`;
+---
+
+<Base title="Help us answer" description="Questions our stories raise that no published source we found answers yet.">
+  <h1>Help us answer</h1>
+  <p>
+    {SITE.promise} These are the questions our stories raise that no published source we found answers yet. If you know
+    a source, a paper, a report, an article, a book, send it. We check every source the same way, update the story, and
+    credit you in its corrections log if you want.
+  </p>
+  {stories.length === 0 && <p>No open questions yet.</p>}
+  {
+    stories.map((s) => (
+      <section>
+        <h2>
+          <a href={url(`stories/${s.id}/`)}>{s.data.title}</a>
+        </h2>
+        <ul>
+          {s.data.open_questions.map((q) => (
+            <li>
+              {q} <a href={href(s.data.title, q)}>Send a source</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

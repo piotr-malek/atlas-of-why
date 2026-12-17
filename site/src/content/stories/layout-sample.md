@@ -15,6 +15,8 @@ notice:
   - The "When you're there, notice" box holds three to five things to look for on the spot.
   - Each one points at something visible, not a fact to memorise.
   - This sample has no real observations.
+open_questions:
+  - An "Open questions" box lists what readers ask that no published source we found answers, each with a link to send a source.
 sources:
   - title: Atlas of Why plan (this project)
     url: https://github.com/piotr-malek/atlas-of-why/blob/main/docs/plan.md
@@ -39,3 +41,13 @@ This section explains how people adapted to that setting, and why.
 ## Change
 
 This section covers what is changing now, and what drives it.
+
+<details class="questions">
+<summary>Questions readers ask (2)</summary>
+
+**Where do the questions come from?** Each story ends with six to eight questions a first-time reader asks, folded until the reader opens them. Each answer is cited like the story.
+
+**Why folded?** The story stays short; the depth is one click away.
+
+</details>
+

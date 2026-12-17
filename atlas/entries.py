@@ -8,7 +8,7 @@ from pathlib import Path
 import duckdb
 import yaml
 
-from atlas import advice, config, db, lint
+from atlas import advice, config, db, draft, lint
 from atlas.draft import content_hash
 from atlas.verify import overrides
 
@@ -144,6 +144,19 @@ def _claims_for(con: duckdb.DuckDBPyConnection, question_id: str, ref: str) -> l
     ]
 
 
+def collapse_questions(body: str) -> str:
+    """The site shows the reader questions folded: a details block the reader opens."""
+    heading = f"## {draft.QUESTIONS}"
+    if heading not in body:
+        return body
+    before, after = body.split(heading, 1)
+    asked = len([p for p in after.strip().split("\n\n") if p.strip()])
+    return (
+        f'{before}<details class="questions">\n<summary>{draft.QUESTIONS} ({asked})</summary>\n\n'
+        f"{after.strip()}\n\n</details>"
+    )
+
+
 def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, dict]:
     """Turn an approved entry into the site file (markers → numbered footnotes) and its public claims file."""
     entry = get(con, slug)
@@ -199,7 +212,7 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
     def replace(match: re.Match) -> str:
         return "".join(footnote(r.strip()) for r in match.group(1).split(",") if r.strip())
 
-    out_body = lint.MARKER.sub(replace, body).rstrip() + "\n\n" + "\n".join(notes) + "\n"
+    out_body = collapse_questions(lint.MARKER.sub(replace, body).rstrip()) + "\n\n" + "\n".join(notes) + "\n"
     place = (
         con.execute("SELECT half, basin_id FROM mart_entry_place WHERE point_id = ?", [entry.point_id]).fetchone()
         if _has_table(con, "mart_entry_place")

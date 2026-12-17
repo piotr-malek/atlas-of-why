@@ -34,6 +34,7 @@ const stories = defineCollection({
       .optional(),
     when_to_see: z.string().optional(),
     notice: z.array(z.string()).min(3).max(5),
+    open_questions: z.array(z.string()).max(8).default([]),
     threads: z
       .object({
         deeper: z.array(z.string()).default([]),

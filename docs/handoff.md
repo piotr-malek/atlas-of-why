@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-17, 08:20. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
+Last updated: 2026-12-17, 08:35. Claude builds all remaining code (Piotr's tasks 1–9 included), then the content; Piotr approves and edits all content. Read this first; older step detail is in `docs/handoff_archive.md`.
 
 ## Decisions of 2026-12-16 (Piotr, before a long time off)
 
@@ -44,9 +44,10 @@ Last updated: 2026-12-17, 08:20. Claude builds all remaining code (Piotr's tasks
 
 ## Next step
 
-1. When the chain finishes: check the new shortlist (no provinces or non-places) and the v2 cards; record the gold recall/precision after the gather change in `evals/results/README.md` (baseline: dossier recall Kuttanad 19%, Salt Lake 15%, Sri Lanka 25%).
-2. Recall: press search (Mongabay, Groundviews) is in since 07:40 and runs in the chain's re-digs; Scroll, Down To Earth and Al Jazeera have no open search. Thanneermukkom Bund and Bidyadhari River are not linked from the main articles at all.
-3. Precision: extract prompt v2 left 4 "partly" claims of 30 on Sri Lanka; next lever is widening the stored span to the sentence before.
+1. When the chain finishes: record Kuttanad and Salt Lake recall/precision in `evals/results/README.md` (baseline dossier recall Kuttanad 19%, Salt Lake 15%). Sri Lanka done: extracted recall 28% → 54%, dossier 25% → 31%, precision 22/30. Re-dig Sri Lanka once more: its gather ran before the round-robin fill fix (0c4e2c7) and took 16 Wikipedia pages.
+2. **Dossier cut is now the main recall gap:** `dossier.groups_for` passes only the first 90 claim groups (of 231 for Sri Lanka), sorted by max claim relevance then family count, and the recall eval counts exactly those. Check where the found-but-cut gold facts sit in that order; levers: raise the cap to ~150 with `num_ctx` 16384 for the dossier step, or order by cosine to the sub-questions.
+3. Recall: press search (Mongabay, Groundviews) is in since 07:40 and runs in the chain's re-digs; Scroll, Down To Earth and Al Jazeera have no open search. Thanneermukkom Bund and Bidyadhari River are not linked from the main articles at all.
+4. Precision: extract prompt v2 left 4 "partly" claims of 30 on Sri Lanka; next lever is widening the stored span to the sentence before.
 
 ## Piotr's one-time setup (still open)
 

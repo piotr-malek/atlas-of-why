@@ -46,15 +46,14 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 
 ## Next step
 
-1. **Slack (waiting on Piotr's webhook):** see the setup section; then test with a heartbeat dispatch.
-2. **Recall gap is now gather/extract** (dossier = extracted). Salt Lake lowest (38%): "country first" in `gather.wikipedia_docs` promotes other Indian Ramsar sites over the place's own admin area (Bidhannagar, ranked 17th of 156 by cosine). Options: admin areas first (reverses `test_gather_reads_expansion_titles_before_admin_area_articles`), or a cosine floor for the country tier. Bidyadhari River and Thanneermukkom Bund are not linked from the main articles at all.
-3. **Draft recall:** measure which gold facts reach the draft (the dossier cites only 15–30 groups; the draft sees all). Check the draft prompt fits 16k with ~240 groups (dossier prompt 8.9k at 239 groups).
-4. Precision: Salt Lake 26/30 and Sri Lanka 26/30, one short of target; look at the 4 non-supported each.
+1. **Recall gap is now gather/extract** (dossier = extracted). Salt Lake lowest (38%): "country first" in `gather.wikipedia_docs` promotes other Indian Ramsar sites over the place's own admin area (Bidhannagar, ranked 17th of 156 by cosine). Options: admin areas first (reverses `test_gather_reads_expansion_titles_before_admin_area_articles`), or a cosine floor for the country tier. Bidyadhari River and Thanneermukkom Bund are not linked from the main articles at all.
+2. **Draft recall:** measure which gold facts reach the draft (the dossier cites only 15–30 groups; the draft sees all). Check the draft prompt fits 16k with ~240 groups (dossier prompt 8.9k at 239 groups).
+3. Precision: Salt Lake 26/30 and Sri Lanka 26/30, one short of target; look at the 4 non-supported each.
 
 ## Piotr's one-time setup (still open)
 
-- **healthchecks.io: secrets set 2026-12-17.** 4 checks (cron in UTC, 1-day grace); weekly-refresh, seen-from-space and source-watch dispatched once to turn them green; heartbeat waits for `NTFY_TOPIC` so one run tests both.
-- **Slack** (Piotr 2026-12-17: native Mac notifications; reverses [C14]; workspace + `#ntf` made). Piotr: Slack app with an Incoming Webhook to `#ntf` → Actions secret `APPRISE_URLS` (workflows pass it since f674550) and `export APPRISE_URLS=…` in `~/.zshrc` for laptop runs; healthchecks.io Slack integration to `#ntf`. Then Claude dispatches heartbeat to test. Mission-control extras (morning brief, river watch, run reports, review queue) offered; Piotr 2026-12-17: not for now, alerts only.
+- **healthchecks.io: done 2026-12-17.** 4 checks (cron in UTC, 1-day grace), each workflow run once and green.
+- **Slack: done 2026-12-17** (Piotr: native Mac notifications; reverses [C14]). App "Atlas of Why" with an incoming webhook to `#ntf` as Actions secret `APPRISE_URLS`; healthchecks.io's Slack integration posts to `#ntf` too. Heartbeat dispatched 09:48: green, comment on #4. Alerts only for now (Piotr declined the mission-control extras).
 - Done 2026-12-17: project email atlasofwhyhq@gmail.com (site `correctionsEmail`, e384be1); issue #4 pinned.
 - Review the gold drafts in the workbench (Piotr will do it once the code work is finished).
 

@@ -1,13 +1,14 @@
 import hashlib
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
 import duckdb
+import numpy as np
 
-from atlas import config, db, dig, openalex, runs, webtext, wiki
+from atlas import config, db, dig, embed, openalex, runs, webtext, wiki
 from atlas.http import Http
 
 KINDS = ["wikipedia", "wikivoyage", "references", "openalex", "gazetteer"]
@@ -40,6 +41,7 @@ class Context:
     links: list[tuple[str, str | None]] = field(default_factory=list)
     hotspot: dict = field(default_factory=dict)
     linked: dict[str, dict] = field(default_factory=dict)
+    rank: Callable[[list[str]], list[float]] | None = None
 
 
 def source_id(question_id: str, url: str) -> str:
@@ -81,27 +83,43 @@ def wikipedia_docs(ctx: Context) -> Iterator[Doc]:
     country = next(c for c in config.scope().countries if c.iso2 == ctx.question.country)
     own = wiki.sitelinks(ctx.hotspot)
     topical = set(wiki.linked_qids(ctx.hotspot, [p for p in wiki.GRAPH_PROPERTIES if p not in wiki.ADMIN_PROPERTIES]))
-    wanted: list[tuple[str | tuple[str, str], bool]] = []
-    if title := own.get("en.wikipedia.org") or ctx.question.enwiki_title:
-        wanted.append((("en.wikipedia.org", title), True))
+    first: list[tuple[str, str]] = []
+    main = own.get("en.wikipedia.org") or ctx.question.enwiki_title
+    if main:
+        first.append(("en.wikipedia.org", main))
     local = [(f"{w}.wikipedia.org", own[f"{w}.wikipedia.org"]) for w in country.wikis if f"{w}.wikipedia.org" in own]
     local.sort(key=lambda item: wiki.page_length(ctx.http, *item), reverse=True)
-    wanted += [(item, True) for item in local[:2]]
+    first += local[:2]
+    for item in first:
+        if doc := _wiki_doc(ctx, *item, kind="wikipedia", family="wikipedia", references=True):
+            yield doc
     linked = [
-        (("en.wikipedia.org", title), qid in topical)
+        (title, qid in topical)
         for qid, entity in ctx.linked.items()
         if (title := wiki.sitelinks(entity).get("en.wikipedia.org"))
     ]
-    wanted += [item for item in linked if item[1]]
-    wanted += [(title, False) for title in ctx.titles]
-    wanted += [item for item in linked if not item[1]]
-    for item, references in wanted:
-        if isinstance(item, str):
-            confirmed = wiki.exists(ctx.http, "en.wikipedia.org", item)
-            if not confirmed:
-                continue
-            item = ("en.wikipedia.org", confirmed)
-        if doc := _wiki_doc(ctx, *item, kind="wikipedia", family="wikipedia", references=references):
+    pool: dict[str, bool] = {}
+    for title, references in [
+        *[item for item in linked if item[1]],
+        *[(title, False) for title in ctx.titles],
+        *[item for item in linked if not item[1]],
+        *[(title, False) for title in (wiki.links(ctx.http, "en.wikipedia.org", main) if main and ctx.rank else [])],
+    ]:
+        pool.setdefault(title, references)
+    described: dict[str, str] = {}
+    references: dict[str, bool] = {}
+    for asked, (title, description) in wiki.descriptions(ctx.http, "en.wikipedia.org", list(pool)).items():
+        if title != main and title not in described:
+            described[title] = description
+            references[title] = pool[asked]
+    candidates = list(described)
+    if ctx.rank and candidates:
+        scores = ctx.rank([f"{title}: {described[title]}".rstrip(": ") for title in candidates])
+        local = [country.name in f"{title} {described[title]}" for title in candidates]
+        order = sorted(range(len(candidates)), key=lambda i: (not local[i], -scores[i]))
+        candidates = [candidates[i] for i in order]
+    for title in candidates:
+        if doc := _wiki_doc(ctx, "en.wikipedia.org", title, "wikipedia", "wikipedia", references=references[title]):
             yield doc
 
 
@@ -278,7 +296,17 @@ def store(con: duckdb.DuckDBPyConnection, question_id: str, docs: list[Doc]) -> 
     return len(rows)
 
 
-def gather(con: duckdb.DuckDBPyConnection, question: dig.Question, http: Http, *, refresh: bool = False) -> int:
+def relevance(con: duckdb.DuckDBPyConnection, question: dig.Question, texts: list[str], client=None) -> list[float]:
+    asks = [question.text, *dig.subquestions(con, question.id, ("sub", "assumption"))]
+    vectors = embed.embed(con, asks + texts, step="gather_rank", entity=question.id, client=client)
+    matrix = np.asarray(vectors, dtype=np.float32)
+    matrix /= np.maximum(np.linalg.norm(matrix, axis=1, keepdims=True), 1e-12)
+    return (matrix[len(asks) :] @ matrix[: len(asks)].T).max(axis=1).tolist()
+
+
+def gather(
+    con: duckdb.DuckDBPyConnection, question: dig.Question, http: Http, *, refresh: bool = False, client=None
+) -> int:
     existing = con.execute("SELECT count(*) FROM sources WHERE question_id = ?", [question.id]).fetchone()[0]
     if existing and not refresh:
         return existing
@@ -288,6 +316,7 @@ def gather(con: duckdb.DuckDBPyConnection, question: dig.Question, http: Http, *
         titles=dig.suggested_titles(con, question.id),
         queries=dig.subquestions(con, question.id, ("openalex_query",)),
         briefs=dig.briefs_for(question),
+        rank=lambda texts: relevance(con, question, texts, client),
     )
 
     def work() -> tuple[object, None, None]:

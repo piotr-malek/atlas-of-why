@@ -141,6 +141,62 @@ def exists(http: Http, site: str, title: str) -> str | None:
     return page["title"]
 
 
+def links(http: Http, site: str, title: str) -> list[str]:
+    params = {
+        "action": "query",
+        "prop": "links",
+        "plnamespace": "0",
+        "pllimit": "max",
+        "redirects": "1",
+        "titles": title,
+        "format": "json",
+        "formatversion": "2",
+    }
+    found: list[str] = []
+    while True:
+        response = http.get(f"https://{site}/w/api.php", params=params)
+        response.raise_for_status()
+        data = response.json()
+        for page in data.get("query", {}).get("pages", []):
+            found += [link["title"] for link in page.get("links", [])]
+        if "continue" not in data:
+            return found
+        params = {**params, **data["continue"]}
+
+
+def descriptions(http: Http, site: str, titles: list[str]) -> dict[str, tuple[str, str]]:
+    found: dict[str, tuple[str, str]] = {}
+    for start in range(0, len(titles), 50):
+        batch = titles[start : start + 50]
+        response = http.get(
+            f"https://{site}/w/api.php",
+            params={
+                "action": "query",
+                "prop": "description|pageprops",
+                "ppprop": "disambiguation",
+                "redirects": "1",
+                "titles": "|".join(batch),
+                "format": "json",
+                "formatversion": "2",
+            },
+        )
+        response.raise_for_status()
+        query = response.json().get("query", {})
+        resolved = {t: t for t in batch}
+        for step in ("normalized", "redirects"):
+            for pair in query.get(step, []):
+                for asked, target in resolved.items():
+                    if target == pair["from"]:
+                        resolved[asked] = pair["to"]
+        pages = {
+            page["title"]: page.get("description", "")
+            for page in query.get("pages", [])
+            if not page.get("missing") and not page.get("invalid") and "disambiguation" not in page.get("pageprops", {})
+        }
+        found.update({asked: (target, pages[target]) for asked, target in resolved.items() if target in pages})
+    return found
+
+
 def external_links(http: Http, site: str, revid: int) -> list[str]:
     response = http.get(
         f"https://{site}/w/api.php",

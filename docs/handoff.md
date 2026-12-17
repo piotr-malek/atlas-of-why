@@ -46,7 +46,7 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 
 ## Next step
 
-1. **Alerts channel (waiting on Piotr):** he wants native Mac notifications, not phone or email. Offered Discord (recommended), Slack (reverses [C14]) or Gitify (GitHub notifications only). For Discord/Slack: pass `APPRISE_URLS: ${{ secrets.APPRISE_URLS }}` next to `NTFY_TOPIC` in the 6 workflows (`notify.py` already reads it), Piotr adds the webhook as that secret and connects healthchecks.io to the same channel; then dispatch heartbeat to test.
+1. **Slack (waiting on Piotr's webhook):** see the setup section; then test with a heartbeat dispatch and build the mission-control items he picks.
 2. **Recall gap is now gather/extract** (dossier = extracted). Salt Lake lowest (38%): "country first" in `gather.wikipedia_docs` promotes other Indian Ramsar sites over the place's own admin area (Bidhannagar, ranked 17th of 156 by cosine). Options: admin areas first (reverses `test_gather_reads_expansion_titles_before_admin_area_articles`), or a cosine floor for the country tier. Bidyadhari River and Thanneermukkom Bund are not linked from the main articles at all.
 3. **Draft recall:** measure which gold facts reach the draft (the dossier cites only 15–30 groups; the draft sees all). Check the draft prompt fits 16k with ~240 groups (dossier prompt 8.9k at 239 groups).
 4. Precision: Salt Lake 26/30 and Sri Lanka 26/30, one short of target; look at the 4 non-supported each.
@@ -54,7 +54,7 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 ## Piotr's one-time setup (still open)
 
 - **healthchecks.io: secrets set 2026-12-17.** 4 checks (cron in UTC, 1-day grace); weekly-refresh, seen-from-space and source-watch dispatched once to turn them green; heartbeat waits for `NTFY_TOPIC` so one run tests both.
-- **ntfy on the Mac, not the phone** (Piotr 2026-12-17: wants dev-style push, not email; laptop only). ntfy web app installed as a Mac app (Safari Share → Add to Dock, or Chrome install icon), subscribed to a random topic; same topic as Actions secret `NTFY_TOPIC` and as healthchecks.io's ntfy integration. Delivery needs the browser/app running; ntfy pauses background pushes if the app is not opened for a week. Then Claude dispatches the heartbeat to test.
+- **Slack** (Piotr 2026-12-17: native Mac notifications; reverses [C14]; workspace + `#ntf` made). Piotr: Slack app with an Incoming Webhook to `#ntf` → Actions secret `APPRISE_URLS` (workflows pass it since f674550) and `export APPRISE_URLS=…` in `~/.zshrc` for laptop runs; healthchecks.io Slack integration to `#ntf`. Then Claude dispatches heartbeat to test. Mission-control ideas offered (morning brief, river watch, laptop run reports, review queue): build what he picks.
 - Done 2026-12-17: project email atlasofwhyhq@gmail.com (site `correctionsEmail`, e384be1); issue #4 pinned.
 - Review the gold drafts in the workbench (Piotr will do it once the code work is finished).
 
@@ -85,7 +85,7 @@ Track 1 code: all Claude's. Track 2 content: Claude researches and drafts; Piotr
 ## Plan changes (not yet in the plan text)
 
 - Text licence CC BY-NC-SA 4.0. Gold entry drafts live in the workbench, not `evals/gold/`.
-- ntfy pushes go to the ntfy web app on the Mac, not a phone.
+- Alerts go to Slack `#ntf` (Apprise `APPRISE_URLS`), not ntfy or a phone; healthchecks.io alerts there too.
 - River points set by hand, must pass the 3× HydroRIVERS ratio [C40]. GloFAS from 1997 (climatology 1997–2021).
 - ERA5 recent window 400 days (season-to-date needs up to 12 months back).
 - `entry-assets` caps new points per run (4). SPARQL: QLever first. Wikipedia cited by `oldid`.

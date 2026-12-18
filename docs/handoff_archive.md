@@ -150,3 +150,79 @@ Details of finished steps, moved out of `handoff.md` to keep it short. `handoff.
 - **Kuttanad live run (gold-kuttanad):** extract 120 chunks in 25 min → 265 claims, 49 rejected (most from a PDF in a legacy Malayalam font: such paragraphs are now dropped at fetch); consolidate → 222 groups (78 solid); dossier OK (9 points, 0 dropped refs). Pipeline draft v3 (markers normalised, one retry when a section is short): 543 words, lint 0 errors; verify 17 of 34 sentences supported, 14 open (mostly uncited scene sentences). In the workbench: `drafts/kuttanad.md`, `verify/`.
 - **Gold re-digs: done (10:00).** Gather v2 + round-robin fill, all claim groups to the dossier, wider spans. Recall in the dossier: Kuttanad 52%, Salt Lake 38%, Sri Lanka 54% (was 19/15/22%); precision 30/30, 26/30, 26/30 (target 27). Details in `evals/results/README.md`.
 - **Public history note:** commit 80eb66a briefly put the Salt Lake draft in `evals/gold/salt-lake/entry.md` (removed in the next commit). Purging it needs a force-push: Piotr's call.
+
+## (archived 2026-12-18) Depth rework (2026-12-17 evening)
+
+Piotr found the Salt Lake gold story shallow (it scores 3 of his 17 review points). Experiments and his decisions are in the Claude Doc "Atlas of Why: depth experiments" https://claude.ai/artifact/L7BXqgCZR2ioZtjfm4YWmG (his comments answered there). Experiment code and outputs: `data/workbench/experiments/2026-12-17-depth/` (`harness.py` = Ollama or `claude -p` call; `calls.jsonl` = every call's time and tokens).
+
+**Piotr's instruction (18:40):** pick the best approach (simpler if similar), implement all changes, create new gold stories and all content, so he only reviews. Keep this handoff updated: the 5-hour limit may cut the session.
+
+**Decisions (Piotr, in the doc):**
+- Backend: Claude Code (`claude -p` on his Pro subscription, no API key, extra usage off) for every step it does better; gemma as fallback behind one setting.
+- Pipeline must be simple: a checklist the reviewer scores, plus the reader's questions and whether the text answers them. No 8-step design.
+- Page shape: four sections (~1,100 words) + collapsible "Questions readers ask" (6–8 cited answers) + "Open questions" box ("We couldn't find a published source for these" + "Know a source? Send it" mailto atlasofwhyhq@gmail.com) + a site-wide promise ("Every sentence is sourced. Where sources run out, we say so.") + a "Help us answer" page listing all open questions. Agreed.
+- Science notes: one reusable note per mechanism ("Why sewage ponds don't smell"), linked inline, opens in a `<dialog>`; own sources; grow as stories need them. Agreed.
+- Rewrite all three gold stories with the new pipeline; Piotr reviews those, not the old copies.
+- Season 1 = countries PK, IN, BD, LK, MV, MM, TH + MY, rivers counted by country, halves only a label (Thailand's Pacific side joins). Change `config/seasons/s01.yaml`, rerun shortlist.
+- Regenerate the question cards with Claude (incl. new regions), then Piotr triages.
+
+**Results that chose the design (Salt Lake, judged against Piotr's 17 points by Sonnet):** gold 3; gemma drafts 5–7; Opus from the old dig + 2 web research rounds 14 (`out/final/opus_final2.md`). One Opus research call from scratch (`prompts/research_full.md`, web tools + `fetch_text.py` to read pages): 107 claims, all 107 quotes found by `atlas/quotes.py`, gold recall 34/61 = 56% (the local dig: 38%), 7 min. Opus draft from that research alone: 11/17, 8 NEEDs. Sonnet review (`prompts/review_simple.md`: 8-item checklist K1–K8 + reader questions answered yes/partly/no): 2/8 pass, 19 open high/medium questions. Gap research on 14 of them (Opus, `prompts/research_r2.md`): running at 18:40 → `out/simple/gap1.json`; then `check_quotes.py`, `simple_redraft.py`, judge.
+
+**Gap round result (19:55):** 39 more claims, all quotes found, 9 min; redraft 11/17 (no gain; checklist 1/8, the free reviewer again found ~20 open questions). Judge repeatable (opus_final2 re-judged 13.5). opus_final2's lead is P9/P10, facts only Piotr's hand-researched gold set held; on the other 15 points: 12 vs 11.
+
+**Chosen pipeline (similar quality → the simpler):** `atlas story Q` = research (Opus + web, one call; code checks every quote; claims load as claim groups `r001…`) → draft v4 (Opus; four sections + Questions readers ask + open_questions) → lint → review report for Piotr (Sonnet: checklist K1–K8 + reader questions; no loop) → verify (Sonnet, all sentences in one call). About 10 min per story. The local dig + gemma stay as `backend = "ollama"`.
+
+**Build list:** [x] backend `[models] backend` + `ClaudeCode` client (737e227) · [x] `atlas research` (web research, quotes checked, claims replace the question's dig claims as r001…) · [x] draft v4 (questions, open_questions; no gold example) · [x] `atlas review` (checklist + reader questions → `workbench/reviews/`) · [x] verify in one Claude call · [x] lint for the new sections · [x] `atlas story Q [--slug S --take-over-draft]` runs research → draft → notes → lint → review → verify (ed89fa4) · [x] site: folded questions, open questions box + send-a-source mailto, promise, `/open-questions/` (858d00f) · [x] Season 1: Chao Phraya + Mekong (Thailand) systems, halves a label only, briefs (pushed; discovery-refresh run 50130660032 for TH places, then `atlas sync`, `atlas season s01`, `atlas questions s01`) · [x] cards: gemma cards count as stale under Claude; cards on Sonnet (1504cf2) · [x] science notes: `atlas notes SLUG`, notes are entries `note-<slug>` in `workbench/notes/`, story links `[words](note:slug)`, site panel + `/notes/<slug>/` (101bcf3) · [ ] gold stories run: the 2026-12-17 run hit the usage limit at 20:05 (only Salt Lake research + draft); rerun 2026-12-18 09:22 as one chain (`data/logs/gold-stories-v3.log`): 3 stories → `atlas sync` → `atlas season s01` → `atlas questions s01`. Salt Lake done 09:24 (2 notes, review 0/8, 24 reader questions, verify 68/92 supported); Kuttanad 09:37 (2 notes, review 1/8, verify 59/120: 36 of 37 unsupported sentences had no marker, the drafter grouped 2–3 sentences under one); Sri Lanka 09:48 (3 notes, review 2/8, verify 71/119). Fix 5d12f93: `draft.carry_markers` gives an uncited sentence the next marker in its paragraph; applied by hand to all three drafts (copies before: scratchpad), **re-run `atlas verify <slug>` for all three once the chain frees the DB** · [ ] regenerate cards (in the same chain) · [x] design: canvas https://claude.ai/artifact/KDF5uYynq346eLm9cATqL6 (round 2 merged page, Delta chosen; site restyled 1e8fb7c) · [ ] explainer doc + findings doc reply (thread 42290d49) + handoff tidy.
+
+Assumption for Piotr's veto: Season 1 takes Thailand's Chao Phraya and Mekong places only inside Thailand; Mekong places in Laos, Cambodia, Vietnam stay in Season 2.
+
+
+
+## (archived 2026-12-18) Build order (Piotr's decision, updated 2026-12-16)
+
+Track 1 code: all Claude's. Track 2 content: Claude researches and drafts; Piotr reviews and approves. Track 3 Piotr: review, triage, step 28.
+
+
+
+## (archived 2026-12-18) Step checklist
+
+| Step | What | Status |
+|---|---|---|
+| 0–2, 4, 11, 13, 14, 16, 20, 21 | foundations, site, data platform, heartbeat, advice, gather | done |
+| 3, 5 | Gold #1 Salt Lake: research + draft | claims + draft done; publish waits for Piotr |
+| 6, 8, 12 | ERA5, climate dbt, GloFAS + pulse dbt | done (live on the data branch) |
+| 7 | Gold #2 Kuttanad | claims + draft done |
+| 9 | Gold #3 Sri Lanka tanks | claims + draft done |
+| 10 | Judgment pack | done (place kinds, briefs, style guide v2); prompt tuning follows the evals |
+| 15 | Source watch | done |
+| 17 | Discovery | done; full run in progress |
+| 18 | Season shortlist + questions | code done; run after discovery |
+| 19 | Triage page | done |
+| 22, 23 | Extract, consolidate | done (live on Kuttanad) |
+| 24 | Dossier, twins, evals | done; recall and precision under target |
+| 25, 26 | Draft + lint, verify | done |
+| 27 | Approve + publish | done (dry run only until Piotr approves) |
+| 28 | Ship 7 pipeline entries | Piotr |
+
+
+
+## (archived 2026-12-18) Current state
+
+- **Every code step is built**, evals included (`atlas eval recall|precision|sensitivity|runtime --slug S`). Tests: 192 pytest + dbt CI build green. `scratchpad check.sh` runs ruff, pytest and the dbt CI build: CI broke once because only pytest ran locally.
+- **Tasks 1–3 (ERA5, climate dbt, GloFAS + pulse dbt): done** (`atlas/sources/{era5,glofas,rows}.py`, `dbt/models/*/stg_era5_daily…mart_entry_pulse`). entry-assets run 49907826361 backfilled all 3 points; ERA5 recent data reaches back 400 days (`SEASON_DAYS`) so season-to-date facts exist. Facts live: Salt Lake 1,620 mm/yr, July wettest; Kuttanad 2,900 mm, June; Sri Lanka 1,190 mm, November.
+- **Task 4 (source watch): done.** `atlas/sourcewatch.py`, `atlas-data source-watch`, `source-watch.yml` (Mon 01:17), marts `mart_source_status`, `mart_entry_verified`; one "Re-verify: <slug>" issue per entry; `atlas sync` marks entries re-verify. Site shows the last-verified date from the mart.
+- **Task 5 (discovery): done.** `atlas/discovery.py` (QLever first, WDQS fallback; MediaWiki API by POST), `discovery-refresh.yml` (matrix per country, merge job: `hotspots-place` → dbt `+mart_hotspots` → publish). Fixed on 2026-12-16: places abroad or at longitude 0 (kind `out_of_area`), places listed under two countries (one row per qid, as `stg_hotspots`), and the nearest-sea lookup (10× faster). **Run 49928067062 published 49,827 places**; issue #7 closed itself.
+- **Step 18 (season + questions): done (v2, 2026-12-17 08:10).** First run (prompt v1, 02:03): 810 cards; ~25 of the top 100 concrete puzzles; Indian states, a time zone and the Supreme Court were hotspots (place kinds lacked India and Sri Lanka). Re-run after place kinds v2 + questions prompt v2: shortlist of 300 without provinces (settlement 201, admin_area 31, heritage 23, protected_area 13, other 5); **339 cards** (+3 gold), 70% Ganges–Brahmaputra; about half concrete puzzles (Brahmaputra's 1897 shift, Sreemangal's 520 mm day without floods, Taunggyi on ridges, Hulhumalé pumped from the sea floor, Attock's Bengal boat builders). Still common: "How did river X help Y become a capital/hub" templates; a few off theme (Tagore's university, Humayun's tomb garden). Ready for triage (`atlas triage`).
+- **Task 9 (triage page): done.** `atlas triage [s01] [--port 8765]` → http://127.0.0.1:8765/. Card view keys: k keep, s skip, l later, n note, u undo; no more than 2 cards in a row from one system; novelty re-rank after every keep. Table view `/table` with country/system/decision/min-score filters and bulk keep/skip/later.
+- **Tasks 6–8 + steps 24/25/27 (extract, consolidate, dossier, draft, lint, verify, approve, publish): done.** `atlas dig Q [--until expand|gather|chunk|extract|consolidate|dossier]`, `atlas draft Q`, `atlas lint SLUG`, `atlas verify SLUG`, `atlas approve SLUG`, `atlas publish SLUG --out DIR` (dry run), `atlas entries`. Quotes match by NFKC normalisation + rapidfuzz ≥ 95 + unchanged numbers (`atlas/quotes.py`); rejected claims go to `claim_rejections`. Overrides in `workbench/overrides/<slug>.yaml` (`key: reason`).
+- **Evals on the 3 gold questions** (`evals/results/README.md`): see above; verify sensitivity 10/10; runtime 18–52 min (old). Recall also reports `recall_cited` (gold facts in groups the dossier cites: 10–16%).
+- **Gold content (track 2):** Salt Lake: 61 claims, 12 sources, 6 conflicts; entry draft 607 words. Kuttanad: 48 claims, 10 sources (English + Malayalam), 3 conflicts; entry draft 621 words. Sri Lanka tanks: 68 claims, 7 sources (English + Sinhala), 5 conflicts; entry 713 words. Claims are built by a check that every quote matches its source text exactly.
+- **Gold import (2026-12-17, b043c21):** `atlas gold-import <slug>` loads `evals/gold/<slug>/claims.json` as sources/chunks/claims/claim_groups under question `hand-<slug>` (group ids `hand-<slug>:k02`, so markers `[c:k02]` resolve unchanged) and registers `workbench/gold/<slug>/entry.md` as entry `<slug>`. Idempotent; refuses to replace an approved/published entry of another question. All three imported; `kuttanad`'s pipeline draft row was replaced (file stays in `drafts/`). A pipeline draft whose default slug belongs to another question now falls back to the question id (`drafts/gold-kuttanad.md`). Lint: kuttanad and salt-lake 0/0; sri-lanka-tanks 1 error: title names Anuradhapura, not the point's name Tissa Wewa (Piotr's call: retitle or accept). Earlier "lint clean" notes for the gold drafts had used other place names.
+
+
+## (archived 2026-12-18) Icebox (commercial ideas, 2026-12-13; nothing scheduled)
+
+- Measure demand (email list + cookie-free counter: accounts, ask first). Go/no-go 12 months after v1: ≥ 1,000 subscribers → grants, book, paid tier.
+- Audience: armchair readers, planners, teachers. Distribution: r/geography, r/MapPorn, HN. Grants once 10+ entries are live.
+- If charging: Open-Meteo free tier is non-commercial → ERA5 from Copernicus; move hosting off Pages.
+

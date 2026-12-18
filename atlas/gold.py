@@ -5,8 +5,8 @@ from urllib.parse import urlparse
 import duckdb
 
 from atlas import db, evals, lint
-from atlas.dossier import workbench
 from atlas.draft import content_hash
+from atlas.workbench import workbench
 
 
 def question_id(slug: str) -> str:

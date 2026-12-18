@@ -138,80 +138,6 @@ def advice_cmd(
                 typer.echo("  " + fetched.summary.replace("\n", "\n  "))
 
 
-@app.command("dig")
-def dig_cmd(
-    question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
-    until: Annotated[
-        str, typer.Option(help="Last step to run: expand, gather, chunk, extract, consolidate or dossier.")
-    ] = "dossier",
-    refresh: Annotated[bool, typer.Option(help="Redo the steps even when their output exists.")] = False,
-) -> None:
-    """Dig a kept question: expand, gather, chunk, extract claims, consolidate them, write the dossier."""
-    from atlas import chunk, dig, gather
-    from atlas.http import Http
-
-    steps = ["expand", "gather", "chunk", "extract", "consolidate", "dossier"]
-    if until not in steps:
-        raise typer.BadParameter(f"--until must be one of {', '.join(steps)}")
-    with db.connect() as con:
-        question = dig.load(con, question_id)
-        has_subs = con.execute("SELECT count(*) FROM subquestions WHERE question_id = ?", [question.id]).fetchone()[0]
-        if refresh or not has_subs:
-            expansion = dig.expand(con, question, refresh=refresh)
-            typer.echo(f"expand: {len(expansion.sub_questions)} sub-questions, {len(question.assumptions)} assumptions")
-        if until == "expand":
-            return
-        has_sources = con.execute("SELECT count(*) FROM sources WHERE question_id = ?", [question.id]).fetchone()[0]
-        if refresh or not has_sources:
-            http = Http(cache_dir=db.data_dir() / "cache" / "http")
-            count = gather.gather(con, question, http, refresh=refresh)
-            families = con.execute(
-                "SELECT family, count(*) FROM sources WHERE question_id = ? GROUP BY 1 ORDER BY 2 DESC", [question.id]
-            ).fetchall()
-            typer.echo(f"gather: {count} sources ({', '.join(f'{f} {n}' for f, n in families)})")
-        if until == "gather":
-            return
-        has_chunks = con.execute(
-            "SELECT count(*) FROM chunks WHERE source_id IN (SELECT id FROM sources WHERE question_id = ?)",
-            [question.id],
-        ).fetchone()[0]
-        if refresh or not has_chunks:
-            total, kept = chunk.chunk_and_embed(con, question)
-            typer.echo(f"chunk: kept {kept} of {total} chunks")
-        if until == "chunk":
-            return
-        run_dig_tail(con, question, steps[steps.index("extract") : steps.index(until) + 1], refresh)
-
-
-def run_dig_tail(con, question, steps: list[str], refresh: bool) -> None:
-    import time
-
-    from atlas import extract
-
-    if "extract" in steps:
-        started = time.monotonic()
-
-        def progress(n: int, total: int, kept: int, rejected: int) -> None:
-            if n % 10 == 0 or n == total:
-                typer.echo(
-                    f"  extract {n}/{total} chunks: {kept} claims, {rejected} rejected, "
-                    f"{time.monotonic() - started:.0f} s"
-                )
-
-        kept, rejected = extract.extract(con, question, refresh=refresh, progress=progress)
-        typer.echo(f"extract: {kept} claims kept, {rejected} rejected")
-    if "consolidate" in steps:
-        from atlas import consolidate
-
-        counts = consolidate.consolidate(con, question, refresh=refresh)
-        typer.echo("consolidate: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-    if "dossier" in steps:
-        from atlas import dossier
-
-        path = dossier.write_dossier(con, question, refresh=refresh)
-        typer.echo(f"dossier: {path}")
-
-
 @app.command("sync")
 def sync_cmd(
     push: Annotated[bool, typer.Option(help="Commit and push config/points.yaml to main when it changed.")] = True,
@@ -251,36 +177,6 @@ def _place_names(con, question_id: str, point_id: str | None) -> list[str]:
     return [n for n in dict.fromkeys(names) if n]
 
 
-@app.command("draft")
-def draft_cmd(
-    question_id: Annotated[str, typer.Argument(help="A question with a dossier.")],
-    angle: Annotated[int, typer.Option(help="Which of the dossier's angles to take (0-based).")] = 0,
-    slug: Annotated[str | None, typer.Option(help="Entry slug; defaults to the point id.")] = None,
-    refresh: Annotated[bool, typer.Option(help="Call the model again even if this draft was made before.")] = False,
-) -> None:
-    """Draft an entry from a dossier into the workbench; an edited draft is never overwritten."""
-    from atlas import dig, draft
-
-    with db.connect() as con:
-        path = draft.write_draft(con, dig.load(con, question_id), angle=angle, slug=slug, refresh=refresh)
-    typer.echo(f"draft: {path}")
-
-
-@app.command("research")
-def research_cmd(
-    question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
-    refresh: Annotated[bool, typer.Option(help="Research again even if done before.")] = False,
-) -> None:
-    """Research a question with Claude Code on the web; code checks every quote; replaces the question's claims."""
-    from atlas import dig, research
-
-    with db.connect() as con:
-        result = research.research(con, dig.load(con, question_id), refresh=refresh)
-    typer.echo(
-        f"research: {result['claims']} claims kept from {result['sources']} sources, {result['rejected']} rejected"
-    )
-
-
 @app.command("review")
 def review_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
@@ -317,21 +213,34 @@ def story_cmd(
     take_over_draft: Annotated[
         bool, typer.Option(help="Replace another question's entry under this slug if it is still a draft.")
     ] = False,
-    refresh: Annotated[bool, typer.Option(help="Redo research and drafting even if done before.")] = False,
+    refresh: Annotated[bool, typer.Option(help="Redo planning, sourcing and drafting even if done before.")] = False,
 ) -> None:
-    """Plan, research, write, review, verify and repair one story; rerun after a usage limit to skip finished steps."""
-    from atlas import dig, draft, entries, lint, llm, notes, repair, research, review, verify
+    """Plan, source, read, write, review, verify and repair one story; a rerun skips finished steps."""
+    import time
+
+    from atlas import dig, draft, entries, lint, llm, notes, read, repair, review, verify
     from atlas import plan as plans
+    from atlas.http import Http
 
     try:
         with db.connect() as con:
             question = dig.load(con, question_id)
             story_plan = plans.make_plan(con, question, refresh=refresh)
             typer.echo(f"plan: {len(plans.question_ids(story_plan))} questions")
-            done = (db.data_dir() / "workbench" / "research" / f"{question.id}.json").exists()
-            if refresh or not done:
-                result = research.research(con, question, refresh=refresh)
-                typer.echo(f"research: {result['claims']} claims from {result['sources']} sources")
+            if refresh or not (db.data_dir() / "workbench" / "research" / f"{question.id}.json").exists():
+                started = time.monotonic()
+
+                def progress(n: int, total: int, kept: int) -> None:
+                    typer.echo(f"  read {n}/{total} pages: {kept} claims, {time.monotonic() - started:.0f} s")
+
+                result = read.research_question(
+                    con,
+                    question,
+                    story_plan,
+                    http=Http(cache_dir=db.data_dir() / "cache" / "http"),
+                    progress=progress,
+                )
+                typer.echo(f"sources: {result['claims']} claims from {result['pages']} pages")
             path = draft.write_story(
                 con, question, story_plan, slug=slug, refresh=refresh, take_over_draft=take_over_draft
             )
@@ -354,8 +263,12 @@ def story_cmd(
             passed = sum(getattr(result.checklist, k).passed for k in review.CHECKLIST)
             typer.echo(f"review: checklist {passed}/{len(review.CHECKLIST)}, {report}")
             report = verify.verify(con, entry.slug)
-            results = json.loads(report.with_suffix(".json").read_text())
-            if fixed := repair.repair(con, entry.slug, results):
+            fixed = 0
+            for _ in range(2):
+                results = json.loads(report.with_suffix(".json").read_text())
+                if not (done := repair.repair(con, entry.slug, results)):
+                    break
+                fixed += done
                 report = verify.verify(con, entry.slug, reuse=results)
             typer.echo(f"verify: {report} ({fixed} sentences repaired)")
             typer.echo(f"status: {entries.refresh(con, entry.slug)}")
@@ -422,10 +335,7 @@ def eval_cmd(
     with db.connect() as con:
         if name == "recall":
             result = evals.claim_recall(con, slug, question_id)
-            summary = (
-                f"recall {result['recall_cited']:.0%} cited, {result['recall_dossier']:.0%} in the dossier, "
-                f"{result['recall_extracted']:.0%} extracted"
-            )
+            summary = f"recall {result['recall_found']:.0%} found, {result['recall_cited']:.0%} cited"
         elif name == "precision":
             result = evals.extraction_precision(con, question_id)
             summary = f"precision {result['supported']}/{result['sample']}"

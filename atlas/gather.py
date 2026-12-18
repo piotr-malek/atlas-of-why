@@ -1,14 +1,12 @@
-import hashlib
 import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
 import duckdb
 import numpy as np
 
-from atlas import config, db, dig, embed, openalex, runs, webtext, wiki
+from atlas import config, dig, embed, openalex, webtext, wiki
 from atlas.http import Http
 
 KINDS = ["wikipedia", "wikivoyage", "references", "press", "openalex", "gazetteer"]
@@ -42,10 +40,6 @@ class Context:
     hotspot: dict = field(default_factory=dict)
     linked: dict[str, dict] = field(default_factory=dict)
     rank: Callable[[list[str]], list[float]] | None = None
-
-
-def source_id(question_id: str, url: str) -> str:
-    return f"{question_id}:{hashlib.sha1(url.encode()).hexdigest()[:10]}"
 
 
 def family_of(url: str) -> tuple[str, str | None]:
@@ -281,83 +275,24 @@ def collect(ctx: Context) -> list[Doc]:
     return docs
 
 
-def store(con: duckdb.DuckDBPyConnection, question_id: str, docs: list[Doc]) -> int:
-    folder = db.data_dir() / "sources" / question_id
-    folder.mkdir(parents=True, exist_ok=True)
-    fetched_at = datetime.now(UTC).replace(tzinfo=None)
-    rows = []
-    for doc in docs:
-        sid = source_id(question_id, doc.url)
-        path = folder / f"{sid.split(':')[-1]}.md"
-        path.write_text(doc.text)
-        rows.append(
-            (
-                sid,
-                question_id,
-                doc.url,
-                doc.title,
-                doc.lang,
-                doc.family,
-                doc.family_rule,
-                doc.oldid,
-                doc.license,
-                hashlib.sha256(doc.text.encode()).hexdigest()[:16],
-                str(path.relative_to(db.data_dir())),
-                doc.robots_ok,
-                doc.wayback_url,
-                fetched_at,
-            )
-        )
-    con.execute("DELETE FROM chunks WHERE source_id IN (SELECT id FROM sources WHERE question_id = ?)", [question_id])
-    con.execute("DELETE FROM sources WHERE question_id = ?", [question_id])
-    if rows:
-        con.executemany(
-            "INSERT INTO sources (id, question_id, url, title, lang, family, family_rule, oldid, license, "
-            "content_hash, text_path, robots_ok, wayback_url, fetched_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            rows,
-        )
-    return len(rows)
+def local(
+    con: duckdb.DuckDBPyConnection,
+    question: dig.Question,
+    http: Http,
+    *,
+    titles: list[str],
+    queries: list[str],
+    asks: list[str],
+    client=None,
+) -> list[Doc]:
+    """The free sources: Wikipedia and its references, Wikivoyage, region briefs, press, OpenAlex, gazetteers."""
+    known = [question.text, *asks]
 
+    def rank(texts: list[str]) -> list[float]:
+        vectors = embed.embed(con, known + texts, step="gather_rank", entity=question.id, client=client)
+        matrix = np.asarray(vectors, dtype=np.float32)
+        matrix /= np.maximum(np.linalg.norm(matrix, axis=1, keepdims=True), 1e-12)
+        return (matrix[len(known) :] @ matrix[: len(known)].T).max(axis=1).tolist()
 
-def relevance(con: duckdb.DuckDBPyConnection, question: dig.Question, texts: list[str], client=None) -> list[float]:
-    asks = [question.text, *dig.subquestions(con, question.id, ("sub", "assumption"))]
-    vectors = embed.embed(con, asks + texts, step="gather_rank", entity=question.id, client=client)
-    matrix = np.asarray(vectors, dtype=np.float32)
-    matrix /= np.maximum(np.linalg.norm(matrix, axis=1, keepdims=True), 1e-12)
-    return (matrix[len(asks) :] @ matrix[: len(asks)].T).max(axis=1).tolist()
-
-
-def gather(
-    con: duckdb.DuckDBPyConnection, question: dig.Question, http: Http, *, refresh: bool = False, client=None
-) -> int:
-    existing = con.execute("SELECT count(*) FROM sources WHERE question_id = ?", [question.id]).fetchone()[0]
-    if existing and not refresh:
-        return existing
-    ctx = Context(
-        http=http,
-        question=question,
-        titles=dig.suggested_titles(con, question.id),
-        queries=dig.subquestions(con, question.id, ("openalex_query",)),
-        briefs=dig.briefs_for(question),
-        rank=lambda texts: relevance(con, question, texts, client),
-    )
-
-    def work() -> tuple[object, None, None]:
-        docs = collect(ctx)
-        families: dict[str, int] = {}
-        for doc in docs:
-            families[doc.family] = families.get(doc.family, 0) + 1
-        return {"sources": store(con, question.id, docs), "families": families}, None, None
-
-    result = runs.run_once(
-        con,
-        step="gather",
-        entity=question.id,
-        key=runs.input_hash(question.id, config.settings()["gather"]),
-        prompt_version=None,
-        model=None,
-        work=work,
-        refresh=True,
-    )
-    return result.output["sources"]
+    briefs = dig.briefs_for(question)
+    return collect(Context(http=http, question=question, titles=titles, queries=queries, briefs=briefs, rank=rank))

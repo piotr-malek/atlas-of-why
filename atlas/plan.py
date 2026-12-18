@@ -6,7 +6,7 @@ import duckdb
 from pydantic import BaseModel, Field
 
 from atlas import config, dig, llm
-from atlas.dossier import workbench
+from atlas.workbench import workbench
 
 
 class ReaderQuestion(BaseModel):
@@ -25,6 +25,8 @@ class Plan(BaseModel):
     sections: list[Section]
     questions: list[ReaderQuestion]
     glosses: list[str] = Field(description="local names and technical words a reader needs explained")
+    wikipedia_titles: list[str] = Field(default_factory=list, max_length=6)
+    search_queries: list[str] = Field(default_factory=list, max_length=4)
 
 
 def path_for(question_id: str):

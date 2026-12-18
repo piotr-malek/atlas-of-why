@@ -75,16 +75,8 @@ duplicate_cosine = 0.92
 
 [thresholds]
 question_dedupe_cosine = 0.9
-chunk_tokens = 1200
-chunk_overlap = 150
-chunk_relevance_cosine = 0.35
-chunk_cap = 120
-chunk_cap_per_source = 12  # one district census PDF took 51 of 120 Kuttanad chunks (2026-12-13)
-claim_cluster_cosine = 0.85
 quote_fuzzy_min = 95
-claim_relevance_min = 2
 span_widen_sentences = 2  # Sri Lanka precision sample 2026-12-17: 6 of 8 failed claims took a name or cause from the 1-2 sentences before the quote
-dossier_max_groups = 300  # gold digs 2026-12-17: 168-246 groups; 90 groups made a 3.8k-token dossier prompt
 lang_gap_min_en_bytes = 1000
 lang_gap_clip = 4
 
@@ -104,23 +96,19 @@ web_retries = 1
 web_timeout_s = 20
 
 [models]
-backend = "claude"  # claude (Claude Code on the Pro subscription, no API key) or ollama (local fallback: the dig + gemma)
 ollama_url = "http://localhost:11434"
 chat = "gemma4:26b"
 embed = "bge-m3"
 num_ctx = 12288
-num_ctx_draft = 16384
-num_predict = 4096  # longest JSON answer seen so far: 1,654 tokens (dossier); a runaway answer otherwise runs to the HTTP timeout
+num_predict = 4096  # gemma reads answer ≤ 1,751 tokens per passage; a runaway answer otherwise runs to the HTTP timeout
 temperature = 0.2
 embed_batch = 16
 
 [claude]
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
-timeout_s = 3600  # one research call read 30+ pages in 7 min (2026-12-17)
-models = { default = "sonnet", research = "opus", gap = "opus", draft = "opus", questions = "sonnet" }
-gap_max_questions = 14
-review_open_importance = ["high", "medium"]
+timeout_s = 3600
+models = { default = "sonnet", draft = "opus", repair = "opus" }
 
 [entry]
 title_max_chars = 90

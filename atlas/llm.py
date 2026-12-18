@@ -143,7 +143,7 @@ class ClaudeCode:
 
 
 def default_client() -> "Ollama | ClaudeCode":
-    return ClaudeCode() if config.settings()["models"]["backend"] == "claude" else Ollama()
+    return ClaudeCode()
 
 
 def chat_json[T: BaseModel](

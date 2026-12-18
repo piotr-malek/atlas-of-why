@@ -60,8 +60,5 @@ def test_a_gold_story_builds_footnotes_from_the_gold_quotes(con, imported):
 
 def test_a_pipeline_draft_leaves_the_gold_entry_alone(con, imported):
     question = dig.Question("gold-kuttanad", "Q1", None, "Why?", "", [], [], "Kuttanad", "IN", None)
-    folder = gold.workbench() / "dossiers"
-    folder.mkdir(parents=True)
-    (folder / "gold-kuttanad.json").write_text('{"point_id": "kuttanad"}')
     with pytest.raises(ValueError, match="belongs to hand-kuttanad"):
-        draft.write_draft(con, question, slug="kuttanad")
+        draft._slug_for(con, question, "kuttanad", "kuttanad", take_over_draft=False)

@@ -1,5 +1,4 @@
 import hashlib
-import json
 import shlex
 import sys
 from datetime import datetime
@@ -9,8 +8,7 @@ from typing import Literal
 import duckdb
 from pydantic import BaseModel
 
-from atlas import config, db, dig, llm, quotes
-from atlas.dossier import workbench
+from atlas import config, quotes
 from atlas.http import Http
 from atlas.webtext import fetch
 
@@ -24,10 +22,6 @@ class Found(BaseModel):
     quote: str
     source_kind: Literal["scholarly", "official", "press", "wikipedia", "general", "other"]
     topic: Literal["land_and_water", "people", "change", "reader_question", "mechanism"]
-
-
-class Research(BaseModel):
-    claims: list[Found]
 
 
 def fetch_command() -> str:
@@ -117,42 +111,3 @@ def load(con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rej
             [question_id, r["url"], r["claim"], r["quote"], r["reason"], r["score"]],
         )
     return len(kept)
-
-
-def research(
-    con: duckdb.DuckDBPyConnection, question: dig.Question, *, refresh: bool = False, client=None, http=None
-) -> dict:
-    countries = {c.iso2: c.name for c in config.scope().countries}
-    fetcher = fetch_command()
-    found, run = llm.chat_json(
-        con,
-        llm.prompt("research"),
-        {
-            "question": question.text,
-            "place": question.place,
-            "country": countries.get(question.country, question.country),
-            "hook": question.hook or "(none)",
-            "fetch": fetcher,
-        },
-        Research,
-        step="research",
-        entity=question.id,
-        refresh=refresh,
-        client=client,
-        tools=["WebSearch", "WebFetch", "Bash"],
-        allowed=["WebSearch", "WebFetch", f"Bash({fetcher}:*)"],
-    )
-    kept, rejected = check(found.claims, http or Http(cache_dir=db.data_dir() / "cache" / "http"))
-    load(con, question.id, kept, rejected)
-    folder = workbench() / "research"
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{question.id}.json").write_text(
-        json.dumps({"run": run.run_id, "kept": kept, "rejected": rejected}, ensure_ascii=False, indent=1)
-    )
-    return {
-        "claims": len(kept),
-        "rejected": len(rejected),
-        "sources": len({c["url"] for c in kept}),
-        "run": run.run_id,
-        "cached": run.cached,
-    }

@@ -21,10 +21,10 @@ Sourced geography stories for places in Asia: a data platform on GitHub Actions,
 
 ## Layout
 
-- `atlas/`: Python package. `atlas` CLI (laptop) in `cli.py`, `atlas-data` CLI (Actions) in `data_cli.py`, config loader in `config.py`, local DB + migrations in `db.py` / `migrations/`, polite HTTP client in `http.py`, idempotent run log in `runs.py`, Ollama chat (JSON schema) in `llm.py`, embeddings in `embed.py`, versioned prompts in `prompts/`.
+- `atlas/`: Python package. `atlas` CLI (laptop) in `cli.py`, `atlas-data` CLI (Actions) in `data_cli.py`, config loader in `config.py`, local DB + migrations in `db.py` / `migrations/`, polite HTTP client in `http.py`, idempotent run log in `runs.py`, Claude Code and Ollama chat (JSON schema) in `llm.py`, embeddings in `embed.py`, versioned prompts in `prompts/`.
 - `config/`: settings, forces, scope (countries + local wikis), seasons, seas (sea → half), source families.
 - `spikes/`: Phase 0 check scripts (`uv run spikes/<file>.py`); `spikes/cache/` is git-ignored.
-- `data/` (git-ignored): `data/workbench/` is the private repo `piotr-malek/atlas-of-why-workbench` (drafts, dossiers, triage, verify reports); `data/atlas.duckdb`, caches.
+- `data/` (git-ignored): `data/workbench/` is the private repo `piotr-malek/atlas-of-why-workbench` (plans, research, drafts, verify reports, experiments); `data/atlas.duckdb`, caches.
 
 ## Mac quirk
 

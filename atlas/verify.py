@@ -64,7 +64,23 @@ def overrides(slug: str) -> dict[str, str]:
     return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
 
 
-def verify(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, client=None) -> Path:
+def latest_results(con: duckdb.DuckDBPyConnection, slug: str) -> list[dict]:
+    row = con.execute(
+        "SELECT path FROM verify_reports WHERE slug = ? ORDER BY created_at DESC LIMIT 1", [slug]
+    ).fetchone()
+    path = (db.data_dir() / row[0]).with_suffix(".json") if row else None
+    return json.loads(path.read_text()) if path and path.exists() else []
+
+
+def verify(
+    con: duckdb.DuckDBPyConnection,
+    slug: str,
+    *,
+    refresh: bool = False,
+    client=None,
+    reuse: list[dict] | None = None,
+) -> Path:
+    """Check every sentence; with reuse (an earlier report's results), only sentences whose text changed."""
     slug_row = con.execute("SELECT question_id, path FROM entries WHERE slug = ?", [slug]).fetchone()
     if not slug_row:
         raise KeyError(f"no entry {slug}")
@@ -78,11 +94,15 @@ def verify(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, 
         for sentence in lint.sentences(section_text)
     ]
     client = client or llm.default_client()
+    kept = {r["key"]: Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")}) for r in reuse or []}
+    todo = [c for c in checked if c[2] not in kept]
     if isinstance(client, llm.ClaudeCode):
-        verdicts = _batch(con, slug, front.get("title", slug), question_id, checked, refresh, client)
+        verdicts = kept | (
+            _batch(con, slug, front.get("title", slug), question_id, todo, refresh, client) if todo else {}
+        )
     else:
-        verdicts = {}
-        for _, sentence, key, refs in checked:
+        verdicts = dict(kept)
+        for _, sentence, key, refs in todo:
             verdicts[key], _ = llm.chat_json(
                 con,
                 llm.prompt("verify"),

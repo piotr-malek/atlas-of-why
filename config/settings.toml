@@ -118,13 +118,13 @@ review_open_importance = ["high", "medium"]
 
 [entry]
 title_max_chars = 90
-body_words = [600, 1100]
-opening_words = [60, 120]
-land_and_water_words = [150, 300]
-people_words = [150, 300]
-change_words = [80, 200]
+body_words = [700, 1100]
+opening_words = [80, 130]
+land_and_water_words = [200, 320]
+people_words = [200, 320]
+change_words = [120, 220]
 notice_bullets = [3, 5]
-questions = [6, 8]
+questions = [5, 8]
 
 [evals]
 recall_cosine = 0.75  # bge-m3: same-fact paraphrases in the Kuttanad dig scored 0.73–0.97

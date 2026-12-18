@@ -28,6 +28,38 @@ export async function getStaticPaths() {
 const { story } = Astro.props;
 const d = story.data;
 const { Content } = await render(story);
+const body = story.body ?? '';
+const noteSlugs = [...new Set([...body.matchAll(/\/notes\/([a-z0-9-]+)\//g)].map((m) => m[1]))];
+const notes = (await getCollection('notes')).filter((n) => noteSlugs.includes(n.id));
+const plain = (md: string) =>
+  md
+    .replace(/\[\^\d+\]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .trim();
+const firstParagraph = (md: string) => plain(md.split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith('#')) ?? '');
+const FAMILY_LABEL: Record<string, string> = {
+  press: 'news reports',
+  scholarly: 'research papers',
+  wikipedia: 'Wikipedia articles',
+  official: 'official documents',
+  dataset: 'datasets',
+};
+const families = Object.entries(
+  d.sources.reduce<Record<string, number>>((acc, s) => {
+    const key = FAMILY_LABEL[s.family] ? s.family : 'other';
+    acc[key] = (acc[key] ?? 0) + 1;
+    return acc;
+  }, {}),
+).sort((a, b) => (a[0] === 'other' ? 1 : b[0] === 'other' ? -1 : b[1] - a[1]));
+const familyLine = families.map(([f, n]) => `${n} ${n === 1 ? (FAMILY_LABEL[f] ?? 'other').replace(/s$/, '') : (FAMILY_LABEL[f] ?? 'others')}`).join(', ');
+const BAR = ['var(--accent)', 'var(--accent2)', 'var(--accent3)', 'var(--soft)', 'var(--line)'];
+const systemName = d.system
+  .split('_')
+  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+  .join(' ');
+const coords = `${Math.abs(d.pin.lat).toFixed(2)}° ${d.pin.lat >= 0 ? 'N' : 'S'}, ${Math.abs(d.pin.lon).toFixed(2)}° ${d.pin.lon >= 0 ? 'E' : 'W'}`;
+const hasQuestions = body.includes('class="questions"') || body.includes('## Questions readers ask');
 const colour = SEASONS[d.season]?.colour ?? '#1d6b8f';
 const points = [
   { lat: d.pin.lat, lon: d.pin.lon, label: d.title, colour },
@@ -63,88 +95,170 @@ const jsonLd = {
 };
 ---
 
-<Base title={d.title} description={d.dek} noindex={d.placeholder}>
+<Base title={d.title} description={d.dek} noindex={d.placeholder} wide>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
-  <article>
-    {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
-    <h1>{d.title}</h1>
-    <p class="dek">{d.dek}</p>
-
+  <div slot="hero" class:list={['hero', { 'has-photo': d.hero }]}>
+    <div>
+      <p class="hero-kicker">{coords} · {systemName}</p>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      <p class="pill">{SITE.promise}</p>
+    </div>
     {
       d.hero && (
-        <figure>
-          <img src={d.hero.src} alt={d.hero.alt} loading="lazy" decoding="async" />
+        <figure class="hero-photo">
+          <img src={d.hero.src} alt={d.hero.alt} decoding="async" />
           <figcaption>
-            <a href={d.hero.source_url}>{d.hero.credit}</a>, {d.hero.license}
+            Photo: <a href={d.hero.source_url}>{d.hero.credit}</a>, {d.hero.license}, via Wikimedia Commons
           </figcaption>
         </figure>
       )
     }
+  </div>
 
-    <LazyMap points={points} label="Show the map" zoom={11} overlay={overlay} />
-    {
-      drains && (
-        <p class="meta">
-          {drains} <span class="credit">(HydroSHEDS basins)</span>
+  <nav class="tabs" aria-label="On this page">
+    <a href="#story" aria-current="true">Story</a>
+    {hasQuestions && <a href="#ask">Readers ask</a>}
+    {(climate || pulse) && <a href="#year">The year here</a>}
+    {(space || waterText) && <a href="#space">Seen from space</a>}
+    {d.open_questions.length > 0 && <a href="#open" class="tab-open">Not yet answered · {d.open_questions.length}</a>}
+  </nav>
+
+  {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
+
+  {
+    d.figures.length > 0 && (
+      <div class="figures">
+        {d.figures.map((f) => (
+          <div class="figure">
+            <b>{f.value}</b>
+            <span>{f.label}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="two" id="story">
+    <article class="body"><Content /></article>
+
+    <aside class="rail">
+      {
+        notes.map((n) => (
+          <figure class="card note-card">
+            <p class="kicker">Science note</p>
+            <p class="note-title">{n.data.title}</p>
+            {n.data.diagram.length > 0 && (
+              <div class="diagram" aria-hidden="true">
+                {n.data.diagram.map((row, i) => (
+                  <div class:list={['diagram-row', { reverse: i % 2 === 1 }]}>
+                    {row.map((step, j) => (
+                      <>
+                        {j > 0 && <span class="arrow">{i % 2 === 1 ? '←' : '→'}</span>}
+                        <span class:list={['step', `step-${i}`]}>{step}</span>
+                      </>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+            <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+            <div class="note-actions">
+              <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                Read more
+              </a>
+              <span>
+                {n.data.sources.length} {n.data.sources.length === 1 ? 'source' : 'sources'}
+              </span>
+            </div>
+          </figure>
+        ))
+      }
+      <div class="card sourced">
+        <p class="sourced-title">How this story is sourced</p>
+        <div class="bar" aria-hidden="true">
+          {families.map(([, n], i) => <div style={`flex: ${n}; background: ${BAR[Math.min(i, BAR.length - 1)]}`} />)}
+        </div>
+        <p class="sourced-line">
+          {d.sources.length} {d.sources.length === 1 ? 'source' : 'sources'}: {familyLine}. Every sentence links to the passage it comes from.
         </p>
-      )
-    }
-
-    <div class="body"><Content /></div>
-    {
-      d.open_questions.length > 0 && (
-        <section class="box open-questions">
-          <h2>Open questions</h2>
-          <p>We couldn't find a published source for these. If you know one, send it: we check it and update the story.</p>
-          <ul>
-            {d.open_questions.map((q) => (
-              <li>
-                {q} <a href={sourceHref(q)}>Know a source? Send it</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      (rainy || riverPeak || d.when_to_see) && (
-        <section class="box">
-          <h2>When to see it</h2>
-          {rainy && <p>{rainy}</p>}
-          {riverPeak && <p>{riverPeak}</p>}
-          {d.when_to_see && <p>{d.when_to_see}</p>}
-        </section>
-      )
-    }
-
-    {
-      (climate || pulse) && (
-        <section class="box">
-          <h2>The year here</h2>
-          {climate && <ClimatePanel climate={climate} />}
-          {pulse && <RiverPanel pulse={pulse} />}
-        </section>
-      )
-    }
-
-    {
-      (space || waterText) && (
-        <section class="box">
-          <h2>Seen from space</h2>
-          {space && <SpacePanel space={space} />}
-          {waterText && (
-            <p>
-              {waterText} <span class="credit">Landsat 1984–2021; source: EC JRC/Google.</span>
+        <dl>
+          {
+            d.disputed && (
+              <div>
+                <dt>Sources disagree</dt>
+                <dd>see the story</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Not yet answered</dt>
+            <dd>
+              {d.open_questions.length > 0 ? (
+                <a href="#open" class="unknown">
+                  {d.open_questions.length} {d.open_questions.length === 1 ? 'question' : 'questions'}
+                </a>
+              ) : (
+                'none'
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>Last checked</dt>
+            <dd>{fmt(lastVerified(story.id, d.last_verified))}</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="card map-card">
+        <LazyMap points={points} label="Show the map" zoom={11} overlay={overlay} />
+        {
+          drains && (
+            <p class="meta">
+              {drains} <span class="credit">(HydroSHEDS basins)</span>
             </p>
-          )}
+          )
+        }
+      </div>
+    </aside>
+  </div>
+
+  {
+    (climate || pulse || space || waterText) && (
+      <div class="panels">
+        {(climate || pulse) && (
+          <section id="year" class="card panel">
+            <h2>The year here</h2>
+            {rainy && <p class="panel-line">{rainy}</p>}
+            {climate && <ClimatePanel climate={climate} />}
+            {pulse && <RiverPanel pulse={pulse} />}
+            {riverPeak && <p class="panel-line">{riverPeak}</p>}
+          </section>
+        )}
+        {(space || waterText) && (
+          <section id="space" class="card panel">
+            <h2>Seen from space</h2>
+            {waterText && <p class="panel-line">{waterText}</p>}
+            {space && <SpacePanel space={space} />}
+            {waterText && <p class="credit">Landsat 1984–2021; source: EC JRC/Google.</p>}
+          </section>
+        )}
+      </div>
+    )
+  }
+
+  <div class="after">
+    {
+      d.when_to_see && (
+        <section>
+          <h2>When to see it</h2>
+          <p>{d.when_to_see}</p>
         </section>
       )
     }
 
-    <section class="box">
+    <section>
       <h2>When you're there, notice</h2>
-      <ul>{d.notice.map((n) => <li>{n}</li>)}</ul>
+      <ul class="notice">{d.notice.map((n) => <li>{n}</li>)}</ul>
     </section>
 
     {
@@ -156,6 +270,28 @@ const jsonLd = {
               <li>
                 <strong>{v.name}</strong>: {v.note}{' '}
                 <a href={`https://www.openstreetmap.org/directions?to=${v.lat}%2C${v.lon}`}>Directions</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      d.open_questions.length > 0 && (
+        <section class="open" id="open">
+          <div class="open-head">
+            <h2>What we don't know yet</h2>
+            <a href={url('open-questions/')}>All open questions on the site</a>
+          </div>
+          <p>We couldn't find a published source for these. Send one and we'll check it and update the story.</p>
+          <ul>
+            {d.open_questions.map((q) => (
+              <li>
+                <span>{q}</span>
+                <a class="btn btn-unknown" href={sourceHref(q)}>
+                  Send a source
+                </a>
               </li>
             ))}
           </ul>
@@ -204,7 +340,7 @@ const jsonLd = {
       )
     }
 
-    <section>
+    <section class="sources-section">
       <h2>Sources</h2>
       <ol class="sources">
         {
@@ -238,108 +374,441 @@ const jsonLd = {
       )
     }
 
-    <dialog class="note-panel" aria-label="Science note">
-      <form method="dialog"><button aria-label="Close">×</button></form>
-      <div class="note-content"></div>
-    </dialog>
-    <script>
-      const panel = document.querySelector<HTMLDialogElement>('dialog.note-panel');
-      const content = panel?.querySelector('.note-content');
-      document.querySelectorAll<HTMLAnchorElement>('.body a[href*="/notes/"]').forEach((link) => {
-        link.classList.add('note-link');
-        link.addEventListener('click', async (event) => {
-          if (!panel || !content || event.metaKey || event.ctrlKey) return;
-          event.preventDefault();
-          try {
-            const page = new DOMParser().parseFromString(await (await fetch(link.href)).text(), 'text/html');
-            const article = page.querySelector('article');
-            if (!article) throw new Error('no article');
-            content.replaceChildren(...Array.from(article.children));
-            panel.showModal();
-          } catch {
-            window.location.href = link.href;
-          }
-        });
+    <p class="meta">
+      Last checked {fmt(lastVerified(story.id, d.last_verified))} · <a href={correctionHref}>Suggest a correction</a> ·
+      <a href={url('open-questions/')}>Help us answer the open questions</a>
+    </p>
+  </div>
+
+  <dialog class="note-panel" aria-label="Science note">
+    <form method="dialog" class="note-panel-head">
+      <p class="kicker">Science note</p>
+      <button class="btn btn-quiet">Close</button>
+    </form>
+    <div class="note-content"></div>
+  </dialog>
+  <script>
+    const panel = document.querySelector<HTMLDialogElement>('dialog.note-panel');
+    const content = panel?.querySelector('.note-content');
+    panel?.addEventListener('click', (event) => {
+      if (event.target === panel) panel.close();
+    });
+    document.querySelectorAll<HTMLAnchorElement>('.body a[href*="/notes/"], a.note-open').forEach((link) => {
+      if (!link.classList.contains('note-open')) link.classList.add('note-link');
+      link.addEventListener('click', async (event) => {
+        if (!panel || !content || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        try {
+          const page = new DOMParser().parseFromString(await (await fetch(link.href)).text(), 'text/html');
+          const article = page.querySelector('article');
+          if (!article) throw new Error('no article');
+          content.replaceChildren(...Array.from(article.children));
+          panel.showModal();
+        } catch {
+          window.location.href = link.href;
+        }
       });
-    </script>
-    <p class="meta">
-      {SITE.promise} <a href={url('open-questions/')}>Help us answer the open questions</a>.
-    </p>
-    <p class="meta">
-      Last verified {fmt(lastVerified(story.id, d.last_verified))}. <a href={correctionHref}>Suggest a correction</a>.
-    </p>
-  </article>
+    });
+  </script>
 </Base>
 
 <style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    align-items: end;
+    margin-top: 3.5rem;
+  }
+  .hero.has-photo {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+  .hero-kicker {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--hero-muted);
+    margin: 0 0 0.9rem;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
   .dek {
-    font-size: 1.15rem;
-    color: var(--muted);
+    margin: 1.25rem 0 0;
+    max-width: 600px;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--hero-muted);
   }
-  figure {
-    margin: 1rem 0;
+  .pill {
+    display: inline-block;
+    margin: 1.6rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--pill-ink);
+    background: var(--pill);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
   }
-  figure img {
+  .hero-photo {
+    margin: 0;
+  }
+  .hero-photo img {
+    display: block;
     width: 100%;
     height: auto;
+    border-radius: 10px;
+  }
+  .hero-photo figcaption,
+  .hero-photo a {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--hero-muted);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+    margin: 0 0 2rem;
+  }
+  .tabs a {
+    padding: 0.9rem 0;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+  .tabs a[aria-current] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  .tabs .tab-open {
+    color: var(--unknown);
+  }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .figure {
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .figure b {
+    display: block;
+    font: 700 1.875rem/1.1 var(--display);
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 3rem;
+    align-items: start;
+  }
+  .body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    min-width: 0;
+  }
+  .body > :global(p:first-child) {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-top: 0;
+  }
+  .body :global(h2) {
+    margin: 2.25rem 0 0.75rem;
+  }
+  .body :global(sup) {
+    line-height: 0;
+  }
+  .body :global(sup a) {
+    display: inline-block;
+    font: 600 0.6875rem/1.15rem Inter, sans-serif;
+    color: var(--accent);
+    background: var(--soft);
+    border-radius: 4px;
+    padding: 0 0.3rem;
+    margin-left: 0.15rem;
+    text-decoration: none;
+  }
+  .body :global(sup + sup a) {
+    margin-left: 0.1rem;
   }
   .body :global(a.note-link) {
-    text-decoration-style: dotted;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--soft);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 2px;
   }
-  .body :global(a.note-link)::after {
-    content: ' ⓘ';
-    font-size: 0.8em;
+  .body :global(section.questions) {
+    margin-top: 2.5rem;
+  }
+  .body :global(details.qa) {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+  }
+  .body :global(details.qa summary) {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    cursor: pointer;
+  }
+  .body :global(details.qa p) {
+    margin: 0.6rem 0 0;
+  }
+  .body :global(section.footnotes) {
+    margin-top: 2.5rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  .body :global(.sr-only) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .note-card {
+    margin: 0;
+    padding: 1.25rem;
+  }
+  .note-title {
+    margin: 0.4rem 0 0.9rem;
+    font: 700 1.2rem/1.25 var(--display);
+  }
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .diagram-row {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .diagram-row.reverse {
+    flex-direction: row-reverse;
+  }
+  .step {
+    flex: 1;
+    text-align: center;
+    background: var(--soft);
+    border-radius: 6px;
+    padding: 0.55rem 0.25rem;
+  }
+  .step-0:first-child {
+    background: var(--sun);
+  }
+  .step-1,
+  .step-2 {
+    background: var(--panel);
+  }
+  .note-summary {
+    margin: 0.9rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .note-actions {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .sourced {
+    padding: 1.25rem;
+  }
+  .sourced-title {
+    margin: 0 0 0.9rem;
+    font: 700 1rem var(--display);
+  }
+  .bar {
+    display: flex;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    gap: 2px;
+  }
+  .sourced-line {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .sourced dl {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .sourced dl div {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 0.6rem 0 0;
+    margin-top: 0.6rem;
+  }
+  .sourced dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .unknown {
+    color: var(--unknown);
+  }
+  .map-card {
+    overflow: hidden;
+    padding: 0.75rem;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0 1rem;
+  }
+  .panel {
+    padding: 1.4rem;
+  }
+  .panel h2 {
+    font-size: 1.375rem;
+    margin: 0;
+  }
+  .panel-line {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .after {
+    max-width: 760px;
+  }
+  .after h2 {
+    font-size: 1.375rem;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .notice {
+    font-size: 1.0625rem;
+    padding-left: 1.25rem;
+  }
+  .open {
+    margin-top: 2.5rem;
+    border: 2px solid var(--unknown-line);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+  }
+  .open-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .open h2 {
+    margin: 0;
+    font-size: 1.625rem;
+  }
+  .open-head a {
+    font-size: 0.875rem;
+    color: var(--unknown);
+  }
+  .open > p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .open ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .open li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    background: var(--unknown-soft);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+  }
+  .btn-unknown {
+    background: var(--unknown);
+  }
+  .btn-quiet {
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .btn-quiet:hover {
+    color: var(--ink);
+  }
+  .meta,
+  .credit,
+  .sources {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .sources li {
+    margin-bottom: 0.35rem;
   }
   .note-panel {
-    max-width: 36rem;
-    width: calc(100% - 2rem);
-    max-height: 80vh;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
+    margin: 0 0 0 auto;
+    height: 100vh;
+    max-height: 100vh;
+    width: min(460px, 100%);
+    max-width: 100%;
+    border: 0;
+    padding: 1.5rem 1.75rem;
+    box-sizing: border-box;
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
   }
-  .note-panel form {
-    text-align: right;
+  .note-panel::backdrop {
+    background: rgba(10, 20, 18, 0.35);
   }
-  .note-panel button {
-    font-size: 1.4rem;
-    border: none;
-    background: none;
-    cursor: pointer;
+  .note-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .note-panel :global(h1) {
+    font-size: 1.6rem;
+  }
+  @media (max-width: 980px) {
+    .hero.has-photo,
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (max-width: 600px) {
     .note-panel {
       margin: auto 0 0;
+      height: auto;
+      max-height: 85vh;
       width: 100%;
-      max-width: none;
-      border-radius: 6px 6px 0 0;
+      border-radius: 12px 12px 0 0;
     }
-  }
-  .open-questions {
-    border-left: 4px solid #c2702a;
-  }
-  .open-questions li {
-    margin-bottom: 0.4rem;
-  }
-  .open-questions a {
-    white-space: nowrap;
-    font-size: 0.9rem;
-  }
-  .body :global(details.questions) {
-    margin: 1.5rem 0;
-    border-top: 1px solid var(--line);
-    padding-top: 0.5rem;
-  }
-  .body :global(details.questions summary) {
-    font-size: 1.3rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  figcaption,
-  .meta,
-  .credit,
-  .sources {
-    font-size: 0.85rem;
-    color: var(--muted);
   }
 </style>

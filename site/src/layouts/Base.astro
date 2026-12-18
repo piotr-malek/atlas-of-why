@@ -1,15 +1,22 @@
 ---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
 import { SITE, url } from '../site';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  wide?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, wide = false } = Astro.props;
 const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const hasHero = Astro.slots.has('hero');
 ---
 
 <html lang="en">
@@ -28,87 +35,223 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href={url('')}>{SITE.name}</a>
-      <nav>
-        <a href={url('about/')}>About</a>
-        <a href={url('open-questions/')}>Help us answer</a>
-        <a href={url('rss.xml')}>RSS</a>
-      </nav>
-    </header>
-    <main>
+    <div class:list={['band', { 'band-hero': hasHero }]}>
+      <svg class="contours" aria-hidden="true" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke-width="1.2">
+          <path d="M-20 470 C 200 430, 320 510, 520 450 S 860 350, 1300 410"></path>
+          <path d="M-20 400 C 180 360, 340 440, 560 380 S 900 280, 1300 340"></path>
+          <path d="M-20 330 C 220 290, 360 360, 600 310 S 920 210, 1300 270"></path>
+          <path d="M-20 260 C 240 220, 380 290, 640 240 S 940 140, 1300 200"></path>
+          <path d="M-20 190 C 260 150, 400 220, 680 170 S 960 70, 1300 130"></path>
+        </g>
+      </svg>
+      <div class="wrap band-inner">
+        <header class="site-header">
+          <a class="brand" href={url('')}>{SITE.name}</a>
+          <nav>
+            <a href={url('')}>Stories</a>
+            <a href={url('open-questions/')}>Help us answer</a>
+            <a href={url('about/')}>About</a>
+            <a href={url('rss.xml')}>RSS</a>
+          </nav>
+        </header>
+        <slot name="hero" />
+      </div>
+    </div>
+    <main class:list={['wrap', { prose: !wide }]}>
       <slot />
     </main>
     <footer class="site-footer">
-      <p>
-        {SITE.tagline} Text CC BY-NC-SA 4.0, code MIT. Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
-        <a href={SITE.repo}>Source on GitHub</a>.
-      </p>
+      <div class="wrap footer-inner">
+        <span><b>{SITE.name}</b> · {SITE.promise}</span>
+        <span>
+          Text CC BY-NC-SA 4.0, code MIT · Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+          contributors · <a href={SITE.repo}>Source on GitHub</a>
+        </span>
+      </div>
     </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --ink: #1f2a30;
-    --muted: #5b6b73;
-    --paper: #fbfaf7;
-    --water: #1d6b8f;
-    --line: #dfe3e1;
-    --panel: #f1f4f2;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --hero: #12302b;
+    --contour: #2c5a51;
+    --hero-ink: #eaf2ef;
+    --hero-muted: #b9dacf;
+    --pill: #f2b84b;
+    --pill-ink: #12302b;
+    --paper: #ffffff;
+    --panel: #f2f5f3;
+    --line: #dde4e0;
+    --ink: #16221f;
+    --muted: #4b5a55;
+    --accent: #0f6b5c;
+    --accent2: #4f9a8a;
+    --accent3: #94c7bb;
+    --soft: #e3f1ec;
+    --sun: #fff1c9;
+    --unknown: #b23a0a;
+    --unknown-ink: #7a2a08;
+    --unknown-soft: #fdf0e8;
+    --unknown-line: #eba683;
+    --pin: #e0892b;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color: var(--ink);
     background: var(--paper);
-    line-height: 1.55;
+    line-height: 1.6;
   }
   body {
     margin: 0;
   }
-  main {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 0 1rem 3rem;
-  }
   a {
-    color: var(--water);
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--ink);
   }
   h1,
   h2,
   h3 {
-    line-height: 1.2;
+    font-family: var(--display);
+    line-height: 1.15;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    box-sizing: border-box;
+  }
+  main {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+  main:not(.prose) {
+    padding-top: 0;
+  }
+  main.prose {
+    max-width: calc(760px + 4rem);
+    font-size: 1.0625rem;
+  }
+  .band {
+    position: relative;
+    overflow: hidden;
+    background: var(--hero);
+    color: var(--hero-ink);
+  }
+  .band-hero .band-inner {
+    padding-bottom: 3.5rem;
+  }
+  .contours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: var(--contour);
+  }
+  .band:not(.band-hero) .contours {
+    opacity: 0.5;
+  }
+  .band-inner {
+    position: relative;
   }
   .site-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 1rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
   }
   .brand {
-    font-weight: 700;
+    font: 700 1.3rem var(--display);
+    color: var(--hero-ink);
     text-decoration: none;
-    color: var(--ink);
+  }
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    font-size: 0.875rem;
   }
   .site-header nav a {
-    margin-left: 1rem;
+    color: var(--hero-muted);
+  }
+  .site-header nav a:hover,
+  .site-footer a:hover {
+    color: var(--hero-ink);
   }
   .site-footer {
-    border-top: 1px solid var(--line);
+    background: var(--hero);
+    color: var(--hero-muted);
+    font-size: 0.8125rem;
+  }
+  .site-footer a {
+    color: var(--hero-muted);
+  }
+  .site-footer b {
+    color: var(--hero-ink);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--muted);
-    font-size: 0.85rem;
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 1rem;
+    margin: 0;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
   }
   .box {
     background: var(--panel);
-    border-left: 3px solid var(--water);
-    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
     margin: 1.5rem 0;
   }
   .box h2 {
-    font-size: 1rem;
+    font-size: 1.375rem;
     margin: 0 0 0.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    border: 0;
+    font: 600 0.875rem Inter, system-ui, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .btn:hover {
+    color: #ffffff;
+    filter: brightness(1.1);
+  }
+  :focus-visible {
+    outline: 3px solid var(--pill);
+    outline-offset: 2px;
+  }
+  @media (max-width: 600px) {
+    .wrap {
+      padding: 0 1.1rem;
+    }
   }
 </style>

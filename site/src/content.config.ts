@@ -33,6 +33,10 @@ const stories = defineCollection({
       })
       .optional(),
     when_to_see: z.string().optional(),
+    figures: z
+      .array(z.object({ value: z.string().max(12), label: z.string().max(60) }))
+      .max(4)
+      .default([]),
     notice: z.array(z.string()).min(3).max(5),
     open_questions: z.array(z.string()).max(8).default([]),
     threads: z
@@ -78,6 +82,7 @@ const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
     title: z.string().max(90),
+    diagram: z.array(z.array(z.string()).min(2).max(4)).max(3).default([]),
     sources: z.array(source).min(1),
     published: z.coerce.date(),
     last_verified: z.coerce.date(),

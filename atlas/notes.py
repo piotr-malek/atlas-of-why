@@ -6,9 +6,9 @@ import yaml
 from pydantic import BaseModel, Field
 
 from atlas import db, lint, llm, research
-from atlas.dossier import workbench
 from atlas.draft import content_hash
 from atlas.http import Http
+from atlas.workbench import workbench
 
 LINK = re.compile(r"\]\(note:([a-z0-9-]+)\)")
 

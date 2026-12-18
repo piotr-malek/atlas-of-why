@@ -7,20 +7,11 @@ import duckdb
 import numpy as np
 import yaml
 
-from atlas import config, embed, llm, verify
-from atlas.dossier import workbench
+from atlas import config, db, embed, lint, llm, verify
+from atlas.workbench import workbench
 
 EVALS = config.ROOT / "evals"
-DIG_STEPS = [
-    "expand",
-    "gather",
-    "chunk_embed",
-    "extract",
-    "consolidate_embed",
-    "consolidate",
-    "dossier_embed",
-    "dossier",
-]
+STORY_STEPS = ["plan", "gather_rank", "find", "read", "read_dedupe", "draft", "notes", "review", "verify", "repair"]
 
 
 def gold(slug: str) -> dict:
@@ -39,21 +30,25 @@ def best_matches(gold_vectors, found_vectors) -> np.ndarray:
 
 
 def claim_recall(con: duckdb.DuckDBPyConnection, slug: str, question_id: str, *, client=None) -> dict:
+    """Share of the gold claims found among the question's claims, and among those its entry cites."""
     threshold = config.settings()["evals"]["recall_cosine"]
     claims = gold(slug)["claims"]
     gold_vectors = embed.embed(con, [c["claim"] for c in claims], step="eval_recall", entity=slug, client=client)
-    dossier = json.loads(_dossier_json(con, question_id).read_text())
-    dossier_groups = set(dossier["groups"])
-    cited_groups = set(dossier["answer_groups"])
-    for part in dossier["points"] + dossier["assumption_checks"]:
-        cited_groups |= set(part["groups"])
     rows = con.execute(
-        "SELECT group_id, embedding FROM claims WHERE question_id = ? AND embedding IS NOT NULL", [question_id]
+        "SELECT id, summary FROM claim_groups WHERE question_id = ? ORDER BY position", [question_id]
     ).fetchall()
-    in_dossier = [v for g, v in rows if g and g.split(":")[-1] in dossier_groups]
-    to_dossier = best_matches(gold_vectors, in_dossier)
-    to_cited = best_matches(gold_vectors, [v for g, v in rows if g and g.split(":")[-1] in cited_groups])
-    to_any = best_matches(gold_vectors, [v for _, v in rows])
+    found = (
+        embed.embed(con, [r[1] for r in rows], step="eval_recall", entity=question_id, client=client) if rows else []
+    )
+    entry = con.execute("SELECT path FROM entries WHERE question_id = ? LIMIT 1", [question_id]).fetchone()
+    cited: set[str] = set()
+    if entry and (db.data_dir() / entry[0]).exists():
+        _, body = lint.split_entry((db.data_dir() / entry[0]).read_text())
+        cited = set(lint.markers(body))
+    to_any = best_matches(gold_vectors, found)
+    to_cited = best_matches(
+        gold_vectors, [v for (gid, _), v in zip(rows, found, strict=True) if gid.split(":")[-1] in cited]
+    )
     return {
         "eval": "gold_claim_recall",
         "slug": slug,
@@ -61,22 +56,11 @@ def claim_recall(con: duckdb.DuckDBPyConnection, slug: str, question_id: str, *,
         "threshold": threshold,
         "gold_claims": len(claims),
         "pipeline_claims": len(rows),
-        "dossier_claims": len(in_dossier),
         "recall_cited": float((to_cited >= threshold).mean()),
-        "recall_dossier": float((to_dossier >= threshold).mean()),
-        "recall_extracted": float((to_any >= threshold).mean()),
-        "missed": [c["id"] for c, s in zip(claims, to_dossier, strict=True) if s < threshold],
-        "scores": {c["id"]: round(float(s), 3) for c, s in zip(claims, to_dossier, strict=True)},
+        "recall_found": float((to_any >= threshold).mean()),
+        "missed": [c["id"] for c, s in zip(claims, to_any, strict=True) if s < threshold],
+        "scores": {c["id"]: round(float(s), 3) for c, s in zip(claims, to_any, strict=True)},
     }
-
-
-def _dossier_json(con: duckdb.DuckDBPyConnection, question_id: str) -> Path:
-    from atlas import db
-
-    row = con.execute("SELECT json_path FROM dossiers WHERE question_id = ?", [question_id]).fetchone()
-    if not row:
-        raise KeyError(f"no dossier for {question_id}")
-    return db.data_dir() / row[0]
 
 
 def _judge(con, title: str, sentence: str, evidence: str, entity: str, client) -> str:
@@ -162,7 +146,7 @@ def runtime(con: duckdb.DuckDBPyConnection, question_id: str) -> dict:
         WHERE status = 'ok' AND list_contains(?, step) AND (entity = ? OR entity LIKE ? || ':%')
         GROUP BY 1
         """,
-        [DIG_STEPS, question_id, question_id],
+        [STORY_STEPS, question_id, question_id],
     ).fetchall()
     per_step = {step: round(seconds or 0.0) for step, seconds, _ in rows}
     return {

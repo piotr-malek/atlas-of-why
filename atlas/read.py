@@ -4,11 +4,11 @@ from dataclasses import dataclass
 import duckdb
 from pydantic import BaseModel, Field
 
-from atlas import config, dig, gather, llm, quotes
+from atlas import config, dig, gather, llm, quotes, research
 from atlas import plan as plans
-from atlas.dossier import workbench
 from atlas.http import Http
 from atlas.webtext import fetch
+from atlas.workbench import workbench
 
 KIND = {"scholarly": "scholarly", "official": "official", "press": "press", "wikipedia": "wikipedia"}
 
@@ -18,6 +18,7 @@ class Page:
     url: str
     title: str | None = None
     text: str | None = None
+    family: str | None = None
 
 
 class Read(BaseModel):
@@ -106,7 +107,7 @@ def read(
         if not text:
             rejected.append({"url": page.url, "claim": "", "quote": "", "reason": "page not fetchable", "score": 0})
             continue
-        kind = KIND.get(gather.family_of(page.url)[0], "other")
+        kind = KIND.get(page.family or gather.family_of(page.url)[0], "other")
         for i, passage in enumerate(chunks(text[: settings["max_chars"]], settings["chunk_chars"])):
             reads, _ = llm.chat_json(
                 con,
@@ -132,7 +133,7 @@ def read(
                 )
         if progress:
             progress(n, len(pages), len(kept))
-    return dedupe(con, question, kept), rejected
+    return dedupe(con, question, kept, client=client), rejected
 
 
 def dedupe(con: duckdb.DuckDBPyConnection, question: dig.Question, kept: list[dict], client=None) -> list[dict]:
@@ -164,3 +165,32 @@ def save(question_id: str, kept: list[dict], rejected: list[dict], pages: list[P
     (folder / f"{question_id}.json").write_text(
         json.dumps({"pages": [p.url for p in pages], "kept": kept, "rejected": rejected}, ensure_ascii=False, indent=1)
     )
+
+
+def research_question(
+    con: duckdb.DuckDBPyConnection,
+    question: dig.Question,
+    story_plan,
+    *,
+    http: Http,
+    client=None,
+    reader=None,
+    progress=None,
+) -> dict:
+    """Sonnet's search leads plus the free local sources, all read by the local model; replaces the claims."""
+    asks = [*plans.question_ids(story_plan).values(), *question.assumptions]
+    docs = gather.local(
+        con,
+        question,
+        http,
+        titles=story_plan.wikipedia_titles,
+        queries=story_plan.search_queries,
+        asks=asks,
+        client=reader,
+    )
+    pages = [Page(url=d.url, title=d.title, text=d.text, family=d.family) for d in docs]
+    pages += find(con, question, story_plan, client=client)
+    kept, rejected = read(con, question, story_plan, pages, http=http, client=reader, progress=progress)
+    research.load(con, question.id, kept, rejected)
+    save(question.id, kept, rejected, pages)
+    return {"pages": len({p.url for p in pages}), "claims": len(kept), "rejected": len(rejected)}

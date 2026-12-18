@@ -191,3 +191,37 @@ def test_read_keeps_quoted_claims_tags_their_section_and_drops_duplicates(con, m
         ("Farmers pump the fields.", "land_and_water", ["q3"])
     ]
     assert [r["reason"] for r in rejected] == ["not found in the source"]
+
+
+def test_research_reads_local_sources_and_search_leads_and_replaces_the_claims(con, data_dir, monkeypatch):
+    from atlas import gather, read
+
+    question = load_question(con)
+    local_doc = gather.Doc(
+        kind="wikipedia", url="https://en.wikipedia.org/k", title="K", text="The land is low.", family="wikipedia"
+    )
+    asked = {}
+
+    def fake_local(con, question, http, *, titles, queries, asks, client=None):
+        asked.update(titles=titles, queries=queries, asks=asks)
+        return [local_doc]
+
+    monkeypatch.setattr(gather, "local", fake_local)
+    monkeypatch.setattr(read, "fetch", lambda http, url: read.Page(url=url, title="Paper", text="Farmers pump water."))
+    leads = {"leads": [{"url": "https://journal.org/p", "title": "Paper", "why": "pumps", "answers": ["q2"]}]}
+    client, calls = claude(lambda user: leads)
+
+    def replies(user):
+        if "The land is low." in user:
+            return {"claims": [{"question_ids": ["q3"], "claim": "The land is low.", "quote": "The land is low."}]}
+        return {"claims": [{"question_ids": ["q2"], "claim": "Farmers pump.", "quote": "Farmers pump water."}]}
+
+    fake = FakeOllama(replies)
+    plan = PLAN.model_copy(update={"wikipedia_titles": ["Polder"], "search_queries": ["Kuttanad pumps"]})
+    result = read.research_question(con, question, plan, http=None, client=client, reader=fake)
+    assert result == {"pages": 2, "claims": 2, "rejected": 0}
+    assert asked["titles"] == ["Polder"] and asked["queries"] == ["Kuttanad pumps"]
+    assert "Who pays for the pumps?" in asked["asks"] and len(calls) == 1
+    rows = con.execute("SELECT summary, families, answers FROM claim_groups WHERE question_id = 'q1' ORDER BY position")
+    assert rows.fetchall() == [("The land is low.", ["wikipedia"], ["q3"]), ("Farmers pump.", ["other"], ["q2"])]
+    assert (data_dir / "workbench" / "research" / "q1.json").exists()

@@ -1,5 +1,4 @@
 import hashlib
-import json
 import re
 from pathlib import Path
 
@@ -8,7 +7,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 from atlas import config, db, dig, lint, llm
-from atlas.dossier import facts_for, point_for, workbench
+from atlas.workbench import facts_for, point_for, workbench
 
 SECTIONS = {"opening": "Opening", "land_and_water": "Land and water", "people": "People", "change": "Change"}
 QUESTIONS = "Questions readers ask"
@@ -54,16 +53,6 @@ def carry_markers(text: str) -> str:
     return "\n".join(lines)
 
 
-def short_sections(draft: Draft) -> list[tuple[str, int, int]]:
-    rules = config.settings()["entry"]
-    out = []
-    for key, name in SECTIONS.items():
-        least = rules[f"{key}_words"][0]
-        if (n := lint.words(getattr(draft, key))) < least:
-            out.append((name, n, least))
-    return out
-
-
 def content_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
@@ -87,131 +76,6 @@ def render(frontmatter: dict, draft: Draft) -> str:
         body += f"\n\n## {QUESTIONS}\n\n" + "\n\n".join(f"**{x.q.strip()}** {x.a.strip()}" for x in draft.questions)
     front = yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True, width=1000)
     return f"---\n{front}---\n\n{body}\n"
-
-
-def groups_text(con: duckdb.DuckDBPyConnection, question_id: str) -> str:
-    rows = con.execute(
-        """
-        SELECT g.id, g.status, g.families, g.summary, g.conflict_note, any_value(s.url), g.position
-        FROM claim_groups AS g
-        LEFT JOIN claims AS cl ON cl.group_id = g.id
-        LEFT JOIN chunks AS ch ON ch.id = cl.chunk_id
-        LEFT JOIN sources AS s ON s.id = ch.source_id
-        WHERE g.question_id = ?
-        GROUP BY g.id, g.status, g.families, g.summary, g.conflict_note, g.position
-        ORDER BY g.position
-        """,
-        [question_id],
-    ).fetchall()
-    lines = []
-    for gid, status, families, summary, conflict, url, _ in rows:
-        host = url.split("/")[2] if url and "//" in url else ""
-        note = f" (disagreement: {conflict})" if conflict else ""
-        lines.append(
-            f"- {gid.removeprefix(question_id + ':')} [{status}, {', '.join(families or [])}, {host}] {summary}{note}"
-        )
-    return "\n".join(lines) or "- (none)"
-
-
-def write_draft(
-    con: duckdb.DuckDBPyConnection,
-    question: dig.Question,
-    *,
-    angle: int = 0,
-    slug: str | None = None,
-    refresh: bool = False,
-    take_over_draft: bool = False,
-    client=None,
-) -> Path:
-    dossier_path = workbench() / "dossiers" / f"{question.id}.json"
-    dossier = json.loads(dossier_path.read_text()) if dossier_path.exists() else {}
-    point_id = dossier.get("point_id") or point_for(question)
-    slug = _slug_for(con, question, point_id, slug, take_over_draft)
-    countries = {c.iso2: c.name for c in config.scope().countries}
-    angles = dossier.get("angles") or [{"title": question.hook or question.text, "pitch": ""}]
-    chosen = angles[min(angle, len(angles) - 1)]
-    if dossier:
-        points = "\n".join(
-            f"- {p['heading']}: {normalise_markers(p['text'])} [c:{','.join(p['groups'])}]" for p in dossier["points"]
-        )
-        dossier_text = f"Answer: {dossier['answer']}\n{points}"
-    else:
-        dossier_text = "(none: work from the claims below)"
-    variables = {
-        "question": question.text,
-        "place": question.place,
-        "country": countries.get(question.country, question.country),
-        "angle": f"{chosen['title']}: {chosen['pitch']}".rstrip(": "),
-        "dossier": dossier_text,
-        "groups": groups_text(con, question.id),
-        "facts": "\n".join(f"- [c:{fact_marker(fid)}] {text}" for fid, text in facts_for(con, point_id)) or "- (none)",
-        "style": style_guide(),
-    }
-    settings = config.settings()["models"]
-    variables["feedback"] = ""
-    draft, run = llm.chat_json(
-        con,
-        llm.prompt("draft"),
-        variables,
-        Draft,
-        step="draft",
-        entity=f"{question.id}:{angle}",
-        num_ctx=settings["num_ctx_draft"],
-        refresh=refresh,
-        client=client,
-    )
-    if short := short_sections(draft):
-        variables["feedback"] = (
-            "Your first draft was too short: "
-            + "; ".join(f"{name} had {n} words, it needs at least {least}" for name, n, least in short)
-            + ". Write the whole entry again at full length, using more of the claims."
-        )
-        draft, run = llm.chat_json(
-            con,
-            llm.prompt("draft"),
-            variables,
-            Draft,
-            step="draft",
-            entity=f"{question.id}:{angle}",
-            num_ctx=settings["num_ctx_draft"],
-            refresh=refresh,
-            client=client,
-        )
-
-    def clean(value):
-        if isinstance(value, str):
-            return normalise_markers(value)
-        if isinstance(value, list):
-            return [clean(v) for v in value]
-        if isinstance(value, dict):
-            return {k: clean(v) for k, v in value.items()}
-        return value
-
-    draft = Draft(**clean(draft.model_dump()))
-    for key in SECTIONS:
-        setattr(draft, key, carry_markers(getattr(draft, key)))
-    for rq in draft.questions:
-        rq.a = carry_markers(rq.a)
-    point = next((p for p in config.points() if p.id == point_id), None)
-    threads: dict[str, list[str]] = {"deeper": [], "wider": [], "upstream": [], "downstream": []}
-    for f in dossier.get("follow_ups", []):
-        threads[f["kind"]].append(re.sub(rf"\s*\({f['kind']}\)\s*$", "", f["question"]))
-    frontmatter = {
-        "title": draft.title,
-        "dek": draft.dek,
-        "question_id": question.id,
-        "season": "s01",
-        "system": question.system_id or "",
-        "forces": question.forces[:3],
-        "point_id": point_id,
-        "pin": {"lat": point.pin.lat, "lon": point.pin.lon} if point else None,
-        "notice": draft.notice,
-        "open_questions": draft.open_questions,
-        "threads": threads,
-        "angle": chosen["title"],
-        "draft_run": run.run_id,
-    }
-    return _save(con, question, slug, point_id, render(frontmatter, draft), run.run_id)
 
 
 def _slug_for(con: duckdb.DuckDBPyConnection, question: dig.Question, point_id, slug, take_over_draft: bool) -> str:

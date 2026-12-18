@@ -8,8 +8,8 @@ import yaml
 from pydantic import BaseModel
 
 from atlas import db, lint, llm
-from atlas.dossier import workbench
 from atlas.draft import content_hash
+from atlas.workbench import workbench
 
 
 class Verdict(BaseModel):
@@ -96,27 +96,7 @@ def verify(
     client = client or llm.default_client()
     kept = {r["key"]: Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")}) for r in reuse or []}
     todo = [c for c in checked if c[2] not in kept]
-    if isinstance(client, llm.ClaudeCode):
-        verdicts = kept | (
-            _batch(con, slug, front.get("title", slug), question_id, todo, refresh, client) if todo else {}
-        )
-    else:
-        verdicts = dict(kept)
-        for _, sentence, key, refs in todo:
-            verdicts[key], _ = llm.chat_json(
-                con,
-                llm.prompt("verify"),
-                {
-                    "title": front.get("title", slug),
-                    "sentence": sentence,
-                    "evidence": evidence_for(con, question_id, refs),
-                },
-                Verdict,
-                step="verify",
-                entity=f"{slug}:{key}",
-                refresh=refresh,
-                client=client,
-            )
+    verdicts = kept | (_batch(con, slug, front.get("title", slug), question_id, todo, refresh, client) if todo else {})
     missing = Verdict(verdict="unsupported", problem="the checker returned no verdict for this sentence")
     results = [
         {"section": section, "sentence": sentence, "key": key, **verdicts.get(key, missing).model_dump()}

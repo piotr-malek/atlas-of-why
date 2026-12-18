@@ -9,7 +9,7 @@ Status: under construction. Season 1, "Living with Water", covers the Indian Oce
 ## How it is built
 
 - **Data platform (GitHub Actions):** Python extractors pull free APIs (Open-Meteo ERA5 and GloFAS, Sentinel-2 on Earth Search, JRC Global Surface Water, Wikidata and Wikimedia) into Parquet on the `data` branch; dbt-duckdb builds tested marts; scheduled workflows refresh them weekly.
-- **Laptop pipeline:** local LLMs (Ollama) turn candidate places into research dossiers with claims tied to exact source quotes. A human edits, verifies and approves every story.
+- **Laptop pipeline:** Claude Code (on a subscription) plans each story and finds sources; a local LLM (Ollama) reads every page and keeps only claims whose quote code finds on the page; Claude writes the story, checks every sentence against its quotes and repairs what fails. A human edits and approves every story.
 - **Site:** Astro on GitHub Pages, light enough for a phone on a weak connection.
 
 ### Architecture
@@ -36,7 +36,7 @@ flowchart LR
     end
 
     subgraph laptop[Laptop, when Piotr runs it]
-        llm[local LLM pipeline<br/>Ollama: questions, dossiers, drafts]
+        llm[story pipeline<br/>Claude: plan, write, check<br/>Ollama: read sources]
         human[human edit, verify, approve]
     end
 

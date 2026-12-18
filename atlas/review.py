@@ -6,8 +6,8 @@ import duckdb
 from pydantic import BaseModel
 
 from atlas import db, lint, llm
-from atlas.dossier import workbench
 from atlas.draft import content_hash
+from atlas.workbench import workbench
 
 CHECKLIST = {
     "K1": "every striking fact has its cause",

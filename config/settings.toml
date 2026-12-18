@@ -67,6 +67,12 @@ est_depth = 0.2
 novelty = 0.2
 max_same_system_in_a_row = 2
 
+[read]
+chunk_chars = 7000  # Salt Lake test 2026-12-18: gemma4:26b answers ≤ 1,751 tokens per 7k-char passage
+max_chars = 80000
+num_ctx = 16384
+duplicate_cosine = 0.92
+
 [thresholds]
 question_dedupe_cosine = 0.9
 chunk_tokens = 1200

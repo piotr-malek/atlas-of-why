@@ -41,7 +41,17 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 | **H `narrative-n2-opus-repaired`** (round 2) | Opus 30k / 15k | 61 / 11 / 0 of 72 before repair | 895 / 1,876 | best so far: flows, few numbers, no "source" talk |
 H per story ≈ list $0.70 (Opus writer ~0.45 + Sonnet verify ~0.15 + repair ~0.08) + gemma read 18 min local.
 **Piotr (evening): H is "excellent", use it going forward. Built (bedfc9b, pipeline v5):** `atlas story` = plan (Sonnet, `atlas/plan.py`, `prompts/plan.md`) → research (still Opus `atlas research` until the finder test decides) → `draft.write_story` (`prompts/narrative.md`, figures + spine in frontmatter) → notes → lint → review (K9 "reads as a story" added) → verify (`verify_batch` v2: glosses and euro conversions are not facts) → `atlas/repair.py` (Sonnet, smallest fix per flagged sentence) → verify again only for changed sentences (`verify(reuse=…)`). Migration 003: `claim_groups.answers` (plan question ids). Style guide v4. Entry word ranges in settings updated (opening 80–130, sections 200–320/200–320/120–220).
-**Source-finder test (running, `data/workbench/experiments/2026-12-18-sources/exp.py`, log `data/logs/sources-read.log`, DB copy in scratchpad 021798116373):** Kuttanad and Sri Lanka tanks; finders: opus (yesterday's Opus research URLs, 23/20 pages), sonnet (WebSearch-only call, 16/15 URLs, ~32k/17k in, ~$0.1), local (free gather: Wikipedia, OpenAlex, press, gazetteers, brief leads; 25/25), sonnet+local, all. Gemma reads every page once; `score` = gold recall (evals/gold claims, cosine ≥ 0.75) + plan question coverage per set; then `write <set>` (Opus narrative + verify + repair) only for the winners. Then: build the winning finder into `atlas story` and tell Piotr.
+**Source-finder test (read + score done; writing running, log `data/logs/sources-write.log`; `data/workbench/experiments/2026-12-18-sources/exp.py`, log `data/logs/sources-read.log`, DB copy in scratchpad 021798116373):** Kuttanad and Sri Lanka tanks; finders: opus (yesterday's Opus research URLs, 23/20 pages), sonnet (WebSearch-only call, 16/15 URLs, ~32k/17k in, ~$0.1), local (free gather: Wikipedia, OpenAlex, press, gazetteers, brief leads; 25/25), sonnet+local, all. Gemma reads every page once; `score` = gold recall (evals/gold claims, cosine ≥ 0.75) + plan question coverage per set; then `write <set>` (Opus narrative + verify + repair) only for the winners. Then: build the winning finder into `atlas story` and tell Piotr.
+
+| set | Kuttanad pages / claims / gold recall | Sri Lanka pages / claims / gold recall |
+|---|---|---|
+| opus | 23 / 288 / 23 of 48 | 20 / 495 / 43 of 68 |
+| sonnet | 16 / 164 / 26 (q5 thin) | 15 / 482 / 38 (q10 thin) |
+| local (free) | 25 / 312 / 24 (q22 thin) | 25 / 342 / 39 |
+| sonnet+local | 38 / 410 / 28 | 39 / 709 / 44 |
+| all | 54 / 576 / 29 | 52 / 854 / 45 |
+
+Every set covers every plan question. Gemma read ~50 s/page. Writing `local` and `sonnet+local` for both stories to judge prose quality against Salt Lake H.
 
 
 Piotr (10:20): produce Salt Lake with a new, token-lighter method and compare it with the v2 copy in detail (pros/cons table) so he can choose; open to a hybrid. He accepts ~10–20% unconfirmed "most likely" sentences if the story is more engaging: engagement is the key. He reviews all copies later. He is short on credits: save findings here as they land.

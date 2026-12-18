@@ -35,11 +35,11 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 - **Writer** (`2026-12-18-method/`): the sentence-by-sentence writer and style guide v3 produced fact lists, so they were replaced by Opus narrative writing. Sonnet as writer stayed choppy.
 - **Repair:** Sonnet repairs copied neighbouring sentences and broke key links even with the v3 rules; Opus did neither. Both leave about 1 in 4 repaired sentences still only "partly" supported, hence the second round.
 
-**End-to-end check of v6:** IN PROGRESS. Sandbox run of `gold-sri-lanka-tanks` with `ATLAS_DATA_DIR=/private/tmp/claude-501/s/021798116373/scratchpad/e2e` (copy of the DB; the real DB holds the v2 drafts Piotr is to review), log `data/logs/e2e-story.log`.
+**End-to-end check of v6: not yet done.** Code and unit tests are complete (209 pass, CI green). A sandbox run of `gold-sri-lanka-tanks` was started and stopped at Piotr's request after the plan step (2026-12-19): plan 21 questions, 41 pages to read. Rerun it the same way: copy `data/atlas.duckdb` into a new folder, symlink `data/cache` there, then `ATLAS_DATA_DIR=<folder> nohup caffeinate -i uv run python -B -m atlas story gold-sri-lanka-tanks > data/logs/e2e-story.log 2>&1 &` (~35 min gemma reading, then ~10 min Claude). Don't run it in the real DB: that holds the v2 drafts Piotr is to review.
 
 ## Next steps
 
-1. Finish and report the end-to-end check above.
+1. Run the end-to-end check above (when Piotr wants research and writing to run again) and fix what it shows.
 2. **Piotr's call:** regenerate the three gold stories with v6 before he reviews them? The current drafts (`data/workbench/drafts/salt-lake|kuttanad|sri-lanka-tanks.md`) were made by v2 (Opus research, older writer). Regenerating replaces each question's claims (`research.load`) and writes a `.regenerated.md` beside any draft Piotr has edited.
 3. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
 4. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.

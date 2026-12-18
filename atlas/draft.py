@@ -38,6 +38,22 @@ def normalise_markers(text: str) -> str:
     return BARE_MARKER.sub(lambda m: "[c:" + re.sub(r"\s*,\s*", ",", m.group(1)) + "]", text)
 
 
+def carry_markers(text: str) -> str:
+    lines = []
+    for line in text.split("\n"):
+        cuts = [0, *(m.end() for m in lint.SENTENCE.finditer(line)), len(line)]
+        parts = [line[a:b] for a, b in zip(cuts, cuts[1:], strict=False)]
+        following = None
+        for i in range(len(parts) - 1, -1, -1):
+            sentence = parts[i].rstrip()
+            if found := lint.MARKER.findall(sentence):
+                following = f"[c:{found[-1]}]"
+            elif following and sentence and not sentence.rstrip("*").endswith("?") and not lint.NEED.search(sentence):
+                parts[i] = f"{sentence} {following}" + parts[i][len(sentence) :]
+        lines.append("".join(parts))
+    return "\n".join(lines)
+
+
 def short_sections(draft: Draft) -> list[tuple[str, int, int]]:
     rules = config.settings()["entry"]
     out = []
@@ -177,6 +193,10 @@ def write_draft(
         return value
 
     draft = Draft(**clean(draft.model_dump()))
+    for key in SECTIONS:
+        setattr(draft, key, carry_markers(getattr(draft, key)))
+    for rq in draft.questions:
+        rq.a = carry_markers(rq.a)
     point = next((p for p in config.points() if p.id == point_id), None)
     threads: dict[str, list[str]] = {"deeper": [], "wider": [], "upstream": [], "downstream": []}
     for f in dossier.get("follow_ups", []):

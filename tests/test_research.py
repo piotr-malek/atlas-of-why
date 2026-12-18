@@ -76,6 +76,7 @@ def test_link_wraps_the_anchor_once_and_build_points_it_at_the_note_page():
     assert notes.link(body, "ponds", "sewage-ponds") == (body, False)
     assert notes.linked(body) == ["sewage-ponds"]
     assert entries.collapse_questions("## Change\n\nA.\n\n## Questions readers ask\n\n**Q?** A.\n\n**R?** B.") == (
-        '## Change\n\nA.\n\n<details class="questions">\n<summary>Questions readers ask (2)</summary>\n\n'
-        "**Q?** A.\n\n**R?** B.\n\n</details>"
+        '## Change\n\nA.\n\n<section class="questions" id="ask">\n\n## Questions readers ask\n\n'
+        '<details class="qa">\n<summary>Q?</summary>\n\nA.\n\n</details>\n\n'
+        '<details class="qa">\n<summary>R?</summary>\n\nB.\n\n</details>\n\n</section>'
     )

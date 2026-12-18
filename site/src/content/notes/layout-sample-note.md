@@ -1,5 +1,8 @@
 ---
 title: "Layout sample: what does a science note look like?"
+diagram:
+  - [Story sentence, Note link, Panel opens]
+  - [Reader returns, Panel closes, Note text]
 sources:
   - title: Atlas of Why plan (this project)
     url: https://github.com/piotr-malek/atlas-of-why/blob/main/docs/plan.md

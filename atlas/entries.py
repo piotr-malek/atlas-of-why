@@ -145,16 +145,19 @@ def _claims_for(con: duckdb.DuckDBPyConnection, question_id: str, ref: str) -> l
 
 
 def collapse_questions(body: str) -> str:
-    """The site shows the reader questions folded: a details block the reader opens."""
+    """The site shows each reader question folded: a details block the reader opens."""
     heading = f"## {draft.QUESTIONS}"
     if heading not in body:
         return body
     before, after = body.split(heading, 1)
-    asked = len([p for p in after.strip().split("\n\n") if p.strip()])
-    return (
-        f'{before}<details class="questions">\n<summary>{draft.QUESTIONS} ({asked})</summary>\n\n'
-        f"{after.strip()}\n\n</details>"
-    )
+    folds = []
+    for para in (p.strip() for p in after.strip().split("\n\n")):
+        if m := re.match(r"\*\*(.+?)\*\*\s*(.*)", para, flags=re.S):
+            question, answer = m.group(1).strip(), m.group(2).strip()
+            folds.append(f'<details class="qa">\n<summary>{question}</summary>\n\n{answer}\n\n</details>')
+        elif para:
+            folds.append(para)
+    return f'{before}<section class="questions" id="ask">\n\n{heading}\n\n' + "\n\n".join(folds) + "\n\n</section>"
 
 
 def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, dict]:
@@ -212,6 +215,7 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
     def replace(match: re.Match) -> str:
         return "".join(footnote(r.strip()) for r in match.group(1).split(",") if r.strip())
 
+    body = re.sub(rf"\A\s*## {draft.SECTIONS['opening']}\s*\n", "", body)
     out_body = collapse_questions(lint.MARKER.sub(replace, body).rstrip()) + "\n\n" + "\n".join(notes) + "\n"
     out_body = re.sub(r"\]\(note:([a-z0-9-]+)\)", r"](../../notes/\1/)", out_body)
     if front.get("kind") == "note":

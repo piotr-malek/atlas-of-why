@@ -16,11 +16,16 @@ const points = stories.map((s) => ({
 ---
 
 <Base title={SITE.name} description={`${SITE.tagline} Short, sourced stories about what you can see in Asia, and why.`}>
-  <h1>{SITE.tagline}</h1>
+  <div slot="hero" class="home-hero">
+    <h1>{SITE.tagline}</h1>
+    <p>
+      Atlas of Why explains the ordinary view in front of you, a lake, a canal, houses on stilts, a street grid, through
+      the land, the water and the people who adapted to them.
+    </p>
+    <p class="pill">{SITE.promise}</p>
+  </div>
   <p>
-    Atlas of Why explains the ordinary view in front of you, a lake, a canal, houses on stilts, a street grid, through
-    the land, the water and the people who adapted to them. {SITE.promise}
-    <a href={url('open-questions/')}>Help us answer</a> the questions no source covers yet.
+    Is there a question no source covers yet? <a href={url('open-questions/')}>Help us answer it</a>.
   </p>
 
   <LazyMap points={points} label="Show the map of stories" />
@@ -50,3 +55,28 @@ const points = stories.map((s) => ({
     }
   </ul>
 </Base>
+
+<style>
+  .home-hero {
+    padding: 2.5rem 0 1rem;
+    max-width: 720px;
+  }
+  .home-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.06;
+  }
+  .home-hero p {
+    font-size: 1.2rem;
+    color: var(--hero-muted);
+  }
+  .pill {
+    display: inline-block;
+    font-size: 0.8125rem !important;
+    font-weight: 600;
+    color: var(--pill-ink) !important;
+    background: var(--pill);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+  }
+</style>

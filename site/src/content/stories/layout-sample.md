@@ -10,6 +10,9 @@ point_id: kuttanad
 pin: { lat: 9.4, lon: 76.42 }
 viewpoints:
   - { name: Sample viewpoint, lat: 9.41, lon: 76.4, note: Where a "Where to stand" point appears, with one line on what you see. }
+figures:
+  - { value: "4", label: key figures sit here in tiles }
+  - { value: "1", label: each one a number from the story }
 when_to_see: Shown here once the climate, river and satellite data panels exist.
 notice:
   - The "When you're there, notice" box holds three to five things to look for on the spot.
@@ -26,9 +29,7 @@ published: 2026-12-12
 last_verified: 2026-12-12
 ---
 
-## Opening
-
-The opening is a scene from the spot: what a visitor standing here sees first. Sixty to 120 words.
+The opening has no heading. It is a scene from the spot: what a visitor standing here sees first. Sixty to 120 words.
 
 ## Land and water
 
@@ -42,12 +43,22 @@ This section explains how people adapted to that setting, and why.
 
 This section covers what is changing now, and what drives it.
 
-<details class="questions">
-<summary>Questions readers ask (2)</summary>
+<section class="questions" id="ask">
 
-**Where do the questions come from?** Each story ends with six to eight questions a first-time reader asks, folded until the reader opens them. Each answer is cited like the story.
+## Questions readers ask
 
-**Why folded?** The story stays short; the depth is one click away. A general mechanism links to a [science note](../../notes/layout-sample-note/) that opens in a small panel.
+<details class="qa">
+<summary>Where do the questions come from?</summary>
+
+Each story ends with six to eight questions a first-time reader asks, each folded until the reader opens it. Each answer is cited like the story.
 
 </details>
 
+<details class="qa">
+<summary>What is a science note?</summary>
+
+A general mechanism links to a [science note](../../notes/layout-sample-note/) that opens in a panel beside the text.
+
+</details>
+
+</section>

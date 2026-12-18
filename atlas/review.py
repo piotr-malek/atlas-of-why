@@ -18,6 +18,7 @@ CHECKLIST = {
     "K6": "every factual sentence cited",
     "K7": "disagreements shown",
     "K8": "familiar units and comparisons",
+    "K9": "reads as a story, not a list",
 }
 
 
@@ -41,6 +42,7 @@ class Checklist(BaseModel):
     K6: Item
     K7: Item
     K8: Item
+    K9: Item
 
 
 class Review(BaseModel):

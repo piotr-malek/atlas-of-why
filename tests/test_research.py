@@ -54,7 +54,7 @@ def test_review_writes_the_checklist_and_open_questions(con, data_dir):
     con.execute("INSERT INTO entries (slug, question_id, status, path) VALUES ('pond', 'q1', 'draft', ?)", [str(path)])
     item = {"passed": True, "failures": []}
     reply = {
-        "checklist": {f"K{i}": item for i in range(1, 9)} | {"K5": {"passed": False, "failures": ["Ponds."]}},
+        "checklist": {f"K{i}": item for i in range(1, 10)} | {"K5": {"passed": False, "failures": ["Ponds."]}},
         "reader_questions": [{"question": "Does it smell?", "answered": "no", "importance": "high"}],
     }
 
@@ -64,7 +64,7 @@ def test_review_writes_the_checklist_and_open_questions(con, data_dir):
 
     report, result = review.review(con, "pond", client=llm.ClaudeCode(runner=run))
     text = report.read_text()
-    assert "Checklist 7 of 8 passed" in text
+    assert "Checklist 8 of 9 passed" in text
     assert "❌ K5" in text and "high, answered no: Does it smell?" in text
 
 

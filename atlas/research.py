@@ -98,9 +98,17 @@ def load(con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rej
             [group_id, question_id, group_id, c["claim"], c["quote"], c["span"], c["score"], group_id],
         )
         con.execute(
-            "INSERT INTO claim_groups (id, question_id, summary, status, families, position, topic) "
-            "VALUES (?, ?, ?, 'single_source', ?, ?, ?)",
-            [group_id, question_id, c["claim"], [FAMILY.get(c["source_kind"], "other")], position, c["topic"]],
+            "INSERT INTO claim_groups (id, question_id, summary, status, families, position, topic, answers) "
+            "VALUES (?, ?, ?, 'single_source', ?, ?, ?, ?)",
+            [
+                group_id,
+                question_id,
+                c["claim"],
+                [FAMILY.get(c["source_kind"], "other")],
+                position,
+                c.get("topic", "reader_question"),
+                c.get("answers") or None,
+            ],
         )
     for r in rejected:
         con.execute(

@@ -1,0 +1,141 @@
+import json
+import re
+import subprocess
+
+from atlas import dig, draft, entries, llm, repair, research, verify
+from atlas import plan as plans
+
+PLAN = plans.Plan(
+    main_why="Why rice below sea level?",
+    sections=[plans.Section(key="land_and_water", whys=["q3: Why is the land so low?"])],
+    questions=[
+        plans.ReaderQuestion(id="q1", q="Is the rice safe?", kind="sceptic"),
+        plans.ReaderQuestion(id="q2", q="Who pays for the pumps?", kind="sceptic"),
+    ],
+    glosses=["kayal"],
+)
+
+
+def claude(reply_for):
+    calls = []
+
+    def run(cmd, input, **kwargs):
+        calls.append(input)
+        out = {"is_error": False, "structured_output": reply_for(input), "usage": {}}
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(out), stderr="")
+
+    return llm.ClaudeCode(runner=run), calls
+
+
+def claim(text: str, answers: list[str]) -> dict:
+    return {
+        "claim": text,
+        "url": "https://example.org/kuttanad",
+        "title": "Kuttanad",
+        "quote": text,
+        "source_kind": "scholarly",
+        "answers": answers,
+        "span": text,
+        "score": 100.0,
+    }
+
+
+def load_question(con):
+    con.execute(
+        "INSERT INTO hotspots (qid, country, label, enwiki_title, lat, lon) "
+        "VALUES ('Q1435109', 'IN', 'Kuttanad', 'Kuttanad', 9.4, 76.4)"
+    )
+    con.execute(
+        "INSERT INTO questions (id, qid, season_id, text, hook) VALUES "
+        "('q1', 'Q1435109', 's01', 'Why do farmers in Kuttanad grow rice below sea level?', 'Fields below the lake')"
+    )
+    research.load(
+        con,
+        "q1",
+        [
+            claim("The fields lie up to 2 m below sea level.", ["q3"]),
+            claim("Farmers pump the fields dry before sowing.", ["q2", "q3"]),
+            claim("Kayal means a backwater lake.", []),
+        ],
+        [],
+    )
+    return dig.load(con, "q1")
+
+
+def test_plan_ids_include_the_section_whys():
+    assert plans.question_ids(PLAN) == {
+        "q1": "Is the rice safe?",
+        "q2": "Who pays for the pumps?",
+        "q3": "[land_and_water] Why is the land so low?",
+    }
+    assert plans.section_of(PLAN) == {"q3": "land_and_water"}
+
+
+def test_the_fact_sheet_groups_claims_by_the_question_they_answer(con):
+    load_question(con)
+    sheet, not_found = draft.fact_sheet(con, "q1", plans.question_ids(PLAN))
+    assert not_found == ["q1"]
+    q3 = sheet.split("q3:")[1].split("context")[0]
+    assert "r001" in q3 and "r002" in q3
+    assert "r003" in sheet.split("context and glosses:")[1]
+
+
+def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(con):
+    question = load_question(con)
+    story = {
+        "spine": "Low land, pumps, rice.",
+        "title": "Why do farmers in Kuttanad grow rice below sea level?",
+        "dek": "Fields below the lake.",
+        "opening": "Farmers pump the fields dry. Then they sow. [c:r002]",
+        "land_and_water": "The fields lie below sea level. [c:r001]",
+        "people": "Farmers pump. [c:r002]",
+        "change": "Pumps run. [c:r002]",
+        "questions": [{"q": "Who pays for the pumps?", "a": "Nobody says. Farmers pump. [c:r002]"}],
+        "figures": [
+            {"value": "2 m", "label": "below sea level", "claims": ["r001"]},
+            {"value": "a value far too long", "label": "dropped", "claims": ["r001"]},
+        ],
+        "notice": ["Pumps on the dykes. [c:r002]"],
+        "open_questions": ["Is the rice safe?"],
+    }
+    client, calls = claude(lambda _: story)
+    path = draft.write_story(con, question, PLAN, client=client)
+    text = path.read_text()
+    assert "q3: Why is the land so low?" in calls[0] and "- q1: Is the rice safe?" in calls[0]
+    assert "Farmers pump the fields dry. [c:r002] Then they sow. [c:r002]" in text
+    assert "spine: Low land, pumps, rice." in text
+    assert "value: 2 m" in text and "far too long" not in text
+    assert entries.get(con, path.stem).status == "draft"
+
+
+def test_repair_changes_only_the_flagged_body_sentences():
+    body = "The ponds are deep. [c:r1] Fish eat. [c:r2] Odd. [c:r3]\n"
+    text = f"---\ntitle: The ponds are deep.\n---\n\n## Opening\n\n{body}"
+    fixes = [
+        repair.Fix(key="a", action="rewrite", text="The ponds are shallow. [c:r1]"),
+        repair.Fix(key="b", action="delete"),
+        repair.Fix(key="zz", action="delete"),
+    ]
+    new, done = repair.apply(text, {"a": "The ponds are deep. [c:r1]", "b": "Odd. [c:r3]"}, fixes)
+    assert done == 2
+    assert new.startswith("---\ntitle: The ponds are deep.\n---")
+    assert "The ponds are shallow. [c:r1] Fish eat. [c:r2]\n" in new and "Odd" not in new
+
+
+def test_verify_with_reuse_sends_only_the_changed_sentences(con, data_dir):
+    load_question(con)
+    path = data_dir / "workbench" / "drafts" / "k.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("---\ntitle: K\n---\n\n## Opening\n\nThe fields lie low. [c:r001] Farmers pump. [c:r002]\n")
+    con.execute("INSERT INTO entries (slug, question_id, status, path) VALUES ('k', 'q1', 'draft', ?)", [str(path)])
+
+    def verdicts(prompt: str) -> dict:
+        keys = re.findall(r"^- ([0-9a-f]{12}) \[", prompt, re.M)
+        return {"sentences": [{"key": k, "verdict": "supported"} for k in keys]}
+
+    client, calls = claude(verdicts)
+    first = json.loads(verify.verify(con, "k", client=client).with_suffix(".json").read_text())
+    path.write_text(path.read_text().replace("Farmers pump.", "Farmers pump the water out."))
+    second = json.loads(verify.verify(con, "k", client=client, reuse=first).with_suffix(".json").read_text())
+    assert len(calls) == 2 and "Farmers pump the water out." in calls[1] and "The fields lie low." not in calls[1]
+    assert [r["verdict"] for r in second] == ["supported", "supported"]

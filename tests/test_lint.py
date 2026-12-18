@@ -25,13 +25,13 @@ def test_short_sections_lists_each_section_under_its_minimum():
     d = draft.Draft(
         title="Why?",
         dek="d",
-        opening=words(70),
+        opening=words(90),
         land_and_water=words(100),
-        people=words(160),
+        people=words(210),
         change=words(10),
         notice=["a"],
     )
-    assert draft.short_sections(d) == [("Land and water", 100, 150), ("Change", 10, 80)]
+    assert draft.short_sections(d) == [("Land and water", 100, 200), ("Change", 10, 120)]
 
 
 def test_an_uncited_sentence_takes_the_next_marker_in_its_paragraph():

@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime
 from typing import Annotated
 
@@ -285,7 +286,7 @@ def review_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
     refresh: Annotated[bool, typer.Option(help="Review again even if this text was reviewed.")] = False,
 ) -> None:
-    """A first reader's report: checklist K1-K8 and the questions the story leaves open."""
+    """A first reader's report: checklist K1-K9 and the questions the story leaves open."""
     from atlas import review
 
     with db.connect() as con:
@@ -318,17 +319,22 @@ def story_cmd(
     ] = False,
     refresh: Annotated[bool, typer.Option(help="Redo research and drafting even if done before.")] = False,
 ) -> None:
-    """Research, draft, lint, review and verify one story; rerun after a usage limit and finished steps are skipped."""
-    from atlas import dig, draft, entries, lint, llm, notes, research, review, verify
+    """Plan, research, write, review, verify and repair one story; rerun after a usage limit to skip finished steps."""
+    from atlas import dig, draft, entries, lint, llm, notes, repair, research, review, verify
+    from atlas import plan as plans
 
     try:
         with db.connect() as con:
             question = dig.load(con, question_id)
+            story_plan = plans.make_plan(con, question, refresh=refresh)
+            typer.echo(f"plan: {len(plans.question_ids(story_plan))} questions")
             done = (db.data_dir() / "workbench" / "research" / f"{question.id}.json").exists()
             if refresh or not done:
                 result = research.research(con, question, refresh=refresh)
                 typer.echo(f"research: {result['claims']} claims from {result['sources']} sources")
-            path = draft.write_draft(con, question, slug=slug, refresh=refresh, take_over_draft=take_over_draft)
+            path = draft.write_story(
+                con, question, story_plan, slug=slug, refresh=refresh, take_over_draft=take_over_draft
+            )
             typer.echo(f"draft: {path}")
             entry = entries.get(con, path.stem.removesuffix(".regenerated"))
             for note in notes.write_notes(con, entry.slug):
@@ -347,7 +353,11 @@ def story_cmd(
             report, result = review.review(con, entry.slug)
             passed = sum(getattr(result.checklist, k).passed for k in review.CHECKLIST)
             typer.echo(f"review: checklist {passed}/{len(review.CHECKLIST)}, {report}")
-            typer.echo(f"verify: {verify.verify(con, entry.slug)}")
+            report = verify.verify(con, entry.slug)
+            results = json.loads(report.with_suffix(".json").read_text())
+            if fixed := repair.repair(con, entry.slug, results):
+                report = verify.verify(con, entry.slug, reuse=results)
+            typer.echo(f"verify: {report} ({fixed} sentences repaired)")
             typer.echo(f"status: {entries.refresh(con, entry.slug)}")
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")

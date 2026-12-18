@@ -139,3 +139,43 @@ def test_verify_with_reuse_sends_only_the_changed_sentences(con, data_dir):
     second = json.loads(verify.verify(con, "k", client=client, reuse=first).with_suffix(".json").read_text())
     assert len(calls) == 2 and "Farmers pump the water out." in calls[1] and "The fields lie low." not in calls[1]
     assert [r["verdict"] for r in second] == ["supported", "supported"]
+
+
+class FakeOllama:
+    settings = {"num_ctx": 12288, "temperature": 0.2, "embed": "bge-m3", "embed_batch": 16}
+
+    def __init__(self, replies):
+        self.replies = replies
+
+    def model_for(self, step):
+        return "gemma"
+
+    def chat(self, model, system, user, schema, num_ctx, temperature):
+        return {"message": {"content": json.dumps(self.replies(user))}, "prompt_eval_count": 1, "eval_count": 1}
+
+    def embed(self, model, texts):
+        return [[1.0, 0.0] if "pump" in t else [0.0, 1.0] for t in texts]
+
+
+def test_read_keeps_quoted_claims_tags_their_section_and_drops_duplicates(con, monkeypatch):
+    from atlas import embed, read
+
+    question = load_question(con)
+    page = read.Page(url="https://example.org/k", title="K", text="Farmers pump the fields dry. The land is low.")
+
+    def replies(user):
+        return {
+            "claims": [
+                {"question_ids": ["q3"], "claim": "Farmers pump the fields.", "quote": "Farmers pump the fields dry."},
+                {"question_ids": ["q2"], "claim": "They pump water out.", "quote": "Farmers pump the fields dry."},
+                {"question_ids": ["q1"], "claim": "The rice is safe.", "quote": "The rice is perfectly safe to eat."},
+            ]
+        }
+
+    fake = FakeOllama(replies)
+    monkeypatch.setattr(embed, "Ollama", lambda: fake)
+    kept, rejected = read.read(con, question, PLAN, [page, page], http=None, client=fake)
+    assert [(c["claim"], c["topic"], c["answers"]) for c in kept] == [
+        ("Farmers pump the fields.", "land_and_water", ["q3"])
+    ]
+    assert [r["reason"] for r in rejected] == ["not found in the source"]

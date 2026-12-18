@@ -1,0 +1,166 @@
+import json
+from dataclasses import dataclass
+
+import duckdb
+from pydantic import BaseModel, Field
+
+from atlas import config, dig, gather, llm, quotes
+from atlas import plan as plans
+from atlas.dossier import workbench
+from atlas.http import Http
+from atlas.webtext import fetch
+
+KIND = {"scholarly": "scholarly", "official": "official", "press": "press", "wikipedia": "wikipedia"}
+
+
+@dataclass
+class Page:
+    url: str
+    title: str | None = None
+    text: str | None = None
+
+
+class Read(BaseModel):
+    question_ids: list[str]
+    claim: str
+    quote: str
+
+
+class Reads(BaseModel):
+    claims: list[Read]
+
+
+class Lead(BaseModel):
+    url: str
+    title: str
+    why: str
+    answers: list[str] = Field(description="question ids it should answer")
+
+
+class Leads(BaseModel):
+    leads: list[Lead]
+
+
+def chunks(text: str, size: int) -> list[str]:
+    out, current = [], ""
+    for para in text.split("\n\n"):
+        if current and len(current) + len(para) > size:
+            out.append(current)
+            current = ""
+        current += para + "\n\n"
+    if current.strip():
+        out.append(current)
+    return out
+
+
+def find(con: duckdb.DuckDBPyConnection, question: dig.Question, story_plan, *, client=None) -> list[Page]:
+    """Claude with web search only: the URLs most likely to answer the plan; it reads nothing."""
+    countries = {c.iso2: c.name for c in config.scope().countries}
+    leads, _ = llm.chat_json(
+        con,
+        llm.prompt("find"),
+        {
+            "question": question.text,
+            "place": question.place,
+            "country": countries.get(question.country, question.country),
+            "plan": plans.text(story_plan),
+        },
+        Leads,
+        step="find",
+        entity=question.id,
+        client=client or llm.ClaudeCode(),
+        tools=["WebSearch"],
+        allowed=["WebSearch"],
+    )
+    return [Page(url=lead.url, title=lead.title) for lead in leads.leads]
+
+
+def read(
+    con: duckdb.DuckDBPyConnection,
+    question: dig.Question,
+    story_plan,
+    pages: list[Page],
+    *,
+    http: Http,
+    client=None,
+    progress=None,
+) -> tuple[list[dict], list[dict]]:
+    """The local model reads every page for the plan's questions; code keeps a claim only if its quote is there."""
+    settings = config.settings()["read"]
+    widen = config.settings()["thresholds"]["span_widen_sentences"]
+    fuzzy = config.settings()["thresholds"]["quote_fuzzy_min"]
+    sections = plans.section_of(story_plan)
+    questions = "\n".join(f"{qid}: {q}" for qid, q in plans.question_ids(story_plan).items())
+    client = client or llm.Ollama()
+    kept: list[dict] = []
+    rejected: list[dict] = []
+    seen: set[str] = set()
+    for n, page in enumerate(pages, start=1):
+        if page.url in seen:
+            continue
+        seen.add(page.url)
+        text, title = page.text, page.title
+        if text is None:
+            fetched = fetch(http, page.url)
+            text, title = (fetched.text, title or fetched.title) if fetched else (None, title)
+        if not text:
+            rejected.append({"url": page.url, "claim": "", "quote": "", "reason": "page not fetchable", "score": 0})
+            continue
+        kind = KIND.get(gather.family_of(page.url)[0], "other")
+        for i, passage in enumerate(chunks(text[: settings["max_chars"]], settings["chunk_chars"])):
+            reads, _ = llm.chat_json(
+                con,
+                llm.prompt("read"),
+                {"question": question.text, "questions": questions, "passage": passage},
+                Reads,
+                step="read",
+                entity=f"{question.id}:{page.url}#{i}",
+                num_ctx=settings["num_ctx"],
+                client=client,
+            )
+            for r in reads.claims:
+                match = quotes.find(r.quote, text, fuzzy)
+                row = {"claim": r.claim, "url": page.url, "title": title or page.url, "quote": r.quote}
+                if not match.ok:
+                    rejected.append({**row, "reason": match.reason, "score": match.score})
+                    continue
+                answers = [a for a in r.question_ids if a in sections or a.startswith("q")]
+                topic = next((sections[a] for a in answers if a in sections), "reader_question")
+                span = quotes.widen(text, match.span, r.claim, widen)
+                kept.append(
+                    {**row, "source_kind": kind, "topic": topic, "answers": answers, "span": span, "score": match.score}
+                )
+        if progress:
+            progress(n, len(pages), len(kept))
+    return dedupe(con, question, kept), rejected
+
+
+def dedupe(con: duckdb.DuckDBPyConnection, question: dig.Question, kept: list[dict], client=None) -> list[dict]:
+    """Drop a claim that says what an earlier one already says (bge-m3 cosine)."""
+    if not kept:
+        return kept
+    import numpy as np
+
+    from atlas import embed
+
+    vectors = np.asarray(
+        embed.embed(con, [c["claim"] for c in kept], step="read_dedupe", entity=question.id, client=client),
+        dtype=np.float32,
+    )
+    vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
+    limit = config.settings()["read"]["duplicate_cosine"]
+    out, chosen = [], []
+    for i, c in enumerate(kept):
+        if chosen and float((vectors[chosen] @ vectors[i]).max()) >= limit:
+            continue
+        chosen.append(i)
+        out.append(c)
+    return out
+
+
+def save(question_id: str, kept: list[dict], rejected: list[dict], pages: list[Page]) -> None:
+    folder = workbench() / "research"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{question_id}.json").write_text(
+        json.dumps({"pages": [p.url for p in pages], "kept": kept, "rejected": rejected}, ensure_ascii=False, indent=1)
+    )

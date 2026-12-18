@@ -122,6 +122,18 @@ def test_repair_changes_only_the_flagged_body_sentences():
     assert "The ponds are shallow. [c:r1] Fish eat. [c:r2]\n" in new and "Odd" not in new
 
 
+def test_repair_keeps_a_reader_question_split_into_the_sentence():
+    text = "---\ntitle: x\n---\n\n**Is it safe? What about 2018?** Not fully. [c:r1] Floods come. [c:r1]\n"
+    old = "What about 2018?** Not fully. [c:r1]"
+    new, done = repair.apply(text, {"a": old}, [repair.Fix(key="a", action="rewrite", text="Rarely. [c:r1]")])
+    assert done == 1
+    assert "**Is it safe? What about 2018?** Rarely. [c:r1] Floods come. [c:r1]" in new
+    new, _ = repair.apply(text, {"a": old}, [repair.Fix(key="a", action="delete")])
+    assert "**Is it safe? What about 2018?** Floods come. [c:r1]" in new
+    new, _ = repair.apply(text, {"a": old}, [repair.Fix(key="a", action="rewrite", text="Floods come. [c:r1]")])
+    assert "**Is it safe? What about 2018?** Floods come. [c:r1]\n" in new
+
+
 def test_verify_with_reuse_sends_only_the_changed_sentences(con, data_dir):
     load_question(con)
     path = data_dir / "workbench" / "drafts" / "k.md"

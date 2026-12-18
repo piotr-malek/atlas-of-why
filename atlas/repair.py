@@ -27,8 +27,13 @@ def apply(text: str, sentences: dict[str, str], fixes: list[Fix]) -> tuple[str, 
         if not old or old not in body:
             continue
         new = (fix.text or "").strip() if fix.action == "rewrite" else ""
-        if new == old:
+        cut = old.rfind("**") + 2
+        if cut > 1 and "**" not in new:
+            old = old[cut:].strip()
+        if not old or new == old:
             continue
+        if new and new in body:
+            new = ""
         if new:
             body = body.replace(old, new, 1)
         else:

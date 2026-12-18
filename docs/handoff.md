@@ -31,6 +31,8 @@ Piotr 2026-12-17: keep all as listed; tweak later if needed.
 
 ## Method comparison (2026-12-18, IN PROGRESS: resume here)
 
+**Resume here (new chat):** recommendation to Piotr = gemma reads, Claude writes (copies D/E below). Asked him whether to run Next (1) cheap source finding and (2) engagement writer prompt, Opus vs Sonnet (~$1.50 list-equivalent); no answer yet, ask again. Copies for him to read: `data/workbench/experiments/2026-12-18-method/out/salt-lake-strict-gemma.md` (D), `…-strict-gemma-sonnet.md` (E), `…-strict.md` (B), `…-hybrid.md` (C). Handoff is ~26 KB: trim it (move old step detail to the archive).
+
 Piotr (10:20): produce Salt Lake with a new, token-lighter method and compare it with the v2 copy in detail (pros/cons table) so he can choose; open to a hybrid. He accepts ~10–20% unconfirmed "most likely" sentences if the story is more engaging: engagement is the key. He reviews all copies later. He is short on credits: save findings here as they land.
 
 - **Measured tokens per step (runs table, v2 Salt Lake):** research (Opus + web) 2.87M input (mostly re-read context; Kuttanad 1.31M, Sri Lanka 1.59M), 53k output, 10.6 min; draft 13k in / 8k out; notes 72k in / 6k out (own web research); review 6k / 3k; verify 22k / 8k. **Research is ~95% of input and ~65% of output**: savings must come from research, not from the writer or verify.

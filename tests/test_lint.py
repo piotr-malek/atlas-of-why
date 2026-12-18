@@ -32,3 +32,11 @@ def test_short_sections_lists_each_section_under_its_minimum():
         notice=["a"],
     )
     assert draft.short_sections(d) == [("Land and water", 100, 150), ("Change", 10, 80)]
+
+
+def test_an_uncited_sentence_takes_the_next_marker_in_its_paragraph():
+    from atlas import draft
+
+    text = "Rivers slowed. Silt built it. [c:r6] Is it low? It floods. [c:r7,r8] No source says.\nNew para."
+    want = "Rivers slowed. [c:r6] Silt built it. [c:r6] Is it low? It floods. [c:r7,r8] No source says.\nNew para."
+    assert draft.carry_markers(text) == want

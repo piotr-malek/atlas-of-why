@@ -20,6 +20,7 @@ import {
   waterLine,
 } from '../../data';
 import Base from '../../layouts/Base.astro';
+import PHOTOS from '../../photos.json';
 import { SEASONS, SITE, url } from '../../site';
 
 export async function getStaticPaths() {
@@ -92,6 +93,8 @@ const drains = placeLine(d.point_id);
 const water = waterFor(d.point_id);
 const waterText = water ? waterLine(water) : null;
 const overlay = overlayFor(d.point_id, import.meta.env.BASE_URL);
+const photo = d.hero ?? (PHOTOS as Record<string, typeof d.hero>)[story.id];
+const photoSrc = photo && (/^https?:/.test(photo.src) ? photo.src : url(photo.src));
 const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -107,7 +110,7 @@ const jsonLd = {
 
 <Base title={d.title} description={d.dek} noindex={d.placeholder} wide>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
-  <div slot="hero" class:list={['hero', { 'has-photo': d.hero }]}>
+  <div slot="hero" class:list={['hero', { 'has-photo': photo }]}>
     <div>
       <p class="hero-kicker">{coords} · {systemName}</p>
       <h1>{d.title}</h1>
@@ -115,11 +118,12 @@ const jsonLd = {
       <p class="pill">{SITE.promise}</p>
     </div>
     {
-      d.hero && (
+      photo && (
         <figure class="hero-photo">
-          <img src={d.hero.src} alt={d.hero.alt} decoding="async" />
+          <img src={photoSrc} alt={photo.alt} width="960" height="640" decoding="async" fetchpriority="high" />
           <figcaption>
-            Photo: <a href={d.hero.source_url}>{d.hero.credit}</a>, {d.hero.license}, via Wikimedia Commons
+            Photo: <a href={photo.source_url}>{photo.credit}</a>, {photo.license === 'PD' ? 'public domain' : photo.license}, via Wikimedia
+            Commons
           </figcaption>
         </figure>
       )
@@ -295,16 +299,26 @@ const jsonLd = {
             <a href={url('open-questions/')}>All open questions on the site</a>
           </div>
           <p>We couldn't find a published source for these. Send one and we'll check it and update the story.</p>
-          <ul>
+          <ul class="open-list">
             {d.open_questions.map((q) => (
-              <li>
-                <span>{q}</span>
-                <a class="btn btn-unknown" href={sourceHref(q)}>
-                  Send a source
-                </a>
-              </li>
+              <li>{q}</li>
             ))}
           </ul>
+          <details class="open-send">
+            <summary class="btn btn-unknown">Send a source</summary>
+            <div class="open-pick">
+              <label for="open-question">Which question does your source answer?</label>
+              <select id="open-question">
+                {d.open_questions.map((q) => (
+                  <option data-href={sourceHref(q)}>{q}</option>
+                ))}
+                <option data-href={sourceHref('')}>Something else</option>
+              </select>
+              <a class="btn btn-unknown" id="open-mail" href={sourceHref(d.open_questions[0])}>
+                {SITE.correctionsEmail ? 'Write the email' : 'Open an issue'}
+              </a>
+            </div>
+          </details>
         </section>
       )
     }
@@ -383,6 +397,12 @@ const jsonLd = {
     <div class="note-content"></div>
   </dialog>
   <script>
+    const pick = document.querySelector<HTMLSelectElement>('#open-question');
+    const mail = document.querySelector<HTMLAnchorElement>('#open-mail');
+    pick?.addEventListener('change', () => {
+      const href = pick.selectedOptions[0]?.dataset.href;
+      if (mail && href) mail.href = href;
+    });
     const panel = document.querySelector<HTMLDialogElement>('dialog.note-panel');
     const content = panel?.querySelector('.note-content');
     panel?.addEventListener('click', (event) => {
@@ -457,6 +477,8 @@ const jsonLd = {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
     border-radius: 10px;
   }
   .hero-photo figcaption,
@@ -708,23 +730,43 @@ const jsonLd = {
     color: var(--muted);
     font-size: 0.9375rem;
   }
-  .open ul {
+  .open-list {
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+    font-size: 1rem;
+  }
+  .open-list li {
+    padding: 0.3rem 0;
+  }
+  .open-list li::marker {
+    color: var(--unknown);
+  }
+  .open-send summary {
     list-style: none;
-    padding: 0;
-    margin: 0;
+    width: fit-content;
+  }
+  .open-send summary::-webkit-details-marker {
+    display: none;
+  }
+  .open-pick {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.6rem;
-  }
-  .open li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 1rem;
     background: var(--unknown-soft);
     border-radius: 8px;
-    padding: 0.6rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+  .open-pick select {
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    padding: 0 0.5rem;
+    border: 1px solid var(--unknown-line);
+    border-radius: 6px;
+    background: #ffffff;
   }
   .btn-unknown {
     background: var(--unknown);

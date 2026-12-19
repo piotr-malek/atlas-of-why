@@ -40,7 +40,6 @@ const LEGEND = [
   data-legend={overlay ? JSON.stringify(LEGEND) : ''}
 >
   <button type="button" class="lazy-map-button">{label}</button>
-  <p class="lazy-map-note">Loads an interactive map (about 1 MB).</p>
 </div>
 
 <script>
@@ -114,8 +113,26 @@ const LEGEND = [
     else if (points.length > 1) map.fitBounds(bounds, { padding: 40, maxZoom: Number(container.dataset.zoom) || 12 });
   }
 
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        near.unobserve(entry.target);
+        show(entry.target as HTMLElement);
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
   for (const container of document.querySelectorAll<HTMLElement>('.lazy-map')) {
-    container.querySelector('button')?.addEventListener('click', () => show(container), { once: true });
+    container.querySelector('button')?.addEventListener(
+      'click',
+      () => {
+        near.unobserve(container);
+        show(container);
+      },
+      { once: true },
+    );
+    near.observe(container);
   }
 </script>
 
@@ -137,10 +154,6 @@ const LEGEND = [
     background: white;
     color: var(--accent);
     cursor: pointer;
-  }
-  .lazy-map-note {
-    font-size: 0.8rem;
-    color: var(--muted);
   }
   .lazy-map-live {
     display: block;

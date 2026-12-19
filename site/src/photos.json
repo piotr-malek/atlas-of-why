@@ -1,0 +1,23 @@
+{
+  "salt-lake": {
+    "src": "photos/salt-lake.jpg",
+    "alt": "Fishermen in a boat netting fish in a wide, shallow bheri at Nalban, with office towers on the far shore",
+    "credit": "Devinedeb",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_in_Nalban.jpg"
+  },
+  "kuttanad": {
+    "src": "photos/kuttanad.jpg",
+    "alt": "Green rice fields beside a stone-faced bund, lower than the canal water on the other side",
+    "credit": "P.K.Niyogi",
+    "license": "PD",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kerala_Backwaters_Kuttanad_Paddy_fields.JPG"
+  },
+  "sri-lanka-tanks": {
+    "src": "photos/sri-lanka-tanks.jpg",
+    "alt": "The still water of Tissa Wewa held back by a grassy raised embankment with a path along its top",
+    "credit": "Michael Gunther",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tissa_Wewa,_Anuradhapura_088.jpg"
+  }
+}

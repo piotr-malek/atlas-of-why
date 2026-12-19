@@ -67,13 +67,19 @@ const LEGEND = [
     canvas.className = 'lazy-map-canvas';
     container.replaceChildren(canvas);
     container.classList.add('lazy-map-live');
-    const map = new maplibregl.Map({ container: canvas, style: container.dataset.style!, center: [85, 15], zoom: 3 });
+    const map = new maplibregl.Map({
+      container: canvas,
+      style: container.dataset.style!,
+      center: [85, 15],
+      zoom: 3,
+      attributionControl: { compact: true },
+    });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
     if (container.dataset.overlay) {
       const overlay = JSON.parse(container.dataset.overlay) as { url: string; bounds: [number, number, number, number] };
       const [w, s, e, n] = overlay.bounds;
       map.on('load', () => {
-        map.addSource('water', {
+        map.addSource('months-with-water', {
           type: 'image',
           url: overlay.url,
           coordinates: [
@@ -83,7 +89,7 @@ const LEGEND = [
             [w, s],
           ],
         });
-        map.addLayer({ id: 'water', type: 'raster', source: 'water', paint: { 'raster-resampling': 'nearest' } });
+        map.addLayer({ id: 'months-with-water', type: 'raster', source: 'months-with-water', paint: { 'raster-resampling': 'nearest' } });
       });
       const legend = document.createElement('div');
       legend.className = 'lazy-map-legend';

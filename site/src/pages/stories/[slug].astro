@@ -1,9 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import ClimatePanel from '../../components/ClimatePanel.astro';
 import LazyMap from '../../components/LazyMap.astro';
 import RiverPanel from '../../components/RiverPanel.astro';
+import SourceList from '../../components/SourceList.astro';
 import SpacePanel from '../../components/SpacePanel.astro';
+import { citeCounts, citeHtml, citeLine } from '../../cites';
 import {
   climateFor,
   factFor,
@@ -27,10 +29,18 @@ export async function getStaticPaths() {
 
 const { story } = Astro.props;
 const d = story.data;
-const { Content } = await render(story);
 const body = story.body ?? '';
 const noteSlugs = [...new Set([...body.matchAll(/\/notes\/([a-z0-9-]+)\//g)].map((m) => m[1]))];
 const notes = (await getCollection('notes')).filter((n) => noteSlugs.includes(n.id));
+const cited = citeHtml(story.rendered?.html ?? '', body, story.id);
+let markers = cited.count;
+const notice = d.notice.map((n) => {
+  const line = citeLine(n, body, story.id, markers);
+  markers = line.count;
+  return line.html;
+});
+const allSources = [...d.sources, ...notes.flatMap((n) => n.data.sources)];
+const counts = citeCounts(body, ...notes.map((n) => n.body ?? ''));
 const plain = (md: string) =>
   md
     .replace(/\[\^\d+\]/g, '')
@@ -140,7 +150,7 @@ const jsonLd = {
   }
 
   <div class="two" id="story">
-    <article class="body"><Content /></article>
+    <article class="body"><Fragment set:html={cited.html} /></article>
 
     <aside class="rail">
       {
@@ -258,7 +268,7 @@ const jsonLd = {
 
     <section>
       <h2>When you're there, notice</h2>
-      <ul class="notice">{d.notice.map((n) => <li>{n}</li>)}</ul>
+      <ul class="notice">{notice.map((n) => <li set:html={n} />)}</ul>
     </section>
 
     {
@@ -342,21 +352,7 @@ const jsonLd = {
 
     <section class="sources-section">
       <h2>Sources</h2>
-      <ol class="sources">
-        {
-          d.sources.map((s) => (
-            <li>
-              <a href={s.url}>{s.title}</a>, accessed {fmt(s.accessed)}
-              {s.archived_url && (
-                <>
-                  {' '}
-                  (<a href={s.archived_url}>archived copy</a>)
-                </>
-              )}
-            </li>
-          ))
-        }
-      </ol>
+      <SourceList sources={allSources} counts={counts} />
     </section>
 
     {
@@ -382,7 +378,6 @@ const jsonLd = {
 
   <dialog class="note-panel" aria-label="Science note">
     <form method="dialog" class="note-panel-head">
-      <p class="kicker">Science note</p>
       <button class="btn btn-quiet">Close</button>
     </form>
     <div class="note-content"></div>
@@ -507,6 +502,7 @@ const jsonLd = {
   }
   .figure b {
     display: block;
+    white-space: nowrap;
     font: 700 1.875rem/1.1 var(--display);
     color: var(--ink);
     margin-bottom: 0.25rem;
@@ -529,22 +525,6 @@ const jsonLd = {
   }
   .body :global(h2) {
     margin: 2.25rem 0 0.75rem;
-  }
-  .body :global(sup) {
-    line-height: 0;
-  }
-  .body :global(sup a) {
-    display: inline-block;
-    font: 600 0.6875rem/1.15rem Inter, sans-serif;
-    color: var(--accent);
-    background: var(--soft);
-    border-radius: 4px;
-    padding: 0 0.3rem;
-    margin-left: 0.15rem;
-    text-decoration: none;
-  }
-  .body :global(sup + sup a) {
-    margin-left: 0.1rem;
   }
   .body :global(a.note-link) {
     color: var(--ink);
@@ -570,12 +550,6 @@ const jsonLd = {
   }
   .body :global(details.qa p) {
     margin: 0.6rem 0 0;
-  }
-  .body :global(section.footnotes) {
-    margin-top: 2.5rem;
-    font-size: 0.8125rem;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
   }
   .body :global(.sr-only) {
     position: absolute;
@@ -763,13 +737,9 @@ const jsonLd = {
     color: var(--ink);
   }
   .meta,
-  .credit,
-  .sources {
+  .credit {
     font-size: 0.875rem;
     color: var(--muted);
-  }
-  .sources li {
-    margin-bottom: 0.35rem;
   }
   .note-panel {
     margin: 0 0 0 auto;
@@ -787,7 +757,7 @@ const jsonLd = {
   }
   .note-panel-head {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
   }
   .note-panel :global(h1) {
@@ -803,6 +773,9 @@ const jsonLd = {
     }
   }
   @media (max-width: 600px) {
+    .figure b {
+      font-size: 1.5rem;
+    }
     .note-panel {
       margin: auto 0 0;
       height: auto;

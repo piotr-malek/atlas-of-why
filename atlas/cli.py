@@ -222,6 +222,7 @@ def story_cmd(
     from atlas import plan as plans
     from atlas.http import Http
 
+    db.init()
     try:
         with db.connect() as con:
             question = dig.load(con, question_id)

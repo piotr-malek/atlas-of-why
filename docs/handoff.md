@@ -46,18 +46,18 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 ## Site UX list (Piotr + two agent reviews of salt-lake, 2026-12-20)
 
 In order. Groups 1–2 done 2026-12-20 (e9139d1, c227d2a, 3382af3, bf17f01): map worker fixed (maplibre 6 needs `setWorkerUrl`; overlay layer id clashed with the style's `water`), legend below the map; notice bullets get footnotes at publish; one popover marker per sentence, repeated markers dropped, no footnote list, one sources list at the end (story + notes, 3 most-quoted shown); `config/source_titles.yaml` for readable titles. Astro 7's markdown processor (satteri) ignores `rehypePlugins`, so `site/src/cites.ts` rewrites each entry's `rendered.html` in the page.
-3. Hero photo on the right (schema has `hero:`, no story sets it), photos in the bheris paragraph and notice bullets; location line "East Kolkata Wetlands · West Bengal, India" with an "Open in Maps" link; map loads on scroll-into-view near the top.
+3. Done 2026-12-20: hero photos (Commons picks in `site/src/photos.json`, files in `site/public/photos/`, kept out of the story files so their text hash and approval stay put; Piotr may swap any); the map loads as it scrolls near (no click); open questions are one list + one "Send a source" button with a question picker that fills the email. **Next session, first: a "Where it is" map near the top** (agent 2's point, Piotr 2026-12-20): city context from the basemap; the Ramsar boundary (OSM or the Ramsar record, not yet checked); numbered pins for every place the story names (Salt Lake, Dhapa, Bantala, Bamanghata, Kulti, Captain Bhery, Nalban, Goltala), pin shows its sentence and jumps there, place names in the text highlight their pin; visitor layer only from sources (Wikivoyage) plus nearest metro/rail from OSM. Then a pipeline step: code collects place names from the draft, geocodes them (Wikidata/OSM, free) into a `places:` list Piotr checks at review (a Sonnet call ~1¢/story only if code can't find the names; ask first). Still open in this group: location line "East Kolkata Wetlands · West Bengal, India" with an "Open in Maps" link; photos in the bheris paragraph and notice bullets.
 4. "Now / visiting" block: river this week, best season, what to see where (practical facts need new research: Piotr's call).
 5. Charts beside the paragraph they explain with a linking line; satellite panel names the place (not "the pin"), pin, scale bar, labels; river panel names the river; wet vs dry month satellite comparison.
 6. A diagram per science note (hand-made SVG); desktop: hover a note highlights its sentence; phone: note under its paragraph.
-7. Open questions: one button + list, picker (a question or "something else"), then a prefilled email; recolour the red tab.
+7. Open questions: recolour the red "Not yet answered" tab (the one-button picker is done).
 8. Next-story cards before the sources; sticky side column on desktop.
 
 ## Open items
 
 - Figures (key-figure tiles) are not yet checked by code against their claims.
 - Some stored quotes start or end mid-word ("he ancient system…", "representativ"): the read step cuts passages; now visible in the source cards.
-- Site: inline "No source yet" boxes, photo picking (Wikimedia).
+- Site: inline "No source yet" boxes; photo picking is by hand for now (no pipeline step).
 - Piotr's call, still open: purge commit 80eb66a (it briefly held the Salt Lake draft) from public history with a force-push, or leave it.
 - Unused DB tables from the removed dig (`subquestions`, `dossiers`; `chunks` and `claims` are still used, one row per checked claim) stay in the schema; drop them in a migration only if they get in the way.
 
@@ -69,6 +69,7 @@ In order. Groups 1–2 done 2026-12-20 (e9139d1, c227d2a, 3382af3, bf17f01): map
 - River points are set by hand and must pass the 3× HydroRIVERS ratio [C40]. GloFAS from 1997 (climatology 1997–2021).
 - ERA5 recent window 400 days. `entry-assets` caps new points per run (4). SPARQL: QLever first. Wikipedia cited by `oldid`.
 - Discovery: Wikidata places with coordinates outside HydroBASINS and > 20 km from the sea are `out_of_area`.
+- Story maps load as they scroll near (Piotr 2026-12-20), not on tap.
 - Legacy-font PDF paragraphs (> 15% Latin-1 symbols) are dropped at fetch.
 
 ## Facts a new session needs

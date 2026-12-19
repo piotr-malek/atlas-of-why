@@ -24,3 +24,9 @@ def test_an_uncited_sentence_takes_the_next_marker_in_its_paragraph():
     text = "Rivers slowed. Silt built it. [c:r6] Is it low? It floods. [c:r7,r8] No source says.\nNew para."
     want = "Rivers slowed. [c:r6] Silt built it. [c:r6] Is it low? It floods. [c:r7,r8] No source says.\nNew para."
     assert draft.carry_markers(text) == want
+
+
+def test_a_dek_longer_than_the_site_allows_is_an_error():
+    dek = " ".join(["word"] * 31)
+    text = f"---\ntitle: Why is Kuttanad low?\ndek: {dek}\nnotice: [a, b, c]\n---\n\n## Opening\n\nLow. [c:r1]\n"
+    assert any(p.where == "dek" for p in lint.lint(text, ["Kuttanad"], {"r1"}))

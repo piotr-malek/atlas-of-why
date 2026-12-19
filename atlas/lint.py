@@ -65,6 +65,8 @@ def lint(text: str, place_names: list[str], known_refs: set[str]) -> list[Proble
         err("title", f"{len(title)} characters (max {rules['title_max_chars']})")
     if title and not any(name.lower() in title.lower() for name in place_names):
         err("title", f"does not name the place ({' / '.join(place_names)})")
+    if (n := words(str(front.get("dek", "")))) > rules["dek_max_words"]:
+        err("dek", f"{n} words (max {rules['dek_max_words']})")
     notice = front.get("notice") or []
     lo, hi = rules["notice_bullets"]
     if not lo <= len(notice) <= hi:

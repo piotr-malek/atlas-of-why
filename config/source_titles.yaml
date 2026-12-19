@@ -1,0 +1,25 @@
+# Readable titles for sources whose page title is a file name or a template. Keys are exact source URLs.
+titles:
+  https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf: Ramsar Information Sheet, East Calcutta Wetlands
+  https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf: Ramsar Information Sheet, Vembanad-Kol Wetland
+  https://rsis.ramsar.org/ris/1208: East Calcutta Wetlands (Ramsar site record)
+  http://www.fao.org/fileadmin/templates/giahs_assets/Information_Resources_Annexes/Japan_Forum/Kuttanad_Below_Sea_Level_Farming_System.pdf: Kuttanad Below Sea Level Farming System (FAO GIAHS presentation)
+  https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf: Cascaded Tank-Village System, Sri Lanka (FAO GIAHS proposal, 2017)
+  http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf: Kerala Calling, September 2013 (Government of Kerala)
+  https://www.fao.org/3/t0551e/t0551e09.htm: Wastewater use in aquaculture (FAO)
+# English names for articles on other-language Wikipedias, keyed by the article's own title.
+wikipedia_titles:
+  পূর্ব কলকাতা জলাভূমি: East Kolkata Wetlands
+  కుట్టనాడు: Kuttanad
+  "കുട്ടനാട്\u200c": Kuttanad
+languages:
+  bn: Bengali
+  hi: Hindi
+  ml: Malayalam
+  ta: Tamil
+  te: Telugu
+  si: Sinhala
+  ur: Urdu
+  ne: Nepali
+  my: Burmese
+  th: Thai

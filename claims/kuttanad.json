@@ -2728,6 +2728,48 @@
      }
     }
    ]
+  },
+  {
+   "ref": "r391",
+   "group_id": "gold-kuttanad:r391",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r391",
+     "claim": "The barrier connects Vechur in the Kottayam district to Thanneermukkom in the Alappuzha district.",
+     "quote": "It connects Vechoor of Vaikom taluk of Kottayam district and Thanneermukkom of Cherthala taluk Alappuzha district",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r234",
+   "group_id": "gold-kuttanad:r234",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r234",
+     "claim": "Water hyacinths are spreading quickly and polluting the water bodies in the region.",
+     "quote": "Adding to the challenges posed by its geographic peculiarities, the fast-spreading water hyacinths that have choked and polluted the water bodies in this region pose an environmental threat",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
   }
  ]
 }

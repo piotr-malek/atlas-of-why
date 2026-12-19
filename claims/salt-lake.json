@@ -2350,6 +2350,132 @@
      }
     }
    ]
+  },
+  {
+   "ref": "r256",
+   "group_id": "gold-salt-lake:r256",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r256",
+     "claim": "Aquaculture ponds are the main feature of the area, organized in rectangular blocks by roads and embankments that follow mouza boundaries.",
+     "quote": "Wetland Specific LULC 280 \nThe EKW LULC map (Sentinel-2, Feb–May 2025) depicts a strongly aquaculture-dominated peri-urban 281 \nwetland. Aquaculture ponds form the primary matrix, arranged in rectilinear blocks bounded by roads 282 \nand embankments aligned with mouza boundaries, creating hydrologically discrete but operationally 283 \nconnected",
+     "quote_en": null,
+     "source": {
+      "title": "Earth-Observation Mapping of a Wastewater-Fed Wetland for Sustainable Water Resources Management in a Ramsar Site: The East Kolkata Wetlands",
+      "url": "https://doi.org/10.21203/rs.3.rs-10463686/v1",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r299",
+   "group_id": "gold-salt-lake:r299",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r299",
+     "claim": "Farmers use water hyacinth to create a buffer between land and water to reduce erosion.",
+     "quote": "Local farmers and fisher folk use water hyacinth to create a buffer between land and water to minimise erosion",
+     "quote_en": null,
+     "source": {
+      "title": "East Kolkata Wetlands (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/East_Kolkata_Wetlands",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r074",
+   "group_id": "gold-salt-lake:r074",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r074",
+     "claim": "In the core fishing areas, fishermen typically only allow the plant Eichhornia crassipes and about 20 species of naturally developed plankton like algae.",
+     "quote": "In the wetlands i.e., the core fishing areas usually the fishermen do not accept any plant other than\nEichhornia crassipes and naturally developed plankton like algae around (20 species)",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN013RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r061",
+   "group_id": "gold-salt-lake:r061",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r061",
+     "claim": "Captain Bhery is a remnant of the large wetland series that existed east of Kolkata before Salt Lake City was built.",
+     "quote": "Captain Bhery is one of the remnants of the vast series of wetlands east of Kolkata before the establishment of Salt Lake City",
+     "quote_en": null,
+     "source": {
+      "title": "Kolkata/East",
+      "url": "https://en.wikivoyage.org/w/index.php?title=Kolkata/East&oldid=5444959",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r300",
+   "group_id": "gold-salt-lake:r300",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r300",
+     "claim": "The area produces various vegetables such as cauliflower, eggplant, pumpkin, sunflower, and sacred basil.",
+     "quote": "The area is also home to large numbers of coconut and betel nut trees. Many varieties of vegetables are farmed here, including cauliflower, eggplant, pumpkin, sunflower and sacred basil",
+     "quote_en": null,
+     "source": {
+      "title": "East Kolkata Wetlands (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/East_Kolkata_Wetlands",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r321",
+   "group_id": "gold-salt-lake:r321",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r321",
+     "claim": "The city gets many vegetables from the garbage farms located in and near Dhapa.",
+     "quote": "The city receives a\nsubstantial supply of vegetables from the\ngarbage farms of the Dhapa and adjacent\nareas",
+     "quote_en": null,
+     "source": {
+      "title": "DFID-funded paper on East Calcutta wastewater-fed aquaculture",
+      "url": "https://assets.publishing.service.gov.uk/media/57a09defed915d622c001c8d/R8365Pap2.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
   }
  ]
 }

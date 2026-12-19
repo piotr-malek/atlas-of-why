@@ -5,7 +5,7 @@ sources:
   url: https://hess.copernicus.org/articles/20/2629/2016/hess-20-2629-2016.html
   family: scholarly
   accessed: '2026-12-19'
-- title: Irrigation tank
+- title: Irrigation tank (Wikipedia)
   url: https://en.wikipedia.org/wiki/Irrigation_tank
   family: wikipedia
   accessed: '2026-12-19'
@@ -28,8 +28,8 @@ Tanks also change where rain ends up. [^6] In one measured Indian cascade, the t
 In Sri Lanka, several tanks are often linked together by a canal. [^8] So a cascade should be managed as one system, not as separate ponds. [^8]
 
 [^1]: The socioecohydrology of rainwater harvesting in India: understanding water storage and release dynamics across spatial scales: "Rainwater harvesting (RWH), the small-scale collection and storage of runoff for irrigated agriculture, is recognized as a sustainable strategy for ensuring food security, especially in monsoonal landscapes in the developing world" <https://hess.copernicus.org/articles/20/2629/2016/hess-20-2629-2016.html>
-[^2]: Irrigation tank: "A **tank cascade** is a system of irrigation tanks in single or multiple chains where water from a higher tank flows into lower tanks" <https://en.wikipedia.org/wiki/Irrigation_tank>
-[^3]: Irrigation tank: "A surplus/waste weir or the overflow outlet allows water to drain into a downstream tank" <https://en.wikipedia.org/wiki/Irrigation_tank>
+[^2]: Irrigation tank (Wikipedia): "A **tank cascade** is a system of irrigation tanks in single or multiple chains where water from a higher tank flows into lower tanks" <https://en.wikipedia.org/wiki/Irrigation_tank>
+[^3]: Irrigation tank (Wikipedia): "A surplus/waste weir or the overflow outlet allows water to drain into a downstream tank" <https://en.wikipedia.org/wiki/Irrigation_tank>
 [^4]: Water balance of a tank cascade irrigation system (IIMI Working Paper 37): "More commonly, a large number of interlinked tank irrigation systems were built in small watersheds, the so-called "tank cascade system" (TCS) (Figure 3). In the small watersheds, interlinking tanks facilitated re-use of return flow from an upstream command area in the command area of the next lower tank" <https://cgspace.cgiar.org/bitstreams/ada146e7-9e7d-44f3-bbff-ba07e9581d1a/download>
 [^5]: Water balance of a tank cascade irrigation system (IIMI Working Paper 37): "This practice increased the consumable fraction of water collected in the watershed" <https://cgspace.cgiar.org/bitstreams/ada146e7-9e7d-44f3-bbff-ba07e9581d1a/download>
 [^6]: The socioecohydrology of rainwater harvesting in India: understanding water storage and release dynamics across spatial scales: "At the scale of the cascade, we observe a distinct spatial pattern in groundwater-exchange dynamics, with the frequency and magnitude of groundwater inflows increasing down the cascade of tanks. The significant magnitude of return flows along the tank cascade leads to the most downgradient tank in the cascade having an outflow-to-capacity ratio greater than 2. At the catchment scale, the presence of tanks in the landscape dramatically alters the catchment water balance, with runoff decreasing by nearly 75 %, and recharge increasing by more than 40 %" <https://hess.copernicus.org/articles/20/2629/2016/hess-20-2629-2016.html>

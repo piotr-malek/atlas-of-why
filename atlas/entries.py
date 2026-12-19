@@ -4,6 +4,7 @@ import subprocess
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 import duckdb
 import yaml
@@ -144,6 +145,20 @@ def _claims_for(con: duckdb.DuckDBPyConnection, question_id: str, ref: str) -> l
     ]
 
 
+def source_title(title: str | None, url: str) -> str:
+    """The title readers see: an override, or a Wikipedia article named with its wiki."""
+    names = config.source_titles()
+    if url in names["titles"]:
+        return names["titles"][url]
+    host = urlparse(url).hostname or ""
+    if wiki := re.match(r"([a-z-]+)\.(wikipedia|wikivoyage)\.org$", host):
+        bare = re.sub(r"\s*(?:[–-]\s*Wiki(?:pedia|voyage)|\(Wiki(?:pedia|voyage)\))$", "", title or "").strip()
+        bare = names["wikipedia_titles"].get(bare, bare) or url
+        lang = "" if wiki[1] == "en" else names["languages"].get(wiki[1], wiki[1]) + " "
+        return f"{bare} ({lang}{wiki[2].capitalize()})"
+    return title or url
+
+
 def collapse_questions(body: str) -> str:
     """The site shows each reader question folded: a details block the reader opens."""
     heading = f"## {draft.QUESTIONS}"
@@ -187,12 +202,13 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
                 for c in claims:
                     src = c["source"]
                     url = src["url"]
+                    title = source_title(src["title"], url)
                     sources.setdefault(
                         url,
                         {
                             k: v
                             for k, v in {
-                                "title": src["title"] or url,
+                                "title": title,
                                 "url": url,
                                 "archived_url": src["archived_url"],
                                 "family": src["family"],
@@ -203,7 +219,7 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
                     )
                     quote = " ".join(c["quote"].split())
                     gloss = f' (machine translation: "{c["quote_en"]}")' if c["quote_en"] else ""
-                    parts.append(f'{src["title"] or url}: "{quote}"{gloss} <{url}>')
+                    parts.append(f'{title}: "{quote}"{gloss} <{url}>')
                 notes.append(
                     f"[^{numbers[ref]}]: " + " · ".join(dict.fromkeys(parts))
                     if parts
@@ -216,7 +232,10 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
         return "".join(footnote(r.strip()) for r in match.group(1).split(",") if r.strip())
 
     body = re.sub(rf"\A\s*## {draft.SECTIONS['opening']}\s*\n", "", body)
-    out_body = collapse_questions(lint.MARKER.sub(replace, body).rstrip()) + "\n\n" + "\n".join(notes) + "\n"
+    marked = lint.MARKER.sub(replace, body).rstrip()
+    if front.get("notice"):
+        front["notice"] = [lint.MARKER.sub(replace, n) for n in front["notice"]]
+    out_body = collapse_questions(marked) + "\n\n" + "\n".join(notes) + "\n"
     out_body = re.sub(r"\]\(note:([a-z0-9-]+)\)", r"](../../notes/\1/)", out_body)
     if front.get("kind") == "note":
         out_body = out_body.replace("## Note\n\n", "", 1)

@@ -45,6 +45,7 @@ const LEGEND = [
 
 <script>
   import maplibreCss from 'maplibre-gl/dist/maplibre-gl.css?url';
+  import maplibreWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
   async function show(container: HTMLElement) {
     const button = container.querySelector('button');
@@ -54,6 +55,7 @@ const LEGEND = [
     css.href = maplibreCss;
     document.head.append(css);
     const maplibregl = await import('maplibre-gl');
+    maplibregl.setWorkerUrl(maplibreWorker); // maplibre 6 loads its worker from a file beside its bundle, which Vite does not copy
     const points = JSON.parse(container.dataset.points ?? '[]') as {
       lat: number;
       lon: number;
@@ -61,9 +63,11 @@ const LEGEND = [
       href?: string;
       colour: string;
     }[];
-    container.replaceChildren();
+    const canvas = document.createElement('div');
+    canvas.className = 'lazy-map-canvas';
+    container.replaceChildren(canvas);
     container.classList.add('lazy-map-live');
-    const map = new maplibregl.Map({ container, style: container.dataset.style!, center: [85, 15], zoom: 3 });
+    const map = new maplibregl.Map({ container: canvas, style: container.dataset.style!, center: [85, 15], zoom: 3 });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
     if (container.dataset.overlay) {
       const overlay = JSON.parse(container.dataset.overlay) as { url: string; bounds: [number, number, number, number] };
@@ -134,30 +138,36 @@ const LEGEND = [
   }
   .lazy-map-live {
     display: block;
-    position: relative;
+    aspect-ratio: auto;
+    background: none;
+    border: 0;
+  }
+  :global(.lazy-map-canvas) {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
   }
   :global(.lazy-map-legend) {
-    position: absolute;
-    left: 8px;
-    bottom: 28px;
-    background: rgba(255, 255, 255, 0.92);
-    padding: 6px 8px;
-    border-radius: 4px;
-    font-size: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     color: var(--ink);
-    display: flex;
-    flex-direction: column;
+  }
+  :global(.lazy-map-legend strong) {
+    flex-basis: 100%;
   }
   :global(.lazy-map-legend i) {
     display: inline-block;
     width: 12px;
     height: 12px;
     border-radius: 2px;
-    margin-right: 6px;
+    margin-right: 4px;
     vertical-align: -2px;
   }
   :global(.lazy-map-legend small) {
+    flex-basis: 100%;
     color: var(--muted);
   }
 </style>

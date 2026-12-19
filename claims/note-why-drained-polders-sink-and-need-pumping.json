@@ -1,0 +1,114 @@
+{
+ "slug": "note-why-drained-polders-sink-and-need-pumping",
+ "title": "Why does drained low land keep sinking and need pumping?",
+ "question_id": "note-why-drained-polders-sink-and-need-pumping",
+ "content_hash": "bd95984fbec5737c",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r002",
+   "group_id": "note-why-drained-polders-sink-and-need-pumping:r002",
+   "claims": [
+    {
+     "claim_id": "note-why-drained-polders-sink-and-need-pumping:r002",
+     "claim": "Water keeps entering a polder through seepage, rain and rivers, so it must be pumped out or let out through sluices at low tide.",
+     "quote": "Water enters the low-lying polder through infiltration and water pressure of groundwater, or rainfall, or transport of water by rivers and canals. This usually means that the polder has an excess of water, which is pumped out or drained by opening sluices at low tide",
+     "quote_en": null,
+     "source": {
+      "title": "Polder",
+      "url": "https://en.wikipedia.org/wiki/Polder",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-why-drained-polders-sink-and-need-pumping:r003",
+   "claims": [
+    {
+     "claim_id": "note-why-drained-polders-sink-and-need-pumping:r003",
+     "claim": "Peat in a polder sinks because it decomposes when air reaches it.",
+     "quote": "Polder land made up of peat (former marshland) will sink in relation to its previous level, because of peat decomposing when exposed to oxygen from the air",
+     "quote_en": null,
+     "source": {
+      "title": "Polder",
+      "url": "https://en.wikipedia.org/wiki/Polder",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-why-drained-polders-sink-and-need-pumping:r001",
+   "claims": [
+    {
+     "claim_id": "note-why-drained-polders-sink-and-need-pumping:r001",
+     "claim": "Drained marshes sink over time, so every polder ends up below the surrounding water level at least some of the time.",
+     "quote": "The ground level in drained marshes subsides over time. All polders will eventually be below the surrounding water level some or all of the time",
+     "quote_en": null,
+     "source": {
+      "title": "Polder",
+      "url": "https://en.wikipedia.org/wiki/Polder",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-why-drained-polders-sink-and-need-pumping:r004",
+   "claims": [
+    {
+     "claim_id": "note-why-drained-polders-sink-and-need-pumping:r004",
+     "claim": "Draining lets air into soil, which breaks down organic matter like peat and causes subsidence.",
+     "quote": "The resulting aeration of the soil leads to the oxidation of its organic components, such as peat, and this decomposition process may cause significant land subsidence",
+     "quote_en": null,
+     "source": {
+      "title": "Subsidence",
+      "url": "https://en.wikipedia.org/wiki/Subsidence",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-why-drained-polders-sink-and-need-pumping:r005",
+   "claims": [
+    {
+     "claim_id": "note-why-drained-polders-sink-and-need-pumping:r005",
+     "claim": "Drained soils also compact, and sinking can feed on itself at rates up to 5 cm a year.",
+     "quote": "In addition to this, drained soils consolidate as a result of increased effective stress.\\[8\\]\\[9\\] In this way, land subsidence has the potential of becoming self-perpetuating, having rates up to 5 cm/yr",
+     "quote_en": null,
+     "source": {
+      "title": "Subsidence",
+      "url": "https://en.wikipedia.org/wiki/Subsidence",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2502 @@
+{
+ "slug": "sri-lanka-tanks",
+ "title": "Why is the dry plain around Tissa Wewa in Anuradhapura dotted with thousands of tanks?",
+ "question_id": "gold-sri-lanka-tanks",
+ "content_hash": "5f4f96f69537f202",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r310",
+   "group_id": "gold-sri-lanka-tanks:r310",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r310",
+     "claim": "The Yoda Ela is an 87 km long single banking water canal that carries excess water from the Kala Wewa reservoir to the Tissa Wewa reservoir in Anuradhapura.",
+     "quote": "Yoda Ela (Giant Canal) or Jaya Ganga, an 87 km (54 mi) long single banking water canal carrying excess water to Tissa Wewa reservoir from Kala Wewa reservoir in Anuradhapura",
+     "quote_en": null,
+     "source": {
+      "title": "Yodha Ela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yodha_Ela&oldid=1302605619",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r336",
+   "group_id": "gold-sri-lanka-tanks:r336",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r336",
+     "claim": "Kalawewa is one of the biggest irrigation tanks in the Anuradhapura District.",
+     "quote": "Kalawewa is one of the largest irrigation tanks \nin Anuradhapura District (8.0116° N, 80.5577° \nE), Sri Lanka",
+     "quote_en": null,
+     "source": {
+      "title": "Geo-spatial distribution of hydrological nephrotoxic characteristics in Kalawewa and Tissawewa reservoirs in Anuradhapura, Sri Lanka",
+      "url": "https://doi.org/10.6092/issn.2281-4485/12298",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r314",
+   "group_id": "gold-sri-lanka-tanks:r314",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r314",
+     "claim": "The canal's gradient is a drop of about 0.32 meters over 1.61 kilometers, a level of accuracy that would be difficult even with modern survey equipment.",
+     "quote": "It is a trans-basin diversion canal transferring water from Kala Oya Basin to Malwathu Oya Basin. It has a gradient of the order of 0.32 m (1.0 ft) drop along 1.61 km (1.00 mi). Even with modern day survey equipment it would be difficult to achieve such accuracy",
+     "quote_en": null,
+     "source": {
+      "title": "Yodha Ela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yodha_Ela&oldid=1302605619",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "gold-sri-lanka-tanks:r001",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r001",
+     "claim": "Devanampiya Tissa built the artificial reservoir known as Tissa Wewa during the 3rd century BC to increase the water supply for the capital city of Anuradhapura.",
+     "quote": "Tissa Wewa, an artificial reservoir, was built by Devanampiya Tissa (3rd century BC) in order to increase the water supply to his capital city of Anuradhapura",
+     "quote_en": null,
+     "source": {
+      "title": "Tissa Wewa (Anuradhapura)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r318",
+   "group_id": "gold-sri-lanka-tanks:r318",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r318",
+     "claim": "The canal feeds 4,630 hectares of paddy lands and 120 small tanks across a 470 square kilometer area as it travels from Kala Wewa to Tissa Wewa.",
+     "quote": "== Functions ==\nYodha Ela functions in a way of a moving reservoir because of its single banking aspect which is different from the present day double banking irrigation canals'. It feeds water in an area of 470 km2 (180 sq mi) feeding 4,630 ha (11,400 acres) of paddy lands and 120 small tanks on its way from Kala Wewa to Tissa Wewa",
+     "quote_en": null,
+     "source": {
+      "title": "Yodha Ela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yodha_Ela&oldid=1302605619",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r396",
+   "group_id": "gold-sri-lanka-tanks:r396",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r396",
+     "claim": "Human-made reservoirs known as tanks or wewas have provided irrigation for paddy cultivation in the dry zone for 2400 years.",
+     "quote": "In the dry zone of Sri Lanka, human-made reservoirs (locally called tanks or\nwewas) have served for the collection, storage and distribution of rainfall\nand runoff and provided irrigation water for the cultivation of paddy for\n2400 years",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "gold-sri-lanka-tanks:r011",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r011",
+     "claim": "There are currently 18,000 tanks in existence.",
+     "quote": "Overall, Sri Lanka has 80 major dams and 18,000 extant tanks, down from an estimated 30,000 tanks in ancient times",
+     "quote_en": null,
+     "source": {
+      "title": "Tank cascade system",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_cascade_system&oldid=1372321006",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r408",
+   "group_id": "gold-sri-lanka-tanks:r408",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r408",
+     "claim": "The highest density of tanks is found in the Rajarata kingdom hinterland near Anuradhapura, reaching one tank per 1.2 km2.",
+     "quote": "The highest density of tanks occurs in the\nheartland of the Rajarata kingdom, the first kingdom, of the island, corresponding to the hinterland of Anuradhapura\n(Abeywardana, Pitawala, et al., 2019). In this area densities of one tank per 1.2 km2 are reached (Figure 1)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r503",
+   "group_id": "gold-sri-lanka-tanks:r503",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r503",
+     "claim": "The dry zone receives about 80 percent of its annual rainfall between October and January.",
+     "quote": "The mean annual rainfall of the dry zone is less\nthan 1,250 mm (1 mm = 0.034 inch), and the main rainfall season is from October to January\nwhen around 80 percent of the annual rainfall is received",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "d.sri-lanka-tanks.climate_annual_rain",
+   "data_fact": "sri-lanka-tanks:climate_annual_rain",
+   "text": "About 1,190 mm of rain falls here in a normal year (1991–2020)."
+  },
+  {
+   "ref": "d.sri-lanka-tanks.climate_rainy_months",
+   "data_fact": "sri-lanka-tanks:climate_rainy_months",
+   "text": "Rainy months (150 mm or more): Oct–Dec. Driest: June."
+  },
+  {
+   "ref": "d.sri-lanka-tanks.climate_wettest_month",
+   "data_fact": "sri-lanka-tanks:climate_wettest_month",
+   "text": "November is the wettest month."
+  },
+  {
+   "ref": "r504",
+   "group_id": "gold-sri-lanka-tanks:r504",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r504",
+     "claim": "The dry zone experiences a long dry period from May to September because it is in the rain shadow of the southwest monsoon.",
+     "quote": "Because of the high yearly\nvariation, a 75 percent probability value of annual rainfall provides a more reliable statistic\nof rainfall expectancy. This amounts to approximately 800 mm for most of the dry zone in\nSri Lanka. During the 5-month period from May to September, the dry zone falls within the\nrain shadow of the southwest monsoon, and this results in a protracted dry period with strong\ndesiccating winds and daily evaporation rates of between 5.5 mm to 7.0 mm",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r505",
+   "group_id": "gold-sri-lanka-tanks:r505",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r505",
+     "claim": "Annual evaporation in the dry zone is higher than the average annual rainfall.",
+     "quote": "The annual\naverage evaporation in the dry zone is between 1,700 mm and 1,900 mm, which exceeds the\naverage annual rainfall, implying water stress during this part of the year",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r515",
+   "group_id": "gold-sri-lanka-tanks:r515",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r515",
+     "claim": "Ephemeral streams in the dry zone have no dry season flow from February to October, except for a brief period during March-April rains.",
+     "quote": "It\nshould also be borne in mind that there is no dry season flow in these ephemeral streams\nfrom February to October except for the first order ephemeral streams, which get reactivated\nfor a very short period with the March-April rains",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "gold-sri-lanka-tanks:r014",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r014",
+     "claim": "Granite and charnockite under the region make it hard for water to permeate.",
+     "quote": "== Geography ==\nThe tank cascade system is largely located in the semi-arid north-central section of the island, which experiences equatorial heat, limited freshwater, and erratic rainfall patterns. The monsoon cycle in the region, coupled with low water retention in the soils of the region, results in minimal groundwater storage capacity, high rates of evaporation, and low or variable precipitation, meaning that \"in this hard rock region...no stable human settlement would have been possible without recourse to the storage of surface water in small tanks.\" Granite and charnockite underlie in this area, decreasing permeability",
+     "quote_en": null,
+     "source": {
+      "title": "Tank cascade system",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_cascade_system&oldid=1372321006",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r383",
+   "group_id": "gold-sri-lanka-tanks:r383",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r383",
+     "claim": "The region has low water retention in the soils and minimal groundwater storage capacity.",
+     "quote": "The monsoon cycle in the region, coupled with low water retention in the soils of the region, results in minimal groundwater storage capacity, high rates of evaporation, and low or variable precipitation,\\[1\\] meaning that \"in this hard rock region...no stable human settlement would have been possible without recourse to the storage of surface water in small ",
+     "quote_en": null,
+     "source": {
+      "title": "Tank cascade system – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tank_cascade_system",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r796",
+   "group_id": "gold-sri-lanka-tanks:r796",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r796",
+     "claim": "Traditional hand-dug wells have been used to take groundwater from the basement regolith aquifer for village domestic use for over 2000 years.",
+     "quote": "The average thickness of the regolith is not more than \n10m, and the traditional hand-dug wells have been abstracting groundwater from this basement \nregolith aquifer for domestic water supplies in villages for more than 2000 years since the ancient \nRajarata landscape (Panabokke and Perera, 2005)",
+     "quote_en": null,
+     "source": {
+      "title": "CASA working paper 239 on small tanks",
+      "url": "https://ucl.ac.uk/bartlett/casa/sites/bartlett_casa/files/casa_working_paper_239.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r794",
+   "group_id": "gold-sri-lanka-tanks:r794",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r794",
+     "claim": "Shallow regolith aquifers located in the dry climate zone of the north central, northwestern, and southern provinces provide an important water supply for irrigation and domestic use despite having low yields.",
+     "quote": "Shallow regolith aquifers are found along the inland valley systems in the dry \nclimate zone, i.e., north central, northwestern, and southern provinces of Sri Lanka are of low yield \nbut important water supply for domestic and irrigation for local communities",
+     "quote_en": null,
+     "source": {
+      "title": "CASA working paper 239 on small tanks",
+      "url": "https://ucl.ac.uk/bartlett/casa/sites/bartlett_casa/files/casa_working_paper_239.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r797",
+   "group_id": "gold-sri-lanka-tanks:r797",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r797",
+     "claim": "The sustainability and recharge of the shallow regolith aquifer depend on the health of irrigation tanks.",
+     "quote": "Groundwater recharge and sustainability of this \nshallow regolith aquifer is critically dependent on the health of these irrigation tanks",
+     "quote_en": null,
+     "source": {
+      "title": "CASA working paper 239 on small tanks",
+      "url": "https://ucl.ac.uk/bartlett/casa/sites/bartlett_casa/files/casa_working_paper_239.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r405",
+   "group_id": "gold-sri-lanka-tanks:r405",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r405",
+     "claim": "In the dry zone, rainfall and surface runoff are stored in man-made reservoirs to provide water for paddy irrigation throughout the year.",
+     "quote": "In the dry zone of Sri Lanka, the storage of rainfall and surface runoff in human-made reservoirs has been practiced\nsince ancient times and provides water for paddy irrigation throughout the year",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r506",
+   "group_id": "gold-sri-lanka-tanks:r506",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r506",
+     "claim": "Settlements in the dry zone required tanks because rainfall is variable, evaporation is high, and there is very little accessible groundwater in the hard rock region.",
+     "quote": "The annual\naverage evaporation in the dry zone is between 1,700 mm and 1,900 mm, which exceeds the\naverage annual rainfall, implying water stress during this part of the year.\nSmall tank surface storage systems provided the lifeblood for human settlement and\nexistence in these areas. The highly variable nature of rainfall combined with high evaporation\nrates, for a greater part of the year, and the paucity of readily accessible groundwater in this\nhard rock region meant that no stable human settlement would have been possible without\nrecourse to the storage of surface water in small tanks as described by Abeyratne (1956)\nand Ievers (1899)",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r113",
+   "group_id": "gold-sri-lanka-tanks:r113",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r113",
+     "claim": "The terrain and rainfall in the Dry Zone allowed for the construction of tanks to increase the water supply for crops.",
+     "quote": "The terrain condition and the rainfall are the two significant factors, which enabled \nconstruction of tanks in the DZ that augment water supply for crop production",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "gold-sri-lanka-tanks:r015",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r015",
+     "claim": "The undulating topography allows small dams to create large reservoirs.",
+     "quote": "The \"undulating topography\" of the island's dry zone is also appropriate for pond or reservoir construction, with small dams being able to create large reservoirs",
+     "quote_en": null,
+     "source": {
+      "title": "Tank cascade system",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_cascade_system&oldid=1372321006",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r098",
+   "group_id": "gold-sri-lanka-tanks:r098",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r098",
+     "claim": "The undulating terrain has developed well defined drainage ways in dendritic form, which is a unique feature to form cascaded tank systems.",
+     "quote": "The undulating terrain has developed well defined drainage ways in dendritic form, which is a \nunique feature to form cascaded tank systems",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r507",
+   "group_id": "gold-sri-lanka-tanks:r507",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r507",
+     "claim": "The dry zone's topography of small inland valleys is ideal for building small tanks because the basement rock is impervious and the soil is shallow to moderately deep.",
+     "quote": "A glance at the 1 inch to 1 mile (1:63,360)\ntopographical maps of the Survey Department shows the physical location of these small\ntank systems, which are usually located within the first or second order inland valleys, or\nthe ephemeral streams of the dry zone of Sri Lanka.\nThe dry zone of Sri Lanka (figure 1) is located within the lowest peneplain of the island\nand consists of a gently undulating to undulating land surface, or a “planation” surface that is\ncharacterized by the occurrence of a large number of small inland valleys. A topography of\nthis type is ideal for the construction of such small reservoirs or tanks, especially when the\nunderlying basement rock is highly impervious and the overlying weathered rock and soil\nare usually shallow to moderately deep",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r605",
+   "group_id": "gold-sri-lanka-tanks:r605",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r605",
+     "claim": "A site with a low, rounded rock outcrop was used as a natural spillway to determine the location of a main tank bund.",
+     "quote": "According to tradition, in selecting the most appropriate location within the main valley,\na site that had a low, rounded rock outcrop that could have been used as a natural spillway\nessentially determined the location of the main tank bund",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r099",
+   "group_id": "gold-sri-lanka-tanks:r099",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r099",
+     "claim": "Valley bottoms are relatively flat and serve as the floor for irrigated terraced paddy farming.",
+     "quote": "Valley bottoms are more or less flat and formed \nfloor for irrigated terraced paddy farming",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r510",
+   "group_id": "gold-sri-lanka-tanks:r510",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r510",
+     "claim": "Irrigable land is located along the main axis of the inland valley below the tank bund.",
+     "quote": "The irrigable land below the tank bund is located along the main axis of the\ninland valley",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r169",
+   "group_id": "gold-sri-lanka-tanks:r169",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r169",
+     "claim": "The cascade tank system consists of a series of minor water reservoirs placed sequentially along a natural drainage line within a watershed.",
+     "quote": "The system consists of a series of tanks (minor water reservoirs) set one after the other on a \nnatural drainage line in a watershed",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r171",
+   "group_id": "gold-sri-lanka-tanks:r171",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r171",
+     "claim": "Excess water from a higher tank spills over into the tank located below it.",
+     "quote": "Excess water, from \ntank at the higher elevation, spills over to the one below",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r614",
+   "group_id": "gold-sri-lanka-tanks:r614",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r614",
+     "claim": "Spill waters flow across the irrigated lowland of a lower tank to reduce their surge velocity before reaching the next tank.",
+     "quote": "The spill waters normally flow across the irrigated\nlowland of the lower tank and this reduces their surge velocity before they reach the adjacent\nlower tank",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r148",
+   "group_id": "gold-sri-lanka-tanks:r148",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r148",
+     "claim": "In a cascading system, excess water and used water from an upstream reservoir are captured by the next reservoir downstream to be reused.",
+     "quote": "19 \nThese small tanks from a series of successive water bodies along small water courses and are \ncalled a ―cascading system‖. The advantage of such a system is that excess water from a \nreservoir along with the water used in its command area is captured by the next downstream \nreservoir, and is thus put to use again in the command area of the second reservoir",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r149",
+   "group_id": "gold-sri-lanka-tanks:r149",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r149",
+     "claim": "Water from the two monsoons is reused several times before eventually draining to the sea.",
+     "quote": "In this manner water receive from the two \nmonsoons was reused several times before it ultimately drained to the sea",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r513",
+   "group_id": "gold-sri-lanka-tanks:r513",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r513",
+     "claim": "More than 90 percent of small tank systems in the dry zone are organized into clusters called cascades.",
+     "quote": "A close examination of the 1 inch to 1\nmile topo sheets of the Survey Department covering the dry zone regions would show that\nmore than 90 percent of the small tank systems are clustered into cascades",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r075",
+   "group_id": "gold-sri-lanka-tanks:r075",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r075",
+     "claim": "Paddy cultivation was present in the settlement between 900 and 600 BCE.",
+     "quote": "=== Prehistoric and Early Settlement (before 4th century BCE) ===\nEven though, historical chronicle Mahāvaṃsa (5th century CE) place founding of the city in the 5th century BC, the archaeological data from the excavation of the citadel area of the old city puts the date of the human settlement as far back as the 10th century BC. According to these excavations, protohistoric Iron Age of the city spans from 900 - 600 BCE, with the appearance of iron technology, pottery, the horse, domestic cattle and paddy cultivation",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura",
+      "url": "https://en.wikipedia.org/w/index.php?title=Anuradhapura&oldid=1391132098",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r455",
+   "group_id": "gold-sri-lanka-tanks:r455",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r455",
+     "claim": "Anuradhapura transitioned from a rural village settlement into the first capital of the Rajarata kingdom.",
+     "quote": "This period also corresponds to the transition of Anuradhapura\nfrom a rural village settlement to the first capital of the Rajarata kingdom (Coningham, 2013; Deraniyagala, 2007) with\na fortified inner center, the so-called Citadel, and a belt of monasteries east of the citadel (Bandaranayake, 1974;\nSilva, 2000; Wagalawatta et al., 2015)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r401",
+   "group_id": "gold-sri-lanka-tanks:r401",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r401",
+     "claim": "The tank system began to evolve in the fifth century BCE near the capital of Anuradhapura.",
+     "quote": "In this paper we introduce the tank cascade system in the dry zone of Sri Lanka with its multifaceted history. The system started to evolve in the fifth century BCE in the hinterland of the capital Anuradhapura (377 BCE to 1017 CE)\nlocated in the north-central dry zone of Sri Lanka",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r397",
+   "group_id": "gold-sri-lanka-tanks:r397",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r397",
+     "claim": "The tank system spread from the hinterland of the ancient capital Anuradhapura across the dry zone starting in the fifth century BCE.",
+     "quote": "In the dry zone of\nSri Lanka this system had spread from the fifth century BCE onwards from\nthe hinterland of the ancient capital Anuradhapura throughout the entire\ndry zone and provides a prerequisite for paddy cultivation",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r053",
+   "group_id": "gold-sri-lanka-tanks:r053",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r053",
+     "claim": "King Pandukabhaya built the Abhaya Wewa reservoir after constructing the city of Anuradhapura.",
+     "quote": "Abhaya Wewa (Sinhalese: අභය වැව), historically Abhayavapi (Sinhalese: අභයවාපි) or Bassawakkulama reservoir, is a reservoir in Sri Lanka, built by King Pandukabhaya who ruled in Anuradhapura from 437 BC to 367 BC, after constructing the city",
+     "quote_en": null,
+     "source": {
+      "title": "Abhaya Wewa",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abhaya_Wewa&oldid=1382562408",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "gold-sri-lanka-tanks:r004",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r004",
+     "claim": "The reservoir was used to provide water to the Royal Gardens of Tissa.",
+     "quote": "Among other uses, the reservoir supplied water to Tissa's Royal Gardens",
+     "quote_en": null,
+     "source": {
+      "title": "Tissa Wewa (Anuradhapura)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r494",
+   "group_id": "gold-sri-lanka-tanks:r494",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r494",
+     "claim": "Kings controlled the major tanks, while villagers cooperatively started and built the small village irrigation systems.",
+     "quote": "Major tanks were under the control of the kings, while small village irrigation systems were cooperatively initiated and constructed by villagers (Pearce 1962)",
+     "quote_en": null,
+     "source": {
+      "title": "FU Berlin: About tank systems",
+      "url": "https://www.geo.fu-berlin.de/en/v/tanks-in-the-dryzone-of-sri-lanka/exploring-tank-systems/about_tank-systems/index.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r526",
+   "group_id": "gold-sri-lanka-tanks:r526",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r526",
+     "claim": "Small village tank systems were initiated and built by small village communities through communal effort over about 1,500 years.",
+     "quote": "However, while the construction of these major works was controlled and directed by the\nkings and other higher echelons of the irrigation bureaucracy, the small village tank systems\nwere initiated and constructed by small village communities by communal effort throughout\na period of approximately 1.500 years",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r127",
+   "group_id": "gold-sri-lanka-tanks:r127",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r127",
+     "claim": "Building reservoirs and irrigation systems was considered a meritorious act according to the popular Buddhism practiced by leaders and the majority of the people.",
+     "quote": "The establishment of forests and construction of ponds, reservoirs and \nirrigation systems were considered great meritorious acts in accordance with popular \nBuddhism, the faith of the leaders and of the large majority of the people",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r220",
+   "group_id": "gold-sri-lanka-tanks:r220",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r220",
+     "claim": "Kings, local elites known as Parumakas and Gamikas, and reservoir owners called Vapi-hamikas donated water resources to the Saṅgha.",
+     "quote": "These inscriptions reveal patterns of patronage where kings, local elites (Parumakas, Gamikas), and proprietors of reservoirs (Vapi-hamikas) donated water resources to the Saṅgha, embedding the monastic community into the agrarian structure",
+     "quote_en": null,
+     "source": {
+      "title": "Buddhism, Kingship, and Irrigation: Reinterpreting Anurādhapura Era Inscriptions on the Socio-Religious Governance of Water",
+      "url": "https://doi.org/10.4038/anvesana.v15i2.16",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r267",
+   "group_id": "gold-sri-lanka-tanks:r267",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r267",
+     "claim": "Most irrigation grants were made by kings, elites, and local communities to Buddhist monasteries, often for religious reasons.",
+     "quote": "The majority of records report grants of irrigation by the kings, elites and local communities to Buddhist monasteries. For the majority of the records, religious reasons are clearly the main motivation for the grant",
+     "quote_en": null,
+     "source": {
+      "title": "Evolution of the dry zone water harvesting and management systems in Sri Lanka during the Anuradhapura Kingdom; a study based on ancient chronicles and lithic inscriptions",
+      "url": "https://doi.org/10.1007/s12685-019-00230-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r452",
+   "group_id": "gold-sri-lanka-tanks:r452",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r452",
+     "claim": "A tax system focused on water from tanks and canals was developed from the first century BCE onward.",
+     "quote": "From the first century\nBCE onward a tax system developed, focusing on taxation of water from tanks and canals (Abeywardana et al., 2018)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r083",
+   "group_id": "gold-sri-lanka-tanks:r083",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r083",
+     "claim": "King Dhatusena wanted to rebuild the irrigation system by building tanks and canals near Anuradhapura.",
+     "quote": "King Dhatusena repelled the invaders and united the country. He wanted to rebuild the irrigation system by constructing several tanks and canals in and around the city of Anuradhapura",
+     "quote_en": null,
+     "source": {
+      "title": "Kala Wewa",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kala_Wewa&oldid=1366035177",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r079",
+   "group_id": "gold-sri-lanka-tanks:r079",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r079",
+     "claim": "King Datusena built the Kala Wewa reservoir complex in 460 CE.",
+     "quote": "Kala Wewa (Sinhala:කලා වැව), built by King Datusena in 460 CE, is a reservoir complex consisting of two reservoirs, Kala Wewa and Balalu Wewa",
+     "quote_en": null,
+     "source": {
+      "title": "Kala Wewa",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kala_Wewa&oldid=1366035177",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r312",
+   "group_id": "gold-sri-lanka-tanks:r312",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r312",
+     "claim": "The canal was built during the reign of King Dhatusena in 459 AD.",
+     "quote": "Yodha Ela was constructed during King Dhatusena's reign in 459 AD",
+     "quote_en": null,
+     "source": {
+      "title": "Yodha Ela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yodha_Ela&oldid=1302605619",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r317",
+   "group_id": "gold-sri-lanka-tanks:r317",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r317",
+     "claim": "The canal acts like a moving reservoir because it has a single banking design, unlike modern double banking irrigation canals.",
+     "quote": "Yodha Ela functions in a way of a moving reservoir because of its single banking aspect which is different from the present day double banking irrigation canals",
+     "quote_en": null,
+     "source": {
+      "title": "Yodha Ela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yodha_Ela&oldid=1302605619",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r153",
+   "group_id": "gold-sri-lanka-tanks:r153",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r153",
+     "claim": "Maintenance work was part of the Rajakari service owed to the king, requiring 40 days of service per year from everyone.",
+     "quote": "They strnghten the tank bund \nthrough a ‗Pangu‘ method, where people share the rehabilitation work to avoid \nbreach, leak, and excess seepage. Repair and desiltation of tanks and cleaning of \ncanals during dry periods are shared tasks assigned to each farmer proportionately to \nland ownership. In fact it was a part of the Rajakari service that was owed to the king. \nEverybody had to provide this service; 40 days of it a year",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r160",
+   "group_id": "gold-sri-lanka-tanks:r160",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r160",
+     "claim": "Maintenance work on tanks was traditionally performed during the Rajakariya, a forty-day period where Sinhalese villagers worked for the King.",
+     "quote": "Traditionally, much of the maintenance work on the tanks was carried out during the \nRajakariya – the forty-day period when every Sinhalese villager was required to work free \nfor the King",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r152",
+   "group_id": "gold-sri-lanka-tanks:r152",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r152",
+     "claim": "Repairing, desilting tanks, and cleaning canals during dry periods are shared tasks assigned to farmers based on their land ownership.",
+     "quote": "When farmers expect excessive rains during the season, they get prepared for an \nemergency situation due to possible breaching of tank. They strnghten the tank bund \nthrough a ‗Pangu‘ method, where people share the rehabilitation work to avoid \nbreach, leak, and excess seepage. Repair and desiltation of tanks and cleaning of \ncanals during dry periods are shared tasks assigned to each farmer proportionately to \nland ownership",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r154",
+   "group_id": "gold-sri-lanka-tanks:r154",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r154",
+     "claim": "A device called the Karahana, consisting of a log with two weir-shaped cuts, is used to distribute water into canals.",
+     "quote": "Farmers maintain precision on water management by using a water disyribution \nstructure called ‗Karahana‘. This is a water distribution device fixed across the canal \nmade up of log with two weir-shape cuts",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r155",
+   "group_id": "gold-sri-lanka-tanks:r155",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r155",
+     "claim": "The village head, known as the Gamarala, fixes the Karahana and ensures no one changes it.",
+     "quote": "The size and bottom level of these cuts are \nmade according to flow requirements of the two canals below, and the karahana is \nfixed by the village head (‗Gamarala‘) and no one is allowed to change",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r150",
+   "group_id": "gold-sri-lanka-tanks:r150",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r150",
+     "claim": "During droughts, farmers use the Bethma practice to temporarily redistribute land plots among shareholders.",
+     "quote": "When farmers find limited storage in the tank they adopt ‗Bethma‘ practice, where \npeople temporarily redistribute plots of land among shareholders (paddy landowners) \nin part of the command area (territory) of a tank (reservoir) during drought periods",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r532",
+   "group_id": "gold-sri-lanka-tanks:r532",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r532",
+     "claim": "Village labor and skills were used to build and maintain the small tanks, creating a sense of common property that helped keep them stable for hundreds of years.",
+     "quote": "The investment of village labor in the successful innovation and construction of these\nvillage tanks resulted in the development of a strong source of common property that ensured\nthe maintenance and stability of these small village tanks over hundreds of years",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r533",
+   "group_id": "gold-sri-lanka-tanks:r533",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r533",
+     "claim": "Small tanks were more resilient to stress than large tanks because large tanks were managed by a central bureaucracy that collapsed with the central governments.",
+     "quote": "onwards, these small tank systems continued in varying degrees of\noperation and utilization, on their own internal organizational strengths.\nThe investment of village labor in the successful innovation and construction of these\nvillage tanks resulted in the development of a strong source of common property that ensured\nthe maintenance and stability of these small village tanks over hundreds of years. Through\nthis, they also developed a high degree of resilience to various stresses compared to the larger\ntanks, which were managed by a central bureaucracy, which easily succumbed to the stresses\nconsequent to the collapse of the central governments of the medieval kingdoms",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r076",
+   "group_id": "gold-sri-lanka-tanks:r076",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r076",
+     "claim": "The city was largely deserted after the invasion by the Chola Tamil Hindu king Rajaraja I in 993 CE and his son Rajendra I in 1014 CE.",
+     "quote": "The city was largely deserted after the invasion by the Chola Tamil Hindu king Rajaraja I in 993 CE and his son Rajendra I in 1014 CE",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura",
+      "url": "https://en.wikipedia.org/w/index.php?title=Anuradhapura&oldid=1391132098",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r443",
+   "group_id": "gold-sri-lanka-tanks:r443",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r443",
+     "claim": "The decay of major tanks in the hinterland of Anuradhapura coincided with the abandonment of the city.",
+     "quote": "Recapitulatory, it can be concluded that multiple and partly interdependent developments\ncontributed to the abandonment of Anuradhapura and the coinciding decay of the major tanks in its hinterland",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r531",
+   "group_id": "gold-sri-lanka-tanks:r531",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r531",
+     "claim": "Small tank systems continued to operate through their own internal organizational strengths even as major irrigation systems declined after 1200 A.D.",
+     "quote": "While there was a decline and decay of the major irrigation systems of the dry\nzone from the 1200 A.D. onwards, these small tank systems continued in varying degrees of\noperation and utilization, on their own internal organizational strengths",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r530",
+   "group_id": "gold-sri-lanka-tanks:r530",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r530",
+     "claim": "The population in the dry zone shifted to the wet zone between 1300 A.D. and 1500 A.D. due to the decline of central governments and major irrigation systems.",
+     "quote": "With\nthe decline of the central governments and the major irrigation systems from 1300 A.D.\nonwards, there was a major shift in the dry zone population to the wet zone up to around\n1500 A.D",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r547",
+   "group_id": "gold-sri-lanka-tanks:r547",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r547",
+     "claim": "The British administration removed the Rajakariya system in 1832, which led to the neglect and decay of many minor irrigation works.",
+     "quote": "The\nadherence to these laws over many generations resulted in the birth of customs and traditions,\nwhich gave the management of these irrigation systems a discipline that continued up to\nBritish times. The Rajakariya system (ancient custom of compulsory labor) of maintenance\nrequired a compulsory personal labor obligation that helped guarantee the maintenance of\nthese small irrigation systems over a period of several centuries.\nOne of the important changes that affected this communal method of tank maintenance\nwas the removal of the Rajakariya system by the British administration in 1832 on grounds\nthat it was a form of slavery. No alternative system was introduced for the maintenance and\n\n14\nrepair of tanks by the community. Without any substitute for Rajakariya, maintenance was\nno longer enforced and many minor irrigation works fell into neglect and general de",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r548",
+   "group_id": "gold-sri-lanka-tanks:r548",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r548",
+     "claim": "Between 1832 and 1887, the lack of official responsibility for village irrigation led to the decline of many systems in the dry zone.",
+     "quote": "From the abolition of Rajakariya in 1832 up to 1887, nobody was officially responsible\nfor maintaining village irrigation works and this led to a degradation and decline of many\nminor irrigation systems, especially in the more remote parts of the dry zone",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r551",
+   "group_id": "gold-sri-lanka-tanks:r551",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r551",
+     "claim": "During the nineteenth century, the British colonial administration restored some major ancient irrigation works and rehabilitated small village tanks to increase food production.",
+     "quote": "During the nineteenth century, under British colonial administration, the restoration\nof some of the major ancient irrigation works was carried out. Alongside this some attention\nwas also given to the rehabilitation and improvement of indigenous small village tank\nirrigation systems. These activities were mainly promoted by the need for producing adequate\nstaple food within the country in order to avoid the heavy expenditure incurred on food\nimports",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r738",
+   "group_id": "gold-sri-lanka-tanks:r738",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r738",
+     "claim": "During the colonial era, all ancient sluices were restored by putting new gates inside the bisokotuva.",
+     "quote": "This explanation paved the way to the third stage, in which all the ancient sluices \nwere restored by installing new gates inside their bisokotuva",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r769",
+   "group_id": "gold-sri-lanka-tanks:r769",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r769",
+     "claim": "About 21 percent of small tanks are currently non-functional because they are damaged or abandoned due to decades of neglect.",
+     "quote": "This paper focuses on small tanks of 80 hectares or less, which are classified as minor irrigation systems \nor minor irrigation works (Vidanage, Kotagama, and Dunusinghe 2022). According to the National \nTanks Survey, Sri Lanka has some 23,000 small tanks1 of 80 hectares or less. However, some 21 percent \nare currently estimated to be non-functional (either damaged or abandoned) due to decades of \nneglect with the gradual advent of canal and groundwater systems of irrigation",
+     "quote_en": null,
+     "source": {
+      "title": "CASA working paper 239 on small tanks",
+      "url": "https://ucl.ac.uk/bartlett/casa/sites/bartlett_casa/files/casa_working_paper_239.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r669",
+   "group_id": "gold-sri-lanka-tanks:r669",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r669",
+     "claim": "Deforestation and heavy rain cause tanks to silt up, reducing water for farmers.",
+     "quote": "Siltation of tanks because of deforestation and heavy rainfall has decreased water available for small-scale farmers",
+     "quote_en": null,
+     "source": {
+      "title": "World Bank: Rehabilitating tank cascades",
+      "url": "https://www.worldbank.org/en/news/feature/2023/03/22/sri-lanka-s-ancient-treasure-trove-rehabilitating-tank-cascades-to-champion-climate-resilience",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r622",
+   "group_id": "gold-sri-lanka-tanks:r622",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r622",
+     "claim": "Recent ad hoc raising of bunds and spillways by agencies, farmers, or politicians has disrupted the delicate hydrological balance between tanks in a cascade.",
+     "quote": "Ad hoc raising of bunds and spillways in recent times, by well meaning rehabilitation\nagencies, made at the request of farmers or else by politicians, have seriously disrupted the\ndelicately balanced hydrology between the respective tanks within a cascade",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r658",
+   "group_id": "gold-sri-lanka-tanks:r658",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r658",
+     "claim": "Restoring only one or two tanks in isolation can destabilize the entire cascade system.",
+     "quote": "Even though these systems are meant to generate multiple benefits to the local economy, and actually do so, the planners/decision-makers tend to take only the irrigation benefits of these systems for assessing the economic feasibility of restoration of degraded systems, as these are the only market values available. They often conclude that restoration of the entire STCS is not financially or economically feasible. Hence, the tendency is to rehabilitate/restore one or two tanks in a given system ignoring what it means to the cascade system of tanks as a whole. However, as they were designed to work as interconnected systems of tanks, the rehabilitation of a few tanks in isolation do not bring about the expected results and may even contribute to destabilise the systems",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r660",
+   "group_id": "gold-sri-lanka-tanks:r660",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r660",
+     "claim": "A project funded by the Green Climate Fund aims to restore 17 cascades containing 320 small tanks to increase resilience to climate variability.",
+     "quote": "Further, the government of Sri Lanka is expecting funds under the Green Climate Fund for ‘Strengthening the resilience of smallholder farmers in the Dry Zone’ to climate variability and extreme events through an integrated approach to water management. This will restore 17 cascades consisting of 320 small tanks amongst other things covered in the Project (Green Climate Fund, 2017)",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r278",
+   "group_id": "gold-sri-lanka-tanks:r278",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r278",
+     "claim": "The earliest records of tanks, ponds, and water holes are from the fifth century BCE near the ancient capital of Anuradhapura.",
+     "quote": "The earliest records on tanks, ponds and water holes relate to the ancient capital of Anuradhapura and its hinterland and began in the fifth century BCE, resulting in the hypothesis that the foundation of the ancient water harvesting and water management systems originates from this region (Fig. 3)",
+     "quote_en": null,
+     "source": {
+      "title": "Evolution of the dry zone water harvesting and management systems in Sri Lanka during the Anuradhapura Kingdom; a study based on ancient chronicles and lithic inscriptions",
+      "url": "https://doi.org/10.1007/s12685-019-00230-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r679",
+   "group_id": "gold-sri-lanka-tanks:r679",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r679",
+     "claim": "Chronicler literature like the Mahavamsa and Culavamsa links major irrigation works to the rulers of their time.",
+     "quote": "Times of \ntheir original construction, subsequent renovations or augmentations could not be determined \nin certainty due to the lack of solid evidence. The study of the history and chronology of \nancient irrigation works in Sri Lanka has basically followed two schemes, one based on literary \nsources and the other on archaeological findings. The former was conducted by referring to the \nchronicler literature in the Island, like Mahavamsa (circa sixth century CE) and Culavamsa (part \nI in twelfth century CE and part II in an unknown era), which link the major irrigation works \nto the contemporary rulers",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r742",
+   "group_id": "gold-sri-lanka-tanks:r742",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r742",
+     "claim": "Historians use lithic inscriptions dating from the third century BCE onwards to provide information and crosscheck the chronicles.",
+     "quote": "Secondly, the lithic inscriptions originating from the third century BCE onwards were systematically analyzed to derive additional information not provided by the chronicles and to crosscheck information recorded in the chronicles",
+     "quote_en": null,
+     "source": {
+      "title": "Springer article on Sri Lankan irrigation heritage/archaeology (2019)",
+      "url": "https://link.springer.com/article/10.1007/s12685-019-00230-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r240",
+   "group_id": "gold-sri-lanka-tanks:r240",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r240",
+     "claim": "The script used in inscriptions serves as a way to link texts to specific time periods.",
+     "quote": "Concerning the source genre of inscriptions, the script functioned as a proxy to link the texts to a certain period",
+     "quote_en": null,
+     "source": {
+      "title": "Evolution of the dry zone water harvesting and management systems in Sri Lanka during the Anuradhapura Kingdom; a study based on ancient chronicles and lithic inscriptions",
+      "url": "https://doi.org/10.1007/s12685-019-00230-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r242",
+   "group_id": "gold-sri-lanka-tanks:r242",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r242",
+     "claim": "Early Brahmi script was used from the third century BCE to the first century CE.",
+     "quote": "The largest proportion of records were derived from inscriptions in Late Brahmi script (n = 330), which was used between the second century CE and the fourth century CE. Another 200 records refer to sources in Early Brahmi script (third century BCE–first century CE) and 23 records refer to Transitional Brahmi sources (fifth–seventh century CE)",
+     "quote_en": null,
+     "source": {
+      "title": "Evolution of the dry zone water harvesting and management systems in Sri Lanka during the Anuradhapura Kingdom; a study based on ancient chronicles and lithic inscriptions",
+      "url": "https://doi.org/10.1007/s12685-019-00230-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r681",
+   "group_id": "gold-sri-lanka-tanks:r681",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r681",
+     "claim": "Archaeological findings provide more reliable dating for irrigation works than literary sources.",
+     "quote": "The study of the history and chronology of \nancient irrigation works in Sri Lanka has basically followed two schemes, one based on literary \nsources and the other on archaeological findings. The former was conducted by referring to the \nchronicler literature in the Island, like Mahavamsa (circa sixth century CE) and Culavamsa (part \nI in twelfth century CE and part II in an unknown era), which link the major irrigation works \nto the contemporary rulers.9 Works such as Pujavaliya (thirteenth century CE), Rajavaliya \n(possibly eighteenth-century CE) and the inscriptional records also contribute to the subject \nin the same capacity. The archaeological findings were generally approached as case studies on \nselected works and the dating would be much more reliable than that of the former scheme",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "gold-sri-lanka-tanks:r002",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r002",
+     "claim": "Panda Wewa dates back to the 5th century BC, and Abhaya Wewa dates to between the 5th and 4th centuries BC, making them older than Tissa Wewa.",
+     "quote": "Tissa Wewa, an artificial reservoir, was built by Devanampiya Tissa (3rd century BC) in order to increase the water supply to his capital city of Anuradhapura. Only Panda Wewa (5th century BC) and Abhaya Wewa (5th-4th century BC) are older",
+     "quote_en": null,
+     "source": {
+      "title": "Tissa Wewa (Anuradhapura)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r054",
+   "group_id": "gold-sri-lanka-tanks:r054",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r054",
+     "claim": "The Abhaya Wewa was constructed in 380 BC.",
+     "quote": "Abhaya Wewa (Sinhalese: අභය වැව), historically Abhayavapi (Sinhalese: අභයවාපි) or Bassawakkulama reservoir, is a reservoir in Sri Lanka, built by King Pandukabhaya who ruled in Anuradhapura from 437 BC to 367 BC, after constructing the city.\nIt was constructed in 380 BC",
+     "quote_en": null,
+     "source": {
+      "title": "Abhaya Wewa",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abhaya_Wewa&oldid=1382562408",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r135",
+   "group_id": "gold-sri-lanka-tanks:r135",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r135",
+     "claim": "Abayawewa is the first large reservoir recorded in history, built in the 3rd Century BC.",
+     "quote": "The first large reservoir to be built in recorded history is Abayawewa in 3rd Century BC",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r772",
+   "group_id": "gold-sri-lanka-tanks:r772",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r772",
+     "claim": "The Ministry of Agriculture of Sri Lanka maintains a national database containing 23,163 tanks.",
+     "quote": "Our base data for the analysis was \nthe national level database on the tanks themselves from the Ministry of Agriculture of Sri Lanka. This \ndataset contained a record of 23,163 tanks in Sri Lanka with their command area, water height, and \nwater level",
+     "quote_en": null,
+     "source": {
+      "title": "CASA working paper 239 on small tanks",
+      "url": "https://ucl.ac.uk/bartlett/casa/sites/bartlett_casa/files/casa_working_paper_239.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r774",
+   "group_id": "gold-sri-lanka-tanks:r774",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r774",
+     "claim": "A UNDP survey used satellite imagery to map the outlines of 11,014 tanks.",
+     "quote": "A \nsurvey by UNDP used satellite imagery to trace the outline of each of the tanks surveyed, but this was \npossible for 11,014 of the tanks in the country",
+     "quote_en": null,
+     "source": {
+      "title": "CASA working paper 239 on small tanks",
+      "url": "https://ucl.ac.uk/bartlett/casa/sites/bartlett_casa/files/casa_working_paper_239.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r628",
+   "group_id": "gold-sri-lanka-tanks:r628",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r628",
+     "claim": "Panabokke estimated there are around 18,000 small tanks, including both operational and abandoned ones, across 70 river basins in the Dry Zone.",
+     "quote": "Dharmasena (2004) suggested that over 30,000 small tanks are in existence in Sri Lanka, whereas others like Panabokke (2004) estimated it as around 18,000 small tanks, both operational and abandoned, distributed across 70 well-defined river basins in the Dry Zone of Sri Lanka",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r521",
+   "group_id": "gold-sri-lanka-tanks:r521",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r521",
+     "claim": "In the North Central province, there are 2,095 operating small tanks and 1,922 abandoned small tanks.",
+     "quote": "Number of operational and abandoned small tanks within each province.\nProvince and area (km2) Number of small tanks Total\nOperating Abandoned\nNorthern 3,709 608 816 1,424\nNorth Central 10,365 2,095 1,922 4,017",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r142",
+   "group_id": "gold-sri-lanka-tanks:r142",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r142",
+     "claim": "Engineers prevented seepage by digging trenches and filling them with clay, often using elephants to pack the clay down.",
+     "quote": "The Sinhalese \nengineers found a method to prevent this. They dug a trench at suitable places horizontal to \nthe bund and filled it with clay, mostly from ant-hills (puddle clay) or Kiri Mati and got \nelephants to trample the clay into a thick mass, effectively preventing any seepage",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r144",
+   "group_id": "gold-sri-lanka-tanks:r144",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r144",
+     "claim": "To prevent damage from waves, bunds were reinforced with stone masonry called Ralapanawa.",
+     "quote": "The outside area of the tank bund and some other areas where necessary were \ncovered with grass to prevent damage by heavy rain. In some large tanks wave formations \noccur and at times waves keep beating the inside of the tank bund. To prevent this, bunds \nwere strengthened with stone masonry referred to as Ralapanawa",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r145",
+   "group_id": "gold-sri-lanka-tanks:r145",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r145",
+     "claim": "A spillway is used to manage excess water and prevent pressure from destroying the bund.",
+     "quote": "The spillway (Vana): A tank must have provision to manage excess water as that would cause \npressure on the tank bund and destroy it. Therefore, a spillway was built, so that the excess \nwater could continuously flow out of the tank without causing any danger to the tank bund",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r690",
+   "group_id": "gold-sri-lanka-tanks:r690",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r690",
+     "claim": "The sluice openings used in Ceylonese lakes are placed horizontally at the very bottom of the lake bed to ensure water can always be discharged for cultivation.",
+     "quote": "Describing the sluice works \nat the same tank, he noted in 1817:\nIn this part of the parapet, arches are to be seen; and over these, in the work, \nwhich is under the level of the water, an opening is made, entirely resembling \nthose used by the Romans in some of the lakes in Italy; which openings for letting \nout the waters are known by the appellation of condottori. What led both Romans \nand the Ceylonese to use this peculiar manner of giving an egress to the water of \nlakes, requisite for cultivation; so that this supply should never fail to the fields, as \nlong as any water remained in the lake; and that it could be obtained without any \nemploying the labour of man, even where, from the defect or rains or other cause, \nthe lakes should be brought, by this constant discharge, under their ordinary level, \nby which the opening might at times have been left above the level of the water: \nbut by being placed horizontally, so very low as the under part of the bed of the \nlake, it has the advantage of always discharging a sufficient quantity of water, as",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r710",
+   "group_id": "gold-sri-lanka-tanks:r710",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r710",
+     "claim": "The bisokotuva is a square well on the inner side of the tank bund that allows a sluice culvert to pass through its base.",
+     "quote": "This bisokotuva is a square \nwell placed onto the inner side of the tank bund through which the sluice culvert \npasses at its base",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r499",
+   "group_id": "gold-sri-lanka-tanks:r499",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r499",
+     "claim": "The Bisokotuwa is a cistern-type masonry sluice used in ancient large tanks.",
+     "quote": "Bisokotuwa Cistern type masonry sluice of ancient large tanks",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r735",
+   "group_id": "gold-sri-lanka-tanks:r735",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r735",
+     "claim": "The bisokotuva is an open well associated with the sluices of large tanks.",
+     "quote": "ne such component was the sluices of the large tanks, especially the open well—\nbisokotuva in Sinhala—associated with those sluices",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r707",
+   "group_id": "gold-sri-lanka-tanks:r707",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r707",
+     "claim": "The bisokotuva acts as a silt-trap to collect rubbish that might otherwise choke the sluices.",
+     "quote": "This may represent the views of that time about the bisokotuva’s function, as Louis \nF. Liesching, around the same time, noted:\nThis tank (Nuwara wewa) has a second sluice, with a “bisokotuva” of brickwork \nin most excellent preservation. These “bisokotuvas,” it may be mentioned here for \nthe information of those who have not seen them, are square shafts or wells sunk \ninto the middle of the bund, the sluices always pass through them at the lowest \nlevel and their purpose seems to have been to collect any rubbish which might \notherwise have choked the sluices; they are, in fact, “silt-traps,” and many of them \nare formed of beautiful blocks of hewn stones sometimes as perfect as the day they \nwere laid",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r722",
+   "group_id": "gold-sri-lanka-tanks:r722",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r722",
+     "claim": "Leslie Gunawardana noted that valve mechanisms have not been well preserved at any Sri Lankan sluices.",
+     "quote": "Myths, rather than facts \nAs highlighted previously, Parker himself admits that “no means of regulating the out-flow \nof the water is visible at any of the ancient sluices in Ceylon.”43 Subscribing to the same view \nin a later time, Leslie Gunawardana notes “at none of the Sri Lankan sluices has the valvemechanism been well preserved",
+     "quote_en": null,
+     "source": {
+      "title": "Jayawardana 2022, sluice technologies (HoST)",
+      "url": "https://reference-global.com/download/article/10.2478/host-2022-0006.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r356",
+   "group_id": "gold-sri-lanka-tanks:r356",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r356",
+     "claim": "The water in the Kalawewa and Tissawewa reservoirs is not suitable for people to drink.",
+     "quote": "The present study shows that water in both \nKalawewa and Tissawewa reservoirs is contaminated \nwith Cd, As, and Pb. In addition to that, the water \nhardness levels are higher, indicating the ‘very hard \nwater’. Therefore, these waters are not suitable for \nhuman consumption due to the extensive use and \nlong term exposure to environmental toxicants \nthat may have caused chronic failures such as \nCKDu",
+     "quote_en": null,
+     "source": {
+      "title": "Geo-spatial distribution of hydrological nephrotoxic characteristics in Kalawewa and Tissawewa reservoirs in Anuradhapura, Sri Lanka",
+      "url": "https://doi.org/10.6092/issn.2281-4485/12298",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r351",
+   "group_id": "gold-sri-lanka-tanks:r351",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r351",
+     "claim": "Almost all water in the Tissawewa reservoir is harder than the maximum allowed levels.",
+     "quote": "According to the results, almost all the total water \nhardness values in the Tissawewa reservoir exceeded \nthe maximum permissible levels",
+     "quote_en": null,
+     "source": {
+      "title": "Geo-spatial distribution of hydrological nephrotoxic characteristics in Kalawewa and Tissawewa reservoirs in Anuradhapura, Sri Lanka",
+      "url": "https://doi.org/10.6092/issn.2281-4485/12298",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r350",
+   "group_id": "gold-sri-lanka-tanks:r350",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r350",
+     "claim": "Lead levels in the Tissawewa reservoir reached up to 18.0745 µg/L, which is above the limit for drinking water.",
+     "quote": "Deepwater columns of the reservoir showed higher \nPb concentrations compared to the shallow water \ncolumns. ‘Very high’ Pb level ranged from 11.9793 \nµg/L to 18.0745 µg/L in analyzed water samples, \nwhich were exceeding the maximum permissible \nlevel for drinking water (Table 3)",
+     "quote_en": null,
+     "source": {
+      "title": "Geo-spatial distribution of hydrological nephrotoxic characteristics in Kalawewa and Tissawewa reservoirs in Anuradhapura, Sri Lanka",
+      "url": "https://doi.org/10.6092/issn.2281-4485/12298",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r365",
+   "group_id": "gold-sri-lanka-tanks:r365",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r365",
+     "claim": "Dry-zone farming communities in Sri Lanka use groundwater for drinking.",
+     "quote": "Chronic kidney disease with uncertain etiology (CKDu) is an emerging health problem in Sri Lanka, particularly among the dry-zone farming communities that use groundwater for drinking",
+     "quote_en": null,
+     "source": {
+      "title": "Geochemistry of Groundwater in the Semi-Arid Crystalline Terrain of Sri Lanka and Its Health Implications among Agricultural Communities",
+      "url": "https://doi.org/10.3390/w14203241",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r045",
+   "group_id": "gold-sri-lanka-tanks:r045",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r045",
+     "claim": "Small or medium tanks raise the groundwater levels nearby, providing drinking water through wells.",
+     "quote": "Historic village tanks had strict codes surrounding the use of the various bodies of water in the tank cascade system, with designated areas for bathing, cleaning, watering animals, laundry and so forth. In many districts, the village tank system provides drinking water through well recharge; the existence of a small to moderately sized tank raises the groundwater levels in the immediate environment",
+     "quote_en": null,
+     "source": {
+      "title": "Tank cascade system",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_cascade_system&oldid=1372321006",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r370",
+   "group_id": "gold-sri-lanka-tanks:r370",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r370",
+     "claim": "The water quality index showed that 42% of groundwater in low or no CKDu areas and 49% in high prevalence areas was of poor quality.",
+     "quote": "The water quality index (WQI) values indicated that 42% of the groundwater samples in regions with no or low CKDu prevalence and 49% of the samples in regions with high prevalence were poor in quality",
+     "quote_en": null,
+     "source": {
+      "title": "Geochemistry of Groundwater in the Semi-Arid Crystalline Terrain of Sri Lanka and Its Health Implications among Agricultural Communities",
+      "url": "https://doi.org/10.3390/w14203241",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r369",
+   "group_id": "gold-sri-lanka-tanks:r369",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r369",
+     "claim": "Most groundwater samples in the region contained high levels of fluoride, reaching up to 4.0 mg/L.",
+     "quote": "High fluoride content up to 4.0 mg/L was also found in most groundwater samples from the region",
+     "quote_en": null,
+     "source": {
+      "title": "Geochemistry of Groundwater in the Semi-Arid Crystalline Terrain of Sri Lanka and Its Health Implications among Agricultural Communities",
+      "url": "https://doi.org/10.3390/w14203241",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r327",
+   "group_id": "gold-sri-lanka-tanks:r327",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r327",
+     "claim": "Areas where Chronic Kidney Disease of unknown etiology is prevalent are clustered around reservoirs.",
+     "quote": "According to past \nstudies, CKDu prevalent areas are clustered around \nthe reservoirs; therefore, assessing the water quality \nin reservoirs is necessary to determine the various \nlevels of pollution of these water resources and \nthe protection and development of reservoirs",
+     "quote_en": null,
+     "source": {
+      "title": "Geo-spatial distribution of hydrological nephrotoxic characteristics in Kalawewa and Tissawewa reservoirs in Anuradhapura, Sri Lanka",
+      "url": "https://doi.org/10.6092/issn.2281-4485/12298",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r048",
+   "group_id": "gold-sri-lanka-tanks:r048",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r048",
+     "claim": "Chemical-agricultural runoff in groundwater is a suspected cause of epidemic kidney disease.",
+     "quote": "=== Kidney disease ===\nSome districts of Sri Lanka have epidemic rates of Chronic Kidney Disease of Unknown Etiology (CKDu). Pollution of groundwater by chemical-agricultural runoff is a suspected factor; men are more likely than women to develop the condition",
+     "quote_en": null,
+     "source": {
+      "title": "Tank cascade system",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_cascade_system&oldid=1372321006",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r450",
+   "group_id": "gold-sri-lanka-tanks:r450",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r450",
+     "claim": "Malaria likely became endemic in the dry zone starting in the 10th century.",
+     "quote": "In line with this development, likely already starting in the 10th century\nmalaria became endemic in the dry zone (Peebles, 1990)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r181",
+   "group_id": "gold-sri-lanka-tanks:r181",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r181",
+     "claim": "Buffaloes were used in the hamlet buffer area as a protection mechanism against malaria.",
+     "quote": "This area was mostly used for sanitary purposes and as the resting \nplace of buffaloes. Buffaloes were used as protection mechanism from wild animals and \nmalaria",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r414",
+   "group_id": "gold-sri-lanka-tanks:r414",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r414",
+     "claim": "The government is responsible for maintaining major tanks (over 200 ha surface area) and medium tanks (50–200 ha surface area).",
+     "quote": "The reservoirs are differentiated in major and medium, as well as in minor and micro\nirrigation works, as a function of the size of the tanks' water surface area and the size of the irrigated area (command\narea) (Murray, 2004 and literature cited herein; Bebermeier et al., 2017):\n Major tanks have a water surface area of >200 ha and a command area of >600 ha. The government administration\nis responsible for their maintenance.\n Medium tanks have a water surface area of 50–200 ha with a corresponding command area of 80–60 ha. The government administration is responsible for their maintenanc",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r415",
+   "group_id": "gold-sri-lanka-tanks:r415",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r415",
+     "claim": "Local communities predominantly maintain minor tanks (1–50 ha) and micro tanks (0.1–1 ha).",
+     "quote": "Minor tanks have a water surface area of 1–50 ha and a corresponding command area of less than 80 ha. Like the\nmicro tanks (water surface area 0.1–1 ha, command area <1 ha) they are maintained predominantly by local\ncommunities",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r645",
+   "group_id": "gold-sri-lanka-tanks:r645",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r645",
+     "claim": "The Farmer Organisation (FO) system has been in operation since the late 1980s.",
+     "quote": "After several misguided attempts, the Farmer Organisation (FO) system came into operation in the late 1980s, and this has continued up to now with the FOs functioning with the help of the former *Velvidane* (Panbokke et al., 2002)",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r655",
+   "group_id": "gold-sri-lanka-tanks:r655",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r655",
+     "claim": "Farmer Organisations manage tanks individually without connecting to the wider ecological system.",
+     "quote": "People disregard the benefits of the ecological components of the system limiting the calculation of benefits to just the productive components (i.e., individual tanks). This is further aggravated when there is no governance mechanism in place to take care of the entire cascade. Tanks are managed individually by Farmer Organisations devoid of the linkages between them and other ecological components",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r672",
+   "group_id": "gold-sri-lanka-tanks:r672",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r672",
+     "claim": "Farmer organizations participate in the management of individual tanks.",
+     "quote": "Even though participatory management of individual tanks by farmer organizations is a well-established practice, cascade level participatory planning is challenging",
+     "quote_en": null,
+     "source": {
+      "title": "World Bank: Rehabilitating tank cascades",
+      "url": "https://www.worldbank.org/en/news/feature/2023/03/22/sri-lanka-s-ancient-treasure-trove-rehabilitating-tank-cascades-to-champion-climate-resilience",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r473",
+   "group_id": "gold-sri-lanka-tanks:r473",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r473",
+     "claim": "The Asian Development Bank approved a 2.5 million US dollar grant to rehabilitate tanks and irrigation canals.",
+     "quote": "Among numerous restoration projects also the Asian Development Bank approved a 2.5. million US\n$ grant to rehabilitate tanks and irrigation canals and consequently livelihood conditions of people displaced during\nwar times especially in the North of Sri Lanka (Asian Development Bank, Sovereign Project 44 201-012)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r599",
+   "group_id": "gold-sri-lanka-tanks:r599",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r599",
+     "claim": "The Norwegian Agency for Development Cooperation (NORAD) has funded regular tank rehabilitation through the Integrated Rural Development Project.",
+     "quote": "The bunds, sluices and spillways of the presently functioning 9 tanks are in good\ncondition, mainly because the Norwegian Agency for Development Cooperation (NORAD)\nfunded Integrated Rural Development Project (IRDP) of the Hambantota district has been\nmaking regular investments on the rehabilitation of these tanks over the last 15 years",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r647",
+   "group_id": "gold-sri-lanka-tanks:r647",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r647",
+     "claim": "The local community provided nearly 10% of the restoration cost for the Kapiriggama cascade tank system in Anuradhapura by donating free labor.",
+     "quote": "During the restoration of *Kapiriggama* cascade tank system in Anuradhapura by the International Union for Conservation of Nature (IUCN) together with the Department of Agrarian Development, the local community contributed nearly 10% of the restoration cost through providing their labour free of charge",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r656",
+   "group_id": "gold-sri-lanka-tanks:r656",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r656",
+     "claim": "The lack of a governance mechanism makes it difficult to care for the entire cascade system.",
+     "quote": "One of the fundamental reasons for this is a lack of knowledge about the ecosystem values of the STCS. People disregard the benefits of the ecological components of the system limiting the calculation of benefits to just the productive components (i.e., individual tanks). This is further aggravated when there is no governance mechanism in place to take care of the entire cascade",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r673",
+   "group_id": "gold-sri-lanka-tanks:r673",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r673",
+     "claim": "The CSIAP is creating Cascade Management Committees (CMCs) and using management plans endorsed through field surveys.",
+     "quote": "The CSIAP is establishing a system of Cascade Management Committees (CMCs) and the use of cascade management plans that are endorsed in the field via walk-through surveys by CMCs",
+     "quote_en": null,
+     "source": {
+      "title": "World Bank: Rehabilitating tank cascades",
+      "url": "https://www.worldbank.org/en/news/feature/2023/03/22/sri-lanka-s-ancient-treasure-trove-rehabilitating-tank-cascades-to-champion-climate-resilience",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r635",
+   "group_id": "gold-sri-lanka-tanks:r635",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r635",
+     "claim": "The collapse of larger tank systems is believed to have caused the fall of the entire hydraulic civilization in the Dry Zone.",
+     "quote": "It is believed the bigger tank systems often collapsed due to numerous factors, ultimately leading to the collapse of the entire ‘hydraulic civilization’ in the Dry Zone",
+     "quote_en": null,
+     "source": {
+      "title": "Small tank cascade systems chapter (Springer)",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-16-0680-9_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r764",
+   "group_id": "gold-sri-lanka-tanks:r764",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r764",
+     "claim": "Invasions from South India destroyed infrastructure like tanks and likely hindered the construction of new large tanks, contributing to the abandonment of Anuradhapura as the capital in the eleventh century.",
+     "quote": "In addition, it is most likely that the invasions hindered the construction of further large tanks, finally leading to the abandonment of Anuradhapura as the capital of the kingdom of the same name in the eleventh century",
+     "quote_en": null,
+     "source": {
+      "title": "Springer article on Sri Lankan irrigation heritage/archaeology (2019)",
+      "url": "https://link.springer.com/article/10.1007/s12685-019-00230-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r130",
+   "group_id": "gold-sri-lanka-tanks:r130",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r130",
+     "claim": "The irrigation management system may have broken down because invading South Indian forces destroyed the 'kulinas', the nobility who held irrigation expertise.",
+     "quote": "The breakdown of the efficient irrigation management system may have \nresulted from annihilation of the ‗kulinas‘ (the dry zone nobility who possessed irrigation \nexpertise) by invading South Indian forces (Paranavithana, 1960)",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r441",
+   "group_id": "gold-sri-lanka-tanks:r441",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r441",
+     "claim": "Famines and crop failures occurred in the 10th century during the reigns of King Kassapa V and King Mahinda IV.",
+     "quote": "Additionally, in the\ndecades before the collapse of the Rajarata kingdom, famines and crop failures characterized the 10th century during the\nreign of King Kassapa V (r. 914–923 CE) and King Mahinda IV (r. 956–972 CE)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r442",
+   "group_id": "gold-sri-lanka-tanks:r442",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r442",
+     "claim": "Between 1000 and 1100 AD, the intensity of the south-west monsoon increased, causing droughts in the dry zone and more cyclonic storms during the north-east monsoon.",
+     "quote": "that the time between 1000 and 1100 AD corresponded to a rapid increase of the south-west monsoon intensity, resulting\nin severe droughts in the dry zone and an increase in cyclonic storms during the north-east monsoon (Jung et al., 2004,\ncited in Gilliland et al., 2013)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r129",
+   "group_id": "gold-sri-lanka-tanks:r129",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r129",
+     "claim": "The dry zone's hydraulic civilization disappeared after the 12th century AD due to factors like climate change, malaria, soil depletion, invasions, and famine.",
+     "quote": "This ancient hydraulic civilization of the dry zone disappeared after the twelfth century AD. \nClimatic change, malaria, depletion of soil fertility, foreign invasions, and famine are some of \nthe reasons cited",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

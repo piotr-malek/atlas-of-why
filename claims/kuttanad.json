@@ -1,0 +1,2733 @@
+{
+ "slug": "kuttanad",
+ "title": "Why do Kuttanad's farmers grow rice below sea level, lower than the lake beside them?",
+ "question_id": "gold-kuttanad",
+ "content_hash": "f516f01be21099f5",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "gold-kuttanad:r001",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r001",
+     "claim": "Kuttanad is a river delta landscape region in the state of Kerala, India, known for its vast paddy fields and geographical peculiarities.",
+     "quote": "Kuttanad (Malayalam: [kuʈːɐnaːɖə̆]) is a river delta landscape region in the state of Kerala, India, known for its vast paddy fields and geographical peculiarities",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r110",
+   "group_id": "gold-kuttanad:r110",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r110",
+     "claim": "Laborers worked day and night, drinking toddy from mud pots for energy and singing chakrappattu to stay awake while draining the fields.",
+     "quote": "Sipping\ntoddy from the mud pots for\nenergy and singing\nchakrappattu to keep awake,\nthe labourers worked day and\nnight to drain out water from\nthe fields",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r107",
+   "group_id": "gold-kuttanad:r107",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r107",
+     "claim": "Water was removed from fields using manually operated wooden wheels called Chakrams, which were 12 feet in diameter.",
+     "quote": "During those days water\nwas swiped out from these fields\nusing manually operated\nwooden wheels (Chakrams).\nChakrams having 12 feet\ndiameter with blade width of 1\nto 1.5 feet and 8 to 32 leaves\nwere placed at various parts of\nthe bunds",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r108",
+   "group_id": "gold-kuttanad:r108",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r108",
+     "claim": "To drain the fields, people sat on temporary platforms and turned the wheels using a wooden carrier called a pathayam.",
+     "quote": "During those days water\nwas swiped out from these fields\nusing manually operated\nwooden wheels (Chakrams).\nChakrams having 12 feet\ndiameter with blade width of 1\nto 1.5 feet and 8 to 32 leaves\nwere placed at various parts of\nthe bunds. The whole task\ninvolved turning the chackram\nfitted in a wooden carrier\ncalled pathayam. Over the\npathayam and chackram,\ntemporary platform was made,\non which one or more persons,\ndepending on the size of the\nchackram sat and turned the\nwheels",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r404",
+   "group_id": "gold-kuttanad:r404",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r404",
+     "claim": "Modern water drainage is handled by locally made machines powered by electricity.",
+     "quote": "Before 1970, wooden water wheels from four to eighteen leaves were pedalled manually to drain the water from the reclaimed land. Since then, they have been replaced by locally crafted ingenious machines that run on electric power",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r058",
+   "group_id": "gold-kuttanad:r058",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r058",
+     "claim": "Water is removed from polders using electric motors or oil engines.",
+     "quote": "The water is generally pumped out thanks to oil engines or electric motors",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad System| Globally Important Agricultural Heritage Systems | Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r050",
+   "group_id": "gold-kuttanad:r050",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r050",
+     "claim": "In 1940, Murickan grew paddy in the backwaters for the first time by digging a mud ridge and pumping out water from shallow parts of the lake to make the bottom soil usable.",
+     "quote": "The locals joked that Murickan was crazy that he could grow paddy in the lake. Regardless of that, he studied the nature of the lake with the help of experts. Realizing that there were shallow parts in the lake, he dug a ridge with mud and pumped out the water. The soil at the bottom was made usable. Thus, in 1940, for the first time, paddy was grown in the backwaters where there was no paddy",
+     "quote_en": null,
+     "source": {
+      "title": "Joseph Murickan",
+      "url": "https://en.wikipedia.org/w/index.php?title=Joseph_Murickan&oldid=1371352746",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "gold-kuttanad:r035",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r035",
+     "claim": "The paddy fields here are located below sea level.",
+     "quote": "ఇక్కడ పంటపొలాలు సముద్రతలం కన్నా అడుగున ఉండటం విశేషం",
+     "quote_en": null,
+     "source": {
+      "title": "కుట్టనాడు",
+      "url": "https://te.wikipedia.org/w/index.php?title=%E0%B0%95%E0%B1%81%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%A8%E0%B0%BE%E0%B0%A1%E0%B1%81&oldid=3571881",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "te",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r191",
+   "group_id": "gold-kuttanad:r191",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r191",
+     "claim": "The area is a massive expanse of reclaimed land that is held in place by fragile dikes against large volumes of water.",
+     "quote": "It is a massive area of reclaimed land which remains supported by fragile dikes from vast amounts of water",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r097",
+   "group_id": "gold-kuttanad:r097",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r097",
+     "claim": "Kuttanad was originally part of the Arabian Sea coastal area and became a shallow bay because of geological uplift.",
+     "quote": "Originally Kuttanad was\npart of the coastal area of the\nArabian Sea, which became a\nshallow bay due to a geological\nuplift",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r036",
+   "group_id": "gold-kuttanad:r036",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r036",
+     "claim": "Shells and cockles found in the ground confirm the belief that Kuttanad was once below sea level.",
+     "quote": "ఇక్కడ భూమిలో దొరికే గవ్వలు, చిప్పలు ఈ విషయాన్ని ధృవీకరిస్తాయి",
+     "quote_en": null,
+     "source": {
+      "title": "కుట్టనాడు",
+      "url": "https://te.wikipedia.org/w/index.php?title=%E0%B0%95%E0%B1%81%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%A8%E0%B0%BE%E0%B0%A1%E0%B1%81&oldid=3571881",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "te",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r098",
+   "group_id": "gold-kuttanad:r098",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r098",
+     "claim": "The rivers Meenachil, Pamba, Achencoil, and Manimala have deposited silt over thousands of years to create a lagoon and backwater system.",
+     "quote": "The continual inflow of silt\ncarried by the rivers Meenachil,\nPamba, Achencoil and\nManimala over thousands of\nyears deposited in this and\ngradually made it an extensive\nbrackish water lagoon and\nbackwater system",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r216",
+   "group_id": "gold-kuttanad:r216",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r216",
+     "claim": "Rivers like the Pampa, Achankovil, and Manimala carried silt and alluvium from the Western Ghats to the coast to build the delta.",
+     "quote": "Over millennia, the powerful rivers originating in the Western Ghats, chiefly the Pampa, Achankovil, and Manimala, carried massive loads of silt and alluvium from the mountains to the coast",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r217",
+   "group_id": "gold-kuttanad:r217",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r217",
+     "claim": "The deposition of sediment from rivers formed the present-day delta and the backwater system.",
+     "quote": "Over millennia, the powerful rivers originating in the Western Ghats, chiefly the Pampa, Achankovil, and Manimala, carried massive loads of silt and alluvium from the mountains to the coast. As these rivers met the sea, their currents slowed, forcing the suspended sediment to settle and accumulate. This relentless process of deposition gradually built up the land, forming the present-day delta and giving rise to the unique backwater system that eventually opened onto the Arabian Sea through the Kochi bar mouth",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r365",
+   "group_id": "gold-kuttanad:r365",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r365",
+     "claim": "Kuttanad is a water-centric ecosystem with five rivers opening into bowl-shaped islands and a network of canals.",
+     "quote": "First, Kuttanad is a water-centric ecosystem. It has a complex system of ﬁve rivers\nopening into several bowl-shaped islands with a web of larger and smaller canals",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r398",
+   "group_id": "gold-kuttanad:r398",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r398",
+     "claim": "The lake became shallow because ten rivers, including four that flow into the Thanneermukkom region, deposit silt into it.",
+     "quote": "The ten rivers, of which four flows into the Thanneermukkom region, bring a lot of silt, and this has made the lake quite shallow, with a depth of 3 to 4 metres",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r416",
+   "group_id": "gold-kuttanad:r416",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r416",
+     "claim": "The region is served by the Pampa, Meenachil, Achankovil, and Manimala rivers, as well as the Vembanad lake.",
+     "quote": "The region has abundant water because it is served by the state’s major rivers, Pampa, Meenachil, Achankovil, and Manimala, in addition to the Vembanad lake, India’s second-largest wetland ecosystem",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r054",
+   "group_id": "gold-kuttanad:r054",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r054",
+     "claim": "The Kuttanad Wetland Agriculture System was created by draining delta swamps in brackish waters.",
+     "quote": "Kuttanad Wetland Agriculture System is below sea-level, created by draining delta swamps in brackish waters",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad System| Globally Important Agricultural Heritage Systems | Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r221",
+   "group_id": "gold-kuttanad:r221",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r221",
+     "claim": "Rice paddies were created by constructing bunds and pumping water out of the lake bed to create polders.",
+     "quote": "In Kuttanad, this translated into a large-scale conversion of the shallow, fringing areas of Vembanad lake into rice paddies. Bunds (embankments) were constructed, and water was pumped out to create the famous “polders” or *padasekharams* — rice fields reclaimed from the lake bed",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r063",
+   "group_id": "gold-kuttanad:r063",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r063",
+     "claim": "The elevation of the wetland is between 0.6 and 2.2 meters below Mean Sea Level.",
+     "quote": "Name of wetland: VEMBANAD-KOL WETLAND\n4. Geographical coordinates: 090 00’ – 100 40’ N Latitude and 760 00’ -770 30’ E Longitude\n South West Coast of India\n5. Elevation: (average and/or maximum and minimum): 0.6 – 2.2 m below MSL\n6.",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN019RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "gold-kuttanad:r003",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r003",
+     "claim": "Farming is done around 1.2 to 3.0 metres below sea level on reclaimed land in the delta.",
+     "quote": "The region has the lowest altitude in India and is one of the few places in the world where farming is carried on around 1.2 to 3.0 metres (4 to 10 ft) below sea level, using rice paddies largely located on reclaimed land amid the delta",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r100",
+   "group_id": "gold-kuttanad:r100",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r100",
+     "claim": "Farmers have mastered below sea level cultivation on land that is 2.5 to 3 meters below sea level.",
+     "quote": "Farmers of Kuttanad have\ndeveloped and mastered the\nmarvelous system of below sea\nlevel cultivation over one and a\nhalf centuries ago on lands that\nwere 2.5-3 meters below the sea\nlevel",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "gold-kuttanad:r002",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r002",
+     "claim": "The region has the lowest altitude in India.",
+     "quote": "The region has the lowest altitude in India and is one of the few places in the world where farming is carried on around 1.2 to 3.0 metres (4 to 10 ft) below sea level, using rice paddies largely located on reclaimed land amid the delta",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r099",
+   "group_id": "gold-kuttanad:r099",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r099",
+     "claim": "The soil in Kuttanad is a fertile mixture of sand and clay that is suitable for growing paddy.",
+     "quote": "The soil in\nKuttanad is a mixture of sand\nand clay in varying proportions.\nThis loamy soil is very fertile and\nsuitable for paddy cultivation",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r074",
+   "group_id": "gold-kuttanad:r074",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r074",
+     "claim": "Rice yields from the wetland are four to six times higher than those from the uplands.",
+     "quote": "the yield of rice from the wetland is 4-6 times\nmore than the uplands",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN019RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "d.kuttanad.climate_annual_rain",
+   "data_fact": "kuttanad:climate_annual_rain",
+   "text": "About 2,900 mm of rain falls here in a normal year (1991–2020)."
+  },
+  {
+   "ref": "d.kuttanad.climate_rainy_months",
+   "data_fact": "kuttanad:climate_rainy_months",
+   "text": "Rainy months (150 mm or more): Apr–Nov. Driest: January."
+  },
+  {
+   "ref": "d.kuttanad.climate_wettest_month",
+   "data_fact": "kuttanad:climate_wettest_month",
+   "text": "June is the wettest month."
+  },
+  {
+   "ref": "r180",
+   "group_id": "gold-kuttanad:r180",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r180",
+     "claim": "During the southwest monsoon, floodwaters from the Pampa, Meenachil, Achankovil, and Manimala rivers spread across the low-lying fields.",
+     "quote": "During the southwest monsoon, floodwaters from the Pampa, Meenachil, Achankovil and Manimala rivers spread across these low-lying fields, slowing the flow, reducing flood peaks and recharging wetlands",
+     "quote_en": null,
+     "source": {
+      "title": "In Kuttanad, Kerala’s ‘rice bowl’, an arterial road is symbolic of the state’s changing relationship with its wetlands and floodplains",
+      "url": "https://www.downtoearth.org.in/water/in-kuttanad-keralas-rice-bowl-an-arterial-road-is-symbolic-of-the-states-changing-relationship-with-its-wetlands-and-floodplains",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r121",
+   "group_id": "gold-kuttanad:r121",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r121",
+     "claim": "Floods during the southwest monsoon used to wash away crops, property, and livestock.",
+     "quote": "During early times\nsouthwest monsoon was very\nhazardous for Kuttanadu. Floods\nwashed away crops, properties\nand even cattle and poultry",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r220",
+   "group_id": "gold-kuttanad:r220",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r220",
+     "claim": "Saline water from the Arabian Sea pushes inland through the Kochi bar mouth during the pre-monsoon months.",
+     "quote": "As the northeast monsoon recedes and the summer heat intensifies, the freshwater flow from the rivers diminishes. This retreat allows for a powerful tidal incursion of saline water from the Arabian Sea, pushing inland through the Kochi bar mouth",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r125",
+   "group_id": "gold-kuttanad:r125",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r125",
+     "claim": "The Thanneermukkom Salt Water Barrier was proposed to stop salt water from entering the southern kayal lands during the summer when river freshwater flow is low.",
+     "quote": "Thanneermukkom Salt Water\nBarrier was proposed to\nalleviate the problem of saline\nwater intrusion in to the Kayal\nlands located in the south of\nThanneermukkom during the\nsummer months when the fresh\nwater inflow of the feeder rivers\nbecomes less",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r226",
+   "group_id": "gold-kuttanad:r226",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r226",
+     "claim": "Saltwater intrusion threatens rice cultivation because paddy fields are sensitive to salt.",
+     "quote": "And the spectre of salinity intrusion threatens the very viability of rice cultivation, as the paddy fields are highly sensitive to saltwater",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r364",
+   "group_id": "gold-kuttanad:r364",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r364",
+     "claim": "Before the 1960s, Kuttanad only grew one rice crop called puncha during the non-monsoon months.",
+     "quote": "Consequently, before the 1960s, Kuttanad had only one rice crop (puncha) grown in\nthe non-monsoon months, and even that was severely affected by saltwater\nintrusion from the sea",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r122",
+   "group_id": "gold-kuttanad:r122",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r122",
+     "claim": "Because floodwaters stayed in low-lying areas until the end of the northeast monsoon, it was impossible to grow a second crop other than puncha.",
+     "quote": "Due\nto the accretion of floodwaters,\nlow lying areas of the region\nused to remain flooded till the\nend of north east monsoon\nmaking it impossible to raise a\nsecond crop other than puncha",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r124",
+   "group_id": "gold-kuttanad:r124",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r124",
+     "claim": "Saline water entering the lands frequently destroyed the puncha crop.",
+     "quote": "Destruction of puncha crop due\nto the entrance of saline water\nhad been a recurring\nphenomenon in the kayal lands\nof Kuttanad area",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r089",
+   "group_id": "gold-kuttanad:r089",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r089",
+     "claim": "Small scale land reclamations have been happening in the area since the early 1800s.",
+     "quote": "Smaller scale reclamations existed \nsince early 18th century",
+     "quote_en": null,
+     "source": {
+      "title": "PowerPoint Presentation",
+      "url": "http://www.fao.org/fileadmin/templates/giahs_assets/Information_Resources_Annexes/Japan_Forum/Kuttanad_Below_Sea_Level_Farming_System.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r111",
+   "group_id": "gold-kuttanad:r111",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r111",
+     "claim": "The Pattom Proclamation of 1865 by the Travancore Rajas granted full ownership rights to holders of sarcar pattam land, encouraging reclamation.",
+     "quote": "Travancore Rajas made the\nPattom Proclamation in 1865\ngranting full ownership rights to\nthe holders of the sarcar pattam\nland. Encouraged by the\nTravancore rulers, the earliest\nrecorded period of reclamation\nbegan in this year",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r340",
+   "group_id": "gold-kuttanad:r340",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r340",
+     "claim": "The Pattom Proclamation of 1865 by the Travencore Kingdom encouraged reclamation activities between 1865 and 1888.",
+     "quote": "The Pattom Proclamation made by the Travencore Kingdom in 1865, gave a great fillip to reclamation activities between 1865 and 1888",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kuttanad",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r341",
+   "group_id": "gold-kuttanad:r341",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r341",
+     "claim": "Mathai Luka Pallithanam and Ouseph Luka Pallithanam from Kainady village were the pioneers of the first reclamation activities.",
+     "quote": "Venadu Kayal and Madathil Kayal were reclaimed during this period and are considered the first \"Kayal Nilams\" to be reclaimed from the Vembanad Lake.\\[12\\] These pioneering reclamation activities in kayal cultivation were made by the two brothers Mathai Luka Pallithanam and Ouseph Luka Pallithanam from Kainady village in Kuttanadu",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kuttanad",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r112",
+   "group_id": "gold-kuttanad:r112",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r112",
+     "claim": "Mathai Luka Pallithanam and Ouseph Luka were two brothers who pioneered reclamation activities.",
+     "quote": "Pioneering\nreclamation activity of kayal\ncultivation was made by two\nbrothers Mathai Luka\nPallithanam and Ouseph Luka\ncaused by the deposit of silt and\nsand by the rivers, while the\nother parts were developed\nthrough reclamation of the\nbackwaters",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r117",
+   "group_id": "gold-kuttanad:r117",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r117",
+     "claim": "The ban on reclamation was lifted in 1912, which helped increase the reclamation of kayal lands alongside rising paddy prices.",
+     "quote": "As\na result price of paddy increased many fold. This, along\nwith lift of ban on reclamation\nin1912 boosted further reclamation of kayal lands",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r348",
+   "group_id": "gold-kuttanad:r348",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r348",
+     "claim": "Reclamation activities stopped from 1920 to 1940 because rice prices dropped sharply.",
+     "quote": "From 1920 to 1940 reclamation activity came to a halt because of a steep drop in the price of rice",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kuttanad",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r194",
+   "group_id": "gold-kuttanad:r194",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r194",
+     "claim": "The history of Kuttanad involves over 500 years of manually draining delta swamps, a task performed by Dalit workers who were essentially slaves to powerful landlords.",
+     "quote": "The whole Kuttanad has over 500 years of history of draining delta swamps manually by poor Dalit workers who remained slaves of powerful landlords",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r092",
+   "group_id": "gold-kuttanad:r092",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r092",
+     "claim": "To build a bund, two rows of long, strong coconut poles are driven into the lake bed, 1.5 to 2.5 meters wide, and then fenced with bamboo mats.",
+     "quote": "The bund construction and maintenance \nare the most skilful tasks, for which an \narray of long and stout coconut poles \nwould be hammered deep enough into \nthe lake bed in two rows, normally in 1.5 \nm to 2-5 m width enveloping the entire \narea and fenced with bamboo mats on \neither side",
+     "quote_en": null,
+     "source": {
+      "title": "PowerPoint Presentation",
+      "url": "http://www.fao.org/fileadmin/templates/giahs_assets/Information_Resources_Annexes/Japan_Forum/Kuttanad_Below_Sea_Level_Farming_System.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r093",
+   "group_id": "gold-kuttanad:r093",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r093",
+     "claim": "Bund channels are filled with sand, then twigs and sedges, and finally high-quality clay taken from 20-25 meters below the lake bottom.",
+     "quote": "The channels of the bund then would be \nfilled to the desired height, first with \nsand, followed by twigs, sedges \ninterspersed with high quality clay that \ndug from 20-25 m deep bottom of lakes",
+     "quote_en": null,
+     "source": {
+      "title": "PowerPoint Presentation",
+      "url": "http://www.fao.org/fileadmin/templates/giahs_assets/Information_Resources_Annexes/Japan_Forum/Kuttanad_Below_Sea_Level_Farming_System.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r116",
+   "group_id": "gold-kuttanad:r116",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r116",
+     "claim": "Kerosene and diesel pump sets became popular in Kuttanad, replacing the chakrams.",
+     "quote": "At this\ntime, kerosene and diesel pump\nsets became popular in\nKuttanad, replacing the\nchakrams",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r119",
+   "group_id": "gold-kuttanad:r119",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r119",
+     "claim": "The 'petty and para' is a unique locally developed axial flow pump made of wood and iron.",
+     "quote": "emergence of “petty and para”\n(The petty and para is a unique\nlocally developed axial flow\npump made of wood and iron\nwith local expertise) from 1940\nonwards reduced dewatering\ncosts and acted as a boost up\nfor reclamation",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r130",
+   "group_id": "gold-kuttanad:r130",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r130",
+     "claim": "Dewatering is performed using electric pump sets through a system called petti and para.",
+     "quote": "Dewatering is done\nusing a system called petti and\npara run by electric pump sets",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "gold-kuttanad:r010",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r010",
+     "claim": "The use of kerosene engines allowed for the reclamation of larger areas of the lake.",
+     "quote": "The introduction of kerosene engines for dewatering resulted in the reclamation of wider areas of the lake for cultivation",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "gold-kuttanad:r011",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r011",
+     "claim": "Electric motors made the process of reclamation easier, cheaper, and less risky.",
+     "quote": "The advent of electric motors made reclamation relatively easier, cheaper, and less risky as compared to earlier periods",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r133",
+   "group_id": "gold-kuttanad:r133",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r133",
+     "claim": "Because the fields are below sea level, water is drawn from the bordering canal system via gravity flow for irrigation.",
+     "quote": "As\nthe fields are generally below\nsea level, water from the\nbordering canal system is drawn\nby gravity flow and used for\nirrigation",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r402",
+   "group_id": "gold-kuttanad:r402",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r402",
+     "claim": "Water enters the fields through a flexible opening in the bund known as a thoomba.",
+     "quote": "The water enters the paddy fields through a flexible opening in the bund called a *thoomba.*",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "gold-kuttanad:r017",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r017",
+     "claim": "In 1968, the Indian government suggested building a bund across the river to prevent seawater from entering Kuttanad during the summer months.",
+     "quote": "This programme was envisaged in such a way that floodwaters from Pamba, Manimalayar, and Achankovil were diverted to the sea before they reached Vembanad Lake. The spillway was commissioned in 1955.\nIn 1968, the Government of India proposed that a bund be made across the river so that seawater would not be allowed to come inside Kuttanad during summer, allowing farmers to cultivate an extra crop per year",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r030",
+   "group_id": "gold-kuttanad:r030",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r030",
+     "claim": "Farmers built a section between the south and north parts using mud in 1972 overnight to ensure they could farm three times a year.",
+     "quote": "ഈ പദ്ധതികൊണ്ട് ഒരുപാട് സാമ്പത്തികനേട്ടങ്ങൾ പ്രതീക്ഷിച്ചിരുന്ന കർഷകർ 1972-ൽ ഒരു രാത്രികൊണ്ട് തെക്കും വടക്കും ഭാഗങ്ങൾക്ക് ഇടയ്ക്കുള്ള ഭാഗം ചെളി കൊണ്ട് നിർമ്മിച്ചു",
+     "quote_en": null,
+     "source": {
+      "title": "കുട്ടനാട്‌",
+      "url": "https://ml.wikipedia.org/w/index.php?title=%E0%B4%95%E0%B5%81%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B5%8D%E2%80%8C&oldid=4593243",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "ml",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r018",
+   "group_id": "gold-kuttanad:r018",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r018",
+     "claim": "In 1972, a group of farmers filled the gap between the north and south sections of the bund with earth.",
+     "quote": "The project was planned in three phases: the south side, the north side, and another phase to join the two sections. The project was delayed, and by the time the first two phases were complete, the entire money allotted for the project had run out and left the final phase in limbo. The farmers who were expecting many financial benefits after the completion of the project decided to take matters into their own hands, and one night in 1972, a large group of farmers filled the gap between the north and the south side with earth",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r043",
+   "group_id": "gold-kuttanad:r043",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r043",
+     "claim": "The 1,252-metre-long Thanneermukkom salt water barrier was built to stop salt water from entering the Kuttanad lowlands.",
+     "quote": "A unique characteristic of the lake is the 1,252 metres (4,108 ft)-long Thanneermukkom salt water barrier constructed as a part of the Kuttanad Development Scheme to prevent tidal action and intrusion of salt water into the Kuttanad lowlands",
+     "quote_en": null,
+     "source": {
+      "title": "Vembanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vembanad&oldid=1388572328",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r126",
+   "group_id": "gold-kuttanad:r126",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r126",
+     "claim": "The Thanneermukkom Salt Water Barrier was commissioned in 1975.",
+     "quote": "Thanneermukkom Salt Water\nBarrier was proposed to\nalleviate the problem of saline\nwater intrusion in to the Kayal\nlands located in the south of\nThanneermukkom during the\nsummer months when the fresh\nwater inflow of the feeder rivers\nbecomes less. The project in\naddition to protecting the\nsummer crop from water\nsalinity also aimed to facilitate\na second crop soon after the\npuncha season.\nThaneermukkam Salt Water\nBarrier was commissioned in\n1975",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r387",
+   "group_id": "gold-kuttanad:r387",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r387",
+     "claim": "The Thanneermukkom Bund was built in 1974 and has been working since 1976.",
+     "quote": "Thanneermukkom Bund was constructed in 1974 and is functional since 1976",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r019",
+   "group_id": "gold-kuttanad:r019",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r019",
+     "claim": "The regulator shutters can be closed from December to June to block saline water and opened during the monsoon season.",
+     "quote": "With this, it was possible to close the regulator of shutters during December–June when the saline water enters and then open it during the monsoon",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r390",
+   "group_id": "gold-kuttanad:r390",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r390",
+     "claim": "The barrier turned the upstream part of the lake into a fresh water coastal reservoir.",
+     "quote": "The barrier has divided the Vembanad lake into two parts converting the upstream part in to a fresh water coastal reservoir",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r428",
+   "group_id": "gold-kuttanad:r428",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r428",
+     "claim": "The barrier allows for two rice crops to be grown per year instead of just one.",
+     "quote": "The Thanneermukkom Bund was constructed to prevent salt water intrusion in the low lying areas of the Kuttanad region which increase the paddy cultivation twice in a year",
+     "quote_en": null,
+     "source": {
+      "title": "Salinity intrusion modelling, Vembanad/Thanneermukkom (Environmental Modeling & Assessment)",
+      "url": "https://link.springer.com/article/10.1007/s10666-022-09832-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r406",
+   "group_id": "gold-kuttanad:r406",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r406",
+     "claim": "Saltwater used to help clean the backwaters, but that process has stopped.",
+     "quote": "Earlier, the saltwater tended to cleanse the backwaters, but this does not happen anymore",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "gold-kuttanad:r021",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r021",
+     "claim": "The bund has caused the backwaters to become polluted because the saltwater no longer cleanses them as it did before the bund was built.",
+     "quote": "The bund has caused deterioration of fish varieties in the region, and the fishermen are opposed to the bund as of 2005. The bund has also disrupted the harmony of the sea with the backwaters and has caused problems not foreseen before the bund, like the omnipresence of the water weeds. Before the creation of the bund, the saltwater tended to cleanse the backwaters, but this no longer occurs, leading to pollution of the backwaters and the nearby land",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r215",
+   "group_id": "gold-kuttanad:r215",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r215",
+     "claim": "The construction of the Thanneermukkam bund stopped the natural tidal flushing that had existed for centuries.",
+     "quote": "The famous Thanneermukkam bund was constructed across the Vembanad Lake in 1975 to prevent saline water intrusion into rice fields, especially during dry seasons, thus enhancing rice farming. “The natural flushing through tidal movements which existed in the entire Lower Kuttanad for several centuries has ceased since its construction,” according to Madhusoodana Kurup, a fisheries scientist who conducted water balance study in the region in 1988-90",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r230",
+   "group_id": "gold-kuttanad:r230",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r230",
+     "claim": "The regulator caused the explosive growth of invasive water hyacinth because it creates nutrient-rich, stagnant freshwater conditions.",
+     "quote": "urthermore, the alteration of the salinity regime has had an unexpected and disastrous side effect: the explosive growth of the invasive water hyacinth (*Eichhornia crassipes*). Water hyacinth thrives in nutrient-rich, stagnant freshwater conditions — precisely the environment created by the Thanneermukkom regulato",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r231",
+   "group_id": "gold-kuttanad:r231",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r231",
+     "claim": "Water hyacinth mats block sunlight and cause oxygen depletion in the water as they decay.",
+     "quote": "The dense mats of hyacinth form a thick blanket over the water’s surface, restricting sunlight from penetrating the depths. This light deprivation hinders the growth of native aquatic plants and plankton, leading to oxygen depletion. As the plant decays *en masse*, it consumes even more dissolved oxygen, creating “dead zones” where aquatic life cannot survi",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r394",
+   "group_id": "gold-kuttanad:r394",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r394",
+     "claim": "The barrier has reduced the amount of fish caught because fish need some salt water to breed.",
+     "quote": "The backwaters which were abundant with fish and part of the staple food of the people of the region require a small amount of salt water for their breeding. The salt water barrier has caused deterioration of the catch of fish in the region and the fishermen are opposed to the bund as of 2005",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r048",
+   "group_id": "gold-kuttanad:r048",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r048",
+     "claim": "The invasive plant Malayan Hanguana spread through the Kumarakom panchayat backwaters in 2024.",
+     "quote": "In 2024, the wetlands of Upper Kuttanad, saw an invasive plant, Malayan Hanguana, spread throughout the backwater areas of Kumarakom panchayat",
+     "quote_en": null,
+     "source": {
+      "title": "Upper Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Upper_Kuttanad&oldid=1388165957",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r409",
+   "group_id": "gold-kuttanad:r409",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r409",
+     "claim": "A lot of the chemicals used in the fields flow into the water bodies when the fields drain.",
+     "quote": "Many thousands of tonnes of fertilisers and highly toxic pesticides are used in the paddy fields. A considerable portion of this enters the water bodies when the water drains from the fields",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r423",
+   "group_id": "gold-kuttanad:r423",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r423",
+     "claim": "Sewage is discharged into the canals that people use for cooking and drinking.",
+     "quote": "In most parts of Kuttanad, sewage is released into the canals from which people draw water for drinking and cooking",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r201",
+   "group_id": "gold-kuttanad:r201",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r201",
+     "claim": "Flooding has become more frequent and devastating in Kuttanad since the 2018 floods.",
+     "quote": "But since the floods of 2018, the character and after-effects of rains and floods have started changing. Since 2018, Kuttanad has been witnessing frequent floods with high devastation capability",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r326",
+   "group_id": "gold-kuttanad:r326",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r326",
+     "claim": "Kuttanad has experienced frequent, high-intensity floods and successive damage episodes in recent years.",
+     "quote": "For centuries, Kuttanad has been the focus in agriculture as it is the only place in India where paddy farming is done below sea level and also gained the fame “Rice bowl of Kerala” for the past years. However, over the recent years, the situation has changed and frequent floods with high intensity are occurring and successive damage episodes are happening",
+     "quote_en": null,
+     "source": {
+      "title": "Envisaging the scope of floating architecture in below sea level regions of Kuttanad",
+      "url": "https://www.jetir.org/papers/JETIR2106341.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r163",
+   "group_id": "gold-kuttanad:r163",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r163",
+     "claim": "The Vembanad lake has been reduced to one-third of its original size because 65 per cent has been reclaimed by the government or people.",
+     "quote": "The Vembanad lake has been reduced to one-third its size, with 65 per cent reclaimed by the government or people",
+     "quote_en": null,
+     "source": {
+      "title": "Thirst below sea level",
+      "url": "https://www.thehindu.com/todays-paper/tp-features/tp-sundaymagazine/thirst-below-sea-level/article28523147.ece",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r375",
+   "group_id": "gold-kuttanad:r375",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r375",
+     "claim": "Flooding and waterlogging, as well as breached bunds, are caused by waterways being blocked by silt, aggressive waterweeds, and unscientific roads, bridges, and culverts.",
+     "quote": "Fourthly, the report noted that most of the waterways in Kuttanad were blocked by\nunscientiﬁcally constructed roads, bridges, and culverts, and by silt and aggressive\nwaterweeds. As a result, there was ﬂooding and waterlogging, bunds were\nbreached, and waste accumulated",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r147",
+   "group_id": "gold-kuttanad:r147",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r147",
+     "claim": "Road construction in the area acts as dams that prevent flood waters from draining easily.",
+     "quote": "The\nnumerous roads which have come up in the\narea act as dams preventing easy drainage of\nflood waters",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "gold-kuttanad:r015",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r015",
+     "claim": "The Thottappally Spillway was intended to divert floodwaters from the Pamba, Manimalayar, and Achankovil rivers to the sea to prevent them from reaching Vembanad Lake.",
+     "quote": "== Thottappally Spillway ==\nThe Thottappally Spillway project was designed as a permanent solution to the flood situation in Kuttanad. This programme was envisaged in such a way that floodwaters from Pamba, Manimalayar, and Achankovil were diverted to the sea before they reached Vembanad Lake",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r376",
+   "group_id": "gold-kuttanad:r376",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r376",
+     "claim": "The Thottappally Spillway's capacity is only 30 percent of its design due to a narrow leading channel, poor side-bunds, and a sand bar near the sea.",
+     "quote": "The Thottappally\nSpillway’s ﬂood management capacity was only 30 per cent of its original designed\ncapacity because of the inadequate width of its leading channel, the poor quality of\nits side-bunds and the persistent formation of a sand bar near the sea mouth",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r181",
+   "group_id": "gold-kuttanad:r181",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r181",
+     "claim": "The 2018 floods left nearly the entire Kuttanad region submerged for weeks.",
+     "quote": "Seven years have passed since the devastating floods of 2018, when nearly the entire Kuttanad region remained submerged for week",
+     "quote_en": null,
+     "source": {
+      "title": "In Kuttanad, Kerala’s ‘rice bowl’, an arterial road is symbolic of the state’s changing relationship with its wetlands and floodplains",
+      "url": "https://www.downtoearth.org.in/water/in-kuttanad-keralas-rice-bowl-an-arterial-road-is-symbolic-of-the-states-changing-relationship-with-its-wetlands-and-floodplains",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r235",
+   "group_id": "gold-kuttanad:r235",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r235",
+     "claim": "The Kuttanad Package is a ₹1,840-crore initiative that was approved by the Union Cabinet in 2008.",
+     "quote": "These recommendations formed the basis of the ₹1,840-crore Kuttanad Package, which received Union Cabinet approval in 2008",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r149",
+   "group_id": "gold-kuttanad:r149",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r149",
+     "claim": "Dr. M. S. Swaminathan prepared the Kuttanad Package for the integrated development of the region.",
+     "quote": "Implementation of the Kuttanad\nPackage prepared by Dr. M. S. Swaminathan\nfor comprehensive and integrated\ndevelopment of Kuttanad has to gain\nmomentum",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r205",
+   "group_id": "gold-kuttanad:r205",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r205",
+     "claim": "A 1,840 crore rupee package was planned by the state government a decade ago, led by M.S. Swaminathan, but has not been implemented.",
+     "quote": "Around a decade ago, the state government had plans of implementing a package worth Rs. 1,840 crore, that was developed by experts, led by internationally known scientist M.S. Swamminathan",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r206",
+   "group_id": "gold-kuttanad:r206",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r206",
+     "claim": "Wealthier residents are building houses on large pillars to stay above rising water levels.",
+     "quote": "Because of floods and inundation, people who can afford it are building new houses on large pillars and keeping their rooms far above the expected rising water level",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r193",
+   "group_id": "gold-kuttanad:r193",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r193",
+     "claim": "Rain can cause the outer boundaries of paddy fields to breach, which puts many lives at risk.",
+     "quote": "Whenever there is rain, the outer bounds of the paddy fields suffer breach, risking numerous lives,",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r413",
+   "group_id": "gold-kuttanad:r413",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r413",
+     "claim": "During heavy rains, the outer bunds of the paddy fields can breach, which is a threat to lives.",
+     "quote": "During heavy rains, the outer bunds of the paddy fields breach, posing a threat to lives,",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r290",
+   "group_id": "gold-kuttanad:r290",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r290",
+     "claim": "Floods occur almost every year during the Varsha season, and high water levels can cause breaches in the bunds leading to crop failure.",
+     "quote": "After incurring all these expenses, the yield from the Varsha crop is highly uncertain. Floods occur almost \nevery year during this season, and if the water level is above normal, the breaches in the bunds may cause \na significant crop failure",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r294",
+   "group_id": "gold-kuttanad:r294",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r294",
+     "claim": "Floods in the region cause bunds to break and water to become salty, which destroys crops.",
+     "quote": "The Kuttanad region where the farmland is located is situated \nbelow sea level, making it highly prone to floods. The subsequent floods result in the salinization of water \nand breach of bunds, leading to massive crop failures",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r414",
+   "group_id": "gold-kuttanad:r414",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r414",
+     "claim": "After the 2018 floods, houses and agricultural land remain submerged in saline water for long periods.",
+     "quote": "After the Kerala floods of 2018, I left Kuttanad with my family. We had been facing at least half a dozen floods a year. Now, houses and agricultural land are submerged in saline water for a long time",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r131",
+   "group_id": "gold-kuttanad:r131",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r131",
+     "claim": "Some polders have permanent outer bunds reinforced with granite pitching.",
+     "quote": "Some padasekharams\nhave now made permanent\nouter bunds with granite\npitching",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r417",
+   "group_id": "gold-kuttanad:r417",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r417",
+     "claim": "Outer bunds have been constructed using a concrete pile-and-slab system.",
+     "quote": "Many outer bunds were constructed using the concrete pile-and-slab system, severely affecting the fragile ecology",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r273",
+   "group_id": "gold-kuttanad:r273",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r273",
+     "claim": "The farmer community collectively decides to farm to prevent nearby residents from abandoning their houses due to flooding.",
+     "quote": "d the ‘padashekharam’ the farmer community will collectively decide to carry out the \nfarming inorder to save the residents near the farmlands from their houses getting abandoned due to the \neffect of flood. ",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r256",
+   "group_id": "gold-kuttanad:r256",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r256",
+     "claim": "The 'punja' paddy in Kuttanad is managed through a unique collective-management system called the 'padasekharam' framework.",
+     "quote": "The \n‘punja’ paddy in Kuttanad and its unique collective-management in ‘padasekharam’ framework bear a",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r061",
+   "group_id": "gold-kuttanad:r061",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r061",
+     "claim": "Padasekhara committees manage the annual maintenance of the bunds.",
+     "quote": "Concerning the social organization, the padasekhara (field) committees are made responsible for the annual maintenance of bunds",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad System| Globally Important Agricultural Heritage Systems | Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r062",
+   "group_id": "gold-kuttanad:r062",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r062",
+     "claim": "Individual farmers split the cost of bund maintenance based on the amount of land they own.",
+     "quote": "Individual farmers of each padasekharam, on the basis of the area they own, share the cost of the maintenance work of the bunds",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad System| Globally Important Agricultural Heritage Systems | Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r276",
+   "group_id": "gold-kuttanad:r276",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r276",
+     "claim": "Farmers share the costs of dewatering and repairing ring bunds based on the amount of land they farm.",
+     "quote": "In addition to material and labour costs, farming in the study area will cost many things, such as land tax, \npurchase of agricultural equipment such as baskets, maintenance costs, food for workers and other \nincentives for farmers. Additionally, all farmers share the costs of repairing ring bunds and dewatering, \nbased on the size of the area they cultivate",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r289",
+   "group_id": "gold-kuttanad:r289",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r289",
+     "claim": "Farmers must use their own resources to protect the bunds.",
+     "quote": "Due to the rainy season, the chance of weed growth is also doubled, requiring additional \nherbicide treatments to protect the crops, which must be carried out at the correct timings. However, the \navailable labor at that time demands higher wages, which adds to the total expenses, increasing them by \napproximately 25% compared to the Punja crop. Moreover, the farmer is forced to contribute his own \nresources to protect the bunds as a whole",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r081",
+   "group_id": "gold-kuttanad:r081",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r081",
+     "claim": "The State Government of Kerala is the management authority for the wetland.",
+     "quote": "Management authority: (name and address of local body directly responsible for\nmanaging the wetland)\nState Govt. of Kerala (Alappuzha, Kochi and Thrissur; which falls within Alappuzha,\nErnakulam and Thrissur districts of Kerala State respectively)",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN019RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r374",
+   "group_id": "gold-kuttanad:r374",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r374",
+     "claim": "The report recommends closing the Thanneermukkam Bund annually from December 15 to March 15 to manage salinity.",
+     "quote": "Thirdly, the report outlined a scientiﬁc approach to salinity management in the\nVembanad Lake. It urged that the third stage of the Thanneermukkam Bund be\ncompleted as early as possible. Most importantly, it recommended that the Bund\nbe closed for a minimum period every year, from 15 December to 15 March",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r415",
+   "group_id": "gold-kuttanad:r415",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r415",
+     "claim": "The water that inundates kitchens is described as smelly and salty.",
+     "quote": "How can we cook and eat in a kitchen inundated with smelly, salty water?",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r213",
+   "group_id": "gold-kuttanad:r213",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r213",
+     "claim": "Eighty percent of Kuttanad residents rely on contaminated canal water for daily needs.",
+     "quote": "As per surveys conducted by the Centre for Water Resources Development and Management (CWRDM) in Kozhikode, almost eighty percent of the people in Kuttanad rely on the contaminated canal water for their daily water requirements",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r424",
+   "group_id": "gold-kuttanad:r424",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r424",
+     "claim": "Toilets in many households drain directly into the backwater streams and canals.",
+     "quote": "In many households, toilets open into the numerous canals and streams of the backwater system",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r208",
+   "group_id": "gold-kuttanad:r208",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r208",
+     "claim": "Drinking water is scarce in Kuttanad despite being surrounded by water.",
+     "quote": "Though it is surrounded by water, Kuttanad is known for drinking water scarcity",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r165",
+   "group_id": "gold-kuttanad:r165",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r165",
+     "claim": "People in Kuttanad are currently dependent on water tankers for drinking water.",
+     "quote": "The land of rivers and eternal monsoons is currently dependent on tankers supplying drinking water",
+     "quote_en": null,
+     "source": {
+      "title": "Thirst below sea level",
+      "url": "https://www.thehindu.com/todays-paper/tp-features/tp-sundaymagazine/thirst-below-sea-level/article28523147.ece",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r209",
+   "group_id": "gold-kuttanad:r209",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r209",
+     "claim": "People use country boats to travel to other locations to buy drinking water.",
+     "quote": "So people are buying drinking water by travelling to other locations using their country boats",
+     "quote_en": null,
+     "source": {
+      "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
+      "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r421",
+   "group_id": "gold-kuttanad:r421",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r421",
+     "claim": "Piped water is only available twice a week for one hour, often during the night.",
+     "quote": "Piped water is available hardly two times a week, that too for an hour, and often at night",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad has a package for revival, but residents become climate refugees",
+      "url": "https://thesouthfirst.com/kerala/kuttanad-has-a-package-for-revival-but-residents-become-climate-refugees-as-governments-lack-will-and-focus/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r410",
+   "group_id": "gold-kuttanad:r410",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r410",
+     "claim": "Pesticide levels in fish, shrimp, and clams from Vembanad Lake are up to ten times higher than the acceptable toxic limits.",
+     "quote": "Tissue samples of fish, shrimp, and clams from Vembanad Lake contain pesticides that were as much as ten times the acceptable toxic levels for the respective species",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r278",
+   "group_id": "gold-kuttanad:r278",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r278",
+     "claim": "The Kerala Civil Supply Corporation collects the harvested crop through modern rice mills.",
+     "quote": "The harvested crop is collected by Kerala \nCivil Supply Corporation through various modern rice mills and the minimum support price fixed by \nKerala government is Rs.2820 per quintal",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r281",
+   "group_id": "gold-kuttanad:r281",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r281",
+     "claim": "Rice mills provide farmers with a Paddy Receipt Sheet to ensure they receive payment in their bank accounts.",
+     "quote": "These modern rice mills that collect the harvested crops from farmers provide them with a Paddy Receipt \nSheet(PRS) that will ensure the payment for crops through their bank accounts",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r279",
+   "group_id": "gold-kuttanad:r279",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r279",
+     "claim": "The minimum support price for rice is 2820 rupees per quintal.",
+     "quote": "the minimum support price fixed by \nKerala government is Rs.2820 per quintal",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r282",
+   "group_id": "gold-kuttanad:r282",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r282",
+     "claim": "Producing one quintal of paddy costs the farmer 958 rupees.",
+     "quote": "PROFITABILITY \nThe per-acre gross profit of the sample farmers in the study area was calculated by deducting the average \nproduction costs from the value of the product.(Thomas,P.M.,2002). It was found that the cost incurred \nby the farmer for producing 1 quintal of paddy was Rs. 958",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r274",
+   "group_id": "gold-kuttanad:r274",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r274",
+     "claim": "Farming is always profitable during the Punja season.",
+     "quote": "It takes about 2 days to complete \nthe harvest, and the farmer expects a yield of about 20 quintals in the Punja season.The farming is always \nprofitable in this season",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r293",
+   "group_id": "gold-kuttanad:r293",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r293",
+     "claim": "The Varsha crop produces a lower average yield than the Punja crop.",
+     "quote": "Furthermore, the Varsha crop yields much less compared to the Punja crop, with the average yield being \ndecreased",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r277",
+   "group_id": "gold-kuttanad:r277",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r277",
+     "claim": "The second crop is grown during the monsoon season, which requires more money for repairing bunds to prevent waterlogging and for removing weeds.",
+     "quote": "This is due to the fact that the second crop is cultivated during the monsoon season, which \nnecessitates additional expenditures for constructing and repairing bunds to safeguard the farmland from \nwaterlogging",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r288",
+   "group_id": "gold-kuttanad:r288",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r288",
+     "claim": "Labor costs increase by approximately 25% during the Varsha season compared to the Punja season.",
+     "quote": "Due to the rainy season, the chance of weed growth is also doubled, requiring additional \nherbicide treatments to protect the crops, which must be carried out at the correct timings. However, the \navailable labor at that time demands higher wages, which adds to the total expenses, increasing them by \napproximately 25% compared to the Punja crop",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r219",
+   "group_id": "gold-kuttanad:r219",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r219",
+     "claim": "A distinctive black, marshy, peaty soil known as Kari is present in the area.",
+     "quote": "The remaining area is a complex network of waterbodies, all intricately connected to the Vembanad estuary, creating one of the most distinctive agrarian ecosystems on the planet. Coastal mangrove forests likely thrived in the low-lying coastal areas of Kuttanad during the Pleistocene glacial epoch (2.58 million to 11,700 years ago), when sea levels receded significantly from the land — a conclusion supported by lignitic remains found in the area and the presence of a distinctive type of black marshy, peaty soil, locally known as *Kari* (means “black”) soil",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r355",
+   "group_id": "gold-kuttanad:r355",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r355",
+     "claim": "The soil in Kuttanad is highly acidic with a pH below 3 and contains toxic levels of iron, aluminium, and manganese, while lacking calcium, magnesium, and potassium.",
+     "quote": "Kuttanad soils are placed at\nthe top of the list. Submerged under water for prolonged periods, the soil here is\npoor in drainage and prone to ﬂoods and waterlogging. It is also highly acidic (pH\nless than 3) with toxic levels of iron, aluminium, and manganese, and low levels of\ncalcium, magnesium, and potassium",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r354",
+   "group_id": "gold-kuttanad:r354",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r354",
+     "claim": "Kuttanad soils are among the six problem soils in Kerala and are at the top of the list.",
+     "quote": "In one of their ﬁrst lectures on soil science, students of agriculture in Kerala are\nfamiliarised with the six “problem soils” of the State. Kuttanad soils are placed at\nthe top of the list",
+     "quote_en": null,
+     "source": {
+      "title": "An Integrated Vision for Kuttanad (Review of Agrarian Studies)",
+      "url": "https://ageconsearch.umn.edu/record/342448/files/RAS587_An_Integrated_Vision_for_Kuttanad.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r083",
+   "group_id": "gold-kuttanad:r083",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r083",
+     "claim": "Rice productivity in Kuttanad is affected by acid-saline (Kari) soils.",
+     "quote": "Matthew, E. K., Madhusudan Nair & Raju, T. D. 1993. Drainage and rice productivity in the\nacid- saline (Karl) soils of Kuttanad, Kerala, Kerala Agricultural University, Thrissur,\nKerala, 27 pp",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN019RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r082",
+   "group_id": "gold-kuttanad:r082",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r082",
+     "claim": "Acid sulfate soils in Kerala can have toxic and deficient nutrients due to submergence.",
+     "quote": "Kabeerathumma, S. & Patnaik, S. 1978. Effects of submergence on the availability of toxic and\ndeficient nutrients in acid sulphale soils in Kerala. Agri. Res. J. of Kerala 16: 181-187",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN019RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1214RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r300",
+   "group_id": "gold-kuttanad:r300",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r300",
+     "claim": "Fish farming is started after the Punja crop is harvested in March or April.",
+     "quote": "After the Punja crop is harvested in March-April, the farmer, Mr. Babu Joseph, starts preparing the land \nfor fish farming",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r310",
+   "group_id": "gold-kuttanad:r310",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r310",
+     "claim": "Fish cultivation is used instead of the traditional 'varsha' crop cultivation to reduce the risk of farm failure from floods and to increase profitability.",
+     "quote": "Fish cultivation instead of the traditional ‘varsha’ crop cultivation reduces the chance of farm failure \ndue to the effects of flood and it is highly profitable",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r312",
+   "group_id": "gold-kuttanad:r312",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r312",
+     "claim": "Growing paddy after fish farming increases productivity because fish waste acts as natural manure.",
+     "quote": "The paddy cultivation carried out after the fish farming yields higher productivity because the fish \nexcreta will become a natural manure for paddy",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r309",
+   "group_id": "gold-kuttanad:r309",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r309",
+     "claim": "Tractor ploughing is not required after fish farming because fish can penetrate the land.",
+     "quote": "There is no need to plough the land with a tractor after fish farming as \nit is a land where the fishes can penetrate",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r313",
+   "group_id": "gold-kuttanad:r313",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r313",
+     "claim": "Paddy productivity increases from 20 quintals to 23 quintals per acre when grown after fish farming due to fish excreta improving soil fertility.",
+     "quote": "This increase can be attributed to the natural manure provided by \nthe fish excreta, which improved soil fertility and made the land more suitable for crop cultivation. Also \nthis method of farming significantly reduces the use of chemicals and fertilisers.. On average, an additional \n25 quintals of crop were harvested in the subsequent paddy cultivation after fish farming, resulting in an \nincrease in average productivity from 20 quintals to 23 quintals per acre",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Rice Fish Farming: A Case Study in the Kuttanad Region",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i01.13321",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r060",
+   "group_id": "gold-kuttanad:r060",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r060",
+     "claim": "Ducks are brought into the fields immediately after the rice harvest.",
+     "quote": "Immediately after harvesting the rice, ducks are brought in even from distant places to the fields insuring a direct food and manure supply for the farmers but also as a source of income",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad System| Globally Important Agricultural Heritage Systems | Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/india-kuttanad-farming-system/en",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "gold-kuttanad:r007",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r007",
+     "claim": "The FAO declared the Kuttanad Farming System a Globally Important Agricultural Heritage System in 2013.",
+     "quote": "The United Nations Food and Agriculture Organization (FAO) has declared the Kuttanad Farming System as a Globally Important Agricultural Heritage System (GIAHS) in 2013",
+     "quote_en": null,
+     "source": {
+      "title": "Kuttanad",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kuttanad&oldid=1388136418",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r144",
+   "group_id": "gold-kuttanad:r144",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r144",
+     "claim": "The Kuttanad farming system is considered a model for other countries because of predicted sea-level rises caused by global warming.",
+     "quote": "The\nKuttanad Wetland System (KWS) and below\nsea-level farming are receiving global attention\nsince its recognition as GIAHS. This system is\nbecoming a model for many countries owing\nto the predicted sea-level rise due to global\nwarming",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r102",
+   "group_id": "gold-kuttanad:r102",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r102",
+     "claim": "Unlike the system in the Netherlands, Kuttanad uses eco-friendly bio bunds.",
+     "quote": "Unlike the system in the\nNetherlands, the Kuttanad\nsystem is based on bio bunds\nwhich are eco-friendly",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r401",
+   "group_id": "gold-kuttanad:r401",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r401",
+     "claim": "Bio bunds are constructed using coconut poles and bamboo mats, with channels filled with clay, sand, and organic material.",
+     "quote": "A framework for the bio bund is erected using coconut poles fenced with bamboo mats along the periphery of the shallow parts of the lake bed. The channels of the bund are filled with high-quality clay dredged from deeper parts of the lake, along with sand and organic material like twigs and certain plants",
+     "quote_en": null,
+     "source": {
+      "title": "The Bund on Lake Vembanad (Kerala Museum)",
+      "url": "https://keralamuseum.org/article/the-bund-on-lake-vembanad/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r150",
+   "group_id": "gold-kuttanad:r150",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r150",
+     "claim": "The MSSF prepared an action plan called 'Revitalization of Kuttanad Heritage Agriculture' (ReKHA) following the GIAHS recognition.",
+     "quote": "Following recognition as GIAHS,\nMSSF has prepared an action plan named\n“Revitalization of Kuttanad Heritage\nAgriculture” (ReKHA)",
+     "quote_en": null,
+     "source": {
+      "title": "KC September 2013",
+      "url": "http://www.kerala.gov.in/docs/publication/2013/kc/september_13/16.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r096",
+   "group_id": "gold-kuttanad:r096",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r096",
+     "claim": "The Kunthali Kallurundai is a red, salt-tolerant rice variety that grows in 110-120 days during the October to January season.",
+     "quote": "Kuzhivadichan \nTsunami (26 December 2004) & land races of \nrice tolerant to salinity \nKunthali Kallurundai \no Red color \no Salt tolerant \no 110-120 days duration \no October – January season",
+     "quote_en": null,
+     "source": {
+      "title": "PowerPoint Presentation",
+      "url": "http://www.fao.org/fileadmin/templates/giahs_assets/Information_Resources_Annexes/Japan_Forum/Kuttanad_Below_Sea_Level_Farming_System.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r238",
+   "group_id": "gold-kuttanad:r238",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r238",
+     "claim": "High-density populations in coastal areas like Kuttanad are especially at risk from climate change.",
+     "quote": "The coastal areas like Kuttanad with a high-density population that depend on coastal resources for their living are also disproportionately vulnerable to the impacts of climate change",
+     "quote_en": null,
+     "source": {
+      "title": "A fertile landscape at the crossroads of ecology and development [Commentary]",
+      "url": "https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

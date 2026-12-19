@@ -1,0 +1,156 @@
+{
+ "slug": "note-rain-shadow-mountains-dry-lee-side",
+ "title": "Why is the land behind a mountain range so dry?",
+ "question_id": "note-rain-shadow-mountains-dry-lee-side",
+ "content_hash": "a3967ceafde52a7f",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r003",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r003",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r003",
+     "claim": "Air sinking on the far side is compressed and warmed, so it can absorb more moisture and the land turns arid.",
+     "quote": "Typically, descending air also gets warmer because of adiabatic compression (as with foehn winds) down the leeward side of the mountain, which increases the amount of moisture that it can absorb and creates an arid region",
+     "quote_en": null,
+     "source": {
+      "title": "Rain shadow",
+      "url": "https://en.wikipedia.org/wiki/Rain_shadow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r001",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r001",
+     "claim": "Moist air pushed up a mountain slope expands, cools and drops its moisture as rain.",
+     "quote": "When encountering elevated landforms, the moist air is driven upslope towards the peak, where it expands, cools, and its moisture condenses and starts to precipitate",
+     "quote_en": null,
+     "source": {
+      "title": "Rain shadow",
+      "url": "https://en.wikipedia.org/wiki/Rain_shadow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r004",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r004",
+     "claim": "Rising air cools quickly, which can make clouds and rain.",
+     "quote": "**Orographic lift** occurs when an air mass is forced from a low elevation to a higher elevation as it moves over rising terrain. Orography is the study of the topographic relief of mountains.\\[1\\]: 162  As the air mass gains altitude it quickly cools down adiabatically, which can raise the relative humidity to 100% and create clouds and, under the right conditions, precipitation",
+     "quote_en": null,
+     "source": {
+      "title": "Orographic lift",
+      "url": "https://en.wikipedia.org/wiki/Orographic_lift",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r002",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r002",
+     "claim": "By the time the air crosses the crest it has lost much of its moisture.",
+     "quote": "The air descends on the leeward side, but due to the precipitation it has lost much of its moisture",
+     "quote_en": null,
+     "source": {
+      "title": "Rain shadow",
+      "url": "https://en.wikipedia.org/wiki/Rain_shadow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r005",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r005",
+     "claim": "The drop in rain can be sharp, within tens of kilometres.",
+     "quote": "As the air descends the lee side of the mountain, it warms and dries, creating a rain shadow. On the lee side of the mountains, sometimes as little as 15 miles (25 km) away from high precipitation zones, annual precipitation can be as low as 8 inches (200 mm) per year",
+     "quote_en": null,
+     "source": {
+      "title": "Orographic lift",
+      "url": "https://en.wikipedia.org/wiki/Orographic_lift",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r006",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r006",
+     "claim": "Sri Lanka's Central Highlands shadow the northeast of the island from the summer monsoon.",
+     "quote": "The Central Highlands of Sri Lanka rain shadow the northeastern parts of the island, which experience much less severe summer monsoon rains and instead have precipitation peaks in autumn and winter",
+     "quote_en": null,
+     "source": {
+      "title": "Rain shadow",
+      "url": "https://en.wikipedia.org/wiki/Rain_shadow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-rain-shadow-mountains-dry-lee-side:r007",
+   "claims": [
+    {
+     "claim_id": "note-rain-shadow-mountains-dry-lee-side:r007",
+     "claim": "In New Zealand rainfall falls steeply east of the Southern Alps.",
+     "quote": "- On the South Island of New Zealand is found one of the most remarkable rain shadows anywhere on Earth. The Southern Alps intercept moisture coming off the Tasman Sea, precipitating about 6,300 to 8,900 mm (250 to 350 in) liquid water equivalent per year and creating large glaciers on the western side. To the east of the Southern Alps, scarcely 50 km (31 mi) from the snowy peaks, yearly rainfall drops to less than 760 mm (30 in) and some areas less than 380 mm (15 in)",
+     "quote_en": null,
+     "source": {
+      "title": "Rain shadow",
+      "url": "https://en.wikipedia.org/wiki/Rain_shadow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

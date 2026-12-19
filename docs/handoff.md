@@ -45,9 +45,7 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 
 ## Site UX list (Piotr + two agent reviews of salt-lake, 2026-12-20)
 
-In order; groups 1–2 in progress.
-1. Bugs: claim ids leak in "notice" bullets; map shows a pin, no basemap; long source URLs make the page scroll sideways; note footnotes jump to the story's sources (id clash), "Science note" shown twice; key-figure units wrap; map legend covers the map; home lists "Layout sample".
-2. Sources: one sources section at the end (story + notes), a few shown, "Show all"; one marker per sentence opening a popup (quote + source), tap-sized; readable source titles (publisher, English) fixed in the pipeline.
+In order. Groups 1–2 done 2026-12-20 (e9139d1, c227d2a, 3382af3, bf17f01): map worker fixed (maplibre 6 needs `setWorkerUrl`; overlay layer id clashed with the style's `water`), legend below the map; notice bullets get footnotes at publish; one popover marker per sentence, repeated markers dropped, no footnote list, one sources list at the end (story + notes, 3 most-quoted shown); `config/source_titles.yaml` for readable titles. Astro 7's markdown processor (satteri) ignores `rehypePlugins`, so `site/src/cites.ts` rewrites each entry's `rendered.html` in the page.
 3. Hero photo on the right (schema has `hero:`, no story sets it), photos in the bheris paragraph and notice bullets; location line "East Kolkata Wetlands · West Bengal, India" with an "Open in Maps" link; map loads on scroll-into-view near the top.
 4. "Now / visiting" block: river this week, best season, what to see where (practical facts need new research: Piotr's call).
 5. Charts beside the paragraph they explain with a linking line; satellite panel names the place (not "the pin"), pin, scale bar, labels; river panel names the river; wet vs dry month satellite comparison.
@@ -58,7 +56,7 @@ In order; groups 1–2 in progress.
 ## Open items
 
 - Figures (key-figure tiles) are not yet checked by code against their claims.
-- Cosmetic: when a marker is carried onto a sentence and the next sentence has the same marker, drop the duplicate on render.
+- Some stored quotes start or end mid-word ("he ancient system…", "representativ"): the read step cuts passages; now visible in the source cards.
 - Site: inline "No source yet" boxes, photo picking (Wikimedia).
 - Piotr's call, still open: purge commit 80eb66a (it briefly held the Salt Lake draft) from public history with a force-push, or leave it.
 - Unused DB tables from the removed dig (`subquestions`, `dossiers`; `chunks` and `claims` are still used, one row per checked claim) stay in the schema; drop them in a migration only if they get in the way.

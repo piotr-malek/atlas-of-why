@@ -1,0 +1,88 @@
+---
+import { host } from '../cites';
+
+interface Source {
+  title: string;
+  url: string;
+  archived_url?: string;
+  accessed: Date;
+}
+
+interface Props {
+  sources: Source[];
+  counts: Map<string, number>;
+  shown?: number;
+}
+
+const { sources, counts, shown = 3 } = Astro.props;
+const unique = [...new Map(sources.map((s) => [s.url, s])).values()];
+const ordered = unique
+  .map((s, i) => ({ s, i, n: counts.get(s.url) ?? 0 }))
+  .sort((a, b) => b.n - a.n || a.i - b.i)
+  .map(({ s }) => s);
+const top = ordered.slice(0, shown);
+const rest = ordered.slice(shown);
+const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<ol class="source-list">
+  {
+    top.map((s) => (
+      <li>
+        <a href={s.url}>{s.title}</a> <span class="source-host">{host(s.url)}</span>, accessed {fmt(s.accessed)}
+        {s.archived_url && (
+          <>
+            {' '}
+            (<a href={s.archived_url}>archived copy</a>)
+          </>
+        )}
+      </li>
+    ))
+  }
+</ol>
+{
+  rest.length > 0 && (
+    <details class="source-more">
+      <summary>Show all {ordered.length} sources</summary>
+      <ol class="source-list" start={shown + 1}>
+        {rest.map((s) => (
+          <li>
+            <a href={s.url}>{s.title}</a> <span class="source-host">{host(s.url)}</span>, accessed {fmt(s.accessed)}
+            {s.archived_url && (
+              <>
+                {' '}
+                (<a href={s.archived_url}>archived copy</a>)
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
+<style>
+  .source-list {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+  .source-list li {
+    margin-bottom: 0.35rem;
+  }
+  .source-list a {
+    overflow-wrap: anywhere;
+  }
+  .source-host {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .source-more summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0.5rem 0;
+  }
+</style>

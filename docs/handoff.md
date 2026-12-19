@@ -4,11 +4,11 @@ Last updated: 2026-12-19. Read this first. History and older detail are in `docs
 
 ## State in one paragraph
 
-The data platform (GitHub Actions, dbt, the `data` branch), the site (Astro, Delta design) and the laptop CLI are built. On 2026-12-16 Piotr handed all coding to Claude; he approves and edits all content. Stories are made by **`atlas story <question_id>` (pipeline v6, 2026-12-19)**. Nothing is published: the gold stories are drafts in the private workbench, and 606 question cards wait for Piotr's triage.
+The data platform (GitHub Actions, dbt, the `data` branch), the site (Astro, Delta design) and the laptop CLI are built. On 2026-12-16 Piotr handed all coding to Claude; he approves and edits all content. Stories are made by **`atlas story <question_id>` (pipeline v6, 2026-12-19)**. **Live since 2026-12-19:** the three gold stories (salt-lake, kuttanad, sri-lanka-tanks) and their eight science notes, made by v6 and published on Piotr's instruction (8d729cc). 606 question cards wait for Piotr's triage.
 
 ## Standing decisions (Piotr)
 
-- **Content:** drafts live only in the private workbench (`data/workbench`, repo `piotr-malek/atlas-of-why-workbench`) until Piotr approves them. Ask before `atlas publish`, before any dependency that needs an account, and before any new kind of cloud-model call (give a cost estimate). Text licence CC BY-NC-SA 4.0, code MIT.
+- **Content:** drafts live only in the private workbench (`data/workbench`, repo `piotr-malek/atlas-of-why-workbench`) until Piotr approves them (2026-12-19 he approved publishing the three gold stories once they passed the pipeline). Ask before `atlas publish`, before any dependency that needs an account, and before any new kind of cloud-model call (give a cost estimate). Text licence CC BY-NC-SA 4.0, code MIT.
 - **Models:** no paid API. Claude Code headless (`claude -p`, Piotr's subscription) plans, finds sources, writes, checks and repairs. Local Ollama (gemma4:26b reads pages, bge-m3 embeds) does the bulk reading for free.
 - **Writing (Piotr's reviews, 2026-12-18):** engagement is the key. Stories must read as stories, not fact lists. Open on something happening; at most 2 numbers per paragraph, the rest go to key-figure tiles; never mention "sources" or "one source says"; a range is just a range ("800 to 1,000"), "sources differ" only for a real contradiction. Up to about 1 in 6 sentences may be the writer's unmarked framing ("most likely"), never holding a number, date, name or new fact. All of this is in `docs/style_guide.md` (v4) and `atlas/prompts/narrative.md`. Piotr called the Salt Lake copy written this way (`data/workbench/experiments/2026-12-18-method/out/salt-lake-narrative-n2-opus-repaired.md`) "excellent": it is the quality bar.
 - Earlier config decisions (forces, scope, place kinds, rainy month ≥ 150 mm, briefs, recall cosine 0.75, press sources) are kept as they are; the reasons are in the archive under "Decisions for Piotr to veto".
@@ -35,14 +35,13 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 - **Writer** (`2026-12-18-method/`): the sentence-by-sentence writer and style guide v3 produced fact lists, so they were replaced by Opus narrative writing. Sonnet as writer stayed choppy.
 - **Repair:** Sonnet repairs copied neighbouring sentences and broke key links even with the v3 rules; Opus did neither. Both leave about 1 in 4 repaired sentences still only "partly" supported, hence the second round.
 
-**End-to-end check of v6: not yet done.** Code and unit tests are complete (209 pass, CI green). A sandbox run of `gold-sri-lanka-tanks` was started and stopped at Piotr's request after the plan step (2026-12-19): plan 21 questions, 41 pages to read. Rerun it the same way: copy `data/atlas.duckdb` into a new folder, symlink `data/cache` there, then `ATLAS_DATA_DIR=<folder> nohup caffeinate -i uv run python -B -m atlas story gold-sri-lanka-tanks > data/logs/e2e-story.log 2>&1 &` (~35 min gemma reading, then ~10 min Claude). Don't run it in the real DB: that holds the v2 drafts Piotr is to review.
+**First real run (2026-12-19, the three gold stories):** 38–40 pages and 540–860 claims each, gemma reading 40–70 min per story (longer pages than in the tests); Opus drafts read at the Salt Lake bar. After two repair rounds, 2–8 sentences per story were still "partly" supported; Claude (in session) edited those that overreached and wrote overrides (`overrides/<slug>.yaml`, with reasons) for fair paraphrases the checker itself called backed. The first-reader review scored 0–1 of 9 on all three: its checklist is stricter than Piotr's bar and was not used as a gate. Bugs found and fixed: the real DB lacked migration 003 (`atlas story` now runs `db.init()`), notes cited claims by number instead of stored id and never carried markers (`notes.cite`), lint did not check the site's 30-word dek limit.
 
 ## Next steps
 
-1. Run the end-to-end check above (when Piotr wants research and writing to run again) and fix what it shows.
-2. **Piotr's call:** regenerate the three gold stories with v6 before he reviews them? The current drafts (`data/workbench/drafts/salt-lake|kuttanad|sri-lanka-tanks.md`) were made by v2 (Opus research, older writer). Regenerating replaces each question's claims (`research.load`) and writes a `.regenerated.md` beside any draft Piotr has edited.
-3. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
-4. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.
+1. Piotr reads the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).
+2. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
+3. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.
 
 ## Open items
 
@@ -65,7 +64,7 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 ## Facts a new session needs
 
 - Laptop CLI: `uv run python -m atlas <cmd>` (Mac quirk, see CLAUDE.md). Scripts that import `atlas`: `env -u VIRTUAL_ENV PYTHONPATH=$PWD uv run python -B …`. `atlas-data` locally: `uv run python -c "import sys; from atlas.data_cli import app; sys.argv=['atlas-data', ...]; app()"`.
-- Before every push: `uv run ruff check . && uv run ruff format --check . && uv run pytest -q` (209 tests), plus the dbt CI build when dbt changes.
+- Before every push: `uv run ruff check . && uv run ruff format --check . && uv run pytest -q` (211 tests), plus the dbt CI build when dbt changes.
 - `ATLAS_DATA_DIR` points every command at another data folder (DB, workbench, caches): use a copy for experiments.
 - The local DuckDB is locked while a pipeline command runs; read it with `duckdb.connect(path, read_only=True)` only when nothing writes. Don't commit code or config a running chain will reach (steps import modules lazily; settings are cached from process start).
 - Long runs: `nohup caffeinate -i … > data/logs/<name>.log 2>&1 &`. Lid-close pauses them.

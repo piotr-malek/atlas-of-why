@@ -93,7 +93,9 @@ const drains = placeLine(d.point_id);
 const water = waterFor(d.point_id);
 const waterText = water ? waterLine(water) : null;
 const overlay = overlayFor(d.point_id, import.meta.env.BASE_URL);
-const photo = d.hero ?? (PHOTOS as Record<string, typeof d.hero>)[story.id];
+type Photo = { src: string; alt: string; credit: string; license: string; source_url: string };
+const photos: Record<string, Photo> = PHOTOS;
+const photo: Photo | undefined = d.hero ?? photos[story.id];
 const photoSrc = photo && (/^https?:/.test(photo.src) ? photo.src : url(photo.src));
 const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
 const jsonLd = {

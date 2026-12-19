@@ -112,6 +112,7 @@ models = { default = "sonnet", draft = "opus", repair = "opus" }
 
 [entry]
 title_max_chars = 90
+dek_max_words = 30  # site/src/content.config.ts rejects a longer dek and the site build fails
 body_words = [700, 1100]
 opening_words = [80, 130]
 land_and_water_words = [200, 320]

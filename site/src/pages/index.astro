@@ -6,7 +6,7 @@ import { SEASONS, SITE, url } from '../site';
 
 const stories = (await getCollection('stories')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const real = stories.filter((s) => !s.data.placeholder);
-const points = stories.map((s) => ({
+const points = real.map((s) => ({
   lat: s.data.pin.lat,
   lon: s.data.pin.lon,
   label: s.data.title,
@@ -34,10 +34,9 @@ const points = stories.map((s) => ({
   {real.length === 0 && <p>The first stories are being researched. Season 1 is "Living with Water".</p>}
   <ul>
     {
-      stories.map((s) => (
+      real.map((s) => (
         <li>
           <a href={url(`stories/${s.id}/`)}>{s.data.title}</a>
-          {s.data.placeholder && ' (layout sample)'}
         </li>
       ))
     }

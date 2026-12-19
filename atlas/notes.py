@@ -6,11 +6,12 @@ import yaml
 from pydantic import BaseModel, Field
 
 from atlas import db, lint, llm, research
-from atlas.draft import content_hash
+from atlas.draft import carry_markers, content_hash
 from atlas.http import Http
 from atlas.workbench import workbench
 
 LINK = re.compile(r"\]\(note:([a-z0-9-]+)\)")
+NUMBERED = re.compile(r"\[c:\s*(\d+(?:\s*,\s*\d+)*)\]")
 
 
 class NoteClaim(BaseModel):
@@ -31,6 +32,12 @@ class Note(BaseModel):
 
 class Notes(BaseModel):
     notes: list[Note] = Field(max_length=3)
+
+
+def cite(text: str) -> str:
+    """Note claims are loaded as r001, r002… in the order written; the note cites them by that number."""
+    text = NUMBERED.sub(lambda m: "[c:" + ",".join(f"r{int(n):03d}" for n in m.group(1).split(",")) + "]", text)
+    return carry_markers(text)
 
 
 def note_path(slug: str) -> Path:
@@ -103,7 +110,7 @@ def write_notes(
             note_text = (
                 "---\n"
                 + yaml.safe_dump(front_note, sort_keys=False, allow_unicode=True, width=1000)
-                + f"---\n\n## Note\n\n{note.text.strip()}\n"
+                + f"---\n\n## Note\n\n{cite(note.text.strip())}\n"
             )
             path.write_text(note_text)
             con.execute(

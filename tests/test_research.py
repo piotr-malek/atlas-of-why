@@ -1,7 +1,7 @@
 import json
 import subprocess
 
-from atlas import llm, research, review
+from atlas import llm, notes, research, review
 from atlas.webtext import Page
 
 PAGE = Page(
@@ -69,7 +69,7 @@ def test_review_writes_the_checklist_and_open_questions(con, data_dir):
 
 
 def test_link_wraps_the_anchor_once_and_build_points_it_at_the_note_page():
-    from atlas import entries, notes
+    from atlas import entries
 
     body, done = notes.link("The ponds do not smell much. [c:r001]", "do not smell", "sewage-ponds")
     assert done and body == "The ponds [do not smell](note:sewage-ponds) much. [c:r001]"
@@ -79,4 +79,12 @@ def test_link_wraps_the_anchor_once_and_build_points_it_at_the_note_page():
         '## Change\n\nA.\n\n<section class="questions" id="ask">\n\n## Questions readers ask\n\n'
         '<details class="qa">\n<summary>Q?</summary>\n\nA.\n\n</details>\n\n'
         '<details class="qa">\n<summary>R?</summary>\n\nB.\n\n</details>\n\n</section>'
+    )
+
+
+def test_a_note_cites_its_claims_by_stored_id_and_every_sentence_carries_one():
+    text = "Hard rock stores little water. Wells run dry. [c:2] Cracks hold some. [c:1, 3]"
+    assert (
+        notes.cite(text)
+        == "Hard rock stores little water. [c:r002] Wells run dry. [c:r002] Cracks hold some. [c:r001,r003]"
     )

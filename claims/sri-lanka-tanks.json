@@ -2497,6 +2497,111 @@
      }
     }
    ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "gold-sri-lanka-tanks:r003",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r003",
+     "claim": "The embankment for Tissa Wewa is 2 miles long and 25 feet high.",
+     "quote": "The embankment of Tissa Wewa is 2 miles (3.2 km) long and 25 feet (7.6 m) high",
+     "quote_en": null,
+     "source": {
+      "title": "Tissa Wewa (Anuradhapura)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r509",
+   "group_id": "gold-sri-lanka-tanks:r509",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r509",
+     "claim": "Houses in dry zone villages were grouped on the higher ground next to the tank bund.",
+     "quote": "The center of the dry zone village is the tank and houses are grouped on one or\nboth sides of the tank on the relatively higher elevation around the tank bund",
+     "quote_en": null,
+     "source": {
+      "title": "Somaratne et al. 2005, IWMI Working Paper 92 (small tank cascades)",
+      "url": "https://ageconsearch.umn.edu/record/113505/files/H036586.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r207",
+   "group_id": "gold-sri-lanka-tanks:r207",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r207",
+     "claim": "A tree belt called gasgommana grows on both sides of the uppermost areas of a tank to act as a windshield and reduce evaporation.",
+     "quote": "he ancient system has many interesting components, such as the naturally growing tree belt on both sides of the uppermost areas of each tank known as *gasgommana*, which acts as a windshield and is able to cut off the dry wind and reduce water evaporation, said Shamen Vidanage, IUCN’s country representativ",
+     "quote_en": null,
+     "source": {
+      "title": "Sri Lanka aims to restore ancient irrigation tanks in climate change plan",
+      "url": "https://news.mongabay.com/2023/04/sri-lanka-aims-to-restore-ancient-irrigation-tanks-in-climate-change-plan/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r208",
+   "group_id": "gold-sri-lanka-tanks:r208",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r208",
+     "claim": "A strip of vegetation called Kattakaduwa sits between the tank bund and the paddy fields to reduce salinity and purify water using a water hole called yathuru wala.",
+     "quote": "other thick stripe of vegetation located between the tank bund and the paddy fields is known as *Kattakaduwa,* or interceptor. It has salt absorption capacity due to having a water hole called *yathuru wala*, which enables the reduction of salinity and purification of the water that flows to the fiel",
+     "quote_en": null,
+     "source": {
+      "title": "Sri Lanka aims to restore ancient irrigation tanks in climate change plan",
+      "url": "https://news.mongabay.com/2023/04/sri-lanka-aims-to-restore-ancient-irrigation-tanks-in-climate-change-plan/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r179",
+   "group_id": "gold-sri-lanka-tanks:r179",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r179",
+     "claim": "The 'kattakaduwa' land area below the tank bund prevents soluble salts and ferrous iron from entering.",
+     "quote": "Interceptor (Kattakaduwa) - This is a reserved area of land below the tank bund. Its microlandscape consists of three micro-climatic environments: waterhole, wetland, and dry upland, \ntherefore, diverse vegetation is developed. This land prevents soluble salts and ferrous iron \nGasgommana",
+     "quote_en": null,
+     "source": {
+      "title": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "url": "https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
   }
  ]
 }

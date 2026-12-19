@@ -52,7 +52,8 @@ def test_import_registers_the_gold_story_and_its_claims_under_their_own_ids(con,
 def test_a_gold_story_builds_footnotes_from_the_gold_quotes(con, imported):
     text, claims = entries.build(con, "kuttanad", date(2026, 12, 17))
     assert "below sea level. [^1][^2]" in text
-    assert '[^1]: Kuttanad: "one of the few places in the world where farming' in text
+    assert "- Stand on a bund. [^1]" in text and "[c:" not in text
+    assert '[^1]: Kuttanad (Wikipedia): "one of the few places in the world where farming' in text
     assert "oldid=1391778436" in text
     assert claims["citations"][0]["group_id"] == "hand-kuttanad:k02"
     assert claims["citations"][0]["claims"][0]["source"]["oldid"] == 1391778436
@@ -62,3 +63,31 @@ def test_a_pipeline_draft_leaves_the_gold_entry_alone(con, imported):
     question = dig.Question("gold-kuttanad", "Q1", None, "Why?", "", [], [], "Kuttanad", "IN", None)
     with pytest.raises(ValueError, match="belongs to hand-kuttanad"):
         draft._slug_for(con, question, "kuttanad", "kuttanad", take_over_draft=False)
+
+
+@pytest.mark.parametrize(
+    ("title", "url", "shown"),
+    [
+        (
+            "Microsoft Word - IN013RIS E.doc",
+            "https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf",
+            "Ramsar Information Sheet, East Calcutta Wetlands",
+        ),
+        (
+            "Tank cascade system – Wikipedia",
+            "https://en.wikipedia.org/wiki/Tank_cascade_system",
+            "Tank cascade system (Wikipedia)",
+        ),
+        ("Kuttanad (Wikipedia)", "https://en.wikipedia.org/wiki/Kuttanad", "Kuttanad (Wikipedia)"),
+        (
+            "পূর্ব কলকাতা জলাভূমি",
+            "https://bn.wikipedia.org/w/index.php?oldid=7939981",
+            "East Kolkata Wetlands (Bengali Wikipedia)",
+        ),
+        ("Kolkata/East", "https://en.wikivoyage.org/w/index.php?title=Kolkata/East", "Kolkata/East (Wikivoyage)"),
+        ("UCL Bartlett Kolkata report", "https://www.ucl.ac.uk/report.pdf", "UCL Bartlett Kolkata report"),
+        (None, "https://example.org/a.pdf", "https://example.org/a.pdf"),
+    ],
+)
+def test_source_titles_read_as_titles(title, url, shown):
+    assert entries.source_title(title, url) == shown

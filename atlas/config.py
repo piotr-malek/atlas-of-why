@@ -182,6 +182,11 @@ def settings() -> dict:
 
 
 @cache
+def source_titles() -> dict:
+    return _yaml(CONFIG / "source_titles.yaml")
+
+
+@cache
 def forces() -> list[Force]:
     return [Force(**f) for f in _yaml(CONFIG / "forces.yaml")["forces"]]
 

@@ -43,6 +43,18 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 2. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
 3. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.
 
+## Site UX list (Piotr + two agent reviews of salt-lake, 2026-12-20)
+
+In order; groups 1–2 in progress.
+1. Bugs: claim ids leak in "notice" bullets; map shows a pin, no basemap; long source URLs make the page scroll sideways; note footnotes jump to the story's sources (id clash), "Science note" shown twice; key-figure units wrap; map legend covers the map; home lists "Layout sample".
+2. Sources: one sources section at the end (story + notes), a few shown, "Show all"; one marker per sentence opening a popup (quote + source), tap-sized; readable source titles (publisher, English) fixed in the pipeline.
+3. Hero photo on the right (schema has `hero:`, no story sets it), photos in the bheris paragraph and notice bullets; location line "East Kolkata Wetlands · West Bengal, India" with an "Open in Maps" link; map loads on scroll-into-view near the top.
+4. "Now / visiting" block: river this week, best season, what to see where (practical facts need new research: Piotr's call).
+5. Charts beside the paragraph they explain with a linking line; satellite panel names the place (not "the pin"), pin, scale bar, labels; river panel names the river; wet vs dry month satellite comparison.
+6. A diagram per science note (hand-made SVG); desktop: hover a note highlights its sentence; phone: note under its paragraph.
+7. Open questions: one button + list, picker (a question or "something else"), then a prefilled email; recolour the red tab.
+8. Next-story cards before the sources; sticky side column on desktop.
+
 ## Open items
 
 - Figures (key-figure tiles) are not yet checked by code against their claims.

@@ -1,0 +1,114 @@
+{
+ "slug": "note-acid-sulfate-soils-drained-wetlands",
+ "title": "Why does draining wet coastal soil turn it acidic?",
+ "question_id": "note-acid-sulfate-soils-drained-wetlands",
+ "content_hash": "85b1b787429dd45d",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "note-acid-sulfate-soils-drained-wetlands:r001",
+   "claims": [
+    {
+     "claim_id": "note-acid-sulfate-soils-drained-wetlands:r001",
+     "claim": "Acid sulfate soils are harmless while waterlogged, but draining them or exposing them to air makes sulfides react with oxygen to form sulfuric acid.",
+     "quote": "peat) that are formed under waterlogged conditions. These soils contain iron sulfide minerals (predominantly as the mineral pyrite) and/or their oxidation products. In an undisturbed state below the water table, acid sulfate soils are benign. However, if the soils are drained, excavated or otherwise exposed to air, the sulfides react with oxygen to form sulfuric acid",
+     "quote_en": null,
+     "source": {
+      "title": "Acid sulfate soil",
+      "url": "https://en.wikipedia.org/wiki/Acid_sulfate_soil",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-acid-sulfate-soils-drained-wetlands:r003",
+   "claims": [
+    {
+     "claim_id": "note-acid-sulfate-soils-drained-wetlands:r003",
+     "claim": "These soils formed when rising seas flooded land and seawater sulfate mixed with sediments holding iron and organic matter.",
+     "quote": "\\[edit\\]\nThe soils and sediments most prone to becoming acid sulfate soils formed within the last 10,000 years, after the last major sea level rise. When the sea level rose and inundated the land, sulfate in the seawater mixed with land sediments containing iron oxides and organic matter",
+     "quote_en": null,
+     "source": {
+      "title": "Acid sulfate soil",
+      "url": "https://en.wikipedia.org/wiki/Acid_sulfate_soil",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-acid-sulfate-soils-drained-wetlands:r004",
+   "claims": [
+    {
+     "claim_id": "note-acid-sulfate-soils-drained-wetlands:r004",
+     "claim": "Tropical waterlogged places such as mangroves and estuaries can hold more pyrite than cooler regions.",
+     "quote": "Tropical waterlogged environments, such as mangrove swamps or estuaries, may contain higher levels of pyrite than those formed in more temperate climates",
+     "quote_en": null,
+     "source": {
+      "title": "Acid sulfate soil",
+      "url": "https://en.wikipedia.org/wiki/Acid_sulfate_soil",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-acid-sulfate-soils-drained-wetlands:r002",
+   "claims": [
+    {
+     "claim_id": "note-acid-sulfate-soils-drained-wetlands:r002",
+     "claim": "The acid frees iron, aluminium and other metals from the soil.",
+     "quote": "Release of this sulfuric acid from the soil can in turn release iron, aluminium, and other heavy metals and metalloids (particularly arsenic) within the soil",
+     "quote_en": null,
+     "source": {
+      "title": "Acid sulfate soil",
+      "url": "https://en.wikipedia.org/wiki/Acid_sulfate_soil",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-acid-sulfate-soils-drained-wetlands:r005",
+   "claims": [
+    {
+     "claim_id": "note-acid-sulfate-soils-drained-wetlands:r005",
+     "claim": "The acid can keep leaking for a very long time after drainage.",
+     "quote": "The impacts of acid sulfate soil leachate may persist over a long time, and/or peak seasonally (after dry periods with the first rains). In some areas of Australia, acid sulfate soils that drained 100 years ago are still releasing acid (e.g., Gillman wetlands, South Australia)",
+     "quote_en": null,
+     "source": {
+      "title": "Acid sulfate soil",
+      "url": "https://en.wikipedia.org/wiki/Acid_sulfate_soil",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

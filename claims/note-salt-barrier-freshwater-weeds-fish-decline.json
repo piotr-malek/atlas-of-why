@@ -1,0 +1,198 @@
+{
+ "slug": "note-salt-barrier-freshwater-weeds-fish-decline",
+ "title": "Why does a barrier against sea salt make a lake weedy?",
+ "question_id": "note-salt-barrier-freshwater-weeds-fish-decline",
+ "content_hash": "b730d88d2d3d2370",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r001",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r001",
+     "claim": "An estuary is where river fresh water meets and mixes with sea salt water, and seawater enters with the tides.",
+     "quote": "*estuary** is a partially enclosed coastal body of brackish water where freshwater from rivers or streams meets and mixes with saltwater from the open sea",
+     "quote_en": null,
+     "source": {
+      "title": "Estuary",
+      "url": "https://en.wikipedia.org/wiki/Estuary",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r002",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r002",
+     "claim": "Denser seawater creeps inland along the bottom of an estuary as a wedge.",
+     "quote": "The denser seawater moves landward along the bottom of the estuary, forming a wedge-shaped layer that is thinner as it approaches land",
+     "quote_en": null,
+     "source": {
+      "title": "Estuary",
+      "url": "https://en.wikipedia.org/wiki/Estuary",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r003",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r003",
+     "claim": "When river flow is very small, seawater reaches as far inland as sea level meets the river bed.",
+     "quote": "First consider the case of a very small river discharge, such that the stress exerted by the river flow on the salt wedge is negligible. The salt wedge then has an almost horizontal upper boundary. Because the river bed rises inland, the landward limit of seawater intrusion is approximately determined by the intersection of sea level with the river bed",
+     "quote_en": null,
+     "source": {
+      "title": "Salt wedge estuaries",
+      "url": "https://www.marinespecies.org/traits/wiki/Salt_wedge_estuaries",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r005",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r005",
+     "claim": "The Thanneermukkom barrier was built to stop tides and salt water entering the Kuttanad lowlands, and it splits the lake in two.",
+     "quote": "Thanneermukkom Bund was constructed in 1974 and is functional since 1976. It is the largest mud regulator in India. This barrier essentially divides the lake into two parts - one with brackish water perennially and the other half with fresh water fed by the rivers draining into the lake",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r008",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r008",
+     "claim": "Fish in the Kuttanad backwaters need some salt water to breed, and the barrier has cut catches.",
+     "quote": "\\[edit\\]\nThis barrier has helped the farmers in Kuttanad - where farming occurs below sea level. It has however also created ecological problems, primarily, the rampant propagation of the Water Hyacinth in fresh water. The backwaters which were abundant with fish and part of the staple food of the people of the region require a small amount of salt water for their breeding",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r006",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r006",
+     "claim": "Water hyacinth cannot grow in even mildly salty water, so salt keeps it out.",
+     "quote": "Water hyacinths do not grow where the average salinity is greater than 15% that of sea water (around 5 g salt per kg)",
+     "quote_en": null,
+     "source": {
+      "title": "Pontederia crassipes",
+      "url": "https://en.wikipedia.org/wiki/Pontederia_crassipes",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r009",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r009",
+     "claim": "Hyacinth spread in fresh water is a known side effect of the barrier.",
+     "quote": "\\[edit\\]\nThis barrier has helped the farmers in Kuttanad - where farming occurs below sea level. It has however also created ecological problems, primarily, the rampant propagation of the Water Hyacinth in fresh water",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r007",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r007",
+     "claim": "Floating hyacinth blocks light and its rotting uses up oxygen in the water.",
+     "quote": "In addition, a large number of water hyacinths floating in the water block sunlight from entering the water, and its decay consumes dissolved oxygen in the water, pollutes water quality, and can kill other aquatic plants",
+     "quote_en": null,
+     "source": {
+      "title": "Pontederia crassipes",
+      "url": "https://en.wikipedia.org/wiki/Pontederia_crassipes",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r004",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r004",
+     "claim": "Estuaries act as nurseries for young fish and shellfish.",
+     "quote": "\\[edit\\]\nEstuaries provide a wide range of ecosystem services that sustain both ecological productivity and human well-being. They function as nursery habitats, supporting the early life stages of many marine fish and shellfish, while also maintaining mangroves, seagrasses, salt marshes, and seaweeds that recycle nutrients and support productive fisheries",
+     "quote_en": null,
+     "source": {
+      "title": "Estuary",
+      "url": "https://en.wikipedia.org/wiki/Estuary",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

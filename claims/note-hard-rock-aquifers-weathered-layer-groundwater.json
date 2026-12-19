@@ -1,0 +1,135 @@
+{
+ "slug": "note-hard-rock-aquifers-weathered-layer-groundwater",
+ "title": "Why does hard rock hold so little groundwater?",
+ "question_id": "note-hard-rock-aquifers-weathered-layer-groundwater",
+ "content_hash": "a685a482c4a0c3b4",
+ "published": "2026-12-19",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r001",
+   "claims": [
+    {
+     "claim_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r001",
+     "claim": "Crystalline (hard) rocks form the basement of every continent and their groundwater depends on weathering.",
+     "quote": "Hard rocks or crystalline rocks (i.e., plutonic and metamorphic rocks) constitute the basement of all continents, and are particularly exposed at the surface in the large shields of Africa, India, North and South America, Australia and Europe",
+     "quote_en": null,
+     "source": {
+      "title": "Review: Hydrogeology of weathered crystalline/hard-rock aquifers—guidelines for the operational survey and management of their groundwater resources",
+      "url": "https://link.springer.com/article/10.1007/s10040-021-02339-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r005",
+   "claims": [
+    {
+     "claim_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r005",
+     "claim": "Fresh, unweathered basement is treated as impermeable with almost no storage.",
+     "quote": "Then, for catchment-scale water resources studies, the fresh basement is considered as impermeable with a negligible storativity (Maréchal et al. 2004)",
+     "quote_en": null,
+     "source": {
+      "title": "Review: Hydrogeology of weathered crystalline/hard-rock aquifers—guidelines for the operational survey and management of their groundwater resources",
+      "url": "https://link.springer.com/article/10.1007/s10040-021-02339-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r002",
+   "claims": [
+    {
+     "claim_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r002",
+     "claim": "Water storage and flow in hard rock are controlled by weathering, and aquifers lie mostly in the top 100 m.",
+     "quote": "The storativity and hydraulic conductivity of hard rocks, and thus their groundwater resources, are controlled by these weathering processes, which created weathering profiles. Hard-rock aquifers then develop mainly within the first 100 m below ground surface, within these weathering profiles",
+     "quote_en": null,
+     "source": {
+      "title": "Review: Hydrogeology of weathered crystalline/hard-rock aquifers—guidelines for the operational survey and management of their groundwater resources",
+      "url": "https://link.springer.com/article/10.1007/s10040-021-02339-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r003",
+   "claims": [
+    {
+     "claim_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r003",
+     "claim": "The weathered profile has a water-storing but slow-draining top layer (saprolite) over a fractured, permeable layer.",
+     "quote": "The storativity and hydraulic conductivity of hard rocks, and thus their groundwater resources, are controlled by these weathering processes, which created weathering profiles. Hard-rock aquifers then develop mainly within the first 100 m below ground surface, within these weathering profiles. Where partially or noneroded, these weathering profiles comprise: (1) a capacitive but generally low-permeability unconsolidated layer (the saprolite), located immediately above (2) the permeable stratiform fractured layer (SFL)",
+     "quote_en": null,
+     "source": {
+      "title": "Review: Hydrogeology of weathered crystalline/hard-rock aquifers—guidelines for the operational survey and management of their groundwater resources",
+      "url": "https://link.springer.com/article/10.1007/s10040-021-02339-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r004",
+   "claims": [
+    {
+     "claim_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r004",
+     "claim": "The cracks in the fractured layer come from stress caused by swelling minerals such as biotite.",
+     "quote": "Where partially or noneroded, these weathering profiles comprise: (1) a capacitive but generally low-permeability unconsolidated layer (the saprolite), located immediately above (2) the permeable stratiform fractured layer (SFL). The development of the SFL’s fracture network is the consequence of the stress induced by the swelling of some minerals, notably biotite",
+     "quote_en": null,
+     "source": {
+      "title": "Review: Hydrogeology of weathered crystalline/hard-rock aquifers—guidelines for the operational survey and management of their groundwater resources",
+      "url": "https://link.springer.com/article/10.1007/s10040-021-02339-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r006",
+   "claims": [
+    {
+     "claim_id": "note-hard-rock-aquifers-weathered-layer-groundwater:r006",
+     "claim": "Saprolite stores water when saturated; in fine-grained rocks it is clayey with low porosity.",
+     "quote": "In fine grained or low quartz content schists, the saprolite is clayey with low porosity and hydraulic conductivity",
+     "quote_en": null,
+     "source": {
+      "title": "Review: Hydrogeology of weathered crystalline/hard-rock aquifers—guidelines for the operational survey and management of their groundwater resources",
+      "url": "https://link.springer.com/article/10.1007/s10040-021-02339-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-18",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

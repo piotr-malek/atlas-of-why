@@ -55,7 +55,7 @@ function refGroups(md: string): { nums: string[]; keep: boolean }[] {
   });
 }
 
-function markerHtml(k: number, id: string, cites: Cite[]): string {
+function markerHtml(k: number, id: string, cites: Cite[], label?: string): string {
   const seen = new Set<string>();
   const items = cites
     .filter((c) => {
@@ -73,7 +73,7 @@ function markerHtml(k: number, id: string, cites: Cite[]): string {
     })
     .join('');
   return (
-    `<sup class="cite"><button type="button" class="cite-btn" popovertarget="${id}" aria-label="Where this comes from (${k})">${k}</button></sup>` +
+    `<sup class="cite"><button type="button" class="cite-btn" popovertarget="${id}" aria-label="Where this comes from (${k})">${label ?? k}</button></sup>` +
     `<span popover id="${id}" class="cite-pop" role="dialog" aria-label="Where this comes from">` +
     `<span class="cite-head"><span>Where this comes from</span><button type="button" class="cite-close" popovertarget="${id}" popovertargetaction="hide" aria-label="Close">×</button></span>` +
     `${items}</span>`
@@ -104,7 +104,7 @@ export function citeHtml(html: string, md: string, prefix: string): Cited {
   return { html: out, count: k };
 }
 
-export function citeLine(text: string, md: string, prefix: string, start: number): Cited {
+export function citeLine(text: string, md: string, prefix: string, start: number, label?: string): Cited {
   const defs = parseDefs(md);
   let k = start;
   let html = '';
@@ -112,7 +112,7 @@ export function citeLine(text: string, md: string, prefix: string, start: number
   for (const m of text.matchAll(CLUSTER)) {
     html += escape(text.slice(last, m.index));
     k += 1;
-    html += markerHtml(k, `cite-${prefix}-${k}`, nums(m[0], /\[\^(\d+)\]/g).flatMap((n) => defs.get(n) ?? []));
+    html += markerHtml(k, `cite-${prefix}-${k}`, nums(m[0], /\[\^(\d+)\]/g).flatMap((n) => defs.get(n) ?? []), label);
     last = m.index + m[0].length;
   }
   return { html: html + escape(text.slice(last)), count: k };

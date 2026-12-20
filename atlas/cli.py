@@ -206,6 +206,71 @@ def notes_cmd(
             typer.echo(f"note: {note}")
 
 
+def _verify_and_repair(con, slug: str, reuse: list[dict] | None = None):
+    from atlas import repair, verify
+
+    report = verify.verify(con, slug, reuse=reuse)
+    fixed = 0
+    for _ in range(2):
+        results = json.loads(report.with_suffix(".json").read_text())
+        if not (done := repair.repair(con, slug, results)):
+            break
+        fixed += done
+        report = verify.verify(con, slug, reuse=results)
+    return report, fixed
+
+
+def _visit(con, question, slug: str, *, refresh: bool = False) -> None:
+    import time
+
+    from atlas import entries, visit
+    from atlas.http import Http
+
+    started = time.monotonic()
+
+    def progress(n: int, total: int, kept: int) -> None:
+        typer.echo(f"  visit: read {n}/{total} pages: {kept} claims, {time.monotonic() - started:.0f} s")
+
+    title = lint_front(entries.get(con, slug).path).get("title", "")
+    found = visit.research_visit(
+        con,
+        question,
+        title=title,
+        http=Http(cache_dir=db.data_dir() / "cache" / "http"),
+        refresh=refresh,
+        progress=progress,
+    )
+    typer.echo(f"visit sources: {found['claims']} claims from {found['pages']} pages")
+    typer.echo(f"visit: {visit.write_visit(con, slug, refresh=refresh)}")
+
+
+def lint_front(path) -> dict:
+    from atlas import lint
+
+    return lint.split_entry(path.read_text())[0]
+
+
+@app.command("visit")
+def visit_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    refresh: Annotated[bool, typer.Option(help="Find, read and write again even if done before.")] = False,
+) -> None:
+    """Research and write the visitor block (place line, what you'll see, getting there, best time), then verify."""
+    from atlas import dig, entries, llm, verify
+
+    db.init()
+    try:
+        with db.connect() as con:
+            entry = entries.get(con, slug)
+            _visit(con, dig.load(con, entry.question_id), slug, refresh=refresh)
+            report, fixed = _verify_and_repair(con, slug, reuse=verify.latest_results(con, slug))
+            typer.echo(f"verify: {report} ({fixed} sentences repaired)")
+            typer.echo(f"status: {entries.refresh(con, slug)}")
+    except llm.ClaudeLimit as e:
+        typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
+        raise typer.Exit(2) from e
+
+
 @app.command("story")
 def story_cmd(
     question_id: Annotated[str, typer.Argument(help="A question id from the questions table.")],
@@ -218,7 +283,7 @@ def story_cmd(
     """Plan, source, read, write, review, verify and repair one story; a rerun skips finished steps."""
     import time
 
-    from atlas import dig, draft, entries, lint, llm, notes, read, repair, review, verify
+    from atlas import dig, draft, entries, lint, llm, notes, read, review, verify
     from atlas import plan as plans
     from atlas.http import Http
 
@@ -247,6 +312,7 @@ def story_cmd(
             )
             typer.echo(f"draft: {path}")
             entry = entries.get(con, path.stem.removesuffix(".regenerated"))
+            _visit(con, question, entry.slug, refresh=refresh)
             for note in notes.write_notes(con, entry.slug):
                 typer.echo(f"note: {note}")
                 if note.get("new"):
@@ -263,14 +329,7 @@ def story_cmd(
             report, result = review.review(con, entry.slug)
             passed = sum(getattr(result.checklist, k).passed for k in review.CHECKLIST)
             typer.echo(f"review: checklist {passed}/{len(review.CHECKLIST)}, {report}")
-            report = verify.verify(con, entry.slug)
-            fixed = 0
-            for _ in range(2):
-                results = json.loads(report.with_suffix(".json").read_text())
-                if not (done := repair.repair(con, entry.slug, results)):
-                    break
-                fixed += done
-                report = verify.verify(con, entry.slug, reuse=results)
+            report, fixed = _verify_and_repair(con, entry.slug)
             typer.echo(f"verify: {report} ({fixed} sentences repaired)")
             typer.echo(f"status: {entries.refresh(con, entry.slug)}")
     except llm.ClaudeLimit as e:

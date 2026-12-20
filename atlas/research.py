@@ -55,11 +55,19 @@ def check(found: list[Found], http: Http) -> tuple[list[dict], list[dict]]:
     return kept, rejected
 
 
-def load(con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rejected: list[dict]) -> int:
-    """Replace the question's sources and claims with the checked research; each claim is its own group r001…"""
-    for table in ("claims", "claim_groups", "sources", "claim_rejections"):
-        con.execute(f"DELETE FROM {table} WHERE question_id = ?", [question_id])
-    con.execute("DELETE FROM chunks WHERE source_id LIKE ?", [f"{question_id}:%"])
+def load(
+    con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rejected: list[dict], prefix: str = "r"
+) -> int:
+    """Replace the question's claims with the checked research; each claim is its own group r001….
+
+    Another prefix (v for the visitor block) replaces only its own groups and keeps the story's."""
+    if prefix == "r":
+        for table in ("claims", "claim_groups", "sources", "claim_rejections"):
+            con.execute(f"DELETE FROM {table} WHERE question_id = ?", [question_id])
+        con.execute("DELETE FROM chunks WHERE source_id LIKE ?", [f"{question_id}:%"])
+    else:
+        for table in ("claims", "claim_groups", "chunks"):
+            con.execute(f"DELETE FROM {table} WHERE id LIKE ?", [f"{question_id}:{prefix}%"])
     now = datetime.now()
     seen: set[str] = set()
     for position, c in enumerate(kept, start=1):
@@ -68,7 +76,7 @@ def load(con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rej
         if source_id not in seen:
             seen.add(source_id)
             con.execute(
-                "INSERT INTO sources (id, question_id, url, title, lang, family, family_rule, fetched_at) "
+                "INSERT OR IGNORE INTO sources (id, question_id, url, title, lang, family, family_rule, fetched_at) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     source_id,
@@ -81,7 +89,7 @@ def load(con: duckdb.DuckDBPyConnection, question_id: str, kept: list[dict], rej
                     now,
                 ],
             )
-        group_id = f"{question_id}:r{position:03d}"
+        group_id = f"{question_id}:{prefix}{position:03d}"
         con.execute(
             "INSERT INTO chunks (id, source_id, position, text) VALUES (?, ?, ?, ?)",
             [group_id, source_id, position, c["span"]],

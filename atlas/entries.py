@@ -235,6 +235,8 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
     marked = lint.MARKER.sub(replace, body).rstrip()
     if front.get("notice"):
         front["notice"] = [lint.MARKER.sub(replace, n) for n in front["notice"]]
+    if front.get("visit"):
+        front["visit"] = {k: lint.MARKER.sub(replace, v) for k, v in front["visit"].items()}
     out_body = collapse_questions(marked) + "\n\n" + "\n".join(notes) + "\n"
     out_body = re.sub(r"\]\(note:([a-z0-9-]+)\)", r"](../../notes/\1/)", out_body)
     if front.get("kind") == "note":
@@ -244,7 +246,7 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
         if _has_table(con, "mart_entry_place")
         else None
     )
-    site_front = {k: v for k, v in front.items() if k not in ("question_id", "angle", "draft_run")}
+    site_front = {k: v for k, v in front.items() if k not in ("question_id", "angle", "draft_run", "visit_run")}
     site_front.update(
         {
             "half": place[0] if place else site_front.get("half", "indian_ocean"),

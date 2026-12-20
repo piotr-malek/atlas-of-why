@@ -33,6 +33,15 @@ const stories = defineCollection({
       })
       .optional(),
     when_to_see: z.string().optional(),
+    place: z.object({ name: z.string(), region: z.string(), country: z.string() }).optional(),
+    visit: z
+      .object({
+        see: z.string().optional(),
+        getting_there: z.string().optional(),
+        best_time: z.string().optional(),
+        good_to_know: z.string().optional(),
+      })
+      .optional(),
     figures: z
       .array(z.object({ value: z.string().max(12), label: z.string().max(60) }))
       .max(4)

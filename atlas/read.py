@@ -2,7 +2,7 @@ import json
 from dataclasses import dataclass
 
 import duckdb
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from atlas import config, dig, gather, llm, quotes, research
 from atlas import plan as plans
@@ -112,16 +112,21 @@ def read(
             continue
         kind = KIND.get(page.family or gather.family_of(page.url)[0], "other")
         for i, passage in enumerate(chunks(text[: settings["max_chars"]], settings["chunk_chars"])):
-            reads, _ = llm.chat_json(
-                con,
-                llm.prompt("read"),
-                {"question": question.text, "questions": questions, "passage": passage},
-                Reads,
-                step="read",
-                entity=f"{question.id}:{page.url}#{i}",
-                num_ctx=settings["num_ctx"],
-                client=client,
-            )
+            try:
+                reads, _ = llm.chat_json(
+                    con,
+                    llm.prompt("read"),
+                    {"question": question.text, "questions": questions, "passage": passage},
+                    Reads,
+                    step="read",
+                    entity=f"{question.id}:{page.url}#{i}",
+                    num_ctx=settings["num_ctx"],
+                    client=client,
+                )
+            except ValidationError as error:
+                reason = f"passage {i}: reader answer unusable ({str(error).splitlines()[1].strip()[:120]})"
+                rejected.append({"url": page.url, "claim": "", "quote": "", "reason": reason, "score": 0})
+                continue
             for r in reads.claims:
                 match = quotes.find(r.quote, text, fuzzy)
                 row = {"claim": r.claim, "url": page.url, "title": title or page.url, "quote": r.quote}

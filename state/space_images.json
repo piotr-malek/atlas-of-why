@@ -1,9 +1,21 @@
 {
+ "inle-lake": {
+  "file": "inle-lake_20261217.webp",
+  "scene_id": "S2B_46QHH_20261217_0_L2A",
+  "datetime": "2026-12-17T04:12:50.629000+00:00",
+  "water_fraction": 0.7682
+ },
  "kuttanad": {
   "file": "kuttanad_20261213.webp",
   "scene_id": "S2C_43PFL_20261213_0_L2A",
   "datetime": "2026-12-13T05:26:20.476000+00:00",
   "water_fraction": 0.0422
+ },
+ "mohenjo-daro": {
+  "file": "mohenjo-daro_20261220.webp",
+  "scene_id": "S2A_42RVR_20261220_0_L2A",
+  "datetime": "2026-12-20T06:11:34.151000+00:00",
+  "water_fraction": 0.0537
  },
  "salt-lake": {
   "file": "salt-lake_20261216.webp",

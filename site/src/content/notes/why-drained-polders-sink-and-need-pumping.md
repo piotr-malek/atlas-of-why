@@ -9,8 +9,8 @@ sources:
   url: https://en.wikipedia.org/wiki/Subsidence
   family: wikipedia
   accessed: '2026-12-18'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 A polder is low-lying land, and some polders were once marshes. [^1][^2] Over time the ground in drained marshes sinks. [^3] So every polder will in the end lie below the water around it, at least part of the time. [^3]

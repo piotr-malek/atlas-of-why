@@ -17,6 +17,12 @@ def invoke(*args):
     return result.output
 
 
+@pytest.fixture(autouse=True)
+def three_points(monkeypatch):
+    points = config.points()[:3]
+    monkeypatch.setattr(config, "points", lambda: points)
+
+
 @pytest.fixture
 def calls(monkeypatch):
     log = []

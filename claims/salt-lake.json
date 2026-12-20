@@ -2,8 +2,8 @@
  "slug": "salt-lake",
  "title": "Why does Kolkata send its sewage to the fish ponds of the East Kolkata Wetlands?",
  "question_id": "gold-salt-lake",
- "content_hash": "6690b4231a4ddf34",
- "published": "2026-12-19",
+ "content_hash": "cd719358c6396b09",
+ "published": "2026-12-20",
  "citations": [
   {
    "ref": "r028",
@@ -2472,6 +2472,300 @@
       "oldid": null,
       "lang": null,
       "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v103",
+   "group_id": "gold-salt-lake:v103",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v103",
+     "claim": "Visitors can see palm-fringed paths and fishing huts built on stilts.",
+     "quote": "The best way to explore it is by signing up for a tour to see the farms and fishing communities, palm-fringed paths, and fishing huts on stilts",
+     "quote_en": null,
+     "source": {
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v116",
+   "group_id": "gold-salt-lake:v116",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v116",
+     "claim": "Daily activities include fishermen untangling nets, women collecting vegetables, and farmers returning from fields.",
+     "quote": "I gleefully spot cows, dogs, goats and pigs roaming around with elderly people. Some fishermen post work rest inside small thatched huts by the pond, some women collect plastic and vegetables on their way back home, some men smoke biddi and untangle the fishing nets for the next day’s catch, some farmers are returning home and some elderly are sleeping on the mats, tired from working in the fields in the cool breeze floating through the landscape",
+     "quote_en": null,
+     "source": {
+      "title": "The Federal: Kolkata wetlands trail",
+      "url": "https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v123",
+   "group_id": "gold-salt-lake:v123",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v123",
+     "claim": "One can watch fish boats traveling through stretches of lavender water hyacinths at Natar Bheril.",
+     "quote": "While watching the fish boats make their way home at Natar Bheril, through the long stretch of lavender water hyacinths, I walk past the ponds and the setting sun towards the city again but I find a calm feeling inside me and a promise to return to this place again",
+     "quote_en": null,
+     "source": {
+      "title": "The Federal: Kolkata wetlands trail",
+      "url": "https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v145",
+   "group_id": "gold-salt-lake:v145",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v145",
+     "claim": "The wetlands are situated on the eastern edge of Kolkata.",
+     "quote": "The wetlands are located on the eastern edge of Kolkata",
+     "quote_en": null,
+     "source": {
+      "title": "Airial: East Kolkata Wetlands",
+      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v108",
+   "group_id": "gold-salt-lake:v108",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v108",
+     "claim": "Visitors can reach the area by taking a taxi or a bus to Salt Lake.",
+     "quote": "To reach the Eastern Wetlands in Kolkata, take public transportation like a taxi or bus to the Salt Lake area",
+     "quote_en": null,
+     "source": {
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v109",
+   "group_id": "gold-salt-lake:v109",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v109",
+     "claim": "Access is possible via the EM Bypass or VIP Road.",
+     "quote": "You can access it by travelling along the EM Bypass or VIP Road",
+     "quote_en": null,
+     "source": {
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v148",
+   "group_id": "gold-salt-lake:v148",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v148",
+     "claim": "Public transportation is hard to find once inside the wetlands.",
+     "quote": "Public transport is limited within the wetlands themselves",
+     "quote_en": null,
+     "source": {
+      "title": "Airial: East Kolkata Wetlands",
+      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v147",
+   "group_id": "gold-salt-lake:v147",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v147",
+     "claim": "Bicycles are a popular way to travel through the area.",
+     "quote": "Cycling is also a popular way to explore the area, with several organized rides taking place",
+     "quote_en": null,
+     "source": {
+      "title": "Airial: East Kolkata Wetlands",
+      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v124",
+   "group_id": "gold-salt-lake:v124",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v124",
+     "claim": "The best time to explore the wetlands is during the summer or the early hours and evenings of winter.",
+     "quote": "Given the best time to explore the wetlands is summer and winter early hours or evenings, it is advisable to avoid it in the rains to save yourself from possible accidents, since the wetlands have a thriving population of snakes like buffed striped keelback, olive keelback water snake, dog faced water snake, common smooth water snake, Indian rat snake, ornamental flying snake, banded khukri snake, banded krait, common bronze back tree snake, monocellate cobra, russell’s viper, mammals like Asian palm civet, Bengal marsh mongoose, Asiatic jackal, fishing cats, palm squirrels, greater bandicoot rat, greater short-nosed fruit bat, Indian Pipistrelle and a variety of mongoose",
+     "quote_en": null,
+     "source": {
+      "title": "The Federal: Kolkata wetlands trail",
+      "url": "https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v126",
+   "group_id": "gold-salt-lake:v126",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v126",
+     "claim": "Migratory birds visit the wetlands during the migration season.",
+     "quote": "This place is the hotspot for bird watchers and wildlife photographers who during migration season, can find birds like Stork-Billed White Egrets, Long-tailed Shrike, Baya Weaver, White Wagtail, Indian darter, Taiga Flycatcher, Eurasian Cuckoo, Barn swallow, Yellow-footed Green pigeon, Brown-headed gull, Eurasian Coot, birds munias, buntings and a variety of ducks breeding there",
+     "quote_en": null,
+     "source": {
+      "title": "The Federal: Kolkata wetlands trail",
+      "url": "https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v125",
+   "group_id": "gold-salt-lake:v125",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v125",
+     "claim": "Visitors should avoid the wetlands during the rainy season due to the risk of accidents with snakes.",
+     "quote": "it is advisable to avoid it in the rains to save yourself from possible accidents, since the wetlands have a thriving population of snakes like buffed striped keelback, olive keelback water snake, dog faced water snake, common smooth water snake, Indian rat snake, ornamental flying snake, banded khukri snake, banded krait, common bronze back tree snake, monocellate cobra, russell’s viper, mammals like Asian palm civet, Bengal marsh mongoose, Asiatic jackal, fishing cats, palm squirrels, greater bandicoot rat, greater short-nosed fruit bat, Indian Pipistrelle and a variety of mongoose",
+     "quote_en": null,
+     "source": {
+      "title": "The Federal: Kolkata wetlands trail",
+      "url": "https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v150",
+   "group_id": "gold-salt-lake:v150",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v150",
+     "claim": "There are generally no entry tickets for the public to access the wetlands.",
+     "quote": "Generally, there are no specific entry tickets for general access to the wetlands",
+     "quote_en": null,
+     "source": {
+      "title": "Airial: East Kolkata Wetlands",
+      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v155",
+   "group_id": "gold-salt-lake:v155",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v155",
+     "claim": "Facilities are very limited, so visitors should bring their own food and water.",
+     "quote": "Facilities are minimal. It's advisable to carry your own water and snacks",
+     "quote_en": null,
+     "source": {
+      "title": "Airial: East Kolkata Wetlands",
+      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v110",
+   "group_id": "gold-salt-lake:v110",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:v110",
+     "claim": "Visitors can hire a local guide to help find their way.",
+     "quote": "Alternatively, hire a local guide or use navigation apps for accurate directions",
+     "quote_en": null,
+     "source": {
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
       "archived_url": null
      }
     }

@@ -108,7 +108,7 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600
-models = { default = "sonnet", draft = "opus", repair = "opus" }
+models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus" }
 
 [entry]
 title_max_chars = 90

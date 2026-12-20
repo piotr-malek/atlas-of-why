@@ -193,6 +193,30 @@ def test_read_keeps_quoted_claims_tags_their_section_and_drops_duplicates(con, m
     assert [r["reason"] for r in rejected] == ["not found in the source"]
 
 
+def test_read_skips_a_passage_whose_answer_is_cut_off(con, monkeypatch):
+    from atlas import embed, read
+
+    question = load_question(con)
+    pages = [
+        read.Page(url="https://example.org/long", title="L", text="Long page."),
+        read.Page(url="https://example.org/k", title="K", text="Farmers pump the fields dry."),
+    ]
+
+    class Cut(FakeOllama):
+        def chat(self, model, system, user, schema, num_ctx, temperature):
+            if "Long page." in user:
+                return {"message": {"content": '{"claims": [{"claim": "x",'}, "prompt_eval_count": 1, "eval_count": 1}
+            return super().chat(model, system, user, schema, num_ctx, temperature)
+
+    fake = Cut(
+        lambda _: {"claims": [{"question_ids": ["q3"], "claim": "Pumps.", "quote": "Farmers pump the fields dry."}]}
+    )
+    monkeypatch.setattr(embed, "Ollama", lambda: fake)
+    kept, rejected = read.read(con, question, PLAN, pages, http=None, client=fake)
+    assert [c["claim"] for c in kept] == ["Pumps."]
+    assert rejected[0]["url"] == "https://example.org/long" and "unusable" in rejected[0]["reason"]
+
+
 def test_research_reads_local_sources_and_search_leads_and_replaces_the_claims(con, data_dir, monkeypatch):
     from atlas import gather, read
 

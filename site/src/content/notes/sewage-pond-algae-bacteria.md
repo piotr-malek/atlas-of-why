@@ -5,8 +5,8 @@ sources:
   url: https://en.wikipedia.org/wiki/Waste_stabilization_pond
   family: wikipedia
   accessed: '2026-12-18'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 A sewage pond cleans water with a partnership between two kinds of tiny life. [^1][^2] Bacteria eat most of the waste in sewage. [^1] But they also use up oxygen as they do it. [^1] Algae are the second kind of tiny life in the pond. [^2] They make their own food, a process called photosynthesis, and they give off oxygen. [^2] That extra oxygen helps everything in the pond that breathes oxygen, including the bacteria. [^1][^2]

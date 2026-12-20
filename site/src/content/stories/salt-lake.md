@@ -11,6 +11,15 @@ point_id: salt-lake
 pin:
   lat: 22.57
   lon: 88.43
+place:
+  name: East Kolkata Wetlands
+  region: West Bengal
+  country: India
+visit:
+  see: Fishermen untangle their nets, fishing huts stand on stilts, and women gather vegetables on their way back home. [^121][^122] Fish boats make their way home through long stretches of lavender water hyacinth. [^123]
+  getting_there: The wetlands sit on the eastern edge of Kolkata, and a taxi or bus to Salt Lake gets there by the EM Bypass or VIP Road. [^124][^125][^126] Inside, public transport is hard to find, and cycling is a popular way to explore. [^127][^128]
+  best_time: Come in summer, or on winter mornings and evenings, and in the migration season for the birds. [^129][^130] Avoid the June-to-September rains, when the wetlands' many snakes make accidents a real risk. [^15][^131]
+  good_to_know: There is generally no entry ticket but facilities are very limited, so take food and water and ask a local guide to show the way. [^132][^133][^134]
 figures:
 - value: ₹4.7 bn
   label: Saved each year on sewage treatment (about €50 million)
@@ -87,7 +96,7 @@ sources:
 - title: ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus
   url: https://open-meteo.com/en/docs/historical-weather-api
   family: dataset
-  accessed: '2026-12-19'
+  accessed: '2026-12-20'
 - title: East Kolkata Wetlands
   url: http://www.new-agri.co.uk/02-4/focuson/focuson5.html
   family: other
@@ -144,8 +153,20 @@ sources:
   url: https://en.wikivoyage.org/w/index.php?title=Kolkata/East&oldid=5444959
   family: other
   accessed: '2026-12-19'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+- title: 'Outlook Traveller: Kolkata wetlands Ramsar site'
+  url: https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site
+  family: other
+  accessed: '2026-12-20'
+- title: 'The Federal: Kolkata wetlands trail'
+  url: https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way
+  family: other
+  accessed: '2026-12-20'
+- title: 'Airial: East Kolkata Wetlands'
+  url: https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP
+  family: other
+  accessed: '2026-12-20'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 East of Kolkata, next to Salt Lake, a planned township of the city, fishery owners draw the city's sewage from the canals into their ponds, and each pond has its own gates to control the flow. [^1][^2][^3][^4][^5] The sewage sits in the sun in shallow ponds that connect to each other, and there bacteria and algae turn the waste into food for fish. [^6] After three or four weeks the water flows on toward the sea, filtered. [^7] Harvesters net the fish, and carriers take them to wholesale markets such as Bantala and Bamanghata. [^8][^9] Yet there is no sewage treatment plant anywhere inside Kolkata's city limits. [^10] So why does a big city send its dirty water to fish ponds instead of cleaning it in machines?
 
@@ -348,3 +369,17 @@ Not quite. [^109] Pumping stations at the city's eastern edge lift wastewater fr
 [^118]: Kolkata/East (Wikivoyage): "Captain Bhery is one of the remnants of the vast series of wetlands east of Kolkata before the establishment of Salt Lake City" <https://en.wikivoyage.org/w/index.php?title=Kolkata/East&oldid=5444959>
 [^119]: East Kolkata Wetlands (Wikipedia): "The area is also home to large numbers of coconut and betel nut trees. Many varieties of vegetables are farmed here, including cauliflower, eggplant, pumpkin, sunflower and sacred basil" <https://en.wikipedia.org/wiki/East_Kolkata_Wetlands>
 [^120]: DFID-funded paper on East Calcutta wastewater-fed aquaculture: "The city receives a substantial supply of vegetables from the garbage farms of the Dhapa and adjacent areas" <https://assets.publishing.service.gov.uk/media/57a09defed915d622c001c8d/R8365Pap2.pdf>
+[^121]: Outlook Traveller: Kolkata wetlands Ramsar site: "The best way to explore it is by signing up for a tour to see the farms and fishing communities, palm-fringed paths, and fishing huts on stilts" <https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site>
+[^122]: The Federal: Kolkata wetlands trail: "I gleefully spot cows, dogs, goats and pigs roaming around with elderly people. Some fishermen post work rest inside small thatched huts by the pond, some women collect plastic and vegetables on their way back home, some men smoke biddi and untangle the fishing nets for the next day’s catch, some farmers are returning home and some elderly are sleeping on the mats, tired from working in the fields in the cool breeze floating through the landscape" <https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way>
+[^123]: The Federal: Kolkata wetlands trail: "While watching the fish boats make their way home at Natar Bheril, through the long stretch of lavender water hyacinths, I walk past the ponds and the setting sun towards the city again but I find a calm feeling inside me and a promise to return to this place again" <https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way>
+[^124]: Airial: East Kolkata Wetlands: "The wetlands are located on the eastern edge of Kolkata" <https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP>
+[^125]: Outlook Traveller: Kolkata wetlands Ramsar site: "To reach the Eastern Wetlands in Kolkata, take public transportation like a taxi or bus to the Salt Lake area" <https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site>
+[^126]: Outlook Traveller: Kolkata wetlands Ramsar site: "You can access it by travelling along the EM Bypass or VIP Road" <https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site>
+[^127]: Airial: East Kolkata Wetlands: "Public transport is limited within the wetlands themselves" <https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP>
+[^128]: Airial: East Kolkata Wetlands: "Cycling is also a popular way to explore the area, with several organized rides taking place" <https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP>
+[^129]: The Federal: Kolkata wetlands trail: "Given the best time to explore the wetlands is summer and winter early hours or evenings, it is advisable to avoid it in the rains to save yourself from possible accidents, since the wetlands have a thriving population of snakes like buffed striped keelback, olive keelback water snake, dog faced water snake, common smooth water snake, Indian rat snake, ornamental flying snake, banded khukri snake, banded krait, common bronze back tree snake, monocellate cobra, russell’s viper, mammals like Asian palm civet, Bengal marsh mongoose, Asiatic jackal, fishing cats, palm squirrels, greater bandicoot rat, greater short-nosed fruit bat, Indian Pipistrelle and a variety of mongoose" <https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way>
+[^130]: The Federal: Kolkata wetlands trail: "This place is the hotspot for bird watchers and wildlife photographers who during migration season, can find birds like Stork-Billed White Egrets, Long-tailed Shrike, Baya Weaver, White Wagtail, Indian darter, Taiga Flycatcher, Eurasian Cuckoo, Barn swallow, Yellow-footed Green pigeon, Brown-headed gull, Eurasian Coot, birds munias, buntings and a variety of ducks breeding there" <https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way>
+[^131]: The Federal: Kolkata wetlands trail: "it is advisable to avoid it in the rains to save yourself from possible accidents, since the wetlands have a thriving population of snakes like buffed striped keelback, olive keelback water snake, dog faced water snake, common smooth water snake, Indian rat snake, ornamental flying snake, banded khukri snake, banded krait, common bronze back tree snake, monocellate cobra, russell’s viper, mammals like Asian palm civet, Bengal marsh mongoose, Asiatic jackal, fishing cats, palm squirrels, greater bandicoot rat, greater short-nosed fruit bat, Indian Pipistrelle and a variety of mongoose" <https://thefederal.com/the-eighth-column/the-kolkata-wetlands-trail-the-beauty-and-neglect-a-solo-traveller-found-on-the-way>
+[^132]: Airial: East Kolkata Wetlands: "Generally, there are no specific entry tickets for general access to the wetlands" <https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP>
+[^133]: Airial: East Kolkata Wetlands: "Facilities are minimal. It's advisable to carry your own water and snacks" <https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP>
+[^134]: Outlook Traveller: Kolkata wetlands Ramsar site: "Alternatively, hire a local guide or use navigation apps for accurate directions" <https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site>

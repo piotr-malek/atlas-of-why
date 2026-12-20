@@ -5,8 +5,8 @@ sources:
   url: https://www.fao.org/3/t0551e/t0551e09.htm
   family: official
   accessed: '2026-12-18'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 The aim of adding waste to a fish pond is to grow natural food for the fish. [^1]

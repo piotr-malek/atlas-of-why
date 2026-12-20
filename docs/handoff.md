@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-19. Read this first. History and older detail are in `docs/handoff_archive.md`, which you rarely need.
+Last updated: 2026-12-20. Read this first. History and older detail are in `docs/handoff_archive.md`, which you rarely need.
 
 ## State in one paragraph
 
@@ -36,6 +36,13 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 - **Repair:** Sonnet repairs copied neighbouring sentences and broke key links even with the v3 rules; Opus did neither. Both leave about 1 in 4 repaired sentences still only "partly" supported, hence the second round.
 
 **First real run (2026-12-19, the three gold stories):** 38–40 pages and 540–860 claims each, gemma reading 40–70 min per story (longer pages than in the tests); Opus drafts read at the Salt Lake bar. After two repair rounds, 2–8 sentences per story were still "partly" supported; Claude (in session) edited those that overreached and wrote overrides (`overrides/<slug>.yaml`, with reasons) for fair paraphrases the checker itself called backed. The first-reader review scored 0–1 of 9 on all three: its checklist is stricter than Piotr's bar and was not used as a gate. Bugs found and fixed: the real DB lacked migration 003 (`atlas story` now runs `db.init()`), notes cited claims by number instead of stored id and never carried markers (`notes.cite`), lint did not check the site's 30-word dek limit.
+
+## In progress (2026-12-20 night, Piotr's instruction)
+
+Piotr approved the location line and the "Now / visiting" block (gemma researches, Claude writes) and asked for: (1) the block for the three live stories, then approve + publish; (2) three new drafts, one each for Indus, Maldives, Inle, picked for interest and sourceability; drafts only, he reviews; (3) Mac to sleep when all is done.
+- **Visitor block (`atlas visit <slug>`, 0dd4c11):** Sonnet WebSearch finds 6–10 visitor pages (`prompts/visit_find.md`), plus Wikivoyage (place + linked, ≤ 3, not the country page) and the English Wikipedia article; gemma reads them for six fixed visitor questions (`visit.QUESTIONS`); claims load as `v001…` beside the story's `r…` (`research.load(prefix="v")`), saved in `research/<qid>.visit.json`. Opus writes `place` (name, region, country) and `visit` (see, getting_there, best_time, good_to_know) into the draft's front matter (`prompts/visit.md`); verify and repair cover those sentences; lint checks words (`[entry] visit_words`) and markers. `atlas story` runs it after the draft. Site: hero kicker = "name · region, country · Open in Maps", block under the hero with this week's river line. ~$0.3/story list price.
+- Gold visit run: `data/logs/visit-gold.log` (started 23:33). Then: read the three blocks, fix or override flagged sentences, `atlas approve`, `atlas publish` each.
+- **Picks:** Indus = Mohenjo-daro `Q5725-cf634a81` (the Indus moved away from the city; 50 KB Wikipedia, ~1,400 OpenAlex hits); Maldives = Hulhumalé `Q1636296-68eef93c` (an island raised from pumped sand against sea-level rise; 260 hits). Inle Lake (Q1043461) had no cards: its base score left it outside the 400 pre-shortlist, so `config/seasons/s01.yaml` `include:` now lists it; `atlas season s01 --included-only` then `atlas questions s01 --qid Q1043461`, pick a card. Points added for all three (f0becfc…): entry-assets run 50689477442 (rerun after a JRC timeout), then `atlas sync`.
 
 ## Next steps
 

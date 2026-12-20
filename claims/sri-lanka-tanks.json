@@ -2,8 +2,8 @@
  "slug": "sri-lanka-tanks",
  "title": "Why is the dry plain around Tissa Wewa in Anuradhapura dotted with thousands of tanks?",
  "question_id": "gold-sri-lanka-tanks",
- "content_hash": "5f4f96f69537f202",
- "published": "2026-12-19",
+ "content_hash": "69ac9b62d74ecaae",
+ "published": "2026-12-20",
  "citations": [
   {
    "ref": "r310",
@@ -2598,6 +2598,279 @@
       "oldid": null,
       "lang": null,
       "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v035",
+   "group_id": "gold-sri-lanka-tanks:v035",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v035",
+     "claim": "People can swim in the Tissa Wewa or in the river near the Jetavanarama Dagoba.",
+     "quote": "You can also swim in the Tissa Wewa with the locals. There are also swimming spots in the river near the Jetavanarama Dagoba",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v072",
+   "group_id": "gold-sri-lanka-tanks:v072",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v072",
+     "claim": "Specific reservoirs designated for bathing include Tissa Wewa, Nuwara Wewa, Basawakkulama Wewa, Nachchaduwa Wewa, and Maha Kanadarawa Wewa.",
+     "quote": "Sugathapala, who is in charge of the North Central Province, said police lifesaving teams would also be deployed at reservoirs designated for bathing. Reservoirs approved for bathing include Tissa Wewa, Nuwara Wewa, Basawakkulama Wewa, Nachchaduwa Wewa, and Maha Kanadarawa Wewa",
+     "quote_en": null,
+     "source": {
+      "title": "Mihintale spreads message of peace as Poson aura pervades nationwide (Sunday Times, 2026)",
+      "url": "https://www.sundaytimes.lk/260628/news/mihintale-spreads-message-of-peace-as-poson-aura-pervades-nationwide-647589.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v007",
+   "group_id": "gold-sri-lanka-tanks:v007",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v007",
+     "claim": "Many visitors to the area are Sri Lankan pilgrims dressed in white.",
+     "quote": "The historic zone, northwest of the town, consists of a good variety of ruins, spread over a large area (like a mini Siem Reap) along with a number of dagobas that are still important pilgrimage sites. The majority of visitors are white-clad Sri Lankan pilgrims, rather than foreign tour groups, hence a less touristy atmosphere with fewer touts than at Sigiriya and Polonnaruwa",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v006",
+   "group_id": "gold-sri-lanka-tanks:v006",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v006",
+     "claim": "The historic zone northwest of the town contains various ruins and dagobas that serve as pilgrimage sites.",
+     "quote": "The historic zone, northwest of the town, consists of a good variety of ruins, spread over a large area (like a mini Siem Reap) along with a number of dagobas that are still important pilgrimage sites",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v001",
+   "group_id": "gold-sri-lanka-tanks:v001",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v001",
+     "claim": "Tissa Wewa is an artificial reservoir built by Devanampiya Tissa in the 3rd century BC to increase the water supply to the capital city of Anuradhapura.",
+     "quote": "Tissa Wewa, an artificial reservoir, was built by Devanampiya Tissa (3rd century BC) in order to increase the water supply to his capital city of Anuradhapura",
+     "quote_en": null,
+     "source": {
+      "title": "Tissa Wewa (Anuradhapura)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v119",
+   "group_id": "gold-sri-lanka-tanks:v119",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v119",
+     "claim": "The city of Anuradhapura is about 220 km north of Colombo.",
+     "quote": "Located approximately 220 km north of Colombo, the historic city of Anuradhapura lies in Sri Lanka’s North-Central Province, on the banks of the Malwathu Oya",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – The City of the God Kings (Amazing Lanka)",
+      "url": "https://amazinglanka.com/wp/anuradhapura/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v013",
+   "group_id": "gold-sri-lanka-tanks:v013",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v013",
+     "claim": "Trains from Colombo to Anuradhapura take 4.5 hours, with three departures daily.",
+     "quote": "There are two train stations in and around Anuradhapura, which can take you to/from Colombo (4½ hours, 3 each day), a first class seat costs Rs 2000-2400 depending on the train, 2nd class Rs 1200",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v010",
+   "group_id": "gold-sri-lanka-tanks:v010",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v010",
+     "claim": "Luxury buses from Colombo take between 4 and 5.5 hours and cost between Rs. 1600 and 2800.",
+     "quote": "Luxury buses costing Rs. 1600-2800 (depending on class) take between 4-5½ hours from Colombo and can be booked on the Bus Seat website",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v020",
+   "group_id": "gold-sri-lanka-tanks:v020",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v020",
+     "claim": "Tuk tuks and buses are common modes of transport, and the PickMe app is used for ridesharing.",
+     "quote": "**Tuk tuks** and **buses** are abundant. The PickMe app is the ridesharing app of choice here, for motorbikes, tuk tuks and taxis",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v023",
+   "group_id": "gold-sri-lanka-tanks:v023",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v023",
+     "claim": "Bicycles can be rented for Rs 1,000 per day and motorcycles for Rs 2,000 per day based on 2023 prices.",
+     "quote": "Alternatively, some hotels in Anuradhapura can provide you with a bicycle (Rs 1,000 per day in 2023) or motorcycle (Rs 2,000 per day in 2023), allowing you to roam around on your own",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v082",
+   "group_id": "gold-sri-lanka-tanks:v082",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v082",
+     "claim": "The best time to visit the area is between mid-January and the end of March.",
+     "quote": "The best time to visit Anuradhapura is **from mid-January to the end of March**",
+     "quote_en": null,
+     "source": {
+      "title": "Climate of Anuradhapura",
+      "url": "https://www.climatestotravel.com/climate/sri-lanka/anuradhapura",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v125",
+   "group_id": "gold-sri-lanka-tanks:v125",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v125",
+     "claim": "Foreign tourists must buy a ticket to visit the sacred city.",
+     "quote": "All foreign tourists are required to purchase a ticket to visit the sacred city of Anuradhapura",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – The City of the God Kings (Amazing Lanka)",
+      "url": "https://amazinglanka.com/wp/anuradhapura/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v128",
+   "group_id": "gold-sri-lanka-tanks:v128",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:v128",
+     "claim": "Tickets for individual sites can only be paid for in Sri Lankan Rupees (LKR) cash.",
+     "quote": "The *Anuradhapura Cultural Heritage Ticket* does not include entry to certain sites within the sacred city. These places require a separate, inexpensive ticket that must be purchased at the entrance of each site. Tickets can be bought independently of the heritage ticket, and payments are only accepted in Sri Lankan Rupees (LKR) in cash",
+     "quote_en": null,
+     "source": {
+      "title": "Anuradhapura – The City of the God Kings (Amazing Lanka)",
+      "url": "https://amazinglanka.com/wp/anuradhapura/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
       "archived_url": null
      }
     }

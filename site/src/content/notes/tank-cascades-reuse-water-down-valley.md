@@ -13,8 +13,8 @@ sources:
   url: https://cgspace.cgiar.org/bitstreams/ada146e7-9e7d-44f3-bbff-ba07e9581d1a/download
   family: scholarly
   accessed: '2026-12-19'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 In monsoon lands, harvesting rainwater is seen as a sustainable way to farm. [^1] A tank collects rain running off the land and stores it to water crops. [^1]

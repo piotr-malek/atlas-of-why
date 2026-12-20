@@ -11,6 +11,15 @@ point_id: sri-lanka-tanks
 pin:
   lat: 8.34
   lon: 80.39
+place:
+  name: Tissa Wewa
+  region: North Central Province
+  country: Sri Lanka
+visit:
+  see: People swim and bathe in Tissa Wewa, one of the Anuradhapura reservoirs set aside for bathing. [^127][^128] Pilgrims dressed in white pass on their way to the ruins and dagobas (Buddhist stupas) of the old city. [^129][^130]
+  getting_there: Tissa Wewa is in Anuradhapura, about 220 km north of Colombo. [^131][^132] Trains and buses run there from Colombo, and in town people get around by tuk tuk, bus or rented bicycle. [^133][^134][^135][^136]
+  best_time: Go between mid-January and the end of March, after the main rains of October to December. [^137][^11]
+  good_to_know: Foreign visitors need a ticket for the sacred city, and tickets for individual sites can only be paid for in Sri Lankan rupees cash. [^138][^139]
 figures:
 - value: 14k–30k
   label: Small tanks in Sri Lanka, working and abandoned
@@ -82,7 +91,7 @@ sources:
 - title: ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus
   url: https://open-meteo.com/en/docs/historical-weather-api
   family: dataset
-  accessed: '2026-12-19'
+  accessed: '2026-12-20'
 - title: Tank cascade system (Wikipedia)
   url: https://en.wikipedia.org/wiki/Tank_cascade_system
   family: wikipedia
@@ -143,8 +152,24 @@ sources:
   url: https://news.mongabay.com/2023/04/sri-lanka-aims-to-restore-ancient-irrigation-tanks-in-climate-change-plan/
   family: press
   accessed: '2026-12-19'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+- title: Anuradhapura (Wikivoyage)
+  url: https://en.wikivoyage.org/wiki/Anuradhapura
+  family: other
+  accessed: '2026-12-21'
+- title: Mihintale spreads message of peace as Poson aura pervades nationwide (Sunday Times, 2026)
+  url: https://www.sundaytimes.lk/260628/news/mihintale-spreads-message-of-peace-as-poson-aura-pervades-nationwide-647589.html
+  family: press
+  accessed: '2026-12-21'
+- title: Anuradhapura – The City of the God Kings (Amazing Lanka)
+  url: https://amazinglanka.com/wp/anuradhapura/
+  family: other
+  accessed: '2026-12-21'
+- title: Climate of Anuradhapura
+  url: https://www.climatestotravel.com/climate/sri-lanka/anuradhapura
+  family: other
+  accessed: '2026-12-21'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 Water leaves Kala Wewa, a great reservoir, and flows along the Yoda Ela, an 87 km canal that ends at Tissa Wewa in Anuradhapura. [^1][^2] The canal falls so gently that matching its slope would be hard even with modern survey tools. [^3] King Devanampiya Tissa built Tissa Wewa itself to give the ancient capital more water. [^4] On its way, the canal also feeds many small village reservoirs, which Sri Lankans call tanks or wewas. [^5][^6] These are only a few of the tanks scattered across this dry plain, and the tanks are densest in the countryside around the old capital. [^7][^8] Why would people fill a dry plain with so many ponds, and how did they keep them working for so long?
 
@@ -350,3 +375,16 @@ The argument is about which failed first. [^116] One view holds that the collaps
 [^124]: Sri Lanka aims to restore ancient irrigation tanks in climate change plan: "he ancient system has many interesting components, such as the naturally growing tree belt on both sides of the uppermost areas of each tank known as *gasgommana*, which acts as a windshield and is able to cut off the dry wind and reduce water evaporation, said Shamen Vidanage, IUCN’s country representativ" <https://news.mongabay.com/2023/04/sri-lanka-aims-to-restore-ancient-irrigation-tanks-in-climate-change-plan/>
 [^125]: Sri Lanka aims to restore ancient irrigation tanks in climate change plan: "other thick stripe of vegetation located between the tank bund and the paddy fields is known as *Kattakaduwa,* or interceptor. It has salt absorption capacity due to having a water hole called *yathuru wala*, which enables the reduction of salinity and purification of the water that flows to the fiel" <https://news.mongabay.com/2023/04/sri-lanka-aims-to-restore-ancient-irrigation-tanks-in-climate-change-plan/>
 [^126]: Cascaded Tank-Village System, Sri Lanka (FAO GIAHS proposal, 2017): "Interceptor (Kattakaduwa) - This is a reserved area of land below the tank bund. Its microlandscape consists of three micro-climatic environments: waterhole, wetland, and dry upland, therefore, diverse vegetation is developed. This land prevents soluble salts and ferrous iron Gasgommana" <https://fao.org/fileadmin/templates/giahs_assets/GIAHS_test/02_GIAHS_around_the_world/01_Designated_sites/02_Asia_and_the_Pacific/07_Sri_Lanka/Mar_6th_rev_GIAHS_Proposal_Sri_Lanka_March_2017.pdf>
+[^127]: Anuradhapura (Wikivoyage): "You can also swim in the Tissa Wewa with the locals. There are also swimming spots in the river near the Jetavanarama Dagoba" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^128]: Mihintale spreads message of peace as Poson aura pervades nationwide (Sunday Times, 2026): "Sugathapala, who is in charge of the North Central Province, said police lifesaving teams would also be deployed at reservoirs designated for bathing. Reservoirs approved for bathing include Tissa Wewa, Nuwara Wewa, Basawakkulama Wewa, Nachchaduwa Wewa, and Maha Kanadarawa Wewa" <https://www.sundaytimes.lk/260628/news/mihintale-spreads-message-of-peace-as-poson-aura-pervades-nationwide-647589.html>
+[^129]: Anuradhapura (Wikivoyage): "The historic zone, northwest of the town, consists of a good variety of ruins, spread over a large area (like a mini Siem Reap) along with a number of dagobas that are still important pilgrimage sites. The majority of visitors are white-clad Sri Lankan pilgrims, rather than foreign tour groups, hence a less touristy atmosphere with fewer touts than at Sigiriya and Polonnaruwa" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^130]: Anuradhapura (Wikivoyage): "The historic zone, northwest of the town, consists of a good variety of ruins, spread over a large area (like a mini Siem Reap) along with a number of dagobas that are still important pilgrimage sites" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^131]: Tissa Wewa (Anuradhapura) (Wikipedia): "Tissa Wewa, an artificial reservoir, was built by Devanampiya Tissa (3rd century BC) in order to increase the water supply to his capital city of Anuradhapura" <https://en.wikipedia.org/w/index.php?title=Tissa_Wewa_%28Anuradhapura%29&oldid=1366775613>
+[^132]: Anuradhapura – The City of the God Kings (Amazing Lanka): "Located approximately 220 km north of Colombo, the historic city of Anuradhapura lies in Sri Lanka’s North-Central Province, on the banks of the Malwathu Oya" <https://amazinglanka.com/wp/anuradhapura/>
+[^133]: Anuradhapura (Wikivoyage): "There are two train stations in and around Anuradhapura, which can take you to/from Colombo (4½ hours, 3 each day), a first class seat costs Rs 2000-2400 depending on the train, 2nd class Rs 1200" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^134]: Anuradhapura (Wikivoyage): "Luxury buses costing Rs. 1600-2800 (depending on class) take between 4-5½ hours from Colombo and can be booked on the Bus Seat website" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^135]: Anuradhapura (Wikivoyage): "**Tuk tuks** and **buses** are abundant. The PickMe app is the ridesharing app of choice here, for motorbikes, tuk tuks and taxis" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^136]: Anuradhapura (Wikivoyage): "Alternatively, some hotels in Anuradhapura can provide you with a bicycle (Rs 1,000 per day in 2023) or motorcycle (Rs 2,000 per day in 2023), allowing you to roam around on your own" <https://en.wikivoyage.org/wiki/Anuradhapura>
+[^137]: Climate of Anuradhapura: "The best time to visit Anuradhapura is **from mid-January to the end of March**" <https://www.climatestotravel.com/climate/sri-lanka/anuradhapura>
+[^138]: Anuradhapura – The City of the God Kings (Amazing Lanka): "All foreign tourists are required to purchase a ticket to visit the sacred city of Anuradhapura" <https://amazinglanka.com/wp/anuradhapura/>
+[^139]: Anuradhapura – The City of the God Kings (Amazing Lanka): "The *Anuradhapura Cultural Heritage Ticket* does not include entry to certain sites within the sacred city. These places require a separate, inexpensive ticket that must be purchased at the entrance of each site. Tickets can be bought independently of the heritage ticket, and payments are only accepted in Sri Lankan Rupees (LKR) in cash" <https://amazinglanka.com/wp/anuradhapura/>

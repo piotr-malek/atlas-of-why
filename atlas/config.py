@@ -85,6 +85,7 @@ class Season(BaseModel):
     theme: str
     excluded_kinds: list[str]
     systems: list[System]
+    include: list[str] = Field(default_factory=list)
 
 
 class Seas(BaseModel):

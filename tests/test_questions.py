@@ -142,3 +142,23 @@ def test_candidates_keep_matched_places_and_their_neighbours(con):
     assert set(rows) == {"Q1", "Q2"}
     assert rows["Q1"]["season_fit"] == 1.0 and rows["Q2"]["season_fit"] == 0.5
     assert rows["Q2"]["system_id"] == "kerala_backwaters" and rows["Q2"]["local_titles"] is None
+
+
+def test_an_included_place_joins_the_shortlist_without_rebuilding_it(con, monkeypatch):
+    from atlas import config
+
+    test_candidates_keep_matched_places_and_their_neighbours(con)
+    con.execute(
+        "CREATE OR REPLACE TABLE mart_hotspots AS "
+        "SELECT * REPLACE (base_score::DOUBLE AS base_score) FROM mart_hotspots"
+    )
+    add_hotspot(con, qid="Q9")
+    real = config.season("s01")
+    monkeypatch.setattr(config, "season", lambda _: real.model_copy(update={"include": ["Q2"]}))
+    monkeypatch.setattr(season, "wiki_lead", lambda http, site, title: (f"{title} lies by the backwaters.", None))
+    monkeypatch.setattr(season, "osm_feature_types", lambda *a: 3)
+    monkeypatch.setattr(season, "research_depth", lambda *a: 1.0)
+    monkeypatch.setattr(season.embed, "embed", lambda con, texts, **kw: [[1.0, 0.0]] * len(texts))
+    assert season.build(con, "s01", None, included_only=True) == 1
+    rows = con.execute("SELECT qid, shortlisted FROM hotspot_season ORDER BY qid").fetchall()
+    assert rows == [("Q2", True), ("Q9", True)]

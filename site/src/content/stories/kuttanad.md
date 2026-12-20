@@ -11,6 +11,15 @@ point_id: kuttanad
 pin:
   lat: 9.4
   lon: 76.42
+place:
+  name: Kuttanad
+  region: Kerala
+  country: India
+visit:
+  see: Nine hundred or more kettu vallam, old rice barges of dark, oiled jackwood and palm thatch, now carry visitors slowly around the Kuttanad waterways. [^135][^136][^137] From the boat, passengers can watch village life and birds, and tall coconut palms line the green fields. [^138][^139]
+  getting_there: Trains reach Alappuzha, and state (KSRTC) buses from Kochi take about 1 hour 45 minutes. [^140][^141] State water transport boats leave from the jetty opposite the bus stand, and boats are often the best way to get around Kuttanad, because some places there have no road. [^142][^143]
+  best_time: Go between October and February, when the weather is mild and the humidity is low. [^144][^145] The June-to-September monsoon turns the backwaters lush and green, but rough weather can cut boat services. [^146][^147][^148]
+  good_to_know: The Nehru Trophy snake boat race is held on Punnamada Lake on the second Saturday of August, and spectators can rent boats to watch from the water. [^149][^150][^151][^152]
 figures:
 - value: 400–520 km²
   label: Land in and around Kuttanad lying below sea level
@@ -99,7 +108,7 @@ sources:
 - title: ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus
   url: https://open-meteo.com/en/docs/historical-weather-api
   family: dataset
-  accessed: '2026-12-19'
+  accessed: '2026-12-20'
 - title: In Kuttanad, Kerala’s ‘rice bowl’, an arterial road is symbolic of the state’s changing relationship with its wetlands and floodplains
   url: https://www.downtoearth.org.in/water/in-kuttanad-keralas-rice-bowl-an-arterial-road-is-symbolic-of-the-states-changing-relationship-with-its-wetlands-and-floodplains
   family: press
@@ -144,8 +153,28 @@ sources:
   url: https://doi.org/10.36948/ijfmr.2024.v06i01.13321
   family: scholarly
   accessed: '2026-12-19'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+- title: 'Rough Guides: Kuttanad backwaters'
+  url: https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala
+  family: other
+  accessed: '2026-12-21'
+- title: 'Wikivoyage: Alappuzha (Wikivoyage)'
+  url: https://en.wikivoyage.org/wiki/Alappuzha
+  family: other
+  accessed: '2026-12-21'
+- title: 'Kerala Tourism: Kuttanad'
+  url: https://www.keralatourism.org/destination/kuttanad-alappuzha/59/
+  family: other
+  accessed: '2026-12-21'
+- title: 'Kerala Tourism: Nehru Trophy Boat Race'
+  url: https://www.keralatourism.org/event/nehru-trophy-boat-race/433/
+  family: other
+  accessed: '2026-12-21'
+- title: 'Onmanorama: sunset cruise on Vembanad from Alappuzha'
+  url: https://www.onmanorama.com/news/kerala/2026/10/06/sunset-cruise-tourism-boat-service-alappuzha.amp.html
+  family: press
+  accessed: '2026-12-21'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 Draining a rice field in Kuttanad, a river delta in the Indian state of Kerala, used to take people working day and night. [^1][^2] Labourers sat on temporary platforms and turned chakrams, wooden water wheels about 3.7 metres across, using a wooden carrier called a pathayam. [^3][^4] To keep going, they drank toddy, a palm wine, from mud pots and sang work songs called chakrappattu. [^2] Today electric motors or oil engines do the work, but the job has not changed: [pump the water out of the field](../../notes/why-drained-polders-sink-and-need-pumping/). [^5][^6][^7] The field sits below sea level, held dry by earth walls against large volumes of water. [^8][^9] So why would anyone grow rice in a field lower than the lake beside it?
 
@@ -360,3 +389,21 @@ Yes. [^126] In 2013 the FAO, the United Nations food agency, named the Kuttanad 
 [^132]: A fertile landscape at the crossroads of ecology and development [Commentary]: "The coastal areas like Kuttanad with a high-density population that depend on coastal resources for their living are also disproportionately vulnerable to the impacts of climate change" <https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/>
 [^133]: Thanneermukkom Bund (Wikipedia): "It connects Vechoor of Vaikom taluk of Kottayam district and Thanneermukkom of Cherthala taluk Alappuzha district" <https://en.wikipedia.org/wiki/Thanneermukkom_Bund>
 [^134]: A fertile landscape at the crossroads of ecology and development [Commentary]: "Adding to the challenges posed by its geographic peculiarities, the fast-spreading water hyacinths that have choked and polluted the water bodies in this region pose an environmental threat" <https://india.mongabay.com/2026/08/a-fertile-landscape-at-the-crossroads-of-ecology-and-development-commentary/>
+[^135]: Rough Guides: Kuttanad backwaters: "Whoever dreamed up the idea of showing tourists around the backwaters in old kettu vallam (rice barges), could never have imagined that, more than three decades on, nine hundred or more of them would be chugging around Kuttanad waterways" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^136]: Rough Guides: Kuttanad backwaters: "These houseboats, made of dark, oiled jackwood with canopies of plaited palm thatch and coir, are big business, and almost every accommodation seems to have one" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^137]: Wikivoyage: Alappuzha (Wikivoyage): "houseboats are motorised but generally proceed at a slow speed for smooth travel" <https://en.wikivoyage.org/wiki/Alappuzha>
+[^138]: Wikivoyage: Alappuzha (Wikivoyage): "The houseboats are manned by drivers and a cook. From the boat, you can observe the everyday village life of people, stop for a toddy (*traditional mildly alcoholic drink made from coconut sap*) with grilled prawns, watch birds, and relax in the middle of the lake" <https://en.wikivoyage.org/wiki/Alappuzha>
+[^139]: Kerala Tourism: Kuttanad: "The tall coconut palm trees that fringe the never ending expanse of lush green fields that sway to the rhythm of the constant breeze, the heady fragrance of the earth and the constant music of birdcalls make for a rejuvenating experience" <https://www.keralatourism.org/destination/kuttanad-alappuzha/59/>
+[^140]: Wikivoyage: Alappuzha (Wikivoyage): "Train service is available to Alappuzha from different parts of Kerala such as Kochi (Cochin), Thiruvananthapuram, and Kozhikode, and from other major cities in India such as Chennai, Bengaluru (Bangalore), Coimbatore, Mumbai (Bombay), New Delhi, Mangalore, and Kolkata" <https://en.wikivoyage.org/wiki/Alappuzha>
+[^141]: Wikivoyage: Alappuzha (Wikivoyage): "There are bus services operating from Cochin (1 hr 45 min, ₹75 for KSRTC), Thiruvananthapuram (3½ hours, ₹150 for KSRTC), Kozhikode, Chennai, Bangalore, Mysore, Coimbatore to Alappuzha" <https://en.wikivoyage.org/wiki/Alappuzha>
+[^142]: Wikivoyage: Alappuzha (Wikivoyage): "The government-run Kerala State Water Transport Department (SWTD) boats are there at the boat jetty opposite to Alappuzha KSRTC bus stand" <https://en.wikivoyage.org/wiki/Alappuzha>
+[^143]: Wikivoyage: Alappuzha (Wikivoyage): "In some cases, such as visiting Kuttanad, boats are the preferred method of transport as some locations are inaccessible by road" <https://en.wikivoyage.org/wiki/Alappuzha>
+[^144]: Rough Guides: Kuttanad backwaters: "The best time to visit Alleppey is during the winter months of October to February" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^145]: Rough Guides: Kuttanad backwaters: "The winter season in Alleppey is characterized by mild temperatures, low humidity, and gentle breezes, making it an ideal time to explore the backwaters and engage in outdoor activities" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^146]: Rough Guides: Kuttanad backwaters: "Another popular time to visit Alappuzha is during the monsoon season, which typically occurs from June to September" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^147]: Rough Guides: Kuttanad backwaters: "Another popular time to visit Alappuzha is during the monsoon season, which typically occurs from June to September. The heavy rains during this period transform the backwaters into a picturesque landscape, and the lush greenery adds to the charm of the region" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^148]: Rough Guides: Kuttanad backwaters: "However, it's important to note that boat services and outdoor activities may be limited during the monsoon due to rough weather conditions" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^149]: Kerala Tourism: Nehru Trophy Boat Race: "Every year, on the second Saturday of August, the serene Punnamda Lake near Alappuzha in Kerala transforms into a hub of excitement as it hosts the Nehru Trophy Boat Race" <https://www.keralatourism.org/event/nehru-trophy-boat-race/433/>
+[^150]: Rough Guides: Kuttanad backwaters: "Alappuzha’s really big day, however, is the second Saturday of August, in the middle of the monsoon, when it serves as the venue for one of Kerala’s major spectacles – the Nehru Trophy snake boat race" <https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala>
+[^151]: Onmanorama: sunset cruise on Vembanad from Alappuzha: "The cruise will depart daily at 5:30 pm from Alappuzha and wind through the famous Punnamada Lake — the venue of the legendary Nehru Trophy Boat Race - passing through SAI, Mangalassery, Kuppapuram, and Punchiri Jetty, before returning to the dock at 7:30 pm" <https://www.onmanorama.com/news/kerala/2026/10/06/sunset-cruise-tourism-boat-service-alappuzha.amp.html>
+[^152]: Wikivoyage: Alappuzha (Wikivoyage): "Boats are available for rent for spectators during the event" <https://en.wikivoyage.org/wiki/Alappuzha>

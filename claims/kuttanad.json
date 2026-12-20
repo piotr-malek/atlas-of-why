@@ -2,8 +2,8 @@
  "slug": "kuttanad",
  "title": "Why do Kuttanad's farmers grow rice below sea level, lower than the lake beside them?",
  "question_id": "gold-kuttanad",
- "content_hash": "f516f01be21099f5",
- "published": "2026-12-19",
+ "content_hash": "c86954c13f27d3e5",
+ "published": "2026-12-20",
  "citations": [
   {
    "ref": "r001",
@@ -2766,6 +2766,384 @@
       "oldid": null,
       "lang": null,
       "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v037",
+   "group_id": "gold-kuttanad:v037",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v037",
+     "claim": "More than nine hundred old kettu vallam rice barges operate in the Kuttanad waterways.",
+     "quote": "Whoever dreamed up the idea of showing tourists around the backwaters in old kettu vallam (rice barges), could never have imagined that, more than three decades on, nine hundred or more of them would be chugging around Kuttanad waterways",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v038",
+   "group_id": "gold-kuttanad:v038",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v038",
+     "claim": "Rice barges are houseboats made of dark, oiled jackwood with palm thatch and coir canopies.",
+     "quote": "These houseboats, made of dark, oiled jackwood with canopies of plaited palm thatch and coir, are big business, and almost every accommodation seems to have one",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v114",
+   "group_id": "gold-kuttanad:v114",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v114",
+     "claim": "Houseboats are motorized and generally travel at a slow speed.",
+     "quote": "houseboats are motorised but generally proceed at a slow speed for smooth travel",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v110",
+   "group_id": "gold-kuttanad:v110",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v110",
+     "claim": "From a houseboat, one can observe village life, drink toddy with grilled prawns, and watch birds.",
+     "quote": "The houseboats are manned by drivers and a cook. From the boat, you can observe the everyday village life of people, stop for a toddy (*traditional mildly alcoholic drink made from coconut sap*) with grilled prawns, watch birds, and relax in the middle of the lake",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v022",
+   "group_id": "gold-kuttanad:v022",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v022",
+     "claim": "Tall coconut palm trees fringe the expanse of green fields.",
+     "quote": "The tall coconut palm trees that fringe the never ending expanse of lush green fields that sway to the rhythm of the constant breeze, the heady fragrance of the earth and the constant music of birdcalls make for a rejuvenating experience",
+     "quote_en": null,
+     "source": {
+      "title": "Kerala Tourism: Kuttanad",
+      "url": "https://www.keralatourism.org/destination/kuttanad-alappuzha/59/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v078",
+   "group_id": "gold-kuttanad:v078",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v078",
+     "claim": "Trains run to Alappuzha from various cities including Chennai, Bengaluru, Mumbai, and New Delhi.",
+     "quote": "Train service is available to Alappuzha from different parts of Kerala such as Kochi (Cochin), Thiruvananthapuram, and Kozhikode, and from other major cities in India such as Chennai, Bengaluru (Bangalore), Coimbatore, Mumbai (Bombay), New Delhi, Mangalore, and Kolkata",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v079",
+   "group_id": "gold-kuttanad:v079",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v079",
+     "claim": "Buses travel from Cochin to Alappuzha in 1 hour and 45 minutes and cost ₹75 for KSRTC.",
+     "quote": "There are bus services operating from Cochin (1 hr 45 min, ₹75 for KSRTC), Thiruvananthapuram (3½ hours, ₹150 for KSRTC), Kozhikode, Chennai, Bangalore, Mysore, Coimbatore to Alappuzha",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v083",
+   "group_id": "gold-kuttanad:v083",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v083",
+     "claim": "The Kerala State Water Transport Department (SWTD) operates boats from the jetty opposite the KSRTC bus stand.",
+     "quote": "The government-run Kerala State Water Transport Department (SWTD) boats are there at the boat jetty opposite to Alappuzha KSRTC bus stand",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v082",
+   "group_id": "gold-kuttanad:v082",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v082",
+     "claim": "In Kuttanad, boats are often the preferred way to travel because some places cannot be reached by road.",
+     "quote": "In some cases, such as visiting Kuttanad, boats are the preferred method of transport as some locations are inaccessible by road",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v047",
+   "group_id": "gold-kuttanad:v047",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v047",
+     "claim": "The best time to visit Alleppey is during the winter months of October to February.",
+     "quote": "The best time to visit Alleppey is during the winter months of October to February",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v049",
+   "group_id": "gold-kuttanad:v049",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v049",
+     "claim": "The winter season features mild temperatures, low humidity, and gentle breezes.",
+     "quote": "The winter season in Alleppey is characterized by mild temperatures, low humidity, and gentle breezes, making it an ideal time to explore the backwaters and engage in outdoor activities",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v050",
+   "group_id": "gold-kuttanad:v050",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v050",
+     "claim": "The monsoon season occurs from June to September.",
+     "quote": "Another popular time to visit Alappuzha is during the monsoon season, which typically occurs from June to September",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v051",
+   "group_id": "gold-kuttanad:v051",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v051",
+     "claim": "Heavy rains in the monsoon season turn the backwaters into a picturesque landscape with lush greenery.",
+     "quote": "Another popular time to visit Alappuzha is during the monsoon season, which typically occurs from June to September. The heavy rains during this period transform the backwaters into a picturesque landscape, and the lush greenery adds to the charm of the region",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v052",
+   "group_id": "gold-kuttanad:v052",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v052",
+     "claim": "Boat services and outdoor activities may be limited during the monsoon due to rough weather.",
+     "quote": "However, it's important to note that boat services and outdoor activities may be limited during the monsoon due to rough weather conditions",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v064",
+   "group_id": "gold-kuttanad:v064",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v064",
+     "claim": "The Nehru Trophy Boat Race takes place on the second Saturday of August.",
+     "quote": "Every year, on the second Saturday of August, the serene Punnamda Lake near Alappuzha in Kerala transforms into a hub of excitement as it hosts the Nehru Trophy Boat Race",
+     "quote_en": null,
+     "source": {
+      "title": "Kerala Tourism: Nehru Trophy Boat Race",
+      "url": "https://www.keralatourism.org/event/nehru-trophy-boat-race/433/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v034",
+   "group_id": "gold-kuttanad:v034",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v034",
+     "claim": "The Nehru Trophy snake boat race is held on the second Saturday of August during the monsoon.",
+     "quote": "Alappuzha’s really big day, however, is the second Saturday of August, in the middle of the monsoon, when it serves as the venue for one of Kerala’s major spectacles – the Nehru Trophy snake boat race",
+     "quote_en": null,
+     "source": {
+      "title": "Rough Guides: Kuttanad backwaters",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/kuttanad-backwaters-kerala",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v162",
+   "group_id": "gold-kuttanad:v162",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v162",
+     "claim": "The cruise travels through Punnamada Lake, which is the site of the Nehru Trophy Boat Race.",
+     "quote": "The cruise will depart daily at 5:30 pm from Alappuzha and wind through the famous Punnamada Lake — the venue of the legendary Nehru Trophy Boat Race - passing through SAI, Mangalassery, Kuppapuram, and Punchiri Jetty, before returning to the dock at 7:30 pm",
+     "quote_en": null,
+     "source": {
+      "title": "Onmanorama: sunset cruise on Vembanad from Alappuzha",
+      "url": "https://www.onmanorama.com/news/kerala/2026/10/06/sunset-cruise-tourism-boat-service-alappuzha.amp.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v104",
+   "group_id": "gold-kuttanad:v104",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:v104",
+     "claim": "Boats are available for rent for spectators during the snake boat races.",
+     "quote": "Boats are available for rent for spectators during the event",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
       "archived_url": null
      }
     }

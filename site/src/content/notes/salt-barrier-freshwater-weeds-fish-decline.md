@@ -17,8 +17,8 @@ sources:
   url: https://en.wikipedia.org/wiki/Pontederia_crassipes
   family: wikipedia
   accessed: '2026-12-19'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 Where a river meets the sea, fresh and salt water mix. [^1] This place is called an estuary. [^1] Seawater is heavier than river water. [^2] So it creeps inland along the bottom as a wedge. [^2] When the river carries very little water, seawater can reach about as far as the point where sea level meets the river bed. [^3] In the extreme it goes as far as sea level meets the river bed. [^3]

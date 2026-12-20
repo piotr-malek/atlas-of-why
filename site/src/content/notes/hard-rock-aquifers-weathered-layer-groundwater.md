@@ -5,8 +5,8 @@ sources:
   url: https://link.springer.com/article/10.1007/s10040-021-02339-7
   family: scholarly
   accessed: '2026-12-18'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 Hard rocks, also called crystalline rocks, are plutonic and metamorphic rocks. [^1] They lie under every continent. [^1] In studies of whole river basins, fresh, unweathered hard rock is treated as letting no water through and storing almost none. [^2] So where does groundwater come from? It comes from the weathered top of the rock. [^3] Weathering creates what is called a weathering profile in the rock. [^3] This weathering controls how much water the rock can hold and how fast water moves through it. [^3] Hard-rock aquifers (rock layers that hold groundwater) lie mainly in the top 100 m below the ground. [^3] The weathered profile has two main layers. [^4] The upper layer is saprolite, an unconsolidated, or loose, layer. [^4] It can store water but usually lets it move slowly. [^4] Below it is a layer full of cracks, which lets water flow. [^4] The cracks form when some minerals, such as biotite, swell and stress the rock. [^5] In schists that are fine-grained or have little quartz, the saprolite is clayey, with little open space for water, and it lets little through. [^6] So the groundwater sits mainly in the weathered layers near the surface, above fresh rock that is treated as holding almost none. [^3] [^2]

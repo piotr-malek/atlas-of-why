@@ -9,8 +9,8 @@ sources:
   url: https://en.wikipedia.org/wiki/Orographic_lift
   family: wikipedia
   accessed: '2026-12-18'
-published: '2026-12-19'
-last_verified: '2026-12-19'
+published: '2026-12-20'
+last_verified: '2026-12-20'
 ---
 
 The land on the far side of a mountain range can turn dry. [^1] Here is how it forms. [^2] It starts with moist air on the move. [^2] When the air meets a mountain, it is pushed up the slope. [^2] Higher up, the air expands and cools. [^2][^3] As it cools, its water vapour turns into droplets, which can form clouds and fall as rain. [^2][^3] So rain starts to fall as the air rises towards the peak. [^2] Then the air crosses the top and sinks down the far side. [^4] By now it has lost much of its moisture. [^4] As the air sinks, it is squeezed, and the squeezing warms it. [^1] Warm air can take up more water. [^1] The result is a dry region. [^5] The change can be sudden. [^5] On the sheltered side, rainfall may be low only about 25 km from the very wet zone. [^5] The same thing happens elsewhere too. [^6][^7] In Sri Lanka, the Central Highlands shelter the northeast from the summer monsoon. [^6] In New Zealand, rainfall drops steeply just east of the Southern Alps. [^7]

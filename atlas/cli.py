@@ -468,6 +468,9 @@ def entries_cmd() -> None:
 def season_cmd(
     season_id: Annotated[str, typer.Argument(help="A season id from config/seasons, e.g. s01.")],
     overpass: Annotated[bool, typer.Option(help="Count OSM feature types near each place (slow).")] = True,
+    included_only: Annotated[
+        bool, typer.Option(help="Only add the season's include list to the shortlist; keep the rest as it is.")
+    ] = False,
 ) -> None:
     """Shortlist the season's hotspots and enrich them (Wikipedia leads, image licence, OSM, OpenAlex)."""
     from atlas import season
@@ -476,7 +479,12 @@ def season_cmd(
     http = Http(cache_dir=db.data_dir() / "cache" / "http")
     with db.connect() as con:
         shortlisted = season.build(
-            con, season_id, http, overpass=overpass, progress=lambda n, total: typer.echo(f"  {n}/{total}", err=True)
+            con,
+            season_id,
+            http,
+            overpass=overpass,
+            included_only=included_only,
+            progress=lambda n, total: typer.echo(f"  {n}/{total}", err=True),
         )
     typer.echo(f"{season_id}: {shortlisted} hotspots shortlisted")
 
@@ -485,6 +493,7 @@ def season_cmd(
 def questions_cmd(
     season_id: Annotated[str, typer.Argument(help="A season id, e.g. s01.")],
     limit: Annotated[int | None, typer.Option(help="Only the top N shortlisted hotspots.")] = None,
+    qid: Annotated[str | None, typer.Option(help="Only this shortlisted hotspot (a Wikidata id).")] = None,
 ) -> None:
     """Write 1-5 question cards per shortlisted hotspot, drop near-duplicates, score them."""
     from atlas import questions
@@ -493,7 +502,7 @@ def questions_cmd(
         typer.echo(f"  {n}/{total} hotspots, {made} cards, {dropped} duplicates dropped", err=True)
 
     with db.connect() as con:
-        made, dropped = questions.generate(con, season_id, limit=limit, progress=progress)
+        made, dropped = questions.generate(con, season_id, limit=limit, qid=qid, progress=progress)
     typer.echo(f"{season_id}: {made} cards written, {dropped} near-duplicates dropped")
 
 

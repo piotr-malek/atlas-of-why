@@ -83,7 +83,13 @@ def prune(con: duckdb.DuckDBPyConnection, season_id: str, client=None) -> int:
 
 
 def generate(
-    con: duckdb.DuckDBPyConnection, season_id: str, *, limit: int | None = None, client=None, progress=None
+    con: duckdb.DuckDBPyConnection,
+    season_id: str,
+    *,
+    limit: int | None = None,
+    qid: str | None = None,
+    client=None,
+    progress=None,
 ) -> tuple[int, int]:
     prune(con, season_id, client=client)
     season = config.season(season_id)
@@ -97,10 +103,10 @@ def generate(
         SELECT h.qid, coalesce(h.label, h.enwiki_title), h.country, coalesce(h.kind, 'place'), hs.system_id,
                hs.season_score, hs.enrichment
         FROM hotspot_season AS hs JOIN hotspots AS h USING (qid)
-        WHERE hs.season_id = ? AND hs.shortlisted
+        WHERE hs.season_id = ? AND hs.shortlisted AND (? IS NULL OR h.qid = ?)
         ORDER BY hs.season_score DESC
         """,
-        [season_id],
+        [season_id, qid, qid],
     ).fetchall()[:limit]
     existing = con.execute("SELECT embedding FROM questions WHERE embedding IS NOT NULL").fetchall()
     seen = _unit([r[0] for r in existing]) if existing else np.zeros((0, 1024), dtype=np.float32)

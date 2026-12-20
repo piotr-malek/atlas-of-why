@@ -6,6 +6,7 @@ theme: >-
   Malaysia, and how people farm, build, fish and travel on land that floods, dries and shifts with the seasons.
 
 excluded_kinds: [airport, university, stadium, company, hotel, government_building]
+include: [Q1043461]  # Inle Lake: the plan's Irrawaddy-Salween place; its base score left it outside the 400 pre-shortlist
 
 systems:
   - id: indus

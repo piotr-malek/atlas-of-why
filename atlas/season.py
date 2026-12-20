@@ -162,15 +162,28 @@ def percent_ranks(values: list[float | None]) -> list[float]:
 
 
 def build(
-    con: duckdb.DuckDBPyConnection, season_id: str, http: Http, *, client=None, overpass: bool = True, progress=None
+    con: duckdb.DuckDBPyConnection,
+    season_id: str,
+    http: Http,
+    *,
+    client=None,
+    overpass: bool = True,
+    progress=None,
+    included_only: bool = False,
 ) -> int:
+    """Shortlist the season; places in its include list always make it. included_only adds just those."""
     season = config.season(season_id)
+    include = set(season.include)
     weights = config.settings()["scoring"]["season"]
     countries = {c.iso2: c.name for c in config.scope().countries}
     rows = candidates(con, season)
     for r in rows:
         r["pre"] = weights["base_score"] * (r["base_score"] or 0) + weights["season_fit"] * r["season_fit"]
-    rows = sorted(rows, key=lambda r: r["pre"], reverse=True)[:PRE_SHORTLIST]
+    rows = sorted(rows, key=lambda r: r["pre"], reverse=True)
+    if included_only:
+        rows = [r for r in rows if r["qid"] in include]
+    else:
+        rows = rows[:PRE_SHORTLIST] + [r for r in rows[PRE_SHORTLIST:] if r["qid"] in include]
     for n, r in enumerate(rows, 1):
         lead, image = wiki_lead(http, "en.wikipedia.org", r["enwiki_title"])
         r["enrichment"] = {"en_lead": lead, "image": commons_license(http, image) if image else None}
@@ -190,7 +203,7 @@ def build(
     matrix = np.asarray(vectors, dtype=np.float32)
     matrix /= np.maximum(np.linalg.norm(matrix, axis=1, keepdims=True), 1e-12)
     cosines = matrix[1:] @ matrix[0]
-    visibility = percent_ranks([r["visibility"] for r in rows])
+    visibility = [0.5] * len(rows) if included_only else percent_ranks([r["visibility"] for r in rows])
     for r, cos, vis in zip(rows, cosines, visibility, strict=True):
         r["season_fit_total"] = min(1.0, r["season_fit"] + weights["theme_cosine"] * float(cos))
         r["visibility_pct"] = vis
@@ -200,7 +213,11 @@ def build(
             + weights["visibility_pct"] * vis
         )
     rows = sorted(rows, key=lambda r: r["season_score"], reverse=True)
-    con.execute("DELETE FROM hotspot_season WHERE season_id = ?", [season_id])
+    if included_only:
+        for r in rows:
+            con.execute("DELETE FROM hotspot_season WHERE season_id = ? AND qid = ?", [season_id, r["qid"]])
+    else:
+        con.execute("DELETE FROM hotspot_season WHERE season_id = ?", [season_id])
     for rank, r in enumerate(rows):
         con.execute(
             """
@@ -243,8 +260,8 @@ def build(
                 r["visibility_pct"],
                 r["research_depth"],
                 r["season_score"],
-                rank < SHORTLIST,
+                rank < SHORTLIST or r["qid"] in include,
                 json.dumps(r["enrichment"], ensure_ascii=False),
             ],
         )
-    return min(len(rows), SHORTLIST)
+    return sum(rank < SHORTLIST or r["qid"] in include for rank, r in enumerate(rows))

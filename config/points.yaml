@@ -20,3 +20,22 @@ points:
     river: {lat: 8.360, lon: 80.360}
     aoi_km: 5
     water: true
+  - id: mohenjo-daro
+    name: Mohenjo-daro
+    country: PK
+    pin: {lat: 27.329, lon: 68.138}
+    river: {lat: 27.340, lon: 68.180}  # HydroRIVERS puts the Indus main channel ~4 km east of the mound
+    aoi_km: 5
+    water: true
+  - id: hulhumale
+    name: Hulhumalé
+    country: MV
+    pin: {lat: 4.215, lon: 73.541}
+    aoi_km: 3
+  - id: inle-lake
+    name: Inle Lake
+    country: MM
+    pin: {lat: 20.550, lon: 96.917}
+    river: {lat: 20.500, lon: 96.906}  # the lake's outflow south, the largest HydroRIVERS reach within 5 km
+    aoi_km: 5
+    water: true

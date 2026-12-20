@@ -1,6 +1,7 @@
 from typing import Literal
 
 import duckdb
+import yaml
 from pydantic import BaseModel, Field
 
 from atlas import entries, lint, llm, verify
@@ -16,12 +17,36 @@ class Fixes(BaseModel):
     fixes: list[Fix]
 
 
+def apply_visit(text: str, old: str, new: str) -> str | None:
+    """Replace a sentence of the front matter's visitor block; None if the block does not hold it."""
+    if not text.startswith("---\n"):
+        return None
+    _, front_text, body = text.split("---\n", 2)
+    front = yaml.safe_load(front_text) or {}
+    visit = front.get("visit") or {}
+    key = next((k for k, v in visit.items() if isinstance(v, str) and old in " ".join(v.split())), None)
+    if key is None:
+        return None
+    value = " ".join(visit[key].split())
+    visit[key] = " ".join(value.replace(old, new, 1).split())
+    if not visit[key]:
+        del visit[key]
+    front["visit"] = visit
+    return "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body
+
+
 def apply(text: str, sentences: dict[str, str], fixes: list[Fix]) -> tuple[str, int]:
-    """Replace each flagged sentence in the body once; the frontmatter is never touched."""
+    """Replace each flagged sentence in the body once; in the front matter only the visitor block is touched."""
+    done = 0
+    for fix in fixes:
+        old = sentences.get(fix.key)
+        new = (fix.text or "").strip() if fix.action == "rewrite" else ""
+        if old and new != old and (changed := apply_visit(text, old, new)) is not None:
+            text = changed
+            done += 1
     head, sep, body = text.partition("\n---\n")
     if not sep:
         head, body = "", text
-    done = 0
     for fix in fixes:
         old = sentences.get(fix.key)
         if not old or old not in body:

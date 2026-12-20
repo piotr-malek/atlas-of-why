@@ -65,11 +65,17 @@ const families = Object.entries(
 ).sort((a, b) => (a[0] === 'other' ? 1 : b[0] === 'other' ? -1 : b[1] - a[1]));
 const familyLine = families.map(([f, n]) => `${n} ${n === 1 ? (FAMILY_LABEL[f] ?? 'other').replace(/s$/, '') : (FAMILY_LABEL[f] ?? 'others')}`).join(', ');
 const BAR = ['var(--accent)', 'var(--accent2)', 'var(--accent3)', 'var(--soft)', 'var(--line)'];
-const systemName = d.system
-  .split('_')
-  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-  .join(' ');
 const coords = `${Math.abs(d.pin.lat).toFixed(2)}° ${d.pin.lat >= 0 ? 'N' : 'S'}, ${Math.abs(d.pin.lon).toFixed(2)}° ${d.pin.lon >= 0 ? 'E' : 'W'}`;
+const where = d.place ? `${d.place.name} · ${d.place.region}, ${d.place.country}` : coords;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${d.pin.lat}%2C${d.pin.lon}`;
+const VISIT_LABELS = { see: "What you'll see", getting_there: 'Getting there', best_time: 'Best time', good_to_know: 'Good to know' } as const;
+const visitItems = Object.entries(VISIT_LABELS).flatMap(([key, label]) => {
+  const text = d.visit?.[key as keyof typeof VISIT_LABELS];
+  if (!text) return [];
+  const line = citeLine(text, body, `${story.id}-visit`, markers, 'i');
+  markers = line.count;
+  return [{ key, label, html: line.html }];
+});
 const hasQuestions = body.includes('class="questions"') || body.includes('## Questions readers ask');
 const colour = SEASONS[d.season]?.colour ?? '#1d6b8f';
 const points = [
@@ -114,7 +120,9 @@ const jsonLd = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <div slot="hero" class:list={['hero', { 'has-photo': photo }]}>
     <div>
-      <p class="hero-kicker">{coords} · {systemName}</p>
+      <p class="hero-kicker">
+        {where} · <a href={mapsHref}>Open in Maps</a>
+      </p>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
       <p class="pill">{SITE.promise}</p>
@@ -131,6 +139,26 @@ const jsonLd = {
       )
     }
   </div>
+
+  {
+    visitItems.length > 0 && (
+      <section class="visit" aria-label="Visiting">
+        <dl class="visit-grid">
+          {visitItems.map((v) => (
+            <div class:list={['visit-item', `visit-${v.key}`]}>
+              <dt>{v.label}</dt>
+              <dd set:html={v.html} />
+            </div>
+          ))}
+        </dl>
+        {pulse && (
+          <p class="visit-now">
+            <span class="visit-now-tag">Now</span> {pulse.this_week} <a href="#year">The year here</a>
+          </p>
+        )}
+      </section>
+    )
+  }
 
   <nav class="tabs" aria-label="On this page">
     <a href="#story" aria-current="true">Story</a>
@@ -489,6 +517,49 @@ const jsonLd = {
     font-size: 0.75rem;
     color: var(--hero-muted);
   }
+  .hero-kicker a {
+    color: inherit;
+  }
+  .visit {
+    margin: 2rem 0 2.25rem;
+    border-top: 2px solid var(--accent);
+    padding-top: 1rem;
+  }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin: 0;
+  }
+  .visit-item dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .visit-item dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .visit-see dd {
+    font-size: 1.0625rem;
+  }
+  .visit-now {
+    margin: 1.1rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .visit-now-tag {
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    margin-right: 0.25rem;
+  }
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -812,8 +883,18 @@ const jsonLd = {
     .two {
       grid-template-columns: minmax(0, 1fr);
     }
-    .figures {
+    .figures,
+    .visit-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .visit-see {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 600px) {
+    .visit-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
     }
   }
   @media (max-width: 600px) {

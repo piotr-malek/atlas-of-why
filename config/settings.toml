@@ -119,6 +119,7 @@ land_and_water_words = [200, 320]
 people_words = [200, 320]
 change_words = [120, 220]
 notice_bullets = [3, 5]
+visit_words = { see = [20, 45], getting_there = [15, 40], best_time = [15, 40], good_to_know = [10, 30] }
 questions = [5, 8]
 
 [evals]

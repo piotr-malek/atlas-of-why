@@ -30,7 +30,7 @@ class Draft(BaseModel):
     open_questions: list[str] = Field(default_factory=list, max_length=8)
 
 
-BARE_MARKER = re.compile(r"\[\s*((?:[grx]\d+|d\.[\w.:-]+)(?:\s*,\s*(?:[grx]\d+|d\.[\w.:-]+))*)\s*\]")
+BARE_MARKER = re.compile(r"\[\s*((?:[grvx]\d+|d\.[\w.:-]+)(?:\s*,\s*(?:[grvx]\d+|d\.[\w.:-]+))*)\s*\]")
 
 
 def normalise_markers(text: str) -> str:
@@ -136,7 +136,9 @@ class Narrative(BaseModel):
     open_questions: list[str]
 
 
-def fact_sheet(con: duckdb.DuckDBPyConnection, question_id: str, ids: dict[str, str]) -> tuple[str, list[str]]:
+def fact_sheet(
+    con: duckdb.DuckDBPyConnection, question_id: str, ids: dict[str, str], prefix: str = "r"
+) -> tuple[str, list[str]]:
     """Claims grouped under the plan question each answers; returns the sheet and the ids no claim answers."""
     rows = con.execute(
         """
@@ -145,11 +147,11 @@ def fact_sheet(con: duckdb.DuckDBPyConnection, question_id: str, ids: dict[str, 
         LEFT JOIN claims AS cl ON cl.group_id = g.id
         LEFT JOIN chunks AS ch ON ch.id = cl.chunk_id
         LEFT JOIN sources AS s ON s.id = ch.source_id
-        WHERE g.question_id = ?
+        WHERE g.question_id = ? AND g.id LIKE ?
         GROUP BY g.id, g.summary, g.families, g.answers, g.position
         ORDER BY g.position
         """,
-        [question_id],
+        [question_id, f"{question_id}:{prefix}%"],
     ).fetchall()
     by_id: dict[str, list[str]] = {}
     for gid, summary, families, answers, url in rows:

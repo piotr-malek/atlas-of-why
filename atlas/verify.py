@@ -88,10 +88,10 @@ def verify(
     text = (db.data_dir() / rel_path).read_text()
     digest = content_hash(text)
     front, body = lint.split_entry(text)
+    pairs = [(name, sentence) for name, part in lint.sections(body) for sentence in lint.sentences(part)]
     checked = [
         (section, sentence, sentence_key(sentence), lint.markers(sentence))
-        for section, section_text in lint.sections(body)
-        for sentence in lint.sentences(section_text)
+        for section, sentence in pairs + lint.visit_sentences(front)
     ]
     client = client or llm.default_client()
     kept = {r["key"]: Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")}) for r in reuse or []}

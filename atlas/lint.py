@@ -9,6 +9,12 @@ MARKER = re.compile(r"\[c:([^\]]+)\]")
 NEED = re.compile(r"\[\[NEED:?[^\]]*\]\]")
 SENTENCE = re.compile(r"(?:(?<=[.!?])(?<!\b[A-Z]\.)|(?<=\]))\s+(?=[A-Z“\"(])")
 FOOTNOTE_LIKE = re.compile(r"\[\^\d+\]")
+VISIT_FIELDS = {
+    "see": "What you'll see",
+    "getting_there": "Getting there",
+    "best_time": "Best time",
+    "good_to_know": "Good to know",
+}
 
 
 @dataclass(frozen=True)
@@ -26,6 +32,16 @@ def split_entry(text: str) -> tuple[dict, str]:
 def sections(body: str) -> list[tuple[str, str]]:
     parts = re.split(r"^## +(.+?)\s*$", body, flags=re.M)
     return [(parts[i].strip(), parts[i + 1].strip()) for i in range(1, len(parts), 2)]
+
+
+def visit_sentences(front: dict) -> list[tuple[str, str]]:
+    """(section, sentence) for every sentence of the visitor block in the front matter."""
+    return [
+        (f"Visit: {label}", sentence)
+        for key, label in VISIT_FIELDS.items()
+        if (value := (front.get("visit") or {}).get(key))
+        for sentence in sentences(value)
+    ]
 
 
 def words(text: str) -> int:
@@ -101,8 +117,31 @@ def lint(text: str, place_names: list[str], known_refs: set[str]) -> list[Proble
     if not lo <= total <= hi:
         warn("body", f"{total} words (want {lo}–{hi})")
 
+    visit = front.get("visit") or {}
+    if not visit:
+        warn("visit", "no visitor block")
+    elif not all((front.get("place") or {}).get(k) for k in ("name", "region", "country")):
+        err("place", "needs name, region and country")
+    for key, value in visit.items():
+        if key not in VISIT_FIELDS:
+            err("visit", f"unknown field {key}")
+            continue
+        lo, hi = rules["visit_words"][key]
+        if not lo <= (n := words(str(value))) <= hi:
+            warn(f"Visit: {VISIT_FIELDS[key]}", f"{n} words (want {lo}–{hi})")
+    for where, sentence in visit_sentences(front):
+        if not MARKER.search(sentence):
+            warn(where, f"no citation: “{sentence[:90]}”")
+
     everything = " ".join(
-        [title, str(front.get("dek", "")), body, *map(str, notice), *map(str, front.get("open_questions") or [])]
+        [
+            title,
+            str(front.get("dek", "")),
+            body,
+            *map(str, notice),
+            *map(str, front.get("open_questions") or []),
+            *map(str, visit.values()),
+        ]
     )
     for phrase in style["banned"]:
         if re.search(rf"\b{re.escape(phrase)}\b", everything, flags=re.I):

@@ -85,13 +85,16 @@ def read(
     http: Http,
     client=None,
     progress=None,
+    asks: dict[str, str] | None = None,
+    topic: str = "reader_question",
 ) -> tuple[list[dict], list[dict]]:
-    """The local model reads every page for the plan's questions; code keeps a claim only if its quote is there."""
+    """The local model reads every page for the questions; code keeps a claim only if its quote is there."""
     settings = config.settings()["read"]
     widen = config.settings()["thresholds"]["span_widen_sentences"]
     fuzzy = config.settings()["thresholds"]["quote_fuzzy_min"]
-    sections = plans.section_of(story_plan)
-    questions = "\n".join(f"{qid}: {q}" for qid, q in plans.question_ids(story_plan).items())
+    sections = plans.section_of(story_plan) if asks is None else {}
+    ids = plans.question_ids(story_plan) if asks is None else asks
+    questions = "\n".join(f"{qid}: {q}" for qid, q in ids.items())
     client = client or llm.Ollama()
     kept: list[dict] = []
     rejected: list[dict] = []
@@ -125,11 +128,18 @@ def read(
                 if not match.ok:
                     rejected.append({**row, "reason": match.reason, "score": match.score})
                     continue
-                answers = [a for a in r.question_ids if a in sections or a.startswith("q")]
-                topic = next((sections[a] for a in answers if a in sections), "reader_question")
+                answers = [a for a in r.question_ids if a in sections or a in ids or a.startswith("q")]
+                found_topic = next((sections[a] for a in answers if a in sections), topic)
                 span = quotes.widen(text, match.span, r.claim, widen)
                 kept.append(
-                    {**row, "source_kind": kind, "topic": topic, "answers": answers, "span": span, "score": match.score}
+                    {
+                        **row,
+                        "source_kind": kind,
+                        "topic": found_topic,
+                        "answers": answers,
+                        "span": span,
+                        "score": match.score,
+                    }
                 )
         if progress:
             progress(n, len(pages), len(kept))

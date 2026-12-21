@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -26,8 +27,17 @@ class Verdicts(BaseModel):
     sentences: list[KeyedVerdict]
 
 
+NOTE_TARGET = re.compile(r"\]\(note:[a-z0-9-]+\)")
+
+
 def sentence_key(sentence: str) -> str:
-    return hashlib.sha256(" ".join(sentence.split()).encode()).hexdigest()[:12]
+    """The sentence's words and markers; which note a link points to does not change what it claims."""
+    return hashlib.sha256(" ".join(NOTE_TARGET.sub("]", sentence).split()).encode()).hexdigest()[:12]
+
+
+def latest(slug: str) -> list[dict] | None:
+    reports = sorted((workbench() / "verify").glob(f"{slug}-*.json"), key=lambda p: p.stat().st_mtime)
+    return json.loads(reports[-1].read_text()) if reports else None
 
 
 def keyed(text: str) -> list[tuple[str, str, str]]:
@@ -87,7 +97,7 @@ def verify(
     client=None,
     reuse: list[dict] | None = None,
 ) -> Path:
-    """Check every sentence; with reuse (an earlier report's results), only sentences whose text changed."""
+    """Check the sentences that changed since the last report (or reuse) and their neighbours; refresh checks all."""
     slug_row = con.execute("SELECT question_id, path FROM entries WHERE slug = ?", [slug]).fetchone()
     if not slug_row:
         raise KeyError(f"no entry {slug}")
@@ -97,7 +107,14 @@ def verify(
     front, _ = lint.split_entry(text)
     checked = [(section, sentence, key, lint.markers(sentence)) for section, sentence, key in keyed(text)]
     client = client or llm.default_client()
+    if reuse is None and not refresh:
+        reuse = latest(slug)
     kept = {r["key"]: Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")}) for r in reuse or []}
+    changed = [i for i, c in enumerate(checked) if c[2] not in kept]
+    for i in changed:
+        for j in (i - 1, i + 1):
+            if 0 <= j < len(checked) and checked[j][0] == checked[i][0]:
+                kept.pop(checked[j][2], None)
     todo = [c for c in checked if c[2] not in kept]
     verdicts = kept | (_batch(con, slug, front.get("title", slug), question_id, todo, refresh, client) if todo else {})
     missing = Verdict(verdict="unsupported", problem="the checker returned no verdict for this sentence")

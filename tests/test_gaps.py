@@ -32,7 +32,8 @@ def setup(con, data_dir):
         "---\ntitle: Why is Kuttanad low?\ndek: Low.\nvisit:\n  see: Boats leave the jetty. [c:v001]\n"
         "  good_to_know: There is no ticket. [c:v002]\n---\n\n"
         f"## Opening\n\n{OPENING}\n\n## Land and water\n\n{NOTE_ONLY} {PARTLY}\n\n"
-        "Farmers pump the fields dry. [c:r002] Again, field 3 lies low and wet. [c:r001]\n"
+        "Farmers pump the fields dry. [c:r002] Again, field 3 lies low and wet. [c:r001]\n\n"
+        "## Questions readers ask\n\n**Is it low?** Yes, field 4 lies low and wet. [c:r001]\n"
     )
     con.execute("INSERT INTO entries (slug, question_id, status, path) VALUES ('k', 'q1', 'draft', ?)", [str(path)])
 
@@ -56,7 +57,10 @@ def setup(con, data_dir):
     told = review.Review(
         checklist={f"K{i}": item for i in range(1, 10)},
         reader_questions=[],
-        repeats=[{"first": "Field 3 lies low and wet all the year round.", "second": "Again, field 3 lies low"}],
+        repeats=[
+            {"first": "Field 3 lies low and wet all the year round.", "second": "Again, field 3 lies low"},
+            {"first": "Field 4 lies low and wet all the year round.", "second": "Yes, field 4 lies low"},
+        ],
     )
     (folder / "k-0.json").write_text(told.model_dump_json())
     return path
@@ -74,6 +78,7 @@ def test_find_lists_every_kind_of_gap(con, data_dir):
     repeat = found[f"repeat:{verify.sentence_key('Again, field 3 lies low and wet. [c:r001]')}"]
     assert repeat.keys[0] == verify.sentence_key("Field 3 lies low and wet all the year round. [c:r001]")
     assert {g.kind for g in found.values() if g.ask is None} == {"length", "repeat"}
+    assert sum(g.kind == "repeat" for g in found.values()) == 1
 
 
 def test_research_reads_new_pages_and_numbers_gap_claims_on(con, data_dir, monkeypatch):

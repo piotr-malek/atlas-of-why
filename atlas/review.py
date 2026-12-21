@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Literal
 
 import duckdb
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from atlas import db, lint, llm
 from atlas.draft import content_hash
@@ -45,9 +45,15 @@ class Checklist(BaseModel):
     K9: Item
 
 
+class Repeat(BaseModel):
+    first: str = Field(description="exact words from the first place the fact appears")
+    second: str = Field(description="exact words from the later place that tells it again")
+
+
 class Review(BaseModel):
     checklist: Checklist
     reader_questions: list[Asked]
+    repeats: list[Repeat] = Field(default_factory=list)
 
 
 def review(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, client=None) -> tuple[Path, Review]:
@@ -89,7 +95,16 @@ def review(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, 
     order = {"high": 0, "medium": 1, "low": 2}
     for q in sorted(asked, key=lambda q: (q.answered == "yes", order[q.importance])):
         lines.append(f"- {q.importance}, answered {q.answered}: {q.question}")
+    if result.repeats:
+        lines += ["", "## Told twice", ""]
+        lines += [f"- “{r.first}” / “{r.second}”" for r in result.repeats]
     path = folder / f"{slug}-{digest}.md"
     path.write_text("\n".join(lines) + "\n")
     (folder / f"{slug}-{digest}.json").write_text(json.dumps(result.model_dump(), ensure_ascii=False, indent=1))
     return path, result
+
+
+def latest(slug: str) -> Review | None:
+    """The newest saved review of the entry, whatever text it read."""
+    found = sorted((workbench() / "reviews").glob(f"{slug}-*.json"), key=lambda p: p.stat().st_mtime)
+    return Review.model_validate_json(found[-1].read_text()) if found else None

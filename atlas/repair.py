@@ -1,3 +1,4 @@
+import json
 from typing import Literal
 
 import duckdb
@@ -100,3 +101,16 @@ def repair(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict], *, cl
     if done:
         entry.path.write_text(new_text)
     return done
+
+
+def verify_and_repair(con: duckdb.DuckDBPyConnection, slug: str, reuse: list[dict] | None = None):
+    """Verify, then up to two rounds of repair, each re-checking only the sentences it changed."""
+    report = verify.verify(con, slug, reuse=reuse)
+    fixed = 0
+    for _ in range(2):
+        results = json.loads(report.with_suffix(".json").read_text())
+        if not (done := repair(con, slug, results)):
+            break
+        fixed += done
+        report = verify.verify(con, slug, reuse=results)
+    return report, fixed

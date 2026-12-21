@@ -1,5 +1,6 @@
 import json
 from dataclasses import dataclass
+from urllib.parse import urlparse
 
 import duckdb
 from pydantic import BaseModel, Field, ValidationError
@@ -40,6 +41,14 @@ class Lead(BaseModel):
 
 class Leads(BaseModel):
     leads: list[Lead]
+
+
+def host(url: str) -> str:
+    return (urlparse(url).hostname or "").removeprefix("www.")
+
+
+def blocked(url: str) -> bool:
+    return host(url) in config.settings()["read"]["blocked_hosts"]
 
 
 def chunks(text: str, size: int) -> list[str]:
@@ -103,6 +112,9 @@ def read(
         if page.url in seen:
             continue
         seen.add(page.url)
+        if blocked(page.url):
+            rejected.append({"url": page.url, "claim": "", "quote": "", "reason": "blocked host", "score": 0})
+            continue
         text, title = page.text, page.title
         if text is None:
             fetched = fetch(http, page.url)

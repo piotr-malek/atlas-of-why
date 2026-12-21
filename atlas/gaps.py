@@ -315,7 +315,7 @@ def fill(
     new_refs = research_gaps(
         con, slug, found, http=http, urls=list(urls), client=client, reader=reader, progress=progress
     )
-    revised = revise(con, slug, found, new_refs, client=reviser)
+    revised = revise(con, slug, [g for g in found if g.kind != "repeat"], new_refs, client=reviser)
     if revised:
         repair.verify_and_repair(con, slug, reuse=verify.latest_results(con, slug))
     left = find(con, slug)

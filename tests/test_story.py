@@ -134,11 +134,14 @@ def test_repair_keeps_a_reader_question_split_into_the_sentence():
     assert "**Is it safe? What about 2018?** Floods come. [c:r1]\n" in new
 
 
-def test_verify_with_reuse_sends_only_the_changed_sentences(con, data_dir):
+def test_verify_rechecks_only_changed_sentences_and_their_neighbours(con, data_dir):
     load_question(con)
     path = data_dir / "workbench" / "drafts" / "k.md"
     path.parent.mkdir(parents=True)
-    path.write_text("---\ntitle: K\n---\n\n## Opening\n\nThe fields lie low. [c:r001] Farmers pump. [c:r002]\n")
+    path.write_text(
+        "---\ntitle: K\n---\n\n## Opening\n\nThe fields lie low. [c:r001] Farmers pump. [c:r002]\n\n"
+        "## Change\n\nRain falls. [c:r001] Then [mud builds up](note:mud). [c:r002]\n"
+    )
     con.execute("INSERT INTO entries (slug, question_id, status, path) VALUES ('k', 'q1', 'draft', ?)", [str(path)])
 
     def verdicts(prompt: str) -> dict:
@@ -146,11 +149,14 @@ def test_verify_with_reuse_sends_only_the_changed_sentences(con, data_dir):
         return {"sentences": [{"key": k, "verdict": "supported"} for k in keys]}
 
     client, calls = claude(verdicts)
-    first = json.loads(verify.verify(con, "k", client=client).with_suffix(".json").read_text())
-    path.write_text(path.read_text().replace("Farmers pump.", "Farmers pump the water out."))
-    second = json.loads(verify.verify(con, "k", client=client, reuse=first).with_suffix(".json").read_text())
-    assert len(calls) == 2 and "Farmers pump the water out." in calls[1] and "The fields lie low." not in calls[1]
-    assert [r["verdict"] for r in second] == ["supported", "supported"]
+    verify.verify(con, "k", client=client)
+    path.write_text(
+        path.read_text().replace("Farmers pump.", "Farmers pump the water out.").replace("note:mud", "note:silt")
+    )
+    second = json.loads(verify.verify(con, "k", client=client).with_suffix(".json").read_text())
+    assert len(calls) == 2 and "Farmers pump the water out." in calls[1] and "The fields lie low." in calls[1]
+    assert "Rain falls." not in calls[1] and "mud builds up" not in calls[1]
+    assert [r["verdict"] for r in second] == ["supported"] * 4
 
 
 class FakeOllama:

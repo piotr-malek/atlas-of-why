@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-21. Read this first. History and older detail are in `docs/handoff_archive.md`, which you rarely need.
+Last updated: 2026-12-21 (afternoon). Read this first. History and older detail are in `docs/handoff_archive.md`, which you rarely need.
 
 ## State in one paragraph
 
@@ -27,6 +27,9 @@ The data platform (GitHub Actions, dbt, the `data` branch), the site (Astro, Del
 | science notes, lint, first-reader review (checklist K1–K9) | Sonnet | `notes.py`, `lint.py`, `review.py` | ~$0.3 |
 | verify every sentence against its claims' quotes | Sonnet | `verify.py`, `prompts/verify_batch.md` | ~$0.15 |
 | repair flagged sentences (keep each sentence's job, no source wording, no repeats), re-verify only changed sentences; up to 2 rounds | Opus | `repair.py`, `prompts/repair.md` v3 | ~$0.25 |
+| **gaps** (since 2026-12-21): find what is still weak (open verify items, note-only sentences, blocked-site citations, "what you'll see" from < 4 sites, sections over limit, repeats from the review), Sonnet finds pages for the evidence gaps, gemma reads them (claims `g001…`, `research/<qid>.gaps.json`), Opus revises only the listed sentences, verify + repair; `gaps/<slug>-<hash>.md` lists what is left | Sonnet + gemma + Opus | `gaps.py`, `prompts/gaps_find.md`, `prompts/revise.md` v4 | ~$0.4 |
+
+`atlas gaps <slug> [--url U …]` runs the gaps step alone, with extra pages to read. Repeats are only listed for the editor (auto-fixing them cut hooks in all four test runs). `config/settings.toml` `[read] blocked_hosts` (airial.travel) and `[gaps]` hold the thresholds. Pages that refuse bots (MDPI, unipi.it, ekwma.wb.gov.in) come back "not fetchable": a human must read those.
 
 Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and rejected claims), `drafts/<slug>.md`, `notes/`, `reviews/`, `verify/<slug>-<hash>.md|json`, `overrides/<slug>.yaml` (accepted sentences). Then Piotr edits, `atlas lint`, `atlas verify`, `atlas approve`, and (only after asking) `atlas publish`.
 
@@ -43,13 +46,13 @@ Piotr approved the location line and the "Now / visiting" block (gemma researche
 - **Visitor block (`atlas visit <slug>`, 0dd4c11):** Sonnet WebSearch finds 6–10 visitor pages (`prompts/visit_find.md`), plus Wikivoyage (place + linked, ≤ 3, not the country page) and the English Wikipedia article; gemma reads them for six fixed visitor questions (`visit.QUESTIONS`); claims load as `v001…` beside the story's `r…` (`research.load(prefix="v")`), saved in `research/<qid>.visit.json`. Opus writes `place` (name, region, country) and `visit` (see, getting_there, best_time, good_to_know) into the draft's front matter (`prompts/visit.md`); verify and repair cover those sentences; lint checks words (`[entry] visit_words`) and markers. `atlas story` runs it after the draft. Site: hero kicker = "name · region, country · Open in Maps", block under the hero with this week's river line. ~$0.3/story list price.
 - **Done 2026-12-21 00:25:** visitor blocks for the three live stories researched (10–11 pages, 140–220 claims each), verified, lightly edited in session (plainer best-time lines, KSRTC glossed), approved and published (6aa5122, 57a2a88, c398097). Wayback was unreachable, so those runs saved no archive copies. One visitor source, airial.travel (an AI trip planner), backs only Salt Lake's "no ticket, few facilities": Piotr may want it swapped.
 - **Picks:** Indus = Mohenjo-daro `Q5725-cf634a81` (did the Indus leave the city?); Maldives = Hulhumalé `Q1636296-68eef93c` (an island raised from pumped sand against sea-level rise); Inle = `Q1043461-8e4a9b18` (why the lake rises ~1.5 m in the rains). Inle Lake had no cards (outside the 400 pre-shortlist): `config/seasons/s01.yaml` `include:` lists it; `atlas season s01 --included-only` + `atlas questions s01 --qid Q1043461` wrote its cards. Points added for all three; data synced.
-- **Drafts ready for Piotr (status verified, NOT approved):** `drafts/inle-lake.md`, `drafts/mohenjo-daro.md`, `drafts/hulhumale.md` (workbench 4800172). 40–41 story pages and 11–13 visitor pages each. Session edits narrowed ~25 sentences to what their sources say; overrides in `overrides/<slug>.yaml`. Points for Piotr: Inle's key mechanism sentence ("more water pours in than leaves") rests on the general rule in note `lake-water-balance-seasonal-level` (no source measures the outflow), and its Opening and People sections both mention stilt houses; Inle Opening is 136 words, Land and water 337 (lint warns). Mohenjo-daro answers "no big jump of the river; the flood faded with the monsoon; salt now eats the bricks". Hulhumalé's sights are thin in the visitor sources (new buildings, a beach, the Breakwater cafe).
+- **Drafts ready for Piotr (status verified, NOT approved):** `drafts/inle-lake.md`, `drafts/mohenjo-daro.md`, `drafts/hulhumale.md`; Salt Lake's draft is edited too (live site unchanged, needs approve + publish). After the gaps run (workbench 09588d5): Inle's mechanism now says no one measures the outflow [r177] and links the lake rule to its note (override f1ba40fe8a72, Piotr to check), Opening no longer repeats the stilts, Land and water 330 words (lint warns); Hulhumalé's sights name Central Park and Hulhumalé Mosque (tripoto, pack-lightly: blog-level); Salt Lake's visitor block drops airial.travel and with it "no ticket, few facilities" (no reliable source; Nalban's Rs 30 gate fee only on yometro), getting there now from Outlook Traveller; Mohenjo-daro: one repeated line cut. Repeats still listed in `gaps/` for Salt Lake (2) and Mohenjo-daro (1).
 - **Verify is stricter on each pass:** re-checking an edited draft flags sentences an earlier pass accepted (2–6 per pass here); it took 3–5 passes per draft to clear.
 - **read crash fixed (a150981):** gemma output cut off on long or Sindhi pages raised a ValidationError and killed `atlas story`; `read.read` now records that passage as rejected and goes on.
 
 ## Next steps
 
-1. Piotr reviews the three new drafts (Inle, Mohenjo-daro, Hulhumalé) and the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).
+1. Piotr reviews the three new drafts (Inle, Mohenjo-daro, Hulhumalé), Salt Lake's edited visitor block and the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).
 2. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
 3. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.
 
@@ -85,7 +88,7 @@ In order. Groups 1–2 done 2026-12-20 (e9139d1, c227d2a, 3382af3, bf17f01): map
 ## Facts a new session needs
 
 - Laptop CLI: `uv run python -m atlas <cmd>` (Mac quirk, see CLAUDE.md). Scripts that import `atlas`: `env -u VIRTUAL_ENV PYTHONPATH=$PWD uv run python -B …`. `atlas-data` locally: `uv run python -c "import sys; from atlas.data_cli import app; sys.argv=['atlas-data', ...]; app()"`.
-- Before every push: `uv run ruff check . && uv run ruff format --check . && uv run pytest -q` (211 tests), plus the dbt CI build when dbt changes.
+- Before every push: `uv run ruff check . && uv run ruff format --check . && uv run pytest -q` (228 tests), plus the dbt CI build when dbt changes.
 - `ATLAS_DATA_DIR` points every command at another data folder (DB, workbench, caches): use a copy for experiments.
 - The local DuckDB is locked while a pipeline command runs; read it with `duckdb.connect(path, read_only=True)` only when nothing writes. Don't commit code or config a running chain will reach (steps import modules lazily; settings are cached from process start).
 - Long runs: `nohup caffeinate -i … > data/logs/<name>.log 2>&1 &`. Lid-close pauses them.

@@ -245,7 +245,8 @@ def test_research_reads_local_sources_and_search_leads_and_replaces_the_claims(c
     result = read.research_question(con, question, plan, http=None, client=client, reader=fake)
     assert result == {"pages": 2, "claims": 2, "rejected": 0}
     assert asked["titles"] == ["Polder"] and asked["queries"] == ["Kuttanad pumps"]
-    assert "Who pays for the pumps?" in asked["asks"] and len(calls) == 1
+    assert "Who pays for the pumps?" in asked["asks"] and len(calls) == 2
+    assert "q1: Is the rice safe?" in calls[1] and "q2:" not in calls[1] and "journal.org" in calls[1]
     rows = con.execute("SELECT summary, families, answers FROM claim_groups WHERE question_id = 'q1' ORDER BY position")
     assert rows.fetchall() == [("The land is low.", ["wikipedia"], ["q3"]), ("Farmers pump.", ["other"], ["q2"])]
     assert (data_dir / "workbench" / "research" / "q1.json").exists()

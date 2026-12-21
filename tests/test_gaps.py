@@ -1,7 +1,8 @@
 import json
 import re
+import subprocess
 
-from atlas import gaps, read, research, review, verify
+from atlas import gaps, llm, read, repair, research, review, verify
 from atlas.http import Http
 from tests.test_story import claim, claude, load_question
 
@@ -109,7 +110,18 @@ def test_research_reads_new_pages_and_numbers_gap_claims_on(con, data_dir, monke
     assert con.execute("SELECT count(*) FROM claim_groups WHERE id LIKE 'q1:g%'").fetchone()[0] == 2
 
 
-def test_revise_rewrites_only_listed_sentences_and_hides_blocked_claims(con, data_dir):
+def claude_with_system(reply_for):
+    calls = []
+
+    def run(cmd, input, **kwargs):
+        calls.append((cmd[cmd.index("--system-prompt") + 1], input))
+        out = {"is_error": False, "structured_output": reply_for(input), "usage": {}, "total_cost_usd": 0.01}
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(out), stderr="")
+
+    return llm.ClaudeCode(runner=run), calls
+
+
+def test_repair_fixes_only_listed_sentences_and_lists_claims_in_the_system_prompt(con, data_dir):
     path = setup(con, data_dir)
     found = [g for g in gaps.find(con, "k") if g.kind in ("evidence", "source")]
     note_key = verify.sentence_key(NOTE_ONLY)
@@ -120,12 +132,62 @@ def test_revise_rewrites_only_listed_sentences_and_hides_blocked_claims(con, dat
             {"key": "not-listed", "action": "delete"},
         ]
     }
-    client, calls = claude(lambda _: fixes)
-    assert gaps.revise(con, "k", found, [], client=client) == 2
+    client, calls = claude_with_system(lambda _: fixes)
+    assert repair.repair(con, "k", found, [], client=client) == 2
     text = path.read_text()
     assert "The lake rises about a metre in the rains. [c:r003]" in text and NOTE_ONLY not in text
-    assert "good_to_know" not in text and "v001 Boats leave the jetty." in calls[0]
-    assert "v002" not in calls[0].split("All claim ids you may cite")[1]
+    system, user = calls[0]
+    assert "good_to_know" not in text and "v001 Boats leave the jetty." in system
+    assert "v002" not in system and "All claim ids" not in user
+    assert "Checker's suggestion" not in user and "partly: two metres not backed" in user
+    assert con.execute("SELECT cost_usd FROM runs WHERE step = 'repair'").fetchone()[0] == 0.01
+
+
+def test_close_repairs_flags_and_free_checks_once_then_reviews_and_reports(con, data_dir):
+    path = setup(con, data_dir)
+    item = {"passed": True, "failures": []}
+    told = {
+        "checklist": {f"K{i}": item for i in range(1, 10)},
+        "reader_questions": [],
+        "repeats": [{"first": "Field 3 lies low and wet all the year round.", "second": "Again, field 3 lies low"}],
+    }
+
+    def reply(prompt: str) -> dict:
+        if prompt.startswith("Story"):
+            return told
+        if "Problems to fix" in prompt:
+            assert "repeat" not in prompt.split("The sentences you may change")[0]
+            return {
+                "fixes": [
+                    {
+                        "key": verify.sentence_key(PARTLY),
+                        "action": "rewrite",
+                        "text": "The weir holds the lake. [c:r002]",
+                    }
+                ]
+            }
+        keys = re.findall(r"^- ([0-9a-f]{12}) \[", prompt, re.M)
+        return {"sentences": [{"key": k, "verdict": "supported"} for k in keys]}
+
+    client, calls = claude_with_system(reply)
+    checked, fixed, report, left = gaps.close(
+        con, "k", http=None, reuse=verify.latest_results(con, "k"), reviser=client, checker=client, reviewer=client
+    )
+    assert fixed == 1 and "The weir holds the lake. [c:r002]" in path.read_text()
+    verify_calls = [u for _, u in calls if "Sentences, each with its key" in u]
+    assert len(verify_calls) == 1 and "The weir holds the lake. [c:r002]" in verify_calls[0]
+    assert "Field 0" not in verify_calls[0]
+    assert sum("Problems to fix" in u for _, u in calls) == 2 and sum(u.startswith("Story") for _, u in calls) == 1
+    assert {g.kind for g in left} >= {"repeat", "length", "visit"} and "partly" not in report.read_text().split("##")[1]
+
+
+def test_uncovered_lists_the_plan_questions_no_claim_answers():
+    from tests.test_story import PLAN
+
+    assert read.uncovered(PLAN, [claim("Pumps run.", ["q2"])]) == {
+        "q1": "Is the rice safe?",
+        "q3": "[land_and_water] Why is the land so low?",
+    }
 
 
 def test_report_lists_what_is_left_for_the_editor(con, data_dir):

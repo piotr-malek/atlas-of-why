@@ -5,7 +5,7 @@ from pathlib import Path
 
 import duckdb
 
-from atlas import config, dig, draft, entries, lint, llm, read, repair, research, review, verify, visit
+from atlas import config, dig, draft, entries, lint, read, repair, research, review, verify, visit
 from atlas.http import Http
 from atlas.workbench import workbench
 
@@ -35,28 +35,6 @@ def plain(sentence: str) -> str:
     return " ".join(NOTE_LINK.sub("", lint.MARKER.sub("", sentence)).replace("[", "").replace("**", "").split())
 
 
-def keyed(text: str) -> list[tuple[str, str, str]]:
-    """(where, sentence, key) for every sentence verify checks, in order."""
-    front, body = lint.split_entry(text)
-    pairs = [(name, s) for name, part in lint.sections(body) for s in lint.sentences(part)]
-    return [(where, s, verify.sentence_key(s)) for where, s in pairs + lint.visit_sentences(front)]
-
-
-def claim_hosts(con: duckdb.DuckDBPyConnection, question_id: str) -> dict[str, str]:
-    rows = con.execute(
-        """
-        SELECT g.id, s.url
-        FROM claim_groups AS g
-        JOIN claims AS cl ON cl.group_id = g.id
-        JOIN chunks AS ch ON ch.id = cl.chunk_id
-        JOIN sources AS s ON s.id = ch.source_id
-        WHERE g.question_id = ?
-        """,
-        [question_id],
-    ).fetchall()
-    return {gid.removeprefix(f"{question_id}:"): read.host(url) for gid, url in rows}
-
-
 def visit_hosts(con: duckdb.DuckDBPyConnection, question_id: str, hosts: dict[str, str], field_name: str) -> set[str]:
     """Sites behind the claims that answer a visitor field: its visitor question, or this gap in a later round."""
     rows = con.execute(
@@ -72,25 +50,26 @@ def visit_hosts(con: duckdb.DuckDBPyConnection, question_id: str, hosts: dict[st
     return out - {""}
 
 
-def find(con: duckdb.DuckDBPyConnection, slug: str) -> list[Gap]:
-    """What a final read finds still weak: open verify items, note-only or blocked-site sentences,
-    thin visitor lines, sections over their limit, facts told twice."""
+def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None = None) -> list[Gap]:
+    """What is still weak: open verify items, note-only or blocked-site sentences, thin visitor lines,
+    sections over their limit, facts told twice."""
     entry = entries.get(con, slug)
     question = dig.load(con, entry.question_id)
     text = entry.path.read_text()
-    front, body = lint.split_entry(text)
-    rows = keyed(text)
+    front, _ = lint.split_entry(text)
+    rows = verify.keyed(text)
     by_key = {key: (where, s) for where, s, key in rows}
-    hosts = claim_hosts(con, entry.question_id)
+    hosts = research.claim_hosts(con, entry.question_id)
     written = verify.overrides(slug)
     gaps: dict[str, Gap] = {}
 
     def ask(sentence: str) -> str:
         return f"What does the evidence say about {question.place} on this: {plain(sentence)}"
 
-    for r in verify.latest_results(con, slug):
+    for r in verify.latest_results(con, slug) if results is None else results:
         if r["key"] in by_key and r["verdict"] in ("partly", "unsupported") and r["key"] not in written:
-            problem = r["problem"] or "not backed by its claims"
+            problem = f"{r['verdict']}: {r['problem'] or 'not backed by its claims'}"
+            problem += f" Checker's suggestion: {r['fix']}" if r.get("fix") else ""
             gaps[r["key"]] = Gap(r["key"], "evidence", r["section"], problem, [r["key"]], ask(r["sentence"]))
     for where, sentence, key in rows:
         if key in gaps:
@@ -176,40 +155,31 @@ def research_gaps(
         return []
     entry = entries.get(con, slug)
     question = dig.load(con, entry.question_id)
-    countries = {c.iso2: c.name for c in config.scope().countries}
     store = saved(question.id)
     before = set(store["pages"])
     for name in (f"{question.id}.json", f"{question.id}.visit.json"):
         path = workbench() / "research" / name
         before |= set(json.loads(path.read_text())["pages"]) if path.exists() else set()
-    leads, _ = llm.chat_json(
+    problems = {g.id: f"{g.ask} ({g.problem})" for g in gaps if g.ask}
+    kept, rejected, pages = read.more(
         con,
-        llm.prompt("gaps_find"),
-        {
-            "place": question.place,
-            "country": countries.get(question.country, question.country),
-            "title": lint.split_entry(entry.path.read_text())[0].get("title", slug),
-            "gaps": "\n".join(f"{g.id}: {g.ask} ({g.problem})" for g in gaps if g.ask),
-            "read": "\n".join(sorted({read.host(u) for u in before})) or "(none)",
-        },
-        read.Leads,
-        step="gaps_find",
+        question,
+        problems,
+        before,
         entity=slug,
-        client=client or llm.ClaudeCode(),
-        tools=["WebSearch"],
-        allowed=["WebSearch"],
-    )
-    found = [read.Page(url=u) for u in urls] + [read.Page(url=lead.url, title=lead.title) for lead in leads.leads]
-    pages = [p for p in found if p.url in urls or (p.url not in before and not read.blocked(p.url))]
-    pages = list({p.url: p for p in pages}.values())[: config.settings()["gaps"]["max_pages"] + len(urls)]
-    kept, rejected = read.read(
-        con, question, None, pages, http=http, client=reader, progress=progress, asks=asks, topic="gap"
+        title=lint.split_entry(entry.path.read_text())[0].get("title", slug),
+        http=http,
+        urls=list(urls),
+        topic="gap",
+        client=client,
+        reader=reader,
+        progress=progress,
     )
     start = len(store["kept"])
     for n, c in enumerate(kept, start=start + 1):
         c["position"] = n
     store = {
-        "pages": store["pages"] + [p.url for p in pages if p.url not in store["pages"]],
+        "pages": store["pages"] + [u for u in pages if u not in store["pages"]],
         "kept": store["kept"] + kept,
         "rejected": store["rejected"] + rejected,
     }
@@ -221,51 +191,6 @@ def research_gaps(
         mine = [c for c in kept if g.id in c["answers"]]
         g.found, g.pages = len(mine), sorted({c["url"] for c in mine})
     return [f"g{c['position']:03d}" for c in kept]
-
-
-def revise(con: duckdb.DuckDBPyConnection, slug: str, gaps: list[Gap], new_refs: list[str], *, client=None) -> int:
-    """Opus closes the gaps with the smallest change to the listed sentences."""
-    entry = entries.get(con, slug)
-    text = entry.path.read_text()
-    rows = {key: (where, s) for where, s, key in keyed(text)}
-    keys = list(dict.fromkeys(k for g in gaps for k in g.keys if k in rows))
-    if not keys:
-        return 0
-    hosts = claim_hosts(con, entry.question_id)
-    refs = list(dict.fromkeys([r for k in keys for r in lint.markers(rows[k][1])] + new_refs))
-    claims = con.execute(
-        "SELECT id, summary FROM claim_groups WHERE question_id = ? ORDER BY id", [entry.question_id]
-    ).fetchall()
-    allowed = [
-        (ref, summary)
-        for gid, summary in claims
-        if not read.blocked(f"https://{hosts.get(ref := gid.removeprefix(entry.question_id + ':'), '')}/")
-    ]
-    fixes, _ = llm.chat_json(
-        con,
-        llm.prompt("revise"),
-        {
-            "title": slug,
-            "text": text,
-            "gaps": "\n".join(f"- {g.id} | {g.kind} | {g.where}: {g.problem}" for g in gaps),
-            "sentences": "\n".join(f"- {k} | {rows[k][0]} | {rows[k][1]}" for k in keys),
-            "evidence": verify.evidence_for(con, entry.question_id, refs),
-            "claims": "\n".join(f"{ref} {summary}" for ref, summary in allowed),
-        },
-        repair.Fixes,
-        step="revise",
-        entity=slug,
-        client=client,
-    )
-    fixes.fixes = [
-        f.model_copy(update={"text": draft.normalise_markers(f.text)}) if f.text else f
-        for f in fixes.fixes
-        if f.key in rows
-    ]
-    new_text, done = repair.apply(text, {k: rows[k][1] for k in keys}, fixes.fixes)
-    if done:
-        entry.path.write_text(new_text)
-    return done
 
 
 def report(slug: str, text: str, found: list[Gap], left: list[Gap], revised: int, pages: list[str]) -> Path:
@@ -281,11 +206,11 @@ def report(slug: str, text: str, found: list[Gap], left: list[Gap], revised: int
         "",
         *([f"- {g.kind}, {g.where}: {g.problem}" for g in left] or ["- none"]),
         "",
-        "## Found at the end of the run",
+        "## Fixed or tried during the run",
         "",
     ]
     for g in found:
-        lines.append(f"- {g.kind}, {g.where}: {g.problem}" + (f" ({g.found} new claims)" if g.ask else ""))
+        lines.append(f"- {g.kind}, {g.where}: {g.problem}" + (f" ({g.found} new claims)" if g.pages else ""))
         lines += [f"  - {u}" for u in g.pages]
     path.write_text("\n".join(lines) + "\n")
     path.with_suffix(".json").write_text(
@@ -294,30 +219,50 @@ def report(slug: str, text: str, found: list[Gap], left: list[Gap], revised: int
     return path
 
 
-def fill(
+def close(
     con: duckdb.DuckDBPyConnection,
     slug: str,
     *,
-    http: Http,
+    http: Http | None,
     urls: list[str] = (),
+    reuse: list[dict] | None = None,
     client=None,
     reader=None,
     reviser=None,
+    checker=None,
+    reviewer=None,
     progress=None,
-) -> tuple[Path, list[Gap]]:
-    """One round: find the gaps, research those that need evidence, revise, verify and repair, report what is left."""
+) -> tuple[Path, int, Path, list[Gap]]:
+    """Verify; repair round 1 on the checker's flags and the free checks; search and read only for what round 1
+    could not back, then round 2; review once; report what is left for the editor."""
     entry = entries.get(con, slug)
     reload(con, entry.question_id)
-    review.review(con, slug, client=reviser)
-    found = find(con, slug)
-    if not found and not urls:
-        return report(slug, entry.path.read_text(), [], [], 0, []), []
-    new_refs = research_gaps(
-        con, slug, found, http=http, urls=list(urls), client=client, reader=reader, progress=progress
-    )
-    revised = revise(con, slug, [g for g in found if g.kind != "repeat"], new_refs, client=reviser)
-    if revised:
-        repair.verify_and_repair(con, slug, reuse=verify.latest_results(con, slug))
+    written = verify.overrides(slug)
+    checked = verify.verify(con, slug, reuse=reuse, client=checker)
+    fixed, tried, new_refs = 0, {}, []
+    if urls and http is not None:
+        wanting = [g for g in find(con, slug) if g.ask]
+        new_refs = research_gaps(con, slug, wanting, http=http, urls=list(urls), client=client, reader=reader)
+        tried |= {g.id: g for g in wanting}
+    for round_ in (1, 2):
+        results = json.loads(checked.with_suffix(".json").read_text())
+        todo = [
+            g
+            for g in find(con, slug, results)
+            if g.kind != "repeat" and not (g.kind == "evidence" and set(g.keys) <= set(written))
+        ]
+        if not todo:
+            break
+        wanting = [g for g in todo if g.ask]
+        if round_ == 2 and http is not None and wanting:
+            new_refs += research_gaps(con, slug, wanting, http=http, client=client, reader=reader, progress=progress)
+        tried |= {g.id: g for g in todo}
+        if not (done := repair.repair(con, slug, todo, new_refs, client=reviser)):
+            break
+        fixed += done
+        checked = verify.verify(con, slug, reuse=results, client=checker)
+    review.review(con, slug, client=reviewer)
     left = find(con, slug)
-    pages = sorted({u for g in found for u in g.pages})
-    return report(slug, entry.path.read_text(), found, left, revised, pages), left
+    pages = sorted({u for g in tried.values() for u in g.pages})
+    path = report(slug, entry.path.read_text(), list(tried.values()), left, fixed, pages)
+    return checked, fixed, path, left

@@ -4,6 +4,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
 
 import duckdb
 from pydantic import BaseModel
@@ -53,6 +54,24 @@ def check(found: list[Found], http: Http) -> tuple[list[dict], list[dict]]:
         span = quotes.widen(page.text, match.span, f.claim, thresholds["span_widen_sentences"])
         kept.append({**f.model_dump(), "span": span, "score": match.score})
     return kept, rejected
+
+
+def claim_hosts(con: duckdb.DuckDBPyConnection, question_id: str) -> dict[str, str]:
+    """Claim id (r001…) → the site its source page is on."""
+    rows = con.execute(
+        """
+        SELECT g.id, s.url
+        FROM claim_groups AS g
+        JOIN claims AS cl ON cl.group_id = g.id
+        JOIN chunks AS ch ON ch.id = cl.chunk_id
+        JOIN sources AS s ON s.id = ch.source_id
+        WHERE g.question_id = ?
+        """,
+        [question_id],
+    ).fetchall()
+    return {
+        gid.removeprefix(f"{question_id}:"): (urlparse(url).hostname or "").removeprefix("www.") for gid, url in rows
+    }
 
 
 def load(

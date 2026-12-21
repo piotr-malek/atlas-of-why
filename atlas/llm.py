@@ -139,6 +139,7 @@ class ClaudeCode:
             "message": {"content": json.dumps(reply["structured_output"])},
             "prompt_eval_count": prompt_tokens,
             "eval_count": usage.get("output_tokens", 0),
+            "cost_usd": reply.get("total_cost_usd"),
         }
 
 
@@ -168,17 +169,20 @@ def chat_json[T: BaseModel](
     json_schema = schema.model_json_schema()
     key = runs.input_hash(p.system, user, json_schema, num_ctx)
 
-    def work() -> tuple[object, int, int]:
+    def work() -> tuple[object, int, int, float | None]:
         prompt_tokens = output_tokens = 0
+        cost = None
         message = user
         for attempt in range(2):
             extra = {"tools": tools, "allowed": allowed} if tools else {}
             reply = client.chat(model, p.system, message, json_schema, num_ctx, client.settings["temperature"], **extra)
             prompt_tokens += reply.get("prompt_eval_count", 0)
             output_tokens += reply.get("eval_count", 0)
+            if reply.get("cost_usd") is not None:
+                cost = (cost or 0) + reply["cost_usd"]
             content = reply["message"]["content"]
             try:
-                return schema.model_validate_json(content).model_dump(mode="json"), prompt_tokens, output_tokens
+                return schema.model_validate_json(content).model_dump(mode="json"), prompt_tokens, output_tokens, cost
             except ValidationError as e:
                 if attempt == 1:
                     raise

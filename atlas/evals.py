@@ -11,7 +11,19 @@ from atlas import config, db, embed, lint, llm, verify
 from atlas.workbench import workbench
 
 EVALS = config.ROOT / "evals"
-STORY_STEPS = ["plan", "gather_rank", "find", "read", "read_dedupe", "draft", "notes", "review", "verify", "repair"]
+STORY_STEPS = [
+    "plan",
+    "gather_rank",
+    "find",
+    "read",
+    "read_dedupe",
+    "draft",
+    "notes_find",
+    "notes_write",
+    "review",
+    "verify",
+    "repair",
+]
 
 
 def gold(slug: str) -> dict:

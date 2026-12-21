@@ -101,7 +101,6 @@ visit_min_hosts = 4  # sites behind "what you'll see"; 2026-12-21: Hulhumalé's 
 max_pages = 12
 
 [notes]
-reader = "gemma"
 min_claims = 4
 max_claims = 40  # 2026-12-21: notes written from 87-141 claims read as collages and cost $0.22 to repair
 

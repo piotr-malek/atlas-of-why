@@ -56,6 +56,11 @@ Experiment in `data/exp-notes` (outputs `exp-out/{old,new,v2,old-rerun}/`, `summ
 - The laptop DB lacked migration 004 (cost_usd): `review`, `notes`, `verify`, `eval` now run `db.init()` (9d87a51). DB backup before the rerun: `data/atlas.duckdb.bak-2026-12-21-notes`.
 - Heartbeat failed 2026-12-21 when source-watch wrote its first `raw/sources/checks.parquet` (no `fetched_at`): freshness sources can name their column (502cbc5).
 
+## Checker and note reuse (2026-12-21 night, built, not yet tried on a new story)
+
+- **Verify converges (1ed8e15):** `atlas verify` reuses the latest report and re-checks only changed sentences plus their neighbours in the same section (`--refresh` checks all); a note link's target is no longer part of the sentence key (47 keys migrated in reports and overrides, workbench c46c8de). Checked: re-verifying the three drafts made no model call and kept them verified. Cause it fixes: a full re-check re-judged every sentence in a new call and found new problems each pass.
+- **Note reuse:** notes carry a `covers` line (notes_write v3); notes_find v3 sees "title: covers" and must reuse a note that explains the mechanism, even from another kind of place; `notes.match` (bge-m3) reuses the closest existing note when cosine ≥ `[notes] reuse_cosine` (0.9, a guess). **To do:** (1) write `covers:` into the front matter of the existing notes (published and the 9 new), in session, no model call; (2) calibrate `reuse_cosine` on known duplicates (lake-water-balance-seasonal-level vs lake-outlet-limits-monsoon-water-level-rise, the v1/v2/old pairs in `data/exp-notes/exp-out/`) against notes on different mechanisms; (3) watch the first new story's notes report (`matched`, `cosine`).
+
 ## Next steps
 
 1. Piotr reviews the three new drafts (Inle, Mohenjo-daro, Hulhumalé) and their 9 new notes, Salt Lake's edited visitor block and the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).

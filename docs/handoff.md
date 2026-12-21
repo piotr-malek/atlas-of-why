@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-20. Read this first. History and older detail are in `docs/handoff_archive.md`, which you rarely need.
+Last updated: 2026-12-21. Read this first. History and older detail are in `docs/handoff_archive.md`, which you rarely need.
 
 ## State in one paragraph
 
@@ -37,17 +37,19 @@ Outputs, all in the workbench: `plans/`, `research/<qid>.json` (pages, kept and 
 
 **First real run (2026-12-19, the three gold stories):** 38–40 pages and 540–860 claims each, gemma reading 40–70 min per story (longer pages than in the tests); Opus drafts read at the Salt Lake bar. After two repair rounds, 2–8 sentences per story were still "partly" supported; Claude (in session) edited those that overreached and wrote overrides (`overrides/<slug>.yaml`, with reasons) for fair paraphrases the checker itself called backed. The first-reader review scored 0–1 of 9 on all three: its checklist is stricter than Piotr's bar and was not used as a gate. Bugs found and fixed: the real DB lacked migration 003 (`atlas story` now runs `db.init()`), notes cited claims by number instead of stored id and never carried markers (`notes.cite`), lint did not check the site's 30-word dek limit.
 
-## In progress (2026-12-20 night, Piotr's instruction)
+## Visitor block and three new drafts (2026-12-21)
 
-Piotr approved the location line and the "Now / visiting" block (gemma researches, Claude writes) and asked for: (1) the block for the three live stories, then approve + publish; (2) three new drafts, one each for Indus, Maldives, Inle, picked for interest and sourceability; drafts only, he reviews; (3) Mac to sleep when all is done.
+Piotr approved the location line and the "Now / visiting" block (gemma researches, Claude writes), had it added to the three live stories (published), and asked for three new drafts (Indus, Maldives, Inle), drafts only.
 - **Visitor block (`atlas visit <slug>`, 0dd4c11):** Sonnet WebSearch finds 6–10 visitor pages (`prompts/visit_find.md`), plus Wikivoyage (place + linked, ≤ 3, not the country page) and the English Wikipedia article; gemma reads them for six fixed visitor questions (`visit.QUESTIONS`); claims load as `v001…` beside the story's `r…` (`research.load(prefix="v")`), saved in `research/<qid>.visit.json`. Opus writes `place` (name, region, country) and `visit` (see, getting_there, best_time, good_to_know) into the draft's front matter (`prompts/visit.md`); verify and repair cover those sentences; lint checks words (`[entry] visit_words`) and markers. `atlas story` runs it after the draft. Site: hero kicker = "name · region, country · Open in Maps", block under the hero with this week's river line. ~$0.3/story list price.
 - **Done 2026-12-21 00:25:** visitor blocks for the three live stories researched (10–11 pages, 140–220 claims each), verified, lightly edited in session (plainer best-time lines, KSRTC glossed), approved and published (6aa5122, 57a2a88, c398097). Wayback was unreachable, so those runs saved no archive copies. One visitor source, airial.travel (an AI trip planner), backs only Salt Lake's "no ticket, few facilities": Piotr may want it swapped.
-- **Picks:** Indus = Mohenjo-daro `Q5725-cf634a81` (the Indus moved away from the city; 50 KB Wikipedia, ~1,400 OpenAlex hits); Maldives = Hulhumalé `Q1636296-68eef93c` (an island raised from pumped sand against sea-level rise; 260 hits); Inle = `Q1043461-8e4a9b18` (why the lake rises ~1.5 m in the rains: the floating gardens and stilt villages follow from it). Inle Lake had no cards (outside the 400 pre-shortlist): `config/seasons/s01.yaml` `include:` now lists it; `atlas season s01 --included-only` + `atlas questions s01 --qid Q1043461` wrote 5 cards. Points added for all three; data synced.
-- **Running:** `atlas story` for the three, one chain (`data/logs/stories-s01-next3.log`, started 00:28, waits 30 min and resumes on a full usage window). Then: read the drafts, fix or override what verify leaves open, commit the workbench. Drafts only: Piotr reviews; do not approve or publish them.
+- **Picks:** Indus = Mohenjo-daro `Q5725-cf634a81` (did the Indus leave the city?); Maldives = Hulhumalé `Q1636296-68eef93c` (an island raised from pumped sand against sea-level rise); Inle = `Q1043461-8e4a9b18` (why the lake rises ~1.5 m in the rains). Inle Lake had no cards (outside the 400 pre-shortlist): `config/seasons/s01.yaml` `include:` lists it; `atlas season s01 --included-only` + `atlas questions s01 --qid Q1043461` wrote its cards. Points added for all three; data synced.
+- **Drafts ready for Piotr (status verified, NOT approved):** `drafts/inle-lake.md`, `drafts/mohenjo-daro.md`, `drafts/hulhumale.md` (workbench 4800172). 40–41 story pages and 11–13 visitor pages each. Session edits narrowed ~25 sentences to what their sources say; overrides in `overrides/<slug>.yaml`. Points for Piotr: Inle's key mechanism sentence ("more water pours in than leaves") rests on the general rule in note `lake-water-balance-seasonal-level` (no source measures the outflow), and its Opening and People sections both mention stilt houses; Inle Opening is 136 words, Land and water 337 (lint warns). Mohenjo-daro answers "no big jump of the river; the flood faded with the monsoon; salt now eats the bricks". Hulhumalé's sights are thin in the visitor sources (new buildings, a beach, the Breakwater cafe).
+- **Verify is stricter on each pass:** re-checking an edited draft flags sentences an earlier pass accepted (2–6 per pass here); it took 3–5 passes per draft to clear.
+- **read crash fixed (a150981):** gemma output cut off on long or Sindhi pages raised a ValidationError and killed `atlas story`; `read.read` now records that passage as rejected and goes on.
 
 ## Next steps
 
-1. Piotr reads the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).
+1. Piotr reviews the three new drafts (Inle, Mohenjo-daro, Hulhumalé) and the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).
 2. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
 3. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.
 

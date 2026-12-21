@@ -184,6 +184,7 @@ def review_cmd(
     """A first reader's report: checklist K1-K9 and the questions the story leaves open."""
     from atlas import review
 
+    db.init()
     with db.connect() as con:
         path, _ = review.review(con, slug, refresh=refresh)
     typer.echo(f"review: {path}")
@@ -197,6 +198,7 @@ def notes_cmd(
     """Write science notes for the mechanisms a story relies on, verify and repair them, link them in the story."""
     from atlas import entries, gaps, notes
 
+    db.init()
     with db.connect() as con:
         for note in notes.write_notes(con, slug, refresh=refresh):
             if note.get("new"):
@@ -391,6 +393,7 @@ def verify_cmd(
     """Check every sentence against the claims it cites; writes a report to the workbench."""
     from atlas import entries, verify
 
+    db.init()
     with db.connect() as con:
         path = verify.verify(con, slug, refresh=refresh)
         status = entries.refresh(con, slug)
@@ -407,6 +410,7 @@ def eval_cmd(
     from atlas import evals
 
     question_id = question_id or f"gold-{slug}"
+    db.init()
     with db.connect() as con:
         if name == "recall":
             result = evals.claim_recall(con, slug, question_id)

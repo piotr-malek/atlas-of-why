@@ -90,3 +90,23 @@ def test_publish_turns_visit_markers_into_footnotes(con, data_dir):
     assert front["place"]["region"] == "Kerala" and "visit_run" not in front
     assert re.fullmatch(r"Farmers walk the dykes above their fields\. \[\^\d+\]", front["visit"]["see"])
     assert path.exists()
+
+
+def test_research_visit_searches_for_sights_when_fewer_than_four_sites_name_them(con, data_dir, monkeypatch):
+    from atlas import read
+
+    question = load_question(con)
+    monkeypatch.setattr(visit, "pages", lambda *a, **k: [read.Page(url="https://en.wikivoyage.org/wiki/K")])
+    sight = claim("Boats leave the jetty.", ["v1"]) | {"url": "https://en.wikivoyage.org/wiki/K"}
+    monkeypatch.setattr(read, "read", lambda *a, **k: ([sight], []))
+    asked = []
+
+    def more(con, question, asks, before, **kwargs):
+        asked.append((asks, before, kwargs["entity"]))
+        return [claim("The market moves daily.", ["v1"])], [], ["https://example.org/market"]
+
+    monkeypatch.setattr(read, "more", more)
+    result = visit.research_visit(con, question, title="T", http=None)
+    assert result == {"pages": 2, "claims": 2}
+    assert list(asked[0][0]) == ["v1"] and asked[0][1] == {"https://en.wikivoyage.org/wiki/K"}
+    assert asked[0][2] == "q1:visit"

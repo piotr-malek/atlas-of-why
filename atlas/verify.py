@@ -30,6 +30,13 @@ def sentence_key(sentence: str) -> str:
     return hashlib.sha256(" ".join(sentence.split()).encode()).hexdigest()[:12]
 
 
+def keyed(text: str) -> list[tuple[str, str, str]]:
+    """(section, sentence, key) for every sentence verify checks, body first, then the visitor block."""
+    front, body = lint.split_entry(text)
+    pairs = [(name, s) for name, part in lint.sections(body) for s in lint.sentences(part)]
+    return [(where, s, sentence_key(s)) for where, s in pairs + lint.visit_sentences(front)]
+
+
 def evidence_for(con: duckdb.DuckDBPyConnection, question_id: str, refs: list[str]) -> str:
     lines = []
     for ref in refs:
@@ -87,12 +94,8 @@ def verify(
     question_id, rel_path = slug_row
     text = (db.data_dir() / rel_path).read_text()
     digest = content_hash(text)
-    front, body = lint.split_entry(text)
-    pairs = [(name, sentence) for name, part in lint.sections(body) for sentence in lint.sentences(part)]
-    checked = [
-        (section, sentence, sentence_key(sentence), lint.markers(sentence))
-        for section, sentence in pairs + lint.visit_sentences(front)
-    ]
+    front, _ = lint.split_entry(text)
+    checked = [(section, sentence, key, lint.markers(sentence)) for section, sentence, key in keyed(text)]
     client = client or llm.default_client()
     kept = {r["key"]: Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")}) for r in reuse or []}
     todo = [c for c in checked if c[2] not in kept]

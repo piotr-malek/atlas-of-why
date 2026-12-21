@@ -92,6 +92,23 @@ def research_visit(
     kept, rejected = read.read(
         con, question, None, found, http=http, client=reader, progress=progress, asks=QUESTIONS, topic="visit"
     )
+    sights = {read.host(c["url"]) for c in kept if "v1" in c["answers"]}
+    if len(sights) < config.settings()["gaps"]["visit_min_hosts"]:
+        extra, extra_rejected, urls = read.more(
+            con,
+            question,
+            {"v1": QUESTIONS["v1"] + " Name each place."},
+            {p.url for p in found},
+            entity=f"{question.id}:visit",
+            title=title,
+            http=http,
+            topic="visit",
+            client=client,
+            reader=reader,
+            progress=progress,
+        )
+        kept, rejected = kept + extra, rejected + extra_rejected
+        found += [read.Page(url=u) for u in urls]
     research.load(con, question.id, kept, [], prefix="v")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(

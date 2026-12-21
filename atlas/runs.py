@@ -19,6 +19,7 @@ class RunResult:
     cached: bool
     prompt_tokens: int | None = None
     output_tokens: int | None = None
+    cost_usd: float | None = None
 
 
 def find(
@@ -53,12 +54,13 @@ def record(
     output_tokens: int | None = None,
     output: object = None,
     error: str | None = None,
+    cost_usd: float | None = None,
 ) -> int:
     return con.execute(
         """
         INSERT INTO runs (step, entity, input_hash, prompt_version, model, status, started_at, duration_s,
-                          prompt_tokens, output_tokens, output, error)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                          prompt_tokens, output_tokens, output, error, cost_usd)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         RETURNING id
         """,
         [
@@ -74,6 +76,7 @@ def record(
             output_tokens,
             json.dumps(output) if output is not None else None,
             error,
+            cost_usd,
         ],
     ).fetchone()[0]
 
@@ -86,7 +89,7 @@ def run_once(
     key: str,
     prompt_version: str | None,
     model: str | None,
-    work: Callable[[], tuple[object, int | None, int | None]],
+    work: Callable[[], tuple],
     refresh: bool = False,
 ) -> RunResult:
     if not refresh:
@@ -96,7 +99,8 @@ def run_once(
     started = datetime.now(UTC).replace(tzinfo=None)
     t0 = time.monotonic()
     try:
-        output, prompt_tokens, output_tokens = work()
+        output, prompt_tokens, output_tokens, *rest = work()
+        cost_usd = rest[0] if rest else None
     except Exception as e:
         record(
             con,
@@ -124,5 +128,6 @@ def run_once(
         prompt_tokens=prompt_tokens,
         output_tokens=output_tokens,
         output=output,
+        cost_usd=cost_usd,
     )
-    return RunResult(output, run_id, False, prompt_tokens, output_tokens)
+    return RunResult(output, run_id, False, prompt_tokens, output_tokens, cost_usd)

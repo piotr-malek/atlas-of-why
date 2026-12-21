@@ -1,11 +1,11 @@
-import json
+import dataclasses
 from typing import Literal
 
 import duckdb
 import yaml
 from pydantic import BaseModel, Field
 
-from atlas import entries, lint, llm, verify
+from atlas import draft, entries, lint, llm, read, research, verify
 
 
 class Fix(BaseModel):
@@ -68,49 +68,49 @@ def apply(text: str, sentences: dict[str, str], fixes: list[Fix]) -> tuple[str, 
     return (head + sep + body) if sep else body, done
 
 
-def repair(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict], *, client=None) -> int:
-    """Rewrite or drop the sentences verify found unsupported or partly supported, keeping the writer's voice."""
+def repair(con: duckdb.DuckDBPyConnection, slug: str, gaps: list, new_refs: list[str] = (), *, client=None) -> int:
+    """Opus fixes the listed sentences: the checker's flags and the final read's gaps, in one call.
+
+    The claim list goes in the system prompt, which Claude Code caches, so a story's later rounds read it cheaply."""
     entry = entries.get(con, slug)
-    written = verify.overrides(slug)
-    bad = [r for r in results if r["verdict"] in ("unsupported", "partly") and r["key"] not in written]
-    if not bad:
-        return 0
     text = entry.path.read_text()
-    refs = list(dict.fromkeys(ref for r in bad for ref in lint.markers(r["sentence"])))
+    rows = {key: (where, s) for where, s, key in verify.keyed(text)}
+    keys = list(dict.fromkeys(k for g in gaps for k in g.keys if k in rows))
+    if not keys:
+        return 0
+    hosts = research.claim_hosts(con, entry.question_id)
+    refs = list(dict.fromkeys([r for k in keys for r in lint.markers(rows[k][1])] + list(new_refs)))
     claims = con.execute(
-        "SELECT id, summary FROM claim_groups WHERE question_id = ? ORDER BY position", [entry.question_id]
+        "SELECT id, summary FROM claim_groups WHERE question_id = ? ORDER BY id", [entry.question_id]
     ).fetchall()
+    allowed = "\n".join(
+        f"{ref} {summary}"
+        for gid, summary in claims
+        if not read.blocked(f"https://{hosts.get(ref := gid.removeprefix(entry.question_id + ':'), '')}/")
+    )
+    base = llm.prompt("repair")
+    system = base.system + "\n\nAll claim ids you may cite (id claim):\n" + allowed
     fixes, _ = llm.chat_json(
         con,
-        llm.prompt("repair"),
+        dataclasses.replace(base, system=system),
         {
             "title": slug,
             "text": text,
-            "flagged": "\n".join(
-                f"- {r['key']} | {r['verdict']} | {r['problem']} | {r['fix']} | {r['sentence']}" for r in bad
-            ),
+            "gaps": "\n".join(f"- {g.id} | {g.kind} | {g.where}: {g.problem}" for g in gaps),
+            "sentences": "\n".join(f"- {k} | {rows[k][0]} | {rows[k][1]}" for k in keys),
             "evidence": verify.evidence_for(con, entry.question_id, refs),
-            "claims": "\n".join(f"{gid.removeprefix(entry.question_id + ':')} {summary}" for gid, summary in claims),
         },
         Fixes,
         step="repair",
         entity=slug,
         client=client,
     )
-    new_text, done = apply(text, {r["key"]: r["sentence"] for r in bad}, fixes.fixes)
+    chosen = [
+        f.model_copy(update={"text": draft.normalise_markers(f.text)}) if f.text else f
+        for f in fixes.fixes
+        if f.key in rows
+    ]
+    new_text, done = apply(text, {k: rows[k][1] for k in keys}, chosen)
     if done:
         entry.path.write_text(new_text)
     return done
-
-
-def verify_and_repair(con: duckdb.DuckDBPyConnection, slug: str, reuse: list[dict] | None = None):
-    """Verify, then up to two rounds of repair, each re-checking only the sentences it changed."""
-    report = verify.verify(con, slug, reuse=reuse)
-    fixed = 0
-    for _ in range(2):
-        results = json.loads(report.with_suffix(".json").read_text())
-        if not (done := repair(con, slug, results)):
-            break
-        fixed += done
-        report = verify.verify(con, slug, reuse=results)
-    return report, fixed

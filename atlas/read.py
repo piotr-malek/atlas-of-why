@@ -186,6 +186,55 @@ def dedupe(con: duckdb.DuckDBPyConnection, question: dig.Question, kept: list[di
     return out
 
 
+def more(
+    con: duckdb.DuckDBPyConnection,
+    question: dig.Question,
+    asks: dict[str, str],
+    before: set[str],
+    *,
+    entity: str,
+    title: str,
+    http: Http,
+    urls: list[str] = (),
+    topic: str,
+    client=None,
+    reader=None,
+    progress=None,
+) -> tuple[list[dict], list[dict], list[str]]:
+    """Sonnet searches for pages that answer what the reading so far left open; gemma reads the new ones."""
+    countries = {c.iso2: c.name for c in config.scope().countries}
+    leads, _ = llm.chat_json(
+        con,
+        llm.prompt("gaps_find"),
+        {
+            "place": question.place,
+            "country": countries.get(question.country, question.country),
+            "title": title,
+            "gaps": "\n".join(f"{k}: {q}" for k, q in asks.items()),
+            "read": "\n".join(sorted({host(u) for u in before})) or "(none)",
+        },
+        Leads,
+        step="gaps_find",
+        entity=entity,
+        client=client or llm.ClaudeCode(),
+        tools=["WebSearch"],
+        allowed=["WebSearch"],
+    )
+    found = [Page(url=u) for u in urls] + [Page(url=lead.url, title=lead.title) for lead in leads.leads]
+    pages = [p for p in found if p.url in urls or (p.url not in before and not blocked(p.url))]
+    pages = list({p.url: p for p in pages}.values())[: config.settings()["gaps"]["max_pages"] + len(urls)]
+    kept, rejected = read(
+        con, question, None, pages, http=http, client=reader, progress=progress, asks=asks, topic=topic
+    )
+    return kept, rejected, [p.url for p in pages]
+
+
+def uncovered(story_plan, kept: list[dict]) -> dict[str, str]:
+    """The plan's questions that no kept claim answers."""
+    answered = {a for c in kept for a in c["answers"]}
+    return {qid: q for qid, q in plans.question_ids(story_plan).items() if qid not in answered}
+
+
 def save(question_id: str, kept: list[dict], rejected: list[dict], pages: list[Page]) -> None:
     folder = workbench() / "research"
     folder.mkdir(parents=True, exist_ok=True)
@@ -218,6 +267,26 @@ def research_question(
     pages = [Page(url=d.url, title=d.title, text=d.text, family=d.family) for d in docs]
     pages += find(con, question, story_plan, client=client)
     kept, rejected = read(con, question, story_plan, pages, http=http, client=reader, progress=progress)
+    if asks_left := uncovered(story_plan, kept):
+        extra, extra_rejected, urls = more(
+            con,
+            question,
+            asks_left,
+            {p.url for p in pages},
+            entity=question.id,
+            title=question.text,
+            http=http,
+            topic="reader_question",
+            client=client,
+            reader=reader,
+            progress=progress,
+        )
+        sections = plans.section_of(story_plan)
+        for c in extra:
+            c["topic"] = next((sections[a] for a in c["answers"] if a in sections), "reader_question")
+        kept = dedupe(con, question, kept + extra, client=reader)
+        rejected += extra_rejected
+        pages += [Page(url=u) for u in urls]
     research.load(con, question.id, kept, rejected)
     save(question.id, kept, rejected, pages)
     return {"pages": len({p.url for p in pages}), "claims": len(kept), "rejected": len(rejected)}

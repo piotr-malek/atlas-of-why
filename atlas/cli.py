@@ -205,13 +205,7 @@ def notes_cmd(
             typer.echo(f"note: {note}")
 
 
-def _verify_and_repair(con, slug: str, reuse: list[dict] | None = None):
-    from atlas import repair
-
-    return repair.verify_and_repair(con, slug, reuse=reuse)
-
-
-def _gaps(con, slug: str, urls: list[str] | None = None) -> None:
+def _close(con, slug: str, urls: list[str] | None = None, reuse: list[dict] | None = None) -> None:
     import time
 
     from atlas import gaps
@@ -222,9 +216,9 @@ def _gaps(con, slug: str, urls: list[str] | None = None) -> None:
     def progress(n: int, total: int, kept: int) -> None:
         typer.echo(f"  gaps: read {n}/{total} pages: {kept} claims, {time.monotonic() - started:.0f} s")
 
-    path, left = gaps.fill(
-        con, slug, http=Http(cache_dir=db.data_dir() / "cache" / "http"), urls=urls or [], progress=progress
-    )
+    http = Http(cache_dir=db.data_dir() / "cache" / "http")
+    checked, fixed, path, left = gaps.close(con, slug, http=http, urls=urls or [], reuse=reuse, progress=progress)
+    typer.echo(f"verify: {checked} ({fixed} sentences repaired)")
     typer.echo(f"gaps: {path} ({len(left)} still open)")
 
 
@@ -271,8 +265,7 @@ def visit_cmd(
         with db.connect() as con:
             entry = entries.get(con, slug)
             _visit(con, dig.load(con, entry.question_id), slug, refresh=refresh)
-            report, fixed = _verify_and_repair(con, slug, reuse=verify.latest_results(con, slug))
-            typer.echo(f"verify: {report} ({fixed} sentences repaired)")
+            _close(con, slug, reuse=verify.latest_results(con, slug))
             typer.echo(f"status: {entries.refresh(con, slug)}")
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
@@ -288,10 +281,10 @@ def story_cmd(
     ] = False,
     refresh: Annotated[bool, typer.Option(help="Redo planning, sourcing and drafting even if done before.")] = False,
 ) -> None:
-    """Plan, source, read, write, review, verify, repair and close gaps in one story; a rerun skips finished steps."""
+    """Plan, source, read, write, verify, repair, close gaps and review one story; a rerun skips finished steps."""
     import time
 
-    from atlas import dig, draft, entries, lint, llm, notes, read, review, verify
+    from atlas import dig, draft, entries, lint, llm, notes, read, verify
     from atlas import plan as plans
     from atlas.http import Http
 
@@ -334,12 +327,7 @@ def story_cmd(
             )
             errors = sum(p.level == "error" for p in problems)
             typer.echo(f"lint: {errors} errors, {len(problems) - errors} warnings")
-            report, result = review.review(con, entry.slug)
-            passed = sum(getattr(result.checklist, k).passed for k in review.CHECKLIST)
-            typer.echo(f"review: checklist {passed}/{len(review.CHECKLIST)}, {report}")
-            report, fixed = _verify_and_repair(con, entry.slug)
-            typer.echo(f"verify: {report} ({fixed} sentences repaired)")
-            _gaps(con, entry.slug)
+            _close(con, entry.slug)
             typer.echo(f"status: {entries.refresh(con, entry.slug)}")
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
@@ -351,13 +339,13 @@ def gaps_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
     url: Annotated[list[str] | None, typer.Option(help="A page to read for the gaps as well; repeat for more.")] = None,
 ) -> None:
-    """Close what a finished draft still lacks: find, read, revise, verify; report what is left for the editor."""
-    from atlas import entries, llm
+    """Verify, repair and close gaps in a finished draft (reading extra pages if given); report what is left."""
+    from atlas import entries, llm, verify
 
     db.init()
     try:
         with db.connect() as con:
-            _gaps(con, slug, url)
+            _close(con, slug, url, reuse=verify.latest_results(con, slug))
             typer.echo(f"status: {entries.refresh(con, slug)}")
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")

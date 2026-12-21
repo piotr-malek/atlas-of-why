@@ -5,7 +5,7 @@ import duckdb
 import yaml
 from pydantic import BaseModel, Field
 
-from atlas import config, db, dig, lint, llm, read, research
+from atlas import config, db, dig, embed, lint, llm, read, research
 from atlas.draft import carry_markers, content_hash
 from atlas.http import Http
 from atlas.workbench import workbench
@@ -30,6 +30,7 @@ class Plans(BaseModel):
 
 class Written(BaseModel):
     text: str
+    covers: str = ""
 
 
 def cite(text: str) -> str:
@@ -43,13 +44,37 @@ def note_path(slug: str) -> Path:
 
 
 def existing(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
+    """slug -> "title: covers" for every note on disk."""
     rows = con.execute("SELECT slug, path FROM entries WHERE slug LIKE 'note-%'").fetchall()
     out = {}
     for slug, rel in rows:
         path = db.data_dir() / rel
         if path.exists():
-            out[slug.removeprefix("note-")] = lint.split_entry(path.read_text())[0].get("title", slug)
+            front = lint.split_entry(path.read_text())[0]
+            title = front.get("title", slug)
+            out[slug.removeprefix("note-")] = f"{title}: {front['covers']}" if front.get("covers") else title
     return out
+
+
+def match(con, planned: Planned, have: dict[str, str], story: str, reader=None) -> tuple[str, float] | None:
+    """The existing note closest in meaning to a planned one, if it is close enough to reuse instead."""
+    if not have:
+        return None
+    slugs = list(have)
+    vectors = embed.embed(
+        con,
+        [f"{planned.title} {planned.story_form}"] + [have[s] for s in slugs],
+        step="notes_match",
+        entity=story,
+        client=reader,
+    )
+    lengths = [sum(x * x for x in v) ** 0.5 or 1 for v in vectors]
+    scores = [
+        sum(a * b for a, b in zip(vectors[0], v, strict=True)) / (lengths[0] * n)
+        for v, n in zip(vectors[1:], lengths[1:], strict=True)
+    ]
+    best = max(range(len(slugs)), key=scores.__getitem__)
+    return (slugs[best], scores[best]) if scores[best] >= config.settings()["notes"]["reuse_cosine"] else None
 
 
 def linked(text: str) -> list[str]:
@@ -64,11 +89,11 @@ def link(body: str, anchor: str, slug: str) -> tuple[str, bool]:
     return body[:at] + f"[{anchor}](note:{slug})" + body[at + len(anchor) :], True
 
 
-def save_note(con: duckdb.DuckDBPyConnection, slug: str, title: str, text: str) -> None:
+def save_note(con: duckdb.DuckDBPyConnection, slug: str, title: str, text: str, covers: str = "") -> None:
     question_id = f"note-{slug}"
     path = note_path(slug)
     path.parent.mkdir(parents=True, exist_ok=True)
-    front_note = {"title": title, "kind": "note", "question_id": question_id}
+    front_note = {"title": title, "kind": "note", "question_id": question_id} | ({"covers": covers} if covers else {})
     note_text = (
         "---\n"
         + yaml.safe_dump(front_note, sort_keys=False, allow_unicode=True, width=1000)
@@ -103,6 +128,9 @@ def read_by_gemma(con, story: str, have: dict[str, str], slug: str, refresh: boo
             continue
         if not note.questions:
             continue
+        if found := match(con, note, have, slug, reader):
+            out.append(row | {"slug": found[0], "new": False, "matched": note.slug, "cosine": round(found[1], 3)})
+            continue
         question_id = f"note-{note.slug}"
         question = dig.Question(question_id, "", None, note.title, "", [], [], "", "", None)
         asks = {f"n{i}": q for i, q in enumerate(note.questions, start=1)}
@@ -131,7 +159,7 @@ def read_by_gemma(con, story: str, have: dict[str, str], slug: str, refresh: boo
             refresh=refresh,
             client=client,
         )
-        save_note(con, note.slug, note.title, written.text)
+        save_note(con, note.slug, note.title, written.text, written.covers)
         out.append(row | {"new": True, "claims": len(kept), "rejected": len(rejected)})
     return out
 

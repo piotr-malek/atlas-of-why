@@ -100,6 +100,11 @@ web_timeout_s = 20
 visit_min_hosts = 4  # sites behind "what you'll see"; 2026-12-21: Hulhumalé's came from 2 and read thin, the other five stories drew on 5-8
 max_pages = 12
 
+[notes]
+reader = "gemma"
+min_claims = 4
+max_claims = 40  # 2026-12-21: notes written from 87-141 claims read as collages and cost $0.22 to repair
+
 [models]
 ollama_url = "http://localhost:11434"
 chat = "gemma4:26b"
@@ -113,7 +118,7 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600
-models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus", revise = "opus" }
+models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus" }
 
 [entry]
 title_max_chars = 90

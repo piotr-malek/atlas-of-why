@@ -88,3 +88,60 @@ def test_a_note_cites_its_claims_by_stored_id_and_every_sentence_carries_one():
         notes.cite(text)
         == "Hard rock stores little water. [c:r002] Wells run dry. [c:r002] Cracks hold some. [c:r001,r003]"
     )
+
+
+def test_notes_read_by_gemma_write_from_checked_claims_and_link(con, data_dir, monkeypatch):
+    from atlas import read
+    from tests.test_story import claim, claude
+
+    path = data_dir / "workbench" / "drafts" / "pond.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("---\ntitle: Why ponds?\n---\n\n## Opening\n\nThe sewage ponds do not smell much. [c:r001]\n")
+    con.execute("INSERT INTO entries (slug, question_id, status, path) VALUES ('pond', 'q1', 'draft', ?)", [str(path)])
+    plans = {
+        "notes": [
+            {
+                "slug": "sewage-ponds",
+                "title": "Why don't sewage ponds smell?",
+                "anchor": "do not smell",
+                "questions": ["What do algae do?", "What do bacteria do?"],
+                "wikipedia": ["Waste stabilization pond"],
+                "leads": [{"url": "https://fao.org/ponds", "title": "Ponds", "why": "", "answers": ["n1"]}],
+            },
+            {"slug": "thin-note", "title": "Thin?", "anchor": "ponds", "questions": ["Why?"]},
+        ]
+    }
+    read_calls = []
+
+    def fake_read(con, question, plan, pages, **kwargs):
+        read_calls.append((question.id, [p.url for p in pages], kwargs["asks"]))
+        n = 4 if question.id == "note-sewage-ponds" else 1
+        return [claim(f"Algae make oxygen {i}.", ["n1"]) for i in range(n)], []
+
+    monkeypatch.setattr(read, "read", fake_read)
+
+    def reply(prompt: str) -> dict:
+        if prompt.startswith("Note:"):
+            assert 'r004: Algae make oxygen 3.\n    "Algae make oxygen 3."' in prompt
+            return {"text": "Algae make oxygen for the bacteria. [c:r001,r002]"}
+        return plans
+
+    client, calls = claude(reply)
+    report = notes.write_notes(con, "pond", client=client, http=object())
+    assert report == [
+        {"slug": "sewage-ponds", "new": True, "claims": 4, "rejected": 0, "linked": True},
+        {"slug": "thin-note", "new": False, "skipped": "1 claims", "title": "Thin?", "anchor": "ponds"},
+    ]
+    assert read_calls[0][1] == ["https://en.wikipedia.org/wiki/Waste_stabilization_pond", "https://fao.org/ponds"]
+    assert read_calls[0][2] == {"n1": "What do algae do?", "n2": "What do bacteria do?"}
+    note = (data_dir / "workbench" / "notes" / "sewage-ponds.md").read_text()
+    assert "Algae make oxygen for the bacteria. [c:r001,r002]" in note
+    assert "[do not smell](note:sewage-ponds)" in path.read_text()
+    assert con.execute("SELECT count(*) FROM claim_groups WHERE question_id = 'note-sewage-ponds'").fetchone()[0] == 4
+
+
+def test_balanced_takes_claims_in_turn_from_each_question():
+    from tests.test_story import claim
+
+    kept = [claim(f"a{i}", ["n1"]) for i in range(5)] + [claim("b0", ["n2"]), claim("both", ["n1", "n2"])]
+    assert [c["claim"] for c in notes.balanced(kept, ["n1", "n2"], 4)] == ["a0", "b0", "a1", "both"]

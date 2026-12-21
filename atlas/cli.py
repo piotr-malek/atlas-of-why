@@ -194,13 +194,13 @@ def notes_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
     refresh: Annotated[bool, typer.Option(help="Ask again even if done for this text.")] = False,
 ) -> None:
-    """Write science notes for the general mechanisms a story relies on, verify them and link them in the story."""
-    from atlas import entries, notes, verify
+    """Write science notes for the mechanisms a story relies on, verify and repair them, link them in the story."""
+    from atlas import entries, gaps, notes
 
     with db.connect() as con:
         for note in notes.write_notes(con, slug, refresh=refresh):
             if note.get("new"):
-                verify.verify(con, f"note-{note['slug']}")
+                gaps.close(con, f"note-{note['slug']}", http=None)
                 entries.refresh(con, f"note-{note['slug']}")
             typer.echo(f"note: {note}")
 
@@ -284,7 +284,7 @@ def story_cmd(
     """Plan, source, read, write, verify, repair, close gaps and review one story; a rerun skips finished steps."""
     import time
 
-    from atlas import dig, draft, entries, lint, llm, notes, read, verify
+    from atlas import dig, draft, entries, gaps, lint, llm, notes, read
     from atlas import plan as plans
     from atlas.http import Http
 
@@ -317,7 +317,7 @@ def story_cmd(
             for note in notes.write_notes(con, entry.slug):
                 typer.echo(f"note: {note}")
                 if note.get("new"):
-                    verify.verify(con, f"note-{note['slug']}")
+                    gaps.close(con, f"note-{note['slug']}", http=None)
                     entries.refresh(con, f"note-{note['slug']}")
             entry = entries.get(con, entry.slug)
             problems = lint.lint(

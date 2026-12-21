@@ -54,9 +54,10 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
     """What is still weak: open verify items, note-only or blocked-site sentences, thin visitor lines,
     sections over their limit, facts told twice."""
     entry = entries.get(con, slug)
-    question = dig.load(con, entry.question_id)
     text = entry.path.read_text()
     front, _ = lint.split_entry(text)
+    note = slug.startswith("note-")
+    place = front.get("title", slug) if note else dig.load(con, entry.question_id).place
     rows = verify.keyed(text)
     by_key = {key: (where, s) for where, s, key in rows}
     hosts = research.claim_hosts(con, entry.question_id)
@@ -64,7 +65,7 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
     gaps: dict[str, Gap] = {}
 
     def ask(sentence: str) -> str:
-        return f"What does the evidence say about {question.place} on this: {plain(sentence)}"
+        return f"What does the evidence say about {place} on this: {plain(sentence)}"
 
     for r in verify.latest_results(con, slug) if results is None else results:
         if r["key"] in by_key and r["verdict"] in ("partly", "unsupported") and r["key"] not in written:
@@ -87,7 +88,7 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
     rules = config.settings()["entry"]["visit_words"]
     need = config.settings()["gaps"]["visit_min_hosts"]
     block = front.get("visit") or {}
-    for name, ask_id in VISIT_ASKS.items():
+    for name, ask_id in {} if note else VISIT_ASKS.items():
         label = lint.VISIT_FIELDS[name]
         keys = [key for where, _, key in rows if where == f"Visit: {label}"]
         found = visit_hosts(con, entry.question_id, hosts, name)
@@ -261,7 +262,8 @@ def close(
             break
         fixed += done
         checked = verify.verify(con, slug, reuse=results, client=checker)
-    review.review(con, slug, client=reviewer)
+    if not slug.startswith("note-"):
+        review.review(con, slug, client=reviewer)
     left = find(con, slug)
     pages = sorted({u for g in tried.values() for u in g.pages})
     path = report(slug, entry.path.read_text(), list(tried.values()), left, fixed, pages)

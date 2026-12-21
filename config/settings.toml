@@ -72,6 +72,7 @@ chunk_chars = 7000  # Salt Lake test 2026-12-18: gemma4:26b answers ≤ 1,751 to
 max_chars = 80000
 num_ctx = 16384
 duplicate_cosine = 0.92
+blocked_hosts = ["airial.travel"]  # AI trip planner: generated text, no first-hand detail (Salt Lake visitor block, 2026-12-21)
 
 [thresholds]
 question_dedupe_cosine = 0.9
@@ -95,6 +96,10 @@ robots_max_age_days = 7
 web_retries = 1
 web_timeout_s = 20
 
+[gaps]
+visit_min_hosts = 4  # sites behind "what you'll see"; 2026-12-21: Hulhumalé's came from 2 and read thin, the other five stories drew on 5-8
+max_pages = 12
+
 [models]
 ollama_url = "http://localhost:11434"
 chat = "gemma4:26b"
@@ -108,7 +113,7 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600
-models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus" }
+models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus", revise = "opus" }
 
 [entry]
 title_max_chars = 90

@@ -1,4 +1,3 @@
-import json
 from datetime import UTC, datetime
 from typing import Annotated
 
@@ -207,17 +206,26 @@ def notes_cmd(
 
 
 def _verify_and_repair(con, slug: str, reuse: list[dict] | None = None):
-    from atlas import repair, verify
+    from atlas import repair
 
-    report = verify.verify(con, slug, reuse=reuse)
-    fixed = 0
-    for _ in range(2):
-        results = json.loads(report.with_suffix(".json").read_text())
-        if not (done := repair.repair(con, slug, results)):
-            break
-        fixed += done
-        report = verify.verify(con, slug, reuse=results)
-    return report, fixed
+    return repair.verify_and_repair(con, slug, reuse=reuse)
+
+
+def _gaps(con, slug: str, urls: list[str] | None = None) -> None:
+    import time
+
+    from atlas import gaps
+    from atlas.http import Http
+
+    started = time.monotonic()
+
+    def progress(n: int, total: int, kept: int) -> None:
+        typer.echo(f"  gaps: read {n}/{total} pages: {kept} claims, {time.monotonic() - started:.0f} s")
+
+    path, left = gaps.fill(
+        con, slug, http=Http(cache_dir=db.data_dir() / "cache" / "http"), urls=urls or [], progress=progress
+    )
+    typer.echo(f"gaps: {path} ({len(left)} still open)")
 
 
 def _visit(con, question, slug: str, *, refresh: bool = False) -> None:
@@ -280,7 +288,7 @@ def story_cmd(
     ] = False,
     refresh: Annotated[bool, typer.Option(help="Redo planning, sourcing and drafting even if done before.")] = False,
 ) -> None:
-    """Plan, source, read, write, review, verify and repair one story; a rerun skips finished steps."""
+    """Plan, source, read, write, review, verify, repair and close gaps in one story; a rerun skips finished steps."""
     import time
 
     from atlas import dig, draft, entries, lint, llm, notes, read, review, verify
@@ -331,7 +339,26 @@ def story_cmd(
             typer.echo(f"review: checklist {passed}/{len(review.CHECKLIST)}, {report}")
             report, fixed = _verify_and_repair(con, entry.slug)
             typer.echo(f"verify: {report} ({fixed} sentences repaired)")
+            _gaps(con, entry.slug)
             typer.echo(f"status: {entries.refresh(con, entry.slug)}")
+    except llm.ClaudeLimit as e:
+        typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
+        raise typer.Exit(2) from e
+
+
+@app.command("gaps")
+def gaps_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    url: Annotated[list[str] | None, typer.Option(help="A page to read for the gaps as well; repeat for more.")] = None,
+) -> None:
+    """Close what a finished draft still lacks: find, read, revise, verify; report what is left for the editor."""
+    from atlas import entries, llm
+
+    db.init()
+    try:
+        with db.connect() as con:
+            _gaps(con, slug, url)
+            typer.echo(f"status: {entries.refresh(con, slug)}")
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
         raise typer.Exit(2) from e

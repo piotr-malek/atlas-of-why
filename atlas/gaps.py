@@ -4,7 +4,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import duckdb
-import yaml
 
 from atlas import config, dig, draft, entries, lint, llm, read, repair, research, review, verify, visit
 from atlas.http import Http
@@ -128,15 +127,15 @@ def find(con: duckdb.DuckDBPyConnection, slug: str) -> list[Gap]:
             keys = [key for where, _, key in rows if where == p.where and not by_key[key][1].startswith("**")]
             gaps[f"length:{p.where}"] = Gap(f"length:{p.where}", "length", p.where, p.message, keys)
 
-    answers = yaml.safe_load((config.ROOT / "config" / "lint.yaml").read_text())["questions_section"]
     if (latest := review.latest(slug)) is not None:
+        order = {key: n for n, (*_, key) in enumerate(rows)}
         for told in latest.repeats:
-            first, second = (locate(rows, q) for q in (told.first, told.second))
-            if first and second and first != second and by_key[second][0] != answers:
-                problem = f"tells again what “{plain(by_key[first][1])[:80]}” already told"
-                gaps[f"repeat:{second}"] = Gap(
-                    f"repeat:{second}", "repeat", by_key[second][0], problem, [first, second]
-                )
+            pair = [k for k in (locate(rows, q) for q in (told.first, told.second)) if k]
+            if len(set(pair)) < 2 or any(by_key[k][0] not in SECTION_LIMITS for k in pair):
+                continue
+            first, second = sorted(pair, key=order.get)
+            problem = f"tells again what “{plain(by_key[first][1])[:80]}” already told"
+            gaps[f"repeat:{second}"] = Gap(f"repeat:{second}", "repeat", by_key[second][0], problem, [second])
     return list(gaps.values())
 
 

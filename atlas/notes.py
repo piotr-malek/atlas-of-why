@@ -14,26 +14,6 @@ LINK = re.compile(r"\]\(note:([a-z0-9-]+)\)")
 NUMBERED = re.compile(r"\[c:\s*(\d+(?:\s*,\s*\d+)*)\]")
 
 
-class NoteClaim(BaseModel):
-    claim: str
-    url: str
-    title: str
-    quote: str
-    source_kind: str
-
-
-class Note(BaseModel):
-    slug: str = Field(pattern=r"^[a-z0-9-]+$")
-    title: str
-    anchor: str
-    claims: list[NoteClaim] = []
-    text: str = ""
-
-
-class Notes(BaseModel):
-    notes: list[Note] = Field(max_length=3)
-
-
 class Planned(BaseModel):
     slug: str = Field(pattern=r"^[a-z0-9-]+$")
     title: str
@@ -99,42 +79,6 @@ def save_note(con: duckdb.DuckDBPyConnection, slug: str, title: str, text: str) 
         "INSERT OR REPLACE INTO entries (slug, question_id, status, path, content_hash) VALUES (?, ?, 'draft', ?, ?)",
         [question_id, question_id, str(path.relative_to(db.data_dir())), content_hash(note_text)],
     )
-
-
-def fetched(con, story: str, have: dict[str, str], slug: str, refresh: bool, client, http) -> list[dict]:
-    """Sonnet searches and reads the pages itself, copying its quotes (the method before 2026-12-21)."""
-    fetcher = research.fetch_command()
-    result, _ = llm.chat_json(
-        con,
-        llm.prompt("notes"),
-        {"story": story, "existing": _existing_list(have), "fetch": fetcher},
-        Notes,
-        step="notes",
-        entity=slug,
-        refresh=refresh,
-        client=client,
-        tools=["WebSearch", "WebFetch", "Bash"],
-        allowed=["WebSearch", "WebFetch", f"Bash({fetcher}:*)"],
-    )
-    out = []
-    for note in result.notes:
-        row = {"slug": note.slug, "title": note.title, "anchor": note.anchor}
-        if note.slug not in have and note.claims:
-            found = [research.Found(**c.model_dump(), topic="mechanism") for c in note.claims]
-            kept, rejected = research.check(found, http)
-            for position, c in enumerate(found, start=1):
-                for k in kept:
-                    if k["quote"] == c.quote and k["url"] == c.url:
-                        k["position"] = position
-            research.load(con, f"note-{note.slug}", kept, rejected)
-            save_note(con, note.slug, note.title, note.text)
-            row |= {"new": True, "claims": len(kept), "rejected": len(rejected)}
-        elif note.slug in have:
-            row |= {"new": False}
-        else:
-            continue
-        out.append(row)
-    return out
 
 
 def read_by_gemma(con, story: str, have: dict[str, str], slug: str, refresh: bool, client, http, reader) -> list[dict]:
@@ -221,10 +165,7 @@ def write_notes(
     story = f"# {front.get('title', slug)}\n\n{body}"
     have = existing(con)
     http = http or Http(cache_dir=db.data_dir() / "cache" / "http")
-    if config.settings()["notes"]["reader"] == "gemma":
-        report = read_by_gemma(con, story, have, slug, refresh, client, http, reader)
-    else:
-        report = fetched(con, story, have, slug, refresh, client, http)
+    report = read_by_gemma(con, story, have, slug, refresh, client, http, reader)
     for row in report:
         if row.get("skipped"):
             continue

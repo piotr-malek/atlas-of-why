@@ -43,7 +43,7 @@ quiet_main_days = 45
 era5 = { glob = "era5/point=*/year=*.parquet", cadence = "weekly" }
 glofas = { glob = "glofas/point=*/year=*.parquet", cadence = "weekly" }
 s2 = { glob = "s2/point=*/scenes.parquet", cadence = "weekly" }
-source_checks = { glob = "sources/checks.parquet", cadence = "weekly" }
+source_checks = { glob = "sources/checks.parquet", cadence = "weekly", column = "checked_at" }
 hotspots = { glob = "wikidata/country=*/hotspots.parquet", cadence = "quarterly" }
 
 [scoring.base]

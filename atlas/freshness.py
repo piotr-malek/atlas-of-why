@@ -39,7 +39,8 @@ def check(raw: Path, now: datetime) -> list[SourceFreshness]:
             duckdb.connect()
             .execute(
                 "SELECT max(last), min(last) FROM ("
-                "SELECT max(fetched_at) AS last FROM read_parquet(?, filename = true, union_by_name = true) "
+                f"SELECT max({spec.get('column', 'fetched_at')}) AS last "
+                "FROM read_parquet(?, filename = true, union_by_name = true) "
                 "GROUP BY regexp_extract(filename, '(point|country)=[^/]+'))",
                 [files],
             )

@@ -58,7 +58,7 @@ def setup(con, data_dir):
         checklist={f"K{i}": item for i in range(1, 10)},
         reader_questions=[],
         repeats=[
-            {"first": "Field 3 lies low and wet all the year round.", "second": "Again, field 3 lies low"},
+            {"first": "Again, field 3 lies low", "second": "Field 3 lies low and wet all the year round."},
             {"first": "Field 4 lies low and wet all the year round.", "second": "Yes, field 4 lies low"},
         ],
     )
@@ -76,7 +76,8 @@ def test_find_lists_every_kind_of_gap(con, data_dir):
     assert found["visit:getting_there"].problem.endswith("the line is missing")
     assert found["length:Opening"].problem.startswith("200 words") and len(found["length:Opening"].keys) == 20
     repeat = found[f"repeat:{verify.sentence_key('Again, field 3 lies low and wet. [c:r001]')}"]
-    assert repeat.keys[0] == verify.sentence_key("Field 3 lies low and wet all the year round. [c:r001]")
+    assert repeat.keys == [verify.sentence_key("Again, field 3 lies low and wet. [c:r001]")]
+    assert repeat.problem.startswith("tells again what “Field 3 lies low")
     assert {g.kind for g in found.values() if g.ask is None} == {"length", "repeat"}
     assert sum(g.kind == "repeat" for g in found.values()) == 1
 

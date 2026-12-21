@@ -43,16 +43,27 @@ def note_path(slug: str) -> Path:
     return workbench() / "notes" / f"{slug}.md"
 
 
+def covers_path() -> Path:
+    return workbench() / "note_covers.yaml"
+
+
+def covers() -> dict[str, str]:
+    """Kept outside the note files so adding one does not change an approved note's hash."""
+    path = covers_path()
+    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+
+
 def existing(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
     """slug -> "title: covers" for every note on disk."""
     rows = con.execute("SELECT slug, path FROM entries WHERE slug LIKE 'note-%'").fetchall()
+    lines = covers()
     out = {}
     for slug, rel in rows:
         path = db.data_dir() / rel
         if path.exists():
-            front = lint.split_entry(path.read_text())[0]
-            title = front.get("title", slug)
-            out[slug.removeprefix("note-")] = f"{title}: {front['covers']}" if front.get("covers") else title
+            name = slug.removeprefix("note-")
+            title = lint.split_entry(path.read_text())[0].get("title", slug)
+            out[name] = f"{title}: {lines[name]}" if lines.get(name) else title
     return out
 
 
@@ -89,17 +100,20 @@ def link(body: str, anchor: str, slug: str) -> tuple[str, bool]:
     return body[:at] + f"[{anchor}](note:{slug})" + body[at + len(anchor) :], True
 
 
-def save_note(con: duckdb.DuckDBPyConnection, slug: str, title: str, text: str, covers: str = "") -> None:
+def save_note(con: duckdb.DuckDBPyConnection, slug: str, title: str, text: str, line: str = "") -> None:
     question_id = f"note-{slug}"
     path = note_path(slug)
     path.parent.mkdir(parents=True, exist_ok=True)
-    front_note = {"title": title, "kind": "note", "question_id": question_id} | ({"covers": covers} if covers else {})
+    front_note = {"title": title, "kind": "note", "question_id": question_id}
     note_text = (
         "---\n"
         + yaml.safe_dump(front_note, sort_keys=False, allow_unicode=True, width=1000)
         + f"---\n\n## Note\n\n{cite(text.strip())}\n"
     )
     path.write_text(note_text)
+    if line:
+        lines = covers() | {slug: line}
+        covers_path().write_text(yaml.safe_dump(lines, sort_keys=True, allow_unicode=True, width=1000))
     con.execute(
         "INSERT OR REPLACE INTO entries (slug, question_id, status, path, content_hash) VALUES (?, ?, 'draft', ?, ?)",
         [question_id, question_id, str(path.relative_to(db.data_dir())), content_hash(note_text)],

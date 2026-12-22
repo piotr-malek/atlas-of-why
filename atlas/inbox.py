@@ -1,6 +1,9 @@
 """to-review/: one page per entry with what Piotr still has to decide, and an index."""
 
 import json
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 
 import duckdb
@@ -55,7 +58,7 @@ def _tagged(text: str, tags: dict[str, int]) -> str:
                 continue
             n = tags.get(sentence_key(s.strip()))
             out.append(lint.MARKER.sub("", s).replace("  ", " ").strip() + (f" **[{n}]**" if n else ""))
-        paras.append(" ".join(out))
+        paras.append("\n".join(out))
     return "\n\n".join(paras)
 
 
@@ -154,3 +157,80 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
         index.append("")
     (folder / "README.md").write_text("\n".join(index))
     return folder
+
+
+PR_BODY = """Review page for `{slug}`, rebuilt by `atlas inbox`. The full story has one sentence per line.
+
+- Comment on any line that needs a change.
+- Then set the label **approved** or **needs changes** (GitHub does not let a PR's author approve it).
+- Tell Claude when you are done: approved entries get published, the rest updated and pushed here again.
+
+This PR is never merged; it is closed once the entry is approved for its current text."""
+
+
+def _git(*args: str, env: dict | None = None) -> str:
+    done = subprocess.run(["git", *args], cwd=workbench(), capture_output=True, text=True, check=True, env=env)
+    return done.stdout.strip()
+
+
+def _gh(*args: str) -> str:
+    return subprocess.run(["gh", *args], cwd=workbench(), capture_output=True, text=True, check=True).stdout.strip()
+
+
+def _commit_page(slug: str, page_path: Path, parent: str) -> str | None:
+    """Commit the page onto parent without touching the checkout; None when it is unchanged."""
+    with tempfile.TemporaryDirectory() as tmp:
+        env = os.environ | {"GIT_INDEX_FILE": str(Path(tmp) / "index")}
+        _git("read-tree", parent, env=env)
+        blob = _git("hash-object", "-w", str(page_path))
+        _git("update-index", "--add", "--cacheinfo", f"100644,{blob},to-review/{slug}.md", env=env)
+        tree = _git("write-tree", env=env)
+    if tree == _git("rev-parse", f"{parent}^{{tree}}"):
+        return None
+    return _git("commit-tree", tree, "-p", parent, "-m", f"Review page for {slug}")
+
+
+def sync_prs() -> list[str]:
+    """One open PR per page in to-review/ (branch review/<slug>); close the PRs of entries with no page left."""
+    _git("fetch", "-q", "origin")
+    pages = {p.stem: p for p in (workbench() / "to-review").glob("*.md") if p.stem != "README"}
+    open_prs = {
+        pr["headRefName"].removeprefix("review/"): pr["number"]
+        for pr in json.loads(_gh("pr", "list", "--state", "open", "--json", "number,headRefName", "--limit", "200"))
+        if pr["headRefName"].startswith("review/")
+    }
+    log = []
+    for slug, path in sorted(pages.items()):
+        branch = f"review/{slug}"
+        has_branch = bool(_git("ls-remote", "--heads", "origin", branch))
+        parent = f"origin/{branch}" if has_branch and slug in open_prs else "origin/main"
+        commit = _commit_page(slug, path, _git("rev-parse", parent))
+        if commit:
+            _git(
+                "push",
+                "-q",
+                *(["--force"] if parent == "origin/main" else []),
+                "origin",
+                f"{commit}:refs/heads/{branch}",
+            )
+        if slug not in open_prs:
+            url = _gh(
+                "pr",
+                "create",
+                "--head",
+                branch,
+                "--base",
+                "main",
+                "--title",
+                f"Review: {slug}",
+                "--body",
+                PR_BODY.format(slug=slug),
+            )
+            log.append(f"opened {url}")
+        elif commit:
+            log.append(f"updated #{open_prs[slug]} ({slug})")
+    for slug, number in open_prs.items():
+        if slug not in pages:
+            _gh("pr", "close", str(number), "--delete-branch", "--comment", "Approved for its current text.")
+            log.append(f"closed #{number} ({slug})")
+    return log

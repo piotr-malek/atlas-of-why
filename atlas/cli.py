@@ -528,14 +528,21 @@ def _inbox(con) -> None:
 
 
 @app.command("inbox")
-def inbox_cmd() -> None:
+def inbox_cmd(
+    prs: Annotated[
+        bool, typer.Option(help="Also open, update or close one review PR per page in the workbench repo.")
+    ] = False,
+) -> None:
     """Rewrite to-review/: one page per entry with what is left to decide, and an index."""
-    from atlas import entries
+    from atlas import entries, inbox
 
     with db.connect() as con:
         for (slug,) in con.execute("SELECT slug FROM entries ORDER BY slug").fetchall():
             entries.refresh(con, slug)
         _inbox(con)
+    if prs:
+        for line in inbox.sync_prs():
+            typer.echo(line)
 
 
 @app.command("entries")

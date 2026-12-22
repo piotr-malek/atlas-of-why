@@ -30,6 +30,10 @@ jobs:
           mkdir -p site/public/overlays
           for folder in data-branch/raw/jrc/point=*; do
             if [ -f "$folder/overlay.webp" ]; then cp "$folder/overlay.webp" "site/public/overlays/${folder##*=}.webp"; fi
+            if [ -f "$folder/months.json" ]; then
+              mkdir -p "site/public/overlays/${folder##*=}"
+              cp "$folder"/month-*.webp "$folder/months.json" "site/public/overlays/${folder##*=}/"
+            fi
           done
       - name: Fetch the current satellite images
         run: |

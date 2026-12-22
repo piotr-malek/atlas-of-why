@@ -73,7 +73,7 @@ Experiment in `data/exp-notes` (outputs `exp-out/{old,new,v2,old-rerun}/`, `summ
 
 ## Next steps
 
-1. Piotr reviews the three new drafts (Inle, Mohenjo-daro, Hulhumalé) and their 9 new notes, Salt Lake's edited visitor block and the three live stories; corrections go into the workbench drafts, then `atlas verify`, `atlas approve`, `atlas publish <slug>` (it republishes the linked notes too).
+1. Piotr reviews on the workbench PRs #1–#15 (6 stories, 9 notes; labels `approved` / `needs changes`, loop above). Then: publish the approved (after asking), fix and re-push the rest. Before Inle, Mohenjo-daro and Hulhumalé go live, run `atlas places <slug>` for their map pins (none yet) so pins show up on their PRs.
 2. Piotr triages the 606 cards (`atlas triage`), then `atlas story` for each kept card.
 3. Run entry-assets once JRC is back (above), check the water maps on the live site.
 4. Update the explainer Claude Doc (https://claude.ai/artifact/8VywQDtyhdqzpfLf5Poy6a) to v6; it still describes the dig pipeline.

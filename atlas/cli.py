@@ -280,6 +280,25 @@ def visit_cmd(
         raise typer.Exit(2) from e
 
 
+@app.command("now")
+def now_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    refresh: Annotated[bool, typer.Option(help="Write the lines again even if done before.")] = False,
+) -> None:
+    """Write the this-week lines (what low, usual and high water mean here) into the visitor block, then verify."""
+    from atlas import entries, llm, verify, visit
+
+    db.init()
+    try:
+        with db.connect() as con:
+            typer.echo(f"this week lines: {visit.write_now(con, slug, refresh=refresh)}")
+            typer.echo(f"verify report: {verify.verify(con, slug)}")
+            typer.echo(f"status: {entries.refresh(con, slug)}")
+    except llm.ClaudeLimit as e:
+        typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
+        raise typer.Exit(2) from e
+
+
 @app.command("places")
 def places_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],

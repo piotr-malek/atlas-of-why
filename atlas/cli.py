@@ -275,6 +275,7 @@ def visit_cmd(
             _visit(con, dig.load(con, entry.question_id), slug, refresh=refresh)
             _close(con, slug, reuse=verify.latest_results(con, slug))
             typer.echo(f"status: {entries.refresh(con, slug)}")
+            _inbox(con)
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
         raise typer.Exit(2) from e
@@ -294,6 +295,7 @@ def now_cmd(
             typer.echo(f"this week lines: {visit.write_now(con, slug, refresh=refresh)}")
             typer.echo(f"verify report: {verify.verify(con, slug)}")
             typer.echo(f"status: {entries.refresh(con, slug)}")
+            _inbox(con)
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
         raise typer.Exit(2) from e
@@ -391,6 +393,7 @@ def gaps_cmd(
         with db.connect() as con:
             _close(con, slug, url, reuse=verify.latest_results(con, slug))
             typer.echo(f"status: {entries.refresh(con, slug)}")
+            _inbox(con)
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
         raise typer.Exit(2) from e
@@ -439,6 +442,7 @@ def verify_cmd(
     with db.connect() as con:
         path = verify.verify(con, slug, refresh=refresh)
         status = entries.refresh(con, slug)
+        _inbox(con)
     typer.echo(f"verify report: {path}\nstatus: {status}")
 
 
@@ -484,6 +488,7 @@ def approve_cmd(
     with db.connect() as con:
         try:
             entries.approve(con, slug, read_sensitivity=read_sensitivity, now=datetime.now(UTC).replace(tzinfo=None))
+            _inbox(con)
         except entries.StatusError as error:
             typer.echo(str(error), err=True)
             raise typer.Exit(1) from error
@@ -509,10 +514,28 @@ def publish_cmd(
             paths = entries.publish(
                 con, slug, out=Path(out) if out else None, wayback=wayback and out is None, push=push and out is None
             )
+            _inbox(con)
         except entries.StatusError as error:
             typer.echo(str(error), err=True)
             raise typer.Exit(1) from error
     typer.echo("wrote " + ", ".join(map(str, paths)))
+
+
+def _inbox(con) -> None:
+    from atlas import inbox
+
+    typer.echo(f"to review: {inbox.build(con) / 'README.md'}")
+
+
+@app.command("inbox")
+def inbox_cmd() -> None:
+    """Rewrite to-review/: one page per entry with what is left to decide, and an index."""
+    from atlas import entries
+
+    with db.connect() as con:
+        for (slug,) in con.execute("SELECT slug FROM entries ORDER BY slug").fetchall():
+            entries.refresh(con, slug)
+        _inbox(con)
 
 
 @app.command("entries")

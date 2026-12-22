@@ -110,3 +110,19 @@ def test_research_visit_searches_for_sights_when_fewer_than_four_sites_name_them
     assert result == {"pages": 2, "claims": 2}
     assert list(asked[0][0]) == ["v1"] and asked[0][1] == {"https://en.wikivoyage.org/wiki/K"}
     assert asked[0][2] == "q1:visit"
+
+
+def test_with_now_sets_the_three_levels_and_drops_old_ones():
+    from atlas import visit
+
+    text = "---\ntitle: T\nvisit:\n  see: Boats. [c:v001]\n  now_usual: Old. [c:v002]\n---\nBody.\n"
+    out = visit.with_now(
+        text, visit.Now(low="Salt water creeps in. [c:r010]", usual=None, high="Fields flood. [c:r011]")
+    )
+    front = __import__("yaml").safe_load(out.split("---\n")[1])
+    assert front["visit"] == {
+        "see": "Boats. [c:v001]",
+        "now_low": "Salt water creeps in. [c:r010]",
+        "now_high": "Fields flood. [c:r011]",
+    }
+    assert out.endswith("---\nBody.\n")

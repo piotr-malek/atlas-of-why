@@ -225,7 +225,7 @@ def write_now(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = Fals
     entry = entries.get(con, slug)
     question = dig.load(con, entry.question_id)
     text = entry.path.read_text()
-    front, _ = lint.split_entry(text)
+    front, body = lint.split_entry(text)
     countries = {c.iso2: c.name for c in config.scope().countries}
     now, _ = llm.chat_json(
         con,
@@ -235,6 +235,12 @@ def write_now(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = Fals
             "country": countries.get(question.country, question.country),
             "title": front.get("title", ""),
             "spine": front.get("spine", ""),
+            "story": "\n\n".join(
+                f"{name}:\n{part}"
+                for name, part in lint.sections(body)
+                if name in ("Land and water", "People", "Change")
+            )
+            or "(none)",
             "claims": now_claims(con, question.id, slug, config.settings()["entry"]["now_claims"]),
             "facts": "\n".join(f"- [c:{draft.fact_marker(fid)}] {t}" for fid, t in facts_for(con, entry.point_id))
             or "- (none)",

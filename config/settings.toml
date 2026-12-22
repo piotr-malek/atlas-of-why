@@ -2,7 +2,7 @@
 user_agent = "AtlasOfWhy/0.1 (+https://github.com/piotr-malek/atlas-of-why)"
 retries = 4
 max_retry_after_s = 120
-min_seconds_between_requests = { default = 0.2, "overpass-api.de" = 2.0, "query.wikidata.org" = 1.0, "qlever.dev" = 1.0, "web.archive.org" = 5.0, "news.mongabay.com" = 10.0, "india.mongabay.com" = 10.0 }  # Mongabay robots.txt: Crawl-delay 10
+min_seconds_between_requests = { default = 0.2, "overpass-api.de" = 2.0, "query.wikidata.org" = 1.0, "qlever.dev" = 1.0, "web.archive.org" = 5.0, "nominatim.openstreetmap.org" = 1.0, "news.mongabay.com" = 10.0, "india.mongabay.com" = 10.0 }  # Mongabay robots.txt: Crawl-delay 10
 
 [sparql]
 primary = "https://qlever.dev/api/wikidata"
@@ -21,6 +21,14 @@ recent_days = 30
 max_new_points_per_run = 2
 max_minutes_per_run = 40
 image_quality = 80
+
+[water_months]
+first_year = 2000
+last_year = 2021  # last year of the JRC GSW 1.4 monthly history
+min_clear_years = 3
+wet_share = 0.5
+workers = 2
+min_read_share = 0.85
 
 [hydro]
 release = "hydro-v1"
@@ -105,6 +113,12 @@ reuse_cosine = 0.9  # 2026-12-21: not yet calibrated on known duplicate pairs
 min_claims = 4
 max_claims = 40  # 2026-12-21: notes written from 87-141 claims read as collages and cost $0.22 to repair
 
+[places]
+max_km = 40
+skip_kinds = ["river", "region", "country", "sea"]
+suffixes = ["Wewa", "Lake", "Bhery", "Bheri", "Barrier", "Bridge", "Canal", "Spillway", "Dam", "Temple", "Mosque", "Fort", "Island", "Park", "Jetty", "Market", "Ela"]
+skip_classes = ["Q4022", "Q47521", "Q1196129", "Q6256", "Q10864048"]  # river, stream, river reach, country, first-level division
+
 [models]
 ollama_url = "http://localhost:11434"
 chat = "gemma4:26b"
@@ -129,7 +143,8 @@ land_and_water_words = [200, 320]
 people_words = [200, 320]
 change_words = [120, 220]
 notice_bullets = [3, 5]
-visit_words = { see = [20, 45], getting_there = [15, 40], best_time = [15, 40], good_to_know = [10, 30] }
+visit_words = { see = [20, 45], getting_there = [15, 40], best_time = [15, 40], good_to_know = [10, 30], now_low = [8, 30], now_usual = [8, 30], now_high = [8, 30] }
+now_claims = 40
 questions = [5, 8]
 
 [evals]

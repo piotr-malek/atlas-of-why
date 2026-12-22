@@ -41,6 +41,7 @@ jobs:
       - run: gh release download hydro-v1 --dir hydro --pattern "*.parquet"
       - run: uv run atlas-data hydro --root data-branch --hydro-dir hydro
       - run: uv run atlas-data seasonality --root data-branch
+      - run: uv run atlas-data water-months --root data-branch
       - run: uv run dbt build --profiles-dir . --select +mart_entry_place +mart_entry_water_seasonality +mart_entry_climate +mart_entry_facts +mart_entry_pulse +mart_entry_river_snap
         working-directory: dbt
       - run: >-

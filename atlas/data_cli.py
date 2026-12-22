@@ -328,6 +328,24 @@ def seasonality_cmd(
         typer.echo(f"jrc {point.id}: water within 2 km {rows[-1].water_share:.0%}")
 
 
+@app.command("water-months")
+def water_months_cmd(root: Root) -> None:
+    """JRC monthly water history around each new or moved point: one map frame per calendar month, 2000–2021."""
+    from atlas import water_months
+
+    now = datetime.now(UTC)
+    state = pointstate.load(root, "jrc_months")
+    for point in pointstate.pending(config.points(), state, space_key):
+        try:
+            result = water_months.run_point(point, root, now)
+        except RuntimeError as error:
+            typer.echo(f"jrc months {point.id}: skipped, {error}")
+            continue
+        pointstate.mark(root, "jrc_months", point, space_key)
+        wettest = max(result["months"], key=lambda m: m["water_share"])
+        typer.echo(f"jrc months {point.id}: wettest month {wettest['month']} ({wettest['water_share']:.0%} water)")
+
+
 def _write_freshness(root: Path, now: datetime) -> list[freshness.SourceFreshness]:
     results = freshness.check(root / "raw", now)
     payload = json.dumps(freshness.as_json(results, now), indent=1) + "\n"

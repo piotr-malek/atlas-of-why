@@ -14,6 +14,9 @@ VISIT_FIELDS = {
     "getting_there": "Getting there",
     "best_time": "Best time",
     "good_to_know": "Good to know",
+    "now_low": "This week: low water",
+    "now_usual": "This week: usual water",
+    "now_high": "This week: high water",
 }
 
 

@@ -17,7 +17,7 @@ QUESTIONS = {
     "v5": "What practical rules apply: entry fees, permits, opening hours, guides, boat hire, safety, etiquette?",
     "v6": "When in the day or the year does the work or event a visitor comes to see happen?",
 }
-FIELDS = lint.VISIT_FIELDS
+FIELDS = ("see", "getting_there", "best_time", "good_to_know")
 MAX_VOYAGE_PAGES = 3
 
 
@@ -33,6 +33,18 @@ class Block(BaseModel):
     getting_there: str | None = Field(description="15-40 words, cited")
     best_time: str | None = Field(description="15-40 words, cited")
     good_to_know: str | None = Field(default=None, description="10-30 words, cited, or null")
+
+
+class Now(BaseModel):
+    low: str | None = Field(description="8-30 words, cited, or null")
+    usual: str | None = Field(description="8-30 words, cited, or null")
+    high: str | None = Field(description="8-30 words, cited, or null")
+
+
+NOW_QUERY = (
+    "How the place looks and what changes for people when the river or lake is lower or higher than usual for the "
+    "season: floods, dry channels, salt water, boats, fields, ponds, sluices and barriers."
+)
 
 
 def research_path(question_id: str) -> Path:
@@ -163,4 +175,75 @@ def write_visit(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = Fa
         client=client,
     )
     entry.path.write_text(with_block(text, block, run.run_id))
+    return entry.path
+
+
+def now_claims(con: duckdb.DuckDBPyConnection, question_id: str, slug: str, top: int) -> str:
+    import numpy as np
+
+    from atlas import embed
+
+    rows = con.execute(
+        """
+        SELECT g.id, g.summary, g.families, any_value(s.url)
+        FROM claim_groups AS g
+        LEFT JOIN claims AS cl ON cl.group_id = g.id
+        LEFT JOIN chunks AS ch ON ch.id = cl.chunk_id
+        LEFT JOIN sources AS s ON s.id = ch.source_id
+        WHERE g.question_id = ?
+        GROUP BY g.id, g.summary, g.families, g.position
+        ORDER BY g.position
+        """,
+        [question_id],
+    ).fetchall()
+    if not rows:
+        return "- (none)"
+    vectors = np.array(embed.embed(con, [NOW_QUERY] + [r[1] for r in rows], step="now_rank", entity=slug))
+    vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
+    best = sorted(np.argsort(-(vectors[1:] @ vectors[0]))[:top])
+    lines = []
+    for i in best:
+        gid, summary, families, url = rows[i]
+        host = url.split("/")[2] if url and "//" in url else ""
+        lines.append(f"- {gid.removeprefix(question_id + ':')} [{', '.join(families or [])}, {host}] {summary}")
+    return "\n".join(lines)
+
+
+def with_now(text: str, now: Now) -> str:
+    _, front_text, body = text.split("---\n", 2)
+    front = yaml.safe_load(front_text) or {}
+    visit = {k: v for k, v in (front.get("visit") or {}).items() if not k.startswith("now_")}
+    for level in ("low", "usual", "high"):
+        if value := getattr(now, level):
+            visit[f"now_{level}"] = draft.carry_markers(draft.normalise_markers(value))
+    front["visit"] = visit
+    return "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body
+
+
+def write_now(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = False, client=None) -> Path:
+    """Sonnet writes what low, usual and high water mean here, from the claims closest to that question."""
+    entry = entries.get(con, slug)
+    question = dig.load(con, entry.question_id)
+    text = entry.path.read_text()
+    front, _ = lint.split_entry(text)
+    countries = {c.iso2: c.name for c in config.scope().countries}
+    now, _ = llm.chat_json(
+        con,
+        llm.prompt("now"),
+        {
+            "place": question.place,
+            "country": countries.get(question.country, question.country),
+            "title": front.get("title", ""),
+            "spine": front.get("spine", ""),
+            "claims": now_claims(con, question.id, slug, config.settings()["entry"]["now_claims"]),
+            "facts": "\n".join(f"- [c:{draft.fact_marker(fid)}] {t}" for fid, t in facts_for(con, entry.point_id))
+            or "- (none)",
+        },
+        Now,
+        step="now",
+        entity=slug,
+        refresh=refresh,
+        client=client,
+    )
+    entry.path.write_text(with_now(text, now))
     return entry.path

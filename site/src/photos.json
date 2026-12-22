@@ -1,23 +1,144 @@
 {
-  "salt-lake": {
-    "src": "photos/salt-lake.jpg",
-    "alt": "Fishermen in a boat netting fish in a wide, shallow bheri at Nalban, with office towers on the far shore",
-    "credit": "Devinedeb",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_in_Nalban.jpg"
+ "kuttanad": {
+  "hero": {
+   "src": "photos/kuttanad.jpg",
+   "alt": "Green rice fields beside a stone-faced bund, lower than the canal water on the other side",
+   "credit": "P.K.Niyogi",
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kerala_Backwaters_Kuttanad_Paddy_fields.JPG"
   },
-  "kuttanad": {
-    "src": "photos/kuttanad.jpg",
-    "alt": "Green rice fields beside a stone-faced bund, lower than the canal water on the other side",
+  "sections": {
+   "land-and-water": {
+    "src": "photos/kuttanad-land-and-water.jpg",
+    "alt": "Backwater canal in Kuttanad lined with houses and coconut palms, the water almost level with the banks",
+    "credit": "Kkkriku",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_view_Kuttanad(_Aleppey_Dt._,_Kerala_)_backwaters_from_the_Aleppey_-_Changanassery_road.jpg"
+   },
+   "people": {
+    "src": "photos/kuttanad-people.jpg",
+    "alt": "Three men at the edge of a green rice field, two of them seated on frames of wooden poles, pedalling a wooden water wheel",
+    "credit": "Achuthan K V",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rice_fields_of_Kuttanad.jpg"
+   },
+   "change": {
+    "src": "photos/kuttanad-change.jpg",
+    "alt": "A canal near Alappuzha covered from bank to bank by a green mat of water hyacinth, with a houseboat moored behind",
     "credit": "P.K.Niyogi",
     "license": "PD",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Kerala_Backwaters_Kuttanad_Paddy_fields.JPG"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kerala-Backwaters_Alppuzha.JPG"
+   }
   },
-  "sri-lanka-tanks": {
-    "src": "photos/sri-lanka-tanks.jpg",
-    "alt": "The still water of Tissa Wewa held back by a grassy raised embankment with a path along its top",
-    "credit": "Michael Gunther",
+  "notice": {
+   "1": {
+    "src": "photos/kuttanad-notice-1.jpg",
+    "alt": "A flock of ducks swimming across a backwater in front of a house and coconut palms",
+    "credit": "Bibin das",
     "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Tissa_Wewa,_Anuradhapura_088.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kuttanad_beauty.jpg"
+   },
+   "2": {
+    "src": "photos/kuttanad-notice-2.jpg",
+    "alt": "A bund faced with concrete piles and slabs, holding back the water beside a field",
+    "credit": "Sanu N",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Plie_and_Slab_Bund_at_Kuttanadu.JPG"
+   },
+   "3": {
+    "src": "photos/kuttanad-notice-3.jpg",
+    "alt": "The Thanneermukkom barrier: a long row of sluice gates across a wide stretch of lake",
+    "credit": "Brendanpuck",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Thanneermukkom_Bund.JPG"
+   }
   }
+ },
+ "salt-lake": {
+  "hero": {
+   "src": "photos/salt-lake.jpg",
+   "alt": "Fishermen in a boat netting fish in a wide, shallow bheri at Nalban, with office towers on the far shore",
+   "credit": "Devinedeb",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_in_Nalban.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/salt-lake-land-and-water.jpg",
+    "alt": "Wide, flat sheets of pond water at Nalban divided by thin green embankments, with the city low on the horizon",
+    "credit": "Biswarup Ganguly",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nalban_Waterbody_-_Salt_Lake_City_-_Kolkata_2003-09-02_00089.JPG"
+   },
+   "people": {
+    "src": "photos/salt-lake-people.jpg",
+    "alt": "A fishery hut on bamboo stilts at the edge of a pond, water hyacinth growing in front",
+    "credit": "Jaime Escribá",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dhapa_house_V.jpg"
+   },
+   "change": {
+    "src": "photos/salt-lake-change.jpg",
+    "alt": "A fisherman poling a boat across a pond with new high-rise towers rising behind it",
+    "credit": "Sudipvssudip",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_among_skycrapers.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/salt-lake-notice-0.jpg",
+    "alt": "A red earth path running along an embankment between two ponds",
+    "credit": "Sumasa",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Red_Earthen_Road_in_between_lakes.jpg"
+   },
+   "1": {
+    "src": "photos/salt-lake-notice-1.jpg",
+    "alt": "Water hyacinth growing thickly along the edge of the Nalban water body",
+    "credit": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eichhornia_crassipes_-_Nalban_Waterbody_-_Kolkata_20170530120015.jpg"
+   },
+   "3": {
+    "src": "photos/salt-lake-notice-3.jpg",
+    "alt": "The open water of Captain Bhery beside the Eastern Metropolitan Bypass",
+    "credit": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Captain_Bheri_-_EM_Bypass_-_Kolkata_2010-09-15_7579.JPG"
+   }
+  }
+ },
+ "sri-lanka-tanks": {
+  "hero": {
+   "src": "photos/sri-lanka-tanks.jpg",
+   "alt": "The still water of Tissa Wewa held back by a grassy raised embankment with a path along its top",
+   "credit": "Michael Gunther",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tissa_Wewa,_Anuradhapura_088.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/sri-lanka-tanks-land-and-water.jpg",
+    "alt": "Goats grazing on a flat, dry grass plain under scattered trees in the dry zone",
+    "credit": "Amoda Kodithuwakku",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lives_depending_on_land.jpg"
+   },
+   "people": {
+    "src": "photos/sri-lanka-tanks-people.jpg",
+    "alt": "Tissa Wewa's blue water with trees on the far bank and the white dome of the Ruwanwelisaya stupa behind",
+    "credit": "Udeshika Jayapali",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Thisa_lake_and_Ruwanwelisaya.jpg"
+   },
+   "change": {
+    "src": "photos/sri-lanka-tanks-change.jpg",
+    "alt": "A tank in North Central Province, its still water reflecting clouds, with a fallen log on the bank",
+    "credit": "Tharaka Amarasinghe",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beauty_of_a_tank_in_North_central_province.jpg"
+   }
+  }
+ }
 }

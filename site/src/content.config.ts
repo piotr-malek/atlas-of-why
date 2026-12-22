@@ -40,6 +40,9 @@ const stories = defineCollection({
         getting_there: z.string().optional(),
         best_time: z.string().optional(),
         good_to_know: z.string().optional(),
+        now_low: z.string().optional(),
+        now_usual: z.string().optional(),
+        now_high: z.string().optional(),
       })
       .optional(),
     figures: z

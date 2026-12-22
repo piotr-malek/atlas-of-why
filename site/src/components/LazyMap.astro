@@ -1,4 +1,5 @@
 ---
+import type { WaterMonths } from '../data';
 import { SITE } from '../site';
 
 export interface MapPoint {
@@ -7,6 +8,9 @@ export interface MapPoint {
   label: string;
   href?: string;
   colour: string;
+  n?: number;
+  tag?: string;
+  text?: string;
 }
 
 export interface MapOverlay {
@@ -19,9 +23,11 @@ interface Props {
   label: string;
   zoom?: number;
   overlay?: MapOverlay | null;
+  months?: WaterMonths | null;
+  id?: string;
 }
 
-const { points, label, zoom, overlay } = Astro.props;
+const { points, label, zoom, overlay, months, id } = Astro.props;
 const LEGEND = [
   ['#84b8dd', '1–3'],
   ['#5f9ccd', '4–6'],
@@ -29,24 +35,91 @@ const LEGEND = [
   ['#1f619b', '10–11'],
   ['#0b4374', 'all year'],
 ];
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + m.hidden_share)) : 1;
 ---
 
-<div
-  class="lazy-map"
-  data-points={JSON.stringify(points)}
-  data-style={SITE.mapStyle}
-  data-zoom={zoom ?? ''}
-  data-overlay={overlay ? JSON.stringify(overlay) : ''}
-  data-legend={overlay ? JSON.stringify(LEGEND) : ''}
->
-  <button type="button" class="lazy-map-button">{label}</button>
+<div class="lazy-map-wrap">
+  <div
+    class="lazy-map"
+    id={id}
+    data-points={JSON.stringify(points)}
+    data-style={SITE.mapStyle}
+    data-zoom={zoom ?? ''}
+    data-overlay={!months && overlay ? JSON.stringify(overlay) : ''}
+    data-legend={!months && overlay ? JSON.stringify(LEGEND) : ''}
+    data-months={months ? JSON.stringify({ frames: months.frames, bounds: months.bounds }) : ''}
+  >
+    <button type="button" class="lazy-map-button">{label}</button>
+  </div>
+  {
+    months && (
+      <div class="months" data-months-for={id}>
+        <p class="months-caption" aria-live="polite" />
+        <div class="months-bars" role="group" aria-label="Pick a month">
+          {months.months.map((m, i) => (
+            <button
+              type="button"
+              class="month"
+              data-i={i}
+              data-name={new Date(Date.UTC(2001, i, 1)).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}
+              data-water={m.water_share}
+              data-hidden={m.hidden_share}
+              aria-label={MONTH[i]}
+            >
+              <span class="month-bar" aria-hidden="true">
+                <span class="month-water" style={`height: ${(m.water_share / top) * 100}%`} />
+                <span class="month-hidden" style={`height: ${(m.hidden_share / top) * 100}%`} />
+              </span>
+              <span class="month-name">{MONTH[i].slice(0, 1)}</span>
+            </button>
+          ))}
+        </div>
+        <p class="months-legend">
+          <span>
+            <i style="background:#0b3c6b" />
+            Water all year
+          </span>
+          <span>
+            <i style="background:#2b9ad6" />
+            Water in the chosen month
+          </span>
+          <span>
+            <i style="background:#b9bdb9" />
+            Usually hidden by cloud
+          </span>
+        </p>
+        <p class="months-credit">
+          Each month: where Landsat saw water in at least half of the clear years, {months.years[0]}–{months.years[1]}. Source: EC JRC/Google.
+        </p>
+      </div>
+    )
+  }
 </div>
 
 <script>
   import maplibreCss from 'maplibre-gl/dist/maplibre-gl.css?url';
   import maplibreWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
-  async function show(container: HTMLElement) {
+  type Point = { lat: number; lon: number; label: string; href?: string; colour: string; n?: number; tag?: string; text?: string };
+  type Live = { map: import('maplibre-gl').Map; markers: Map<number, import('maplibre-gl').Marker> };
+  const live = new WeakMap<HTMLElement, Promise<Live>>();
+
+  function pin(p: Point): HTMLElement | undefined {
+    if (p.tag) {
+      const tag = document.createElement('span');
+      tag.className = 'map-tag';
+      tag.textContent = p.tag;
+      return tag;
+    }
+    if (p.n === undefined) return undefined;
+    const el = document.createElement('span');
+    el.className = p.n === 0 ? 'map-ring' : 'map-num';
+    if (p.n > 0) el.textContent = String(p.n);
+    return el;
+  }
+
+  async function show(container: HTMLElement): Promise<Live> {
     const button = container.querySelector('button');
     if (button) button.textContent = 'Loading map…';
     const css = document.createElement('link');
@@ -55,13 +128,7 @@ const LEGEND = [
     document.head.append(css);
     const maplibregl = await import('maplibre-gl');
     maplibregl.setWorkerUrl(maplibreWorker); // maplibre 6 loads its worker from a file beside its bundle, which Vite does not copy
-    const points = JSON.parse(container.dataset.points ?? '[]') as {
-      lat: number;
-      lon: number;
-      label: string;
-      href?: string;
-      colour: string;
-    }[];
+    const points = JSON.parse(container.dataset.points ?? '[]') as Point[];
     const canvas = document.createElement('div');
     canvas.className = 'lazy-map-canvas';
     container.replaceChildren(canvas);
@@ -72,8 +139,14 @@ const LEGEND = [
       center: [85, 15],
       zoom: 3,
       attributionControl: { compact: true },
+      cooperativeGestures: true,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    map.on('load', () => {
+      const attrib = canvas.querySelector('.maplibregl-ctrl-attrib');
+      attrib?.classList.remove('maplibregl-compact-show');
+      attrib?.removeAttribute('open');
+    });
     if (container.dataset.overlay) {
       const overlay = JSON.parse(container.dataset.overlay) as { url: string; bounds: [number, number, number, number] };
       const [w, s, e, n] = overlay.bounds;
@@ -100,17 +173,90 @@ const LEGEND = [
         '<small>Landsat 1984–2021, EC JRC/Google</small>';
       container.append(legend);
     }
+    const markers = new Map<number, import('maplibre-gl').Marker>();
     const bounds = new maplibregl.LngLatBounds();
     for (const p of points) {
-      const content = document.createElement(p.href ? 'a' : 'span');
-      content.textContent = p.label;
-      if (p.href) (content as HTMLAnchorElement).href = p.href;
-      const popup = new maplibregl.Popup({ offset: 12 }).setDOMContent(content);
-      new maplibregl.Marker({ color: p.colour }).setLngLat([p.lon, p.lat]).setPopup(popup).addTo(map);
+      const content = document.createElement('div');
+      const name = document.createElement(p.href ? 'a' : 'strong');
+      name.textContent = p.label;
+      if (p.href) (name as HTMLAnchorElement).href = p.href;
+      content.append(name);
+      if (p.text) {
+        const text = document.createElement('p');
+        text.className = 'map-pop-text';
+        text.textContent = p.text;
+        content.append(text);
+      }
+      if (p.n) {
+        const jump = document.createElement('a');
+        jump.href = `#place-${p.n}`;
+        jump.textContent = 'Read it in the story';
+        content.append(jump);
+      }
+      const popup = new maplibregl.Popup({ offset: p.n !== undefined ? 14 : 12, maxWidth: '260px' }).setDOMContent(content);
+      const element = pin(p);
+      const marker = new maplibregl.Marker(element ? { element } : { color: p.colour }).setLngLat([p.lon, p.lat]).setPopup(popup).addTo(map);
+      if (p.n) markers.set(p.n, marker);
       bounds.extend([p.lon, p.lat]);
     }
-    if (points.length === 1) map.jumpTo({ center: [points[0].lon, points[0].lat], zoom: Number(container.dataset.zoom) || 10 });
-    else if (points.length > 1) map.fitBounds(bounds, { padding: 40, maxZoom: Number(container.dataset.zoom) || 12 });
+    const maxZoom = Number(container.dataset.zoom) || 12;
+    if (container.dataset.months) {
+      const months = JSON.parse(container.dataset.months) as { frames: string[]; bounds: [number, number, number, number] };
+      const [w, s, e, n] = months.bounds;
+      const corners: [[number, number], [number, number], [number, number], [number, number]] = [
+        [w, n],
+        [e, n],
+        [e, s],
+        [w, s],
+      ];
+      months.frames.forEach((src) => (new Image().src = src));
+      const panel = document.querySelector<HTMLElement>(`[data-months-for="${container.id}"]`);
+      const buttons = Array.from(panel?.querySelectorAll<HTMLButtonElement>('.month') ?? []);
+      const caption = panel?.querySelector('.months-caption');
+      const pick = (i: number) => {
+        buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+        const b = buttons[i];
+        if (caption && b) {
+          const water = Math.round(Number(b.dataset.water) * 100);
+          const hidden = Math.round(Number(b.dataset.hidden) * 100);
+          caption.textContent =
+            `${b.dataset.name}: water covers about ${water}% of this 5 km square in a typical year` +
+            (hidden >= 10 ? `; clouds hide about ${hidden}% of it from the satellite.` : '.');
+        }
+        const source = map.getSource('water-month') as import('maplibre-gl').ImageSource | undefined;
+        source?.updateImage({ url: months.frames[i], coordinates: corners });
+      };
+      const start = new Date().getMonth();
+      map.on('load', () => {
+        map.addSource('water-month', { type: 'image', url: months.frames[start], coordinates: corners });
+        map.addLayer({ id: 'water-month', type: 'raster', source: 'water-month', paint: { 'raster-resampling': 'nearest', 'raster-fade-duration': 0 } });
+        map.addSource('square', {
+          type: 'geojson',
+          data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...corners, corners[0]] } },
+        });
+        map.addLayer({ id: 'square', type: 'line', source: 'square', paint: { 'line-color': '#16221f', 'line-width': 1.2, 'line-dasharray': [3, 2] } });
+        pick(start);
+      });
+      buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+      map.fitBounds(
+        [
+          [w, s],
+          [e, n],
+        ],
+        { padding: 16, animate: false },
+      );
+    } else if (points.length === 1) map.jumpTo({ center: [points[0].lon, points[0].lat], zoom: maxZoom || 10 });
+    else if (points.length > 1) map.fitBounds(bounds, { padding: 40, maxZoom, animate: false });
+    return { map, markers };
+  }
+
+  function start(container: HTMLElement): Promise<Live> {
+    let running = live.get(container);
+    if (!running) {
+      running = show(container);
+      live.set(container, running);
+    }
+    return running;
   }
 
   const near = new IntersectionObserver(
@@ -118,22 +264,30 @@ const LEGEND = [
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         near.unobserve(entry.target);
-        show(entry.target as HTMLElement);
+        start(entry.target as HTMLElement);
       }
     },
     { rootMargin: '600px 0px' },
   );
   for (const container of document.querySelectorAll<HTMLElement>('.lazy-map')) {
-    container.querySelector('button')?.addEventListener(
-      'click',
-      () => {
-        near.unobserve(container);
-        show(container);
-      },
-      { once: true },
-    );
+    container.querySelector('button')?.addEventListener('click', () => start(container), { once: true });
     near.observe(container);
   }
+
+  document.addEventListener('click', async (event) => {
+    const ref = (event.target as Element).closest<HTMLElement>('[data-place]');
+    if (!ref) return;
+    const container = document.getElementById(ref.dataset.map ?? '');
+    if (!container) return;
+    event.preventDefault();
+    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const { map, markers } = await start(container);
+    const marker = markers.get(Number(ref.dataset.place));
+    if (!marker) return;
+    markers.forEach((m) => m.getPopup()?.remove());
+    map.easeTo({ center: marker.getLngLat() });
+    marker.togglePopup();
+  });
 </script>
 
 <style>
@@ -141,11 +295,12 @@ const LEGEND = [
     aspect-ratio: 4 / 3;
     background: linear-gradient(160deg, #dbe8ec, #eef2ee);
     border: 1px solid var(--line);
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin: 1rem 0;
+    margin: 1rem 0 0.5rem;
   }
   .lazy-map-button {
     font: inherit;
@@ -164,6 +319,44 @@ const LEGEND = [
   :global(.lazy-map-canvas) {
     aspect-ratio: 4 / 3;
     border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  :global(.map-num) {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    font: 700 0.75rem Inter, sans-serif;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  :global(.map-tag) {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    font: 600 0.75rem Inter, sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  :global(.map-ring) {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--pin);
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+  }
+  :global(.map-pop-text) {
+    margin: 0.35rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
   }
   :global(.lazy-map-legend) {
     display: flex;
@@ -177,7 +370,8 @@ const LEGEND = [
   :global(.lazy-map-legend strong) {
     flex-basis: 100%;
   }
-  :global(.lazy-map-legend i) {
+  :global(.lazy-map-legend i),
+  .months-legend i {
     display: inline-block;
     width: 12px;
     height: 12px;
@@ -187,6 +381,60 @@ const LEGEND = [
   }
   :global(.lazy-map-legend small) {
     flex-basis: 100%;
+    color: var(--muted);
+  }
+  .months-caption {
+    margin: 0.25rem 0 0.5rem;
+    min-height: 3em;
+    font-size: 0.9375rem;
+  }
+  .months-bars {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .month {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    min-height: 44px;
+    padding: 4px 1px 2px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font: 600 0.75rem Inter, sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .month[aria-pressed='true'] {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .month-bar {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    height: 40px;
+    margin: 0 18%;
+    border-bottom: 1px solid var(--line);
+  }
+  .month-water {
+    background: #2b9ad6;
+  }
+  .month-hidden {
+    background: #b9bdb9;
+  }
+  .months-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.75rem;
+  }
+  .months-credit {
+    margin: 0.3rem 0 0;
+    font-size: 0.75rem;
     color: var(--muted);
   }
 </style>

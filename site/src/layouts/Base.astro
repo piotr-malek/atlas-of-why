@@ -65,7 +65,7 @@ const hasHero = Astro.slots.has('hero');
       <div class="wrap footer-inner">
         <span><b>{SITE.name}</b> · {SITE.promise}</span>
         <span>
-          Text CC BY-NC-SA 4.0, code MIT · Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+          Text CC BY-NC-SA 4.0, code MIT · Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{' '}
           contributors · <a href={SITE.repo}>Source on GitHub</a>
         </span>
       </div>
@@ -278,23 +278,27 @@ const hasHero = Astro.slots.has('hero');
   }
   .cite-btn {
     position: relative;
-    font: 600 0.6875rem/1.15rem Inter, sans-serif;
-    color: var(--accent);
-    background: var(--soft);
+    font: 500 0.625rem/1 Inter, sans-serif;
+    color: #487f74;
+    background: none;
     border: 0;
-    border-radius: 4px;
-    padding: 0 0.3rem;
-    margin-left: 0.15rem;
+    padding: 0 0.1rem;
+    margin-left: 0.05rem;
     cursor: pointer;
   }
   .cite-btn::before {
     content: '';
     position: absolute;
-    inset: -12px -8px;
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
   }
-  .cite-btn:hover {
-    background: var(--accent);
-    color: #ffffff;
+  .cite-btn:hover,
+  .cite-btn:focus-visible {
+    color: var(--ink);
+    text-decoration: underline;
   }
   .cite-pop {
     position: fixed;

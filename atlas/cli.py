@@ -246,6 +246,12 @@ def _visit(con, question, slug: str, *, refresh: bool = False) -> None:
     )
     typer.echo(f"visit sources: {found['claims']} claims from {found['pages']} pages")
     typer.echo(f"visit: {visit.write_visit(con, slug, refresh=refresh)}")
+    typer.echo(f"this week lines: {visit.write_now(con, slug, refresh=refresh)}")
+    from atlas import places
+
+    typer.echo(
+        f"places: {places.find(con, slug, http=Http(cache_dir=db.data_dir() / 'cache' / 'http'), refresh=refresh)}"
+    )
 
 
 def lint_front(path) -> dict:
@@ -272,6 +278,23 @@ def visit_cmd(
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
         raise typer.Exit(2) from e
+
+
+@app.command("places")
+def places_cmd(
+    slug: Annotated[str, typer.Argument(help="Entry slug.")],
+    refresh: Annotated[bool, typer.Option(help="List the names again even if done before.")] = False,
+) -> None:
+    """List the named places in a story and place each one on the map (gemma + Wikidata/OpenStreetMap, free)."""
+    from atlas import places
+    from atlas.http import Http
+
+    db.init()
+    with db.connect() as con:
+        out = places.find(con, slug, http=Http(cache_dir=db.data_dir() / "cache" / "http"), refresh=refresh)
+    for p in places.load(slug):
+        typer.echo(f"  {p['name']} ({p['kind']}): {p['lat']:.4f}, {p['lon']:.4f} [{p['source']}]")
+    typer.echo(f"wrote {out}: check the pins at review")
 
 
 @app.command("story")

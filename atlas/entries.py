@@ -321,6 +321,15 @@ def publish(
             except Exception as error:
                 print(f"wayback failed for {url}: {error}")
     paths = [site_path, claims_path]
+    if not note:
+        from atlas import places
+
+        if pins := places.load(slug):
+            places_path = root / "site" / "src" / "places.json"
+            current = json.loads(places_path.read_text()) if places_path.exists() else {}
+            current[slug] = [{k: p[k] for k in ("name", "lat", "lon")} for p in pins]
+            places_path.write_text(json.dumps(dict(sorted(current.items())), ensure_ascii=False, indent=1) + "\n")
+            paths.append(places_path)
     for name in dict.fromkeys(linked):
         paths += publish(con, f"note-{name}", out=out, wayback=wayback, push=False, today=today)
     if out is None:

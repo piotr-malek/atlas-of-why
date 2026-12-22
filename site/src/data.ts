@@ -104,6 +104,22 @@ export function overlayFor(pointId: string | undefined, base: string): Overlay |
   return { url: `${base}overlays/${row.point_id}.webp`, bounds: row.overlay_bounds };
 }
 
+export interface WaterMonths {
+  years: [number, number];
+  bounds: [number, number, number, number];
+  months: { month: number; water_share: number; hidden_share: number }[];
+  frames: string[];
+}
+
+export function monthsFor(pointId: string | undefined, base: string): WaterMonths | null {
+  if (!pointId) return null;
+  const path = join('public', 'overlays', pointId, 'months.json');
+  if (!existsSync(path)) return null;
+  const data = JSON.parse(readFileSync(path, 'utf-8')) as Omit<WaterMonths, 'frames'>;
+  const frames = data.months.map((m) => `${base}overlays/${pointId}/month-${String(m.month).padStart(2, '0')}.webp`);
+  return { ...data, frames };
+}
+
 export function waterLine(row: WaterRow): string | null {
   const pct = (v: number) => Math.round(v * 100);
   if (row.water_share_2km < 0.02) return null;

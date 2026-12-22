@@ -22,14 +22,21 @@ const ordered = unique
   .map(({ s }) => s);
 const top = ordered.slice(0, shown);
 const rest = ordered.slice(shown);
+const cited = (u: string) => {
+  const n = counts.get(u) ?? 0;
+  return n === 0 ? '' : n === 1 ? 'cited once · ' : `cited ${n} times · `;
+};
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
-<ol class="source-list">
+<ul class="source-list">
   {
     top.map((s) => (
       <li>
-        <a href={s.url}>{s.title}</a> <span class="source-host">{host(s.url)}</span>, accessed {fmt(s.accessed)}
+        <a href={s.url}>{s.title}</a> <span class="source-host">{host(s.url)}</span>
+        <span class="source-meta">
+          {cited(s.url)}accessed {fmt(s.accessed)}
+        </span>
         {s.archived_url && (
           <>
             {' '}
@@ -39,15 +46,18 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', m
       </li>
     ))
   }
-</ol>
+</ul>
 {
   rest.length > 0 && (
     <details class="source-more">
       <summary>Show all {ordered.length} sources</summary>
-      <ol class="source-list" start={shown + 1}>
+      <ul class="source-list">
         {rest.map((s) => (
           <li>
-            <a href={s.url}>{s.title}</a> <span class="source-host">{host(s.url)}</span>, accessed {fmt(s.accessed)}
+            <a href={s.url}>{s.title}</a> <span class="source-host">{host(s.url)}</span>
+            <span class="source-meta">
+              {cited(s.url)}accessed {fmt(s.accessed)}
+            </span>
             {s.archived_url && (
               <>
                 {' '}
@@ -56,20 +66,25 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', m
             )}
           </li>
         ))}
-      </ol>
+      </ul>
     </details>
   )
 }
 
 <style>
   .source-list {
+    list-style: none;
     font-size: 0.875rem;
     color: var(--muted);
-    padding-left: 1.5rem;
+    padding-left: 0;
     margin: 0.5rem 0;
   }
   .source-list li {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .source-meta {
+    display: block;
+    font-size: 0.75rem;
   }
   .source-list a {
     overflow-wrap: anywhere;

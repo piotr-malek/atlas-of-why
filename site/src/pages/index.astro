@@ -2,20 +2,29 @@
 import { getCollection } from 'astro:content';
 import LazyMap from '../components/LazyMap.astro';
 import Base from '../layouts/Base.astro';
+import PHOTOS from '../photos.json';
 import { SEASONS, SITE, url } from '../site';
 
+type Photo = { src: string; alt: string };
+const photos = PHOTOS as Record<string, { hero?: Photo }>;
 const stories = (await getCollection('stories')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const real = stories.filter((s) => !s.data.placeholder);
+const photoOf = (id: string, hero?: Photo) => {
+  const p = hero ?? photos[id]?.hero;
+  return p && { ...p, src: /^https?:/.test(p.src) ? p.src : url(p.src) };
+};
 const points = real.map((s) => ({
   lat: s.data.pin.lat,
   lon: s.data.pin.lon,
-  label: s.data.title,
+  label: s.data.place?.name ?? s.data.title,
   href: url(`stories/${s.id}/`),
   colour: SEASONS[s.data.season]?.colour ?? '#1d6b8f',
+  tag: s.data.place?.name ?? s.data.title,
+  text: s.data.title,
 }));
 ---
 
-<Base title={SITE.name} description={`${SITE.tagline} Short, sourced stories about what you can see in Asia, and why.`}>
+<Base title={SITE.name} description={`${SITE.tagline} Short, sourced stories about what you can see in Asia, and why.`} wide>
   <div slot="hero" class="home-hero">
     <h1>{SITE.tagline}</h1>
     <p>
@@ -24,25 +33,41 @@ const points = real.map((s) => ({
     </p>
     <p class="pill">{SITE.promise}</p>
   </div>
-  <p>
-    Is there a question no source covers yet? <a href={url('open-questions/')}>Help us answer it</a>.
-  </p>
 
-  <LazyMap points={points} label="Show the map of stories" />
-
-  <h2>Latest stories</h2>
+  <h2 class="home-h2">Stories</h2>
   {real.length === 0 && <p>The first stories are being researched. Season 1 is "Living with Water".</p>}
-  <ul>
+  <ul class="cards">
     {
-      real.map((s) => (
-        <li>
-          <a href={url(`stories/${s.id}/`)}>{s.data.title}</a>
-        </li>
-      ))
+      real.map((s) => {
+        const p = photoOf(s.id, s.data.hero);
+        return (
+          <li>
+            <a class="card story-card" href={url(`stories/${s.id}/`)}>
+              {p && <img src={p.src} alt="" width="480" height="320" loading="lazy" decoding="async" />}
+              <span class="story-text">
+                {s.data.place && (
+                  <span class="kicker">
+                    {s.data.place.name} · {s.data.place.country}
+                  </span>
+                )}
+                <span class="story-title">{s.data.title}</span>
+                <span class="story-dek">{s.data.dek}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })
     }
   </ul>
 
-  <h2>Seasons</h2>
+  <h2 class="home-h2" id="map">Map</h2>
+  <LazyMap points={points} label="Show the map of stories" />
+
+  <p class="home-help">
+    Is there a question no source covers yet? <a href={url('open-questions/')}>Help us answer it</a>.
+  </p>
+
+  <h2 class="home-h2">Seasons</h2>
   <ul>
     {
       Object.entries(SEASONS).map(([id, season]) => (
@@ -57,25 +82,72 @@ const points = real.map((s) => ({
 
 <style>
   .home-hero {
-    padding: 2.5rem 0 1rem;
-    max-width: 720px;
+    padding: 1.5rem 0 0.5rem;
+    max-width: 760px;
   }
   .home-hero h1 {
     margin: 0;
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    line-height: 1.06;
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    line-height: 1.08;
   }
   .home-hero p {
-    font-size: 1.2rem;
+    font-size: 1.125rem;
     color: var(--hero-muted);
   }
   .pill {
     display: inline-block;
+    margin: 0.25rem 0 0;
     font-size: 0.8125rem !important;
     font-weight: 600;
     color: var(--pill-ink) !important;
     background: var(--pill);
     border-radius: 999px;
     padding: 0.45rem 0.9rem;
+  }
+  .home-h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.5rem;
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .story-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .story-card:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .story-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .story-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .story-title {
+    font: 700 1.15rem/1.25 var(--display);
+  }
+  .story-dek {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .home-help {
+    margin-top: 1.5rem;
   }
 </style>

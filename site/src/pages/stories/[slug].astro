@@ -10,7 +10,7 @@ import {
   climateFor,
   factFor,
   lastVerified,
-  overlayFor,
+  monthsFor,
   placeLine,
   pulseFor,
   rainyMonthsLine,
@@ -21,7 +21,9 @@ import {
 } from '../../data';
 import Base from '../../layouts/Base.astro';
 import PHOTOS from '../../photos.json';
+import PLACES from '../../places.json';
 import { SEASONS, SITE, url } from '../../site';
+import { layout, markPlaces, type Pin, sentenceWith } from '../../story';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
@@ -33,13 +35,21 @@ const d = story.data;
 const body = story.body ?? '';
 const noteSlugs = [...new Set([...body.matchAll(/\/notes\/([a-z0-9-]+)\//g)].map((m) => m[1]))];
 const notes = (await getCollection('notes')).filter((n) => noteSlugs.includes(n.id));
-const cited = citeHtml(story.rendered?.html ?? '', body, story.id);
+const pins: Pin[] = (PLACES as Record<string, Pin[]>)[story.id] ?? [];
+const cited = citeHtml(markPlaces(story.rendered?.html ?? '', pins, 'where-map'), body, story.id);
+const parts = layout(cited.html);
 let markers = cited.count;
-const notice = d.notice.map((n) => {
-  const line = citeLine(n, body, story.id, markers);
+type Photo = { src: string; alt: string; credit: string; license: string; source_url: string };
+type PhotoSet = { hero?: Photo; sections?: Record<string, Photo>; notice?: Record<string, Photo> };
+const photoSet: PhotoSet = (PHOTOS as Record<string, PhotoSet>)[story.id] ?? {};
+const src = (p: Photo) => (/^https?:/.test(p.src) ? p.src : url(p.src));
+const credit = (p: Photo) => `${p.license === 'PD' ? 'public domain' : p.license}, via Wikimedia Commons`;
+const notice = d.notice.map((n, i) => {
+  const line = citeLine(n, body, story.id, markers, 'i');
   markers = line.count;
-  return line.html;
+  return { html: line.html, photo: photoSet.notice?.[String(i)] };
 });
+const noticePhotos = notice.some((n) => n.photo);
 const allSources = [...d.sources, ...notes.flatMap((n) => n.data.sources)];
 const counts = citeCounts(body, ...notes.map((n) => n.body ?? ''));
 const plain = (md: string) =>
@@ -56,8 +66,10 @@ const FAMILY_LABEL: Record<string, string> = {
   official: 'official documents',
   dataset: 'datasets',
 };
+const storySources = [...new Map(d.sources.map((s) => [s.url, s])).values()];
+const noteOnly = new Set(notes.flatMap((n) => n.data.sources.map((s) => s.url)).filter((u) => !storySources.some((s) => s.url === u))).size;
 const families = Object.entries(
-  d.sources.reduce<Record<string, number>>((acc, s) => {
+  storySources.reduce<Record<string, number>>((acc, s) => {
     const key = FAMILY_LABEL[s.family] ? s.family : 'other';
     acc[key] = (acc[key] ?? 0) + 1;
     return acc;
@@ -69,6 +81,23 @@ const coords = `${Math.abs(d.pin.lat).toFixed(2)}° ${d.pin.lat >= 0 ? 'N' : 'S'
 const where = d.place ? `${d.place.name} · ${d.place.region}, ${d.place.country}` : coords;
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${d.pin.lat}%2C${d.pin.lon}`;
 const VISIT_LABELS = { see: "What you'll see", getting_there: 'Getting there', best_time: 'Best time', good_to_know: 'Good to know' } as const;
+const svg = (paths: string) =>
+  `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const VISIT_ICONS: Record<string, string> = {
+  see: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  getting_there: svg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  best_time: svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  good_to_know: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+  notice: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
+};
+const pulse = pulseFor(d.point_id);
+const nowText = pulse ? d.visit?.[`now_${pulse.band}` as const] : undefined;
+let nowLine: string | null = null;
+if (nowText) {
+  const line = citeLine(nowText, body, `${story.id}-now`, markers, 'i');
+  markers = line.count;
+  nowLine = line.html;
+}
 const visitItems = Object.entries(VISIT_LABELS).flatMap(([key, label]) => {
   const text = d.visit?.[key as keyof typeof VISIT_LABELS];
   if (!text) return [];
@@ -79,8 +108,9 @@ const visitItems = Object.entries(VISIT_LABELS).flatMap(([key, label]) => {
 const hasQuestions = body.includes('class="questions"') || body.includes('## Questions readers ask');
 const colour = SEASONS[d.season]?.colour ?? '#1d6b8f';
 const points = [
-  { lat: d.pin.lat, lon: d.pin.lon, label: d.title, colour },
+  { lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour },
   ...d.viewpoints.map((v) => ({ lat: v.lat, lon: v.lon, label: `${v.name}: ${v.note}`, colour: '#c2702a' })),
+  ...pins.map((p, i) => ({ lat: p.lat, lon: p.lon, label: p.name, colour, n: i + 1, text: sentenceWith(body, p.name) })),
 ];
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const sourceHref = (question: string) =>
@@ -92,17 +122,27 @@ const correctionHref = SITE.correctionsEmail
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
 const climate = climateFor(d.point_id);
 const rainy = factFor(d.point_id, 'climate_rainy_months') ?? (climate ? rainyMonthsLine(climate) : null);
-const pulse = pulseFor(d.point_id);
 const riverPeak = pulse ? riverPeakLine(pulse) : null;
 const space = spaceFor(d.point_id);
 const drains = placeLine(d.point_id);
 const water = waterFor(d.point_id);
 const waterText = water ? waterLine(water) : null;
-const overlay = overlayFor(d.point_id, import.meta.env.BASE_URL);
-type Photo = { src: string; alt: string; credit: string; license: string; source_url: string };
-const photos: Record<string, Photo> = PHOTOS;
-const photo: Photo | undefined = d.hero ?? photos[story.id];
-const photoSrc = photo && (/^https?:/.test(photo.src) ? photo.src : url(photo.src));
+const months = monthsFor(d.point_id, import.meta.env.BASE_URL);
+const photo: Photo | undefined = d.hero ?? photoSet.hero;
+const photoSrc = photo && src(photo);
+const noteAt = (html: string) => notes.filter((n) => html.includes(`/notes/${n.id}/`));
+const firstLink = new Map<string, string>();
+for (const para of [...parts.opening, ...parts.sections.flatMap((s) => s.paras)])
+  for (const n of noteAt(para)) if (!firstLink.has(n.id)) firstLink.set(n.id, para);
+const inlineNotes = (para: string) => notes.filter((n) => firstLink.get(n.id) === para);
+const sectionIds = parts.sections.map((s) => s.id);
+const yearAfter = sectionIds.includes('land-and-water') ? 'land-and-water' : sectionIds[0];
+const spaceAfter = sectionIds.includes('people') ? 'people' : sectionIds.at(-1);
+const others = (await getCollection('stories'))
+  .filter((s) => !s.data.placeholder)
+  .sort((a, b) => a.data.published.valueOf() - b.data.published.valueOf() || a.id.localeCompare(b.id));
+const next = others.length > 1 ? others[(others.findIndex((s) => s.id === story.id) + 1) % others.length] : undefined;
+const nextPhoto = next && (next.data.hero ?? (PHOTOS as Record<string, PhotoSet>)[next.id]?.hero);
 const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -125,7 +165,7 @@ const jsonLd = {
       </p>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
-      <p class="pill">{SITE.promise}</p>
+      <p class="sourced-link"><a href="#sourced">How this story is sourced</a></p>
     </div>
     {
       photo && (
@@ -141,31 +181,76 @@ const jsonLd = {
   </div>
 
   {
-    visitItems.length > 0 && (
-      <section class="visit" aria-label="Visiting">
-        <dl class="visit-grid">
-          {visitItems.map((v) => (
-            <div class:list={['visit-item', `visit-${v.key}`]}>
-              <dt>{v.label}</dt>
-              <dd set:html={v.html} />
+    (visitItems.length > 0 || pulse) && (
+      <details class="visit" id="visit">
+        <summary>
+          <span class="visit-title">Visiting</span>
+          <span class="visit-hint">{visitItems.map((v) => v.label.toLowerCase()).join(' · ')}</span>
+        </summary>
+        <div class="visit-body">
+          {pulse && (
+            <div class="visit-now">
+              <span class="visit-now-tag">This week</span>
+              <p>
+                {pulse.this_week.replace(/^This week,? the /, 'The ')}
+                {nowLine && (
+                  <>
+                    {' '}
+                    <span set:html={nowLine} />
+                  </>
+                )}{' '}
+                <a href="#year">The year here</a>
+              </p>
             </div>
-          ))}
-        </dl>
-        {pulse && (
-          <p class="visit-now">
-            <span class="visit-now-tag">Now</span> {pulse.this_week} <a href="#year">The year here</a>
-          </p>
-        )}
-      </section>
+          )}
+          <dl class="visit-grid">
+            {visitItems.map((v) => (
+              <div class:list={['visit-item', `visit-${v.key}`]}>
+                <dt>
+                  <span class="visit-icon" aria-hidden="true" set:html={VISIT_ICONS[v.key]} />
+                  {v.label}
+                </dt>
+                <dd set:html={v.html} />
+              </div>
+            ))}
+            <div class="visit-item visit-notice">
+              <dt>
+                <span class="visit-icon" aria-hidden="true" set:html={VISIT_ICONS.notice} />
+                When you're there, notice
+              </dt>
+              <dd>
+                <ul class="notice">
+                  {notice.map((n) => (
+                    <li class:list={{ 'has-photo': noticePhotos }}>
+                      {n.photo ? (
+                        <a href={n.photo.source_url} class="notice-photo" title={`Photo: ${n.photo.credit}, ${credit(n.photo)}`}>
+                          <img src={src(n.photo)} alt={n.photo.alt} loading="lazy" decoding="async" />
+                        </a>
+                      ) : (
+                        noticePhotos && <span class="notice-photo notice-blank" aria-hidden="true" set:html={VISIT_ICONS.notice} />
+                      )}
+                      <span set:html={n.html} />
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </details>
     )
   }
+  <script is:inline>
+    if (window.matchMedia('(min-width: 701px)').matches) document.getElementById('visit')?.setAttribute('open', '');
+  </script>
 
   <nav class="tabs" aria-label="On this page">
-    <a href="#story" aria-current="true">Story</a>
+    <a href="#story">Story</a>
     {hasQuestions && <a href="#ask">Readers ask</a>}
     {(climate || pulse) && <a href="#year">The year here</a>}
     {(space || waterText) && <a href="#space">Seen from space</a>}
-    {d.open_questions.length > 0 && <a href="#open" class="tab-open">Not yet answered · {d.open_questions.length}</a>}
+    {d.open_questions.length > 0 && <a href="#open">Open questions</a>}
+    <a href="#sources">Sources</a>
   </nav>
 
   {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
@@ -184,12 +269,118 @@ const jsonLd = {
   }
 
   <div class="two" id="story">
-    <article class="body"><Fragment set:html={cited.html} /></article>
+    <article class="body">
+      {
+        parts.opening.map((para) => (
+          <>
+            <Fragment set:html={para} />
+            {inlineNotes(para).map((n) => (
+              <aside class="note-inline">
+                <p class="kicker">Science note</p>
+                <p class="note-title">{n.data.title}</p>
+                <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+                <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                  Read the note
+                </a>
+              </aside>
+            ))}
+          </>
+        ))
+      }
+      <figure class="inline-fig" id="where">
+        <figcaption class="inline-head">
+          <span class="kicker">Where it is</span>
+          {drains && <span class="inline-meta">{drains} (HydroSHEDS basins)</span>}
+        </figcaption>
+        <LazyMap id="where-map" points={points} label="Show the map" zoom={11} />
+        {
+          pins.length > 0 && (
+            <ol class="place-list">
+              {pins.map((p, i) => (
+                <li>
+                  <button type="button" data-place={i + 1} data-map="where-map">
+                    <span class="place-num">{i + 1}</span>
+                    {p.name}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+      </figure>
+      {
+        parts.sections.map((s) => (
+          <>
+            <Fragment set:html={s.head} />
+            {s.paras.map((para, i) => (
+              <>
+                <Fragment set:html={para} />
+                {inlineNotes(para).map((n) => (
+                  <aside class="note-inline">
+                    <p class="kicker">Science note</p>
+                    <p class="note-title">{n.data.title}</p>
+                    <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+                    <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                      Read the note
+                    </a>
+                  </aside>
+                ))}
+                {i === 0 && photoSet.sections?.[s.id] && (
+                  <figure class="inline-photo">
+                    <img src={src(photoSet.sections[s.id])} alt={photoSet.sections[s.id].alt} loading="lazy" decoding="async" />
+                    <figcaption>
+                      Photo: <a href={photoSet.sections[s.id].source_url}>{photoSet.sections[s.id].credit}</a>, {credit(photoSet.sections[s.id])}
+                    </figcaption>
+                  </figure>
+                )}
+              </>
+            ))}
+            {s.id === yearAfter && (climate || pulse) && (
+              <section id="year" class="inline-fig">
+                <h3 class="inline-title">The year here</h3>
+                {rainy && <p class="panel-line">{rainy}</p>}
+                {climate && <ClimatePanel climate={climate} />}
+                {pulse && <RiverPanel pulse={pulse} />}
+                {riverPeak && <p class="panel-line">{riverPeak}</p>}
+              </section>
+            )}
+            {s.id === spaceAfter && (space || waterText || months) && (
+              <section id="space" class="inline-fig">
+                <h3 class="inline-title">Seen from space</h3>
+                {months && (
+                  <>
+                    <p class="panel-line">How much of the ground around the pin is under water, month by month. Pick a month.</p>
+                    <LazyMap id="water-map" points={[{ lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour, n: 0 }]} label="Show the water map" months={months} />
+                  </>
+                )}
+                {waterText && <p class="panel-line">{waterText}</p>}
+                {space && <SpacePanel space={space} />}
+              </section>
+            )}
+          </>
+        ))
+      }
+      {
+        notes
+          .filter((n) => !firstLink.has(n.id))
+          .map((n) => (
+            <aside class="note-inline">
+              <p class="kicker">Science note</p>
+              <p class="note-title">{n.data.title}</p>
+              <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+              <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                Read the note
+              </a>
+            </aside>
+          ))
+      }
+      <Fragment set:html={parts.rest} />
+    </article>
 
     <aside class="rail">
       {
         notes.map((n) => (
-          <figure class="card note-card">
+          <figure class="card note-card rail-note">
             <p class="kicker">Science note</p>
             <p class="note-title">{n.data.title}</p>
             {n.data.diagram.length > 0 && (
@@ -218,13 +409,14 @@ const jsonLd = {
           </figure>
         ))
       }
-      <div class="card sourced">
+      <div class="card sourced" id="sourced">
         <p class="sourced-title">How this story is sourced</p>
         <div class="bar" aria-hidden="true">
           {families.map(([, n], i) => <div style={`flex: ${n}; background: ${BAR[Math.min(i, BAR.length - 1)]}`} />)}
         </div>
         <p class="sourced-line">
-          {d.sources.length} {d.sources.length === 1 ? 'source' : 'sources'}: {familyLine}. Every sentence links to the passage it comes from.
+          {storySources.length} {storySources.length === 1 ? 'source' : 'sources'} for the story: {familyLine}
+          {noteOnly > 0 && `, and ${noteOnly} more for its science notes`}. Every sentence links to the passage it comes from.
         </p>
         <dl>
           {
@@ -236,10 +428,10 @@ const jsonLd = {
             )
           }
           <div>
-            <dt>Not yet answered</dt>
+            <dt>Open questions</dt>
             <dd>
               {d.open_questions.length > 0 ? (
-                <a href="#open" class="unknown">
+                <a href="#open">
                   {d.open_questions.length} {d.open_questions.length === 1 ? 'question' : 'questions'}
                 </a>
               ) : (
@@ -253,42 +445,8 @@ const jsonLd = {
           </div>
         </dl>
       </div>
-      <div class="card map-card">
-        <LazyMap points={points} label="Show the map" zoom={11} overlay={overlay} />
-        {
-          drains && (
-            <p class="meta">
-              {drains} <span class="credit">(HydroSHEDS basins)</span>
-            </p>
-          )
-        }
-      </div>
     </aside>
   </div>
-
-  {
-    (climate || pulse || space || waterText) && (
-      <div class="panels">
-        {(climate || pulse) && (
-          <section id="year" class="card panel">
-            <h2>The year here</h2>
-            {rainy && <p class="panel-line">{rainy}</p>}
-            {climate && <ClimatePanel climate={climate} />}
-            {pulse && <RiverPanel pulse={pulse} />}
-            {riverPeak && <p class="panel-line">{riverPeak}</p>}
-          </section>
-        )}
-        {(space || waterText) && (
-          <section id="space" class="card panel">
-            <h2>Seen from space</h2>
-            {waterText && <p class="panel-line">{waterText}</p>}
-            {space && <SpacePanel space={space} />}
-            {waterText && <p class="credit">Landsat 1984–2021; source: EC JRC/Google.</p>}
-          </section>
-        )}
-      </div>
-    )
-  }
 
   <div class="after">
     {
@@ -300,10 +458,18 @@ const jsonLd = {
       )
     }
 
-    <section>
-      <h2>When you're there, notice</h2>
-      <ul class="notice">{notice.map((n) => <li set:html={n} />)}</ul>
-    </section>
+    {
+      visitItems.length === 0 && !pulse && (
+        <section>
+          <h2>When you're there, notice</h2>
+          <ul class="notice">
+            {notice.map((n) => (
+              <li set:html={n.html} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       d.viewpoints.length > 0 && (
@@ -335,7 +501,7 @@ const jsonLd = {
             ))}
           </ul>
           <details class="open-send">
-            <summary class="btn btn-unknown">Send a source</summary>
+            <summary class="btn">Send a source</summary>
             <div class="open-pick">
               <label for="open-question">Which question does your source answer?</label>
               <select id="open-question">
@@ -344,7 +510,7 @@ const jsonLd = {
                 ))}
                 <option data-href={sourceHref('')}>Something else</option>
               </select>
-              <a class="btn btn-unknown" id="open-mail" href={sourceHref(d.open_questions[0])}>
+              <a class="btn" id="open-mail" href={sourceHref(d.open_questions[0])}>
                 {SITE.correctionsEmail ? 'Write the email' : 'Open an issue'}
               </a>
             </div>
@@ -394,7 +560,25 @@ const jsonLd = {
       )
     }
 
-    <section class="sources-section">
+    {
+      next && (
+        <nav class="next" aria-label="Next story">
+          <a class="next-card" href={url(`stories/${next.id}/`)}>
+            {nextPhoto && <img src={src(nextPhoto)} alt="" loading="lazy" decoding="async" />}
+            <span class="next-text">
+              <span class="kicker">Next story{next.data.place ? ` · ${next.data.place.name}, ${next.data.place.country}` : ''}</span>
+              <span class="next-title">{next.data.title}</span>
+              <span class="next-dek">{next.data.dek}</span>
+            </span>
+          </a>
+          <a class="next-map" href={url('#map')}>
+            Back to the map of all stories
+          </a>
+        </nav>
+      )
+    }
+
+    <section class="sources-section" id="sources">
       <h2>Sources</h2>
       <SourceList sources={allSources} counts={counts} />
     </section>
@@ -490,15 +674,12 @@ const jsonLd = {
     line-height: 1.5;
     color: var(--hero-muted);
   }
-  .pill {
-    display: inline-block;
-    margin: 1.6rem 0 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--pill-ink);
-    background: var(--pill);
-    border-radius: 999px;
-    padding: 0.45rem 0.9rem;
+  .sourced-link {
+    margin: 1.25rem 0 0;
+    font-size: 0.875rem;
+  }
+  .sourced-link a {
+    color: var(--hero-muted);
   }
   .hero-photo {
     margin: 0;
@@ -522,65 +703,127 @@ const jsonLd = {
   }
   .visit {
     margin: 2rem 0 2.25rem;
-    border-top: 2px solid var(--accent);
-    padding-top: 1rem;
+  }
+  .visit > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    cursor: pointer;
+    list-style: none;
+    padding: 0.75rem 0;
+  }
+  .visit > summary::-webkit-details-marker {
+    display: none;
+  }
+  .visit > summary::after {
+    content: '▾';
+    margin-left: auto;
+    color: var(--muted);
+    transition: transform 0.15s;
+  }
+  .visit:not([open]) > summary::after {
+    transform: rotate(-90deg);
+  }
+  .visit-title {
+    font: 700 1.375rem var(--display);
+  }
+  .visit-hint {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .visit[open] .visit-hint {
+    display: none;
+  }
+  .visit-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
   .visit-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
     margin: 0;
   }
+  .visit-item {
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 1rem 1.15rem 1.1rem;
+  }
+  .visit-see,
+  .visit-notice {
+    grid-column: 1 / -1;
+  }
   .visit-item dt {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font: 700 0.9375rem var(--display);
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+  .visit-icon {
+    display: inline-flex;
   }
   .visit-item dd {
     margin: 0;
     font-size: 0.9375rem;
-    line-height: 1.5;
+    line-height: 1.55;
   }
-  .visit-see dd {
-    font-size: 1.0625rem;
+  .visit-notice .notice {
+    columns: 2 18rem;
+    column-gap: 2rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .visit-notice .notice li {
+    break-inside: avoid;
+    margin-bottom: 0.4rem;
   }
   .visit-now {
-    margin: 1.1rem 0 0;
-    font-size: 0.875rem;
-    color: var(--muted);
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.9375rem;
+  }
+  .visit-now p {
+    margin: 0;
   }
   .visit-now-tag {
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--soft);
-    border-radius: 999px;
-    padding: 0.15rem 0.55rem;
-    margin-right: 0.25rem;
+    flex: none;
+    font: 700 0.75rem var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
   .tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1.75rem;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
     font-size: 0.875rem;
     font-weight: 600;
-    border-bottom: 1px solid var(--line);
     margin: 0 0 2rem;
+    padding: 0.25rem 0;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
   }
   .tabs a {
-    padding: 0.9rem 0;
-    color: var(--muted);
-    text-decoration: none;
-    border-bottom: 3px solid transparent;
-  }
-  .tabs a[aria-current] {
+    flex: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--panel);
     color: var(--ink);
-    border-bottom-color: var(--accent);
+    text-decoration: none;
   }
-  .tabs .tab-open {
-    color: var(--unknown);
+  .tabs a:hover {
+    background: var(--soft);
   }
   .figures {
     display: grid;
@@ -743,26 +986,6 @@ const jsonLd = {
     margin: 0;
     font-weight: 700;
   }
-  .unknown {
-    color: var(--unknown);
-  }
-  .map-card {
-    overflow: hidden;
-    padding: 0.75rem;
-  }
-  .panels {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-    margin: 3rem 0 1rem;
-  }
-  .panel {
-    padding: 1.4rem;
-  }
-  .panel h2 {
-    font-size: 1.375rem;
-    margin: 0;
-  }
   .panel-line {
     font-size: 0.875rem;
     color: var(--muted);
@@ -780,7 +1003,7 @@ const jsonLd = {
   }
   .open {
     margin-top: 2.5rem;
-    border: 2px solid var(--unknown-line);
+    background: var(--panel);
     border-radius: 12px;
     padding: 1.5rem 1.75rem;
   }
@@ -797,7 +1020,6 @@ const jsonLd = {
   }
   .open-head a {
     font-size: 0.875rem;
-    color: var(--unknown);
   }
   .open > p {
     color: var(--muted);
@@ -810,9 +1032,6 @@ const jsonLd = {
   }
   .open-list li {
     padding: 0.3rem 0;
-  }
-  .open-list li::marker {
-    color: var(--unknown);
   }
   .open-send summary {
     list-style: none;
@@ -828,7 +1047,7 @@ const jsonLd = {
     gap: 0.6rem;
     margin-top: 1rem;
     padding: 1rem;
-    background: var(--unknown-soft);
+    background: #ffffff;
     border-radius: 8px;
     font-size: 0.9375rem;
   }
@@ -837,12 +1056,9 @@ const jsonLd = {
     min-height: 44px;
     font: inherit;
     padding: 0 0.5rem;
-    border: 1px solid var(--unknown-line);
+    border: 1px solid var(--line);
     border-radius: 6px;
     background: #ffffff;
-  }
-  .btn-unknown {
-    background: var(--unknown);
   }
   .btn-quiet {
     background: var(--panel);
@@ -878,26 +1094,222 @@ const jsonLd = {
   .note-panel :global(h1) {
     font-size: 1.6rem;
   }
+  .two {
+    align-items: stretch;
+  }
+  .rail .sourced {
+    position: sticky;
+    top: 1rem;
+  }
+  .inline-fig {
+    margin: 2rem 0;
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--panel);
+    border-radius: 12px;
+  }
+  .inline-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+  }
+  .inline-meta {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .inline-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+  }
+  .inline-fig :global(.lazy-map-canvas),
+  .inline-fig :global(.lazy-map) {
+    background-color: #ffffff;
+  }
+  .place-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+  }
+  .place-list button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    padding: 0.15rem 0.6rem 0.15rem 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+    font: 500 0.8125rem Inter, sans-serif;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .place-num {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+  .body :global(a.place-ref) {
+    color: inherit;
+    text-decoration: underline dotted var(--accent2);
+    text-underline-offset: 3px;
+  }
+  .body :global(a.place-ref:hover) {
+    color: var(--accent);
+  }
+  .inline-photo {
+    margin: 1.75rem 0;
+  }
+  .inline-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .inline-photo figcaption,
+  .notice-photo {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .inline-photo figcaption {
+    margin-top: 0.4rem;
+  }
+  .note-inline {
+    display: none;
+    margin: 1.25rem 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    font-size: 0.9375rem;
+  }
+  .note-inline .note-title {
+    margin: 0.3rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .note-inline .note-summary {
+    margin: 0 0 0.75rem;
+  }
+  .notice li.has-photo {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    list-style: none;
+    margin-left: -1.25rem;
+  }
+  .notice-photo {
+    flex: none;
+  }
+  .notice-blank {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 54px;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--accent2);
+  }
+  .notice-photo img {
+    display: block;
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .next {
+    margin-top: 3rem;
+  }
+  .next-card {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .next-card:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .next-card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .next-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .next-title {
+    font: 700 1.25rem/1.25 var(--display);
+  }
+  .next-dek {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .next-map {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
   @media (max-width: 980px) {
     .hero.has-photo,
     .two {
       grid-template-columns: minmax(0, 1fr);
     }
-    .figures,
-    .visit-grid {
+    .rail-note {
+      display: none;
+    }
+    .note-inline {
+      display: block;
+    }
+    .rail .sourced {
+      position: static;
+    }
+    .figures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .visit-see {
-      grid-column: 1 / -1;
-    }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 700px) {
+    .visit {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 1rem;
+    }
+    .visit[open] {
+      padding-bottom: 1rem;
+    }
+    .visit-title {
+      font-size: 1.125rem;
+    }
     .visit-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.9rem;
+    }
+    .visit-now {
+      flex-direction: column;
+      gap: 0.3rem;
     }
   }
   @media (max-width: 600px) {
+    .next-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .figure b {
       font-size: 1.5rem;
     }

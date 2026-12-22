@@ -1,0 +1,98 @@
+{
+ "kuttanad": [
+  {
+   "name": "Vembanad Lake",
+   "lat": 9.594922,
+   "lon": 76.3942113
+  },
+  {
+   "name": "Thottappally Spillway",
+   "lat": 9.3174,
+   "lon": 76.3864
+  },
+  {
+   "name": "Kumarakom",
+   "lat": 9.595,
+   "lon": 76.43027777777777
+  },
+  {
+   "name": "Vechur",
+   "lat": 9.66667,
+   "lon": 76.4167
+  },
+  {
+   "name": "Kottayam",
+   "lat": 9.595,
+   "lon": 76.531
+  },
+  {
+   "name": "Thanneermukkom",
+   "lat": 9.64,
+   "lon": 76.3597
+  },
+  {
+   "name": "Alappuzha",
+   "lat": 9.492321664768435,
+   "lon": 76.32913482928083
+  }
+ ],
+ "salt-lake": [
+  {
+   "name": "Bantala",
+   "lat": 22.507343,
+   "lon": 88.507654
+  },
+  {
+   "name": "Bamanghata",
+   "lat": 22.51611111,
+   "lon": 88.46527778
+  },
+  {
+   "name": "Kolkata",
+   "lat": 22.5675,
+   "lon": 88.37
+  },
+  {
+   "name": "Kulti",
+   "lat": 22.52595,
+   "lon": 88.68472
+  },
+  {
+   "name": "Nalban",
+   "lat": 22.5713346,
+   "lon": 88.4200852
+  },
+  {
+   "name": "Dhapa",
+   "lat": 22.561333,
+   "lon": 88.442254
+  },
+  {
+   "name": "Eastern Metropolitan Bypass",
+   "lat": 22.5757798,
+   "lon": 88.402505
+  }
+ ],
+ "sri-lanka-tanks": [
+  {
+   "name": "Kala Wewa",
+   "lat": 8.0106742,
+   "lon": 80.5606417
+  },
+  {
+   "name": "Yoda Ela",
+   "lat": 8.035,
+   "lon": 80.435555555556
+  },
+  {
+   "name": "Abhaya Wewa",
+   "lat": 8.35219444,
+   "lon": 80.38816667
+  },
+  {
+   "name": "Anuradhapura",
+   "lat": 8.335,
+   "lon": 80.410833333333
+  }
+ ]
+}

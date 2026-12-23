@@ -39,3 +39,29 @@ points:
     river: {lat: 20.500, lon: 96.906}  # the lake's outflow south, the largest HydroRIVERS reach within 5 km
     aoi_km: 5
     water: true
+  - id: surin-islands
+    name: Surin Islands (Mu Ko Surin National Park)
+    country: TH
+    pin: {lat: 9.417, lon: 97.867}
+    aoi_km: 5
+    water: true
+  - id: araihazar
+    name: Araihazar Upazila
+    country: BD
+    pin: {lat: 23.7917, lon: 90.650}
+    river: {lat: 23.880, lon: 90.700}  # the upper Meghna; ratio 0.93 to HydroRIVERS (2015 mean)
+    aoi_km: 5
+    water: true
+  - id: mingun
+    name: Mingun and the Irrawaddy
+    country: MM
+    pin: {lat: 22.050, lon: 96.017}
+    river: {lat: 22.050, lon: 95.970}  # GloFAS routes the Irrawaddy ~4 km west of its channel here; ratio 0.81
+    aoi_km: 5
+    water: true
+  - id: bhola
+    name: Bhola Island
+    country: BD
+    pin: {lat: 22.4967, lon: 90.7564}
+    aoi_km: 5  # no river point: HydroRIVERS has no lower Meghna reach near the island to check against
+    water: true

@@ -40,7 +40,7 @@ points:
     aoi_km: 5
     water: true
   - id: surin-islands
-    name: Surin Islands (Mu Ko Surin National Park)
+    name: Surin Islands, Mu Ko Surin National Park
     country: TH
     pin: {lat: 9.417, lon: 97.867}
     aoi_km: 5

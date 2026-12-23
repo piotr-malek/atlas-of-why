@@ -17,7 +17,7 @@ The promise: a reader finds every answer on the page and never needs to search e
 
 ## What belongs here
 
-- Every story shows people doing something clever, skilled or lasting with the nature around them. Hard facts are welcome when that is the heart of the story. A disaster, a decline or a political fight with no skill or perseverance in it is not a story for this site.
+- Every story shows people doing something clever, skilled or lasting with the nature around them. Hard facts are welcome when that is the heart of the story. A disaster, a decline or a political fight with no skill or perseverance in it is not a story for this site, and neither is a mainly grim story with one clever fix in it: the whole should inspire or open eyes.
 - Give the last word to what people do about it, as far as the facts allow; never invent hope.
 
 ## Voice
@@ -56,6 +56,12 @@ The promise: a reader finds every answer on the page and never needs to search e
 - **Open questions (up to 6):** what a reader would ask that no source answers, phrased for the reader. Shown in a box that asks readers for a source.
 - **Notice (3–5 bullets):** things a visitor can see on the spot, each one sentence with a marker.
 - **Threads:** one question each for deeper, wider, upstream, downstream.
+
+## Science notes
+
+- A note must make sense attached to a story anywhere in the world: explain the mechanism without a place, then name two or three examples from different regions, each with its country, so most readers know at least one.
+- One note per mechanism: two notes in one story must not repeat each other's facts. Merge them instead.
+- Build the note from what the sources state. If most sentences need an override, find better sources or change the angle.
 
 ## Local words and names
 

@@ -65,3 +65,79 @@ points:
     pin: {lat: 22.4967, lon: 90.7564}
     aoi_km: 5  # no river point: HydroRIVERS has no lower Meghna reach near the island to check against
     water: true
+  - id: sohra
+    name: Sohra (Cherrapunji), Meghalaya
+    country: IN
+    pin: {lat: 25.279, lon: 91.724}
+    aoi_km: 5
+  - id: beel-dakatia
+    name: Beel Dakatia, Khulna
+    country: BD
+    pin: {lat: 22.918, lon: 89.442}
+    aoi_km: 5
+    water: true
+  - id: prayagraj
+    name: The Sangam at Prayagraj
+    country: IN
+    pin: {lat: 25.422, lon: 81.892}
+    river: {lat: 25.420, lon: 81.900}
+    aoi_km: 5
+    water: true
+  - id: tanguar-haor
+    name: Tanguar Haor, Sunamganj
+    country: BD
+    pin: {lat: 25.148, lon: 91.055}
+    aoi_km: 5
+    water: true
+  - id: phon-phisai
+    name: Phon Phisai on the Mekong
+    country: TH
+    pin: {lat: 18.022, lon: 103.077}
+    river: {lat: 18.030, lon: 103.030}
+    aoi_km: 5
+    water: true
+  - id: alappuzha
+    name: Alappuzha coast, Kerala
+    country: IN
+    pin: {lat: 9.498, lon: 76.320}
+    aoi_km: 5
+    water: true
+  - id: matang
+    name: Matang Mangrove Forest, Perak
+    country: MY
+    pin: {lat: 4.838, lon: 100.629}
+    aoi_km: 5
+    water: true
+  - id: kalapara
+    name: Kalapara, Patuakhali
+    country: BD
+    pin: {lat: 21.986, lon: 90.223}
+    aoi_km: 5
+    water: true
+  - id: majuli
+    name: Majuli Island
+    country: IN
+    pin: {lat: 26.980, lon: 94.157}
+    river: {lat: 26.900, lon: 94.200}
+    aoi_km: 5
+    water: true
+  - id: supaul
+    name: Supaul and the Kosi
+    country: IN
+    pin: {lat: 26.120, lon: 86.500}
+    river: {lat: 26.100, lon: 86.450}
+    aoi_km: 5
+    water: true
+  - id: bang-ban
+    name: Bang Ban, Ayutthaya
+    country: TH
+    pin: {lat: 14.374, lon: 100.486}
+    river: {lat: 14.430, lon: 100.450}
+    aoi_km: 5
+    water: true
+  - id: khun-samut-chin
+    name: Ban Khun Samut Chin
+    country: TH
+    pin: {lat: 13.507, lon: 100.531}
+    aoi_km: 5
+    water: true

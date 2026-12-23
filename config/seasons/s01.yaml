@@ -12,6 +12,11 @@ include:
   - Q4068438  # Araihazar Upazila: topic 2 (arsenic wells)
   - Q1018161  # Mingun: topic 3 (fishing dolphins; the Irrawaddy reach has no hotspot of its own)
   - Q368807  # Bhola Island: topic 4 (the 1970 cyclone)
+  - Q7683165  # Tanguar haor: topic 18
+  - Q476423  # Phon Phisai: topic 14 (the Naga fireballs)
+  - Q3346759  # Kalapara Upazila: topic 21 (the cyclone volunteers)
+  - Q186421  # Bang Ban: topic 5
+  - Q2341909  # Supaul: topic 11 (melons on the Kosi's sand)
 
 systems:
   - id: indus

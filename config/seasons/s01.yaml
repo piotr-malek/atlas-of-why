@@ -6,7 +6,12 @@ theme: >-
   Malaysia, and how people farm, build, fish and travel on land that floods, dries and shifts with the seasons.
 
 excluded_kinds: [airport, university, stadium, company, hotel, government_building]
-include: [Q1043461]  # Inle Lake: the plan's Irrawaddy-Salween place; its base score left it outside the 400 pre-shortlist
+include:
+  - Q1043461  # Inle Lake: the plan's Irrawaddy-Salween place; its base score left it outside the 400 pre-shortlist
+  - Q25046183  # Mu Ko Surin National Park: Season 1 topic 1 (the Moken)
+  - Q4068438  # Araihazar Upazila: topic 2 (arsenic wells)
+  - Q1018161  # Mingun: topic 3 (fishing dolphins; the Irrawaddy reach has no hotspot of its own)
+  - Q368807  # Bhola Island: topic 4 (the 1970 cyclone)
 
 systems:
   - id: indus

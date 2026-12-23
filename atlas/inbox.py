@@ -50,6 +50,17 @@ def accepted(results: list[dict], written: dict) -> list[dict]:
     return [r | {"reason": written[r["key"]]} for r in results if r["key"] in written]
 
 
+def _reviewed() -> dict:
+    path = workbench() / "reviewed.yaml"
+    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+
+
+def mark_reviewed(slug: str, digest: str) -> None:
+    """Record that Piotr approved this text through the review loop."""
+    done = _reviewed() | {slug: digest}
+    (workbench() / "reviewed.yaml").write_text(yaml.safe_dump(done, sort_keys=True))
+
+
 def _pins(slug: str, published: dict) -> list[dict]:
     path = workbench() / "places" / f"{slug}.yaml"
     pins = (yaml.safe_load(path.read_text()) or []) if path.exists() else []
@@ -141,12 +152,13 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
     places_file = db.data_dir().parent / "site" / "src" / "places.json"
     published = json.loads(places_file.read_text()) if places_file.exists() else {}
     rows = []
+    reviewed = _reviewed()
     for slug, rel, approved_hash in con.execute(
         "SELECT slug, path, approved_hash FROM entries ORDER BY slug"
     ).fetchall():
         text = (db.data_dir() / rel).read_text()
         digest = content_hash(text)
-        if digest == approved_hash:
+        if digest == approved_hash and reviewed.get(slug) == digest:
             continue
         results = _report(slug, digest)
         before = _report(slug, approved_hash)
@@ -161,6 +173,8 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
             if approved is None:
                 line = f"New, never approved. {flagged} flagged sentences to decide; read the whole story below."
+            elif digest == approved_hash:
+                line = f"Live on the site, approved before the review loop: read it whole. {flagged} flagged."
             else:
                 new = len(todo) - flagged
                 line = f"Live version on the site. {flagged} flagged, {new} new or changed sentences to read."

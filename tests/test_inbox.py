@@ -35,3 +35,10 @@ def test_page_marks_every_line_and_lists_accepted():
     out = inbox.page("t", text, {"line": "x", "approved": None, "results": results}, [], [], kept)
     assert "A1. ✋ S" in out and "Checker: too strong" in out and "Claude's reason: fair" in out
     assert "✋ Rice grows here. **[A1]**" in out and "· It is odd." in out
+
+
+def test_mark_reviewed_keeps_others(tmp_path, monkeypatch):
+    monkeypatch.setattr(inbox, "workbench", lambda: tmp_path)
+    inbox.mark_reviewed("a", "h1")
+    inbox.mark_reviewed("b", "h2")
+    assert inbox._reviewed() == {"a": "h1", "b": "h2"}

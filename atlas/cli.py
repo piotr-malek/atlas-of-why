@@ -488,6 +488,9 @@ def approve_cmd(
     with db.connect() as con:
         try:
             entries.approve(con, slug, read_sensitivity=read_sensitivity, now=datetime.now(UTC).replace(tzinfo=None))
+            from atlas import inbox
+
+            inbox.mark_reviewed(slug, entries.get(con, slug).content_hash)
             _inbox(con)
         except entries.StatusError as error:
             typer.echo(str(error), err=True)

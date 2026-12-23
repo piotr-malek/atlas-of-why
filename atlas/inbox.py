@@ -16,6 +16,12 @@ from atlas.workbench import workbench
 
 FLAGGED = ("unsupported", "partly")
 MARK = {"unsupported": "❌", "partly": "🟡", "supported": "✅", "no_claim": "·"}
+ACCEPTED = "✋"
+LEGEND = (
+    "Marks: ✅ backed by its cited sources; 🟡 partly backed; ❌ not backed; "
+    "✋ flagged by the checker, accepted by Claude (reason under Accepted by Claude); "
+    "· no factual claim (the writer's framing)."
+)
 
 
 def _report(slug: str, digest: str | None) -> list[dict] | None:
@@ -39,6 +45,11 @@ def items(results: list[dict], approved: set[str] | None, written: dict) -> list
     return out
 
 
+def accepted(results: list[dict], written: dict) -> list[dict]:
+    """Sentences kept as they are on an override, with the reason."""
+    return [r | {"reason": written[r["key"]]} for r in results if r["key"] in written]
+
+
 def _pins(slug: str, published: dict) -> list[dict]:
     path = workbench() / "places" / f"{slug}.yaml"
     pins = (yaml.safe_load(path.read_text()) or []) if path.exists() else []
@@ -46,7 +57,7 @@ def _pins(slug: str, published: dict) -> list[dict]:
     return [] if [(p["name"], p["lat"], p["lon"]) for p in pins] == live else pins
 
 
-def _tagged(text: str, tags: dict[str, int]) -> str:
+def _tagged(text: str, tags: dict[str, str], marks: dict[str, str] | None = None) -> str:
     paras = []
     for para in text.split("\n\n"):
         para = " ".join(para.split())
@@ -56,15 +67,19 @@ def _tagged(text: str, tags: dict[str, int]) -> str:
         for s in lint.SENTENCE.split(para):
             if not s.strip():
                 continue
-            n = tags.get(sentence_key(s.strip()))
-            out.append(lint.MARKER.sub("", s).replace("  ", " ").strip() + (f" **[{n}]**" if n else ""))
+            key = sentence_key(s.strip())
+            n, mark = tags.get(key), (marks or {}).get(key)
+            clean = lint.MARKER.sub("", s).replace("  ", " ").strip()
+            out.append((f"{mark} " if mark else "") + clean + (f" **[{n}]**" if n else ""))
         paras.append("\n".join(out))
     return "\n\n".join(paras)
 
 
-def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict]) -> str:
+def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], kept: list[dict] | None = None) -> str:
     front, body = lint.split_entry(text)
-    tags = {r["key"]: i for i, r in enumerate(todo, 1)}
+    kept = kept or []
+    tags = {r["key"]: str(i) for i, r in enumerate(todo, 1)} | {r["key"]: f"A{i}" for i, r in enumerate(kept, 1)}
+    marks = {r["key"]: MARK[r["verdict"]] for r in state.get("results") or []} | {r["key"]: ACCEPTED for r in kept}
     lines = [f"# {front.get('title', slug)}", "", f"**{state['line']}**", ""]
     if todo:
         lines += ["## To decide", ""]
@@ -81,6 +96,22 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict]) 
                 if r["fix"]:
                     lines.append(f"   - Suggested fix: {r['fix']}")
             lines.append("")
+    if kept:
+        lines += [
+            "## Accepted by Claude",
+            "",
+            "The checker flagged these; Claude kept them as they are. Comment on any you disagree with.",
+            "",
+        ]
+        for i, r in enumerate(kept, 1):
+            lines.append(f"A{i}. {ACCEPTED} {r['section']} · `{r['key']}`")
+            lines.append(f"   > {lint.MARKER.sub('', r['sentence']).strip()}")
+            if r["verdict"] in FLAGGED and r.get("problem"):
+                lines.append(f"   - Checker: {r['problem']}")
+            elif r["verdict"] not in FLAGGED:
+                lines.append("   - Checker: backs it on the latest pass.")
+            lines.append(f"   - Claude's reason: {r['reason']}")
+            lines.append("")
     if pins:
         lines += ["## Map pins to check", ""]
         for p in pins:
@@ -89,15 +120,15 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict]) 
                 f"[{p['lat']:.4f}, {p['lon']:.4f}](https://www.openstreetmap.org/?mlat={p['lat']}&mlon={p['lon']}#map=13/{p['lat']}/{p['lon']})"
             )
         lines.append("")
-    lines += ["## Full story", "", f"*{front.get('dek', '')}*", ""]
+    lines += ["## Full story", "", LEGEND if marks else "", "", f"*{front.get('dek', '')}*", ""]
     for name, part in lint.sections(body) or [("", body)]:
-        lines += ([f"### {name}", ""] if name else []) + [_tagged(part, tags), ""]
+        lines += ([f"### {name}", ""] if name else []) + [_tagged(part, tags, marks), ""]
     visit = front.get("visit") or {}
     shown = [(label, visit[key]) for key, label in lint.VISIT_FIELDS.items() if visit.get(key)]
     if shown:
         lines += ["### Visitor block", ""]
         for label, value in shown:
-            lines += [f"**{label}.** {_tagged(value, tags)}", ""]
+            lines += [f"**{label}.** {_tagged(value, tags, marks)}", ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -121,23 +152,27 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
         before = _report(slug, approved_hash)
         approved = {r["key"] for r in before} if before is not None else None
         pins = _pins(slug, published)
+        kept = []
         if results is None:
             todo, line = [], "Not verified for its current text yet: run `atlas verify` first."
         else:
-            todo = items(results, approved, _overrides(slug))
+            written = _overrides(slug)
+            todo, kept = items(results, approved, written), accepted(results, written)
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
             if approved is None:
                 line = f"New, never approved. {flagged} flagged sentences to decide; read the whole story below."
             else:
                 new = len(todo) - flagged
                 line = f"Live version on the site. {flagged} flagged, {new} new or changed sentences to read."
-        state = {"line": line, "approved": approved}
-        (folder / f"{slug}.md").write_text(page(slug, text, state, todo, pins))
-        rows.append((slug, approved is not None, results is not None, todo, pins))
+            line += f" {len(kept)} accepted by Claude." if kept else ""
+        state = {"line": line, "approved": approved, "results": results}
+        (folder / f"{slug}.md").write_text(page(slug, text, state, todo, pins, kept))
+        rows.append((slug, approved is not None, results is not None, todo, pins, kept))
     index = [
         "# To review",
         "",
-        "Rebuilt by `atlas inbox` (and after every verify, approve and publish). Settled sentences are left out.",
+        "Rebuilt by `atlas inbox` (and after every verify, approve and publish). Every page lists the open sentences,"
+        " the ones Claude accepted, and the full text with a mark on each line.",
         "",
     ]
     for heading, notes in (("Stories", False), ("Notes", True)):
@@ -146,20 +181,23 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
         if not picked:
             index += ["Nothing to review.", ""]
             continue
-        index += ["| Entry | Live | Flagged | New to read | Pins |", "|---|---|---|---|---|"]
-        for slug, live, verified, todo, pins in picked:
+        index += ["| Entry | Live | Flagged | New to read | Accepted by Claude | Pins |", "|---|---|---|---|---|---|"]
+        for slug, live, verified, todo, pins, kept in picked:
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
             new = len(todo) - flagged if live else "whole story"
             cells = (flagged, new) if verified else ("not verified", "")
             index.append(
-                f"| [{slug}]({slug}.md) | {'yes' if live else 'no'} | {cells[0]} | {cells[1]} | {len(pins) or ''} |"
+                f"| [{slug}]({slug}.md) | {'yes' if live else 'no'} | {cells[0]} | {cells[1]} "
+                f"| {len(kept) or ''} | {len(pins) or ''} |"
             )
         index.append("")
     (folder / "README.md").write_text("\n".join(index))
     return folder
 
 
-PR_BODY = """Review page for `{slug}`, rebuilt by `atlas inbox`. The full story has one sentence per line.
+PR_BODY = """Review page for `{slug}`, rebuilt by `atlas inbox`. The full story has one sentence per line, each marked:
+✅ backed by its sources, 🟡/❌ open, ✋ accepted by Claude (reason listed on the page),
+· the writer's framing (no factual claim).
 
 - Comment on any line that needs a change.
 - Then set the label **approved** or **needs changes** (GitHub does not let a PR's author approve it).

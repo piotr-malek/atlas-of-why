@@ -140,5 +140,233 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Beauty_of_a_tank_in_North_central_province.jpg"
    }
   }
+ },
+ "hulhumale": {
+  "hero": {
+   "src": "photos/hulhumale.jpg",
+   "alt": "Hulhumalé from the air in 2018: apartment blocks behind a busy harbour, with the airport island in the foreground",
+   "credit": "Zairon",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Malediven_R%C3%BCckflug_Hulhumale_3.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/hulhumale-land-and-water.jpg",
+    "alt": "Malé, packed with buildings to its edges, seen from a seaplane beyond a ring-shaped coral reef",
+    "credit": "Tetiana Stepanets",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mal%C3%A9_and_a_ring-shaped_reef_seen_from_a_seaplane_-_March_2025.jpg"
+   },
+   "people": {
+    "src": "photos/hulhumale-people.jpg",
+    "alt": "Four-storey apartment blocks around open ground of broken coral and sand, Hulhumalé, 2014",
+    "credit": "Adam Jones",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Apartment_Blocks_-_Hulhumale_-_Maldives_(14111148798).jpg"
+   },
+   "change": {
+    "src": "photos/hulhumale-change.jpg",
+    "alt": "A bulldozer levelling freshly pumped sand for Hulhumalé’s third phase in November 2025, with the white towers of the second phase across the water",
+    "credit": "The President's Office, Maldives",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2025-11-10_Progress_of_Hulhumal%C3%A9_Phase_III_land_reclamation_(34).jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/hulhumale-notice-0.jpg",
+    "alt": "The man-made beach at Hulhumalé, with shrubs and palms growing down to the sand",
+    "credit": "Adam Jones",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Man-Made_Beach_-_Hulhumale_-_Maldives_(14297224114).jpg"
+   },
+   "3": {
+    "src": "photos/hulhumale-notice-3.jpg",
+    "alt": "Finished blocks and building sites side by side on Hulhumalé in 2018",
+    "credit": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Malediven_R%C3%BCckflug_Hulhumale_6.jpg"
+   },
+   "4": {
+    "src": "photos/hulhumale-notice-4.jpg",
+    "alt": "Boats and quays along the Hulhumalé shore, seen from a plane",
+    "credit": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Malediven_R%C3%BCckflug_Hulhumale_1.jpg"
+   }
+  }
+ },
+ "inle-lake": {
+  "hero": {
+   "src": "photos/inle-lake.jpg",
+   "alt": "A fisherman rowing his narrow boat with one leg wrapped around the oar on Inle Lake",
+   "credit": "Thomas Schoch",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Inle_Lake_Burma_fisherman_3.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/inle-lake-land-and-water.jpg",
+    "alt": "Inle Lake seen from the hills above it, a pale strip of water between green fields and the mountains",
+    "credit": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20160806_Inle_Lake_Myanmar_8692.jpg"
+   },
+   "people": {
+    "src": "photos/inle-lake-people.jpg",
+    "alt": "Long strips of floating garden with water between them, and a village behind, on Inle Lake",
+    "credit": "rheins",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Floating_Farm_on_Lake_Inle_-_2014.02_-_panoramio.jpg"
+   },
+   "change": {
+    "src": "photos/inle-lake-change.jpg",
+    "alt": "Two people gathering water weed from the lake bed into a long boat on Inle Lake",
+    "credit": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20160805_Po%C5%82awiacze_wodorost%C3%B3w_na_Jeziorze_Inle_w_Mjanmie_7576_DxO.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/inle-lake-notice-0.jpg",
+    "alt": "A leg-rowing fisherman holding a tall cone-shaped fishing basket at dusk",
+    "credit": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fisherman_on_Inle_Lake_Myanmar.jpg"
+   },
+   "1": {
+    "src": "photos/inle-lake-notice-1.jpg",
+    "alt": "People working on a floating garden bed held by bamboo poles",
+    "credit": "Goga504",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Inle_2.jpg"
+   },
+   "2": {
+    "src": "photos/inle-lake-notice-2.jpg",
+    "alt": "A long-tail motor boat full of people passing houses on Inle Lake",
+    "credit": "rheins",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fastboat_on_Lake_Inle_-_2014.02_-_panoramio.jpg"
+   },
+   "3": {
+    "src": "photos/inle-lake-notice-3.jpg",
+    "alt": "Two woven-bamboo houses standing on stilts above the water",
+    "credit": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20160805_Domy_na_Jeziorze_Inle_7746_DxO.jpg"
+   },
+   "4": {
+    "src": "photos/inle-lake-notice-4.jpg",
+    "alt": "A boat stand on the channel at Nyaungshwe, where boats leave for the lake",
+    "credit": "mydaydream89",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boat_Stand_at_Inle_Lake.JPG"
+   }
+  }
+ },
+ "mohenjo-daro": {
+  "hero": {
+   "src": "photos/mohenjo-daro.jpg",
+   "alt": "The Great Bath at Mohenjo-daro, a sunken brick pool, with the round stupa on the mound behind it",
+   "credit": "Saqib Qayyum",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/mohenjo-daro-land-and-water.jpg",
+    "alt": "Rows of excavated brick walls at Mohenjo-daro, with the flat green Indus plain beyond",
+    "credit": "Nadzir81",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moenjodaro_-_Others_2_-_by_nadzir81.jpg"
+   },
+   "people": {
+    "src": "photos/mohenjo-daro-people.jpg",
+    "alt": "The round mouth of a brick-lined well at Mohenjo-daro",
+    "credit": "Najamuddin Shahwani",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monejodaro_well_-_panoramio.jpg"
+   },
+   "change": {
+    "src": "photos/mohenjo-daro-change.jpg",
+    "alt": "A cracked brick wall held up by wooden props, with white salt on the ground beside it, Mohenjo-daro, 2014",
+    "credit": "Saqib",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mohenjodaro_conservation.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/mohenjo-daro-notice-0.jpg",
+    "alt": "The brick mound at Mohenjo-daro with the stupa on top",
+    "credit": "Soban",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Buddhist_stupa_view_2_-_Mohenjo-daro.jpg"
+   },
+   "1": {
+    "src": "photos/mohenjo-daro-notice-1.jpg",
+    "alt": "Steps leading down into the empty Great Bath",
+    "credit": "Saqib Qayyum",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Great_bath_view_Mohenjodaro.JPG"
+   },
+   "2": {
+    "src": "photos/mohenjo-daro-notice-2.jpg",
+    "alt": "Looking down the shaft of a deep brick-lined well",
+    "credit": "Quratulain",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_well_outside_city_Moenjodaro.jpg"
+   },
+   "3": {
+    "src": "photos/mohenjo-daro-notice-3.jpg",
+    "alt": "A deep, narrow brick drain near the Great Bath",
+    "credit": "Quratulain",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Another_view_of_canal_-_Mohenjo-daro.jpg"
+   },
+   "4": {
+    "src": "photos/mohenjo-daro-notice-4.jpg",
+    "alt": "White salt crust on the ground between low brick walls",
+    "credit": "Saqib",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_view_of_Moenjodaro.jpg"
+   }
+  }
+ },
+ "surin-islands": {
+  "hero": {
+   "src": "photos/surin-islands.jpg",
+   "alt": "The Moken village on the Surin Islands: thatched houses on stilts at the edge of turquoise water, with forest behind",
+   "credit": "The Cosmonaut",
+   "license": "CC BY-SA 2.5 ca",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Moken_Village1.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/surin-islands-land-and-water.jpg",
+    "alt": "Dolphins leaping from a calm Andaman Sea in Mu Ko Surin National Park",
+    "credit": "Doremee.suthatta",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dolphins!_it%27s_time_to_show_off!.jpg"
+   },
+   "people": {
+    "src": "photos/surin-islands-people.jpg",
+    "alt": "A Moken boat with a carved wooden hull, pulled up on a beach in the Surin Islands in 2006",
+    "credit": "Ronnakorn Potisuwan",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moken_boat.jpg"
+   }
+  }
+ },
+ "mingun": {
+  "hero": {
+   "src": "photos/mingun.jpg",
+   "alt": "The wide Irrawaddy and its sandbanks seen from the top of the Mingun pagoda",
+   "credit": "Lichinga",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Irrawaddy_a_Mingun.JPG"
+  },
+  "sections": {}
  }
 }

@@ -46,6 +46,11 @@
    "name": "Kyauk Myaung",
    "lat": 22.583333,
    "lon": 95.95
+  },
+  {
+   "name": "Mingun Pahtodawgyi",
+   "lat": 22.051,
+   "lon": 96.0173
   }
  ],
  "salt-lake": [
@@ -112,6 +117,62 @@
    "name": "Surin Tai",
    "lat": 9.401572,
    "lon": 97.8653235
+  },
+  {
+   "name": "Surin Nuea",
+   "lat": 9.4489,
+   "lon": 97.8767
+  },
+  {
+   "name": "Richelieu Rock",
+   "lat": 9.3628,
+   "lon": 98.0219
+  }
+ ],
+ "hulhumale": [
+  {
+   "name": "Malé",
+   "lat": 4.175,
+   "lon": 73.5089
+  },
+  {
+   "name": "Hulhulé",
+   "lat": 4.1875,
+   "lon": 73.5292
+  },
+  {
+   "name": "Sinamalé Bridge",
+   "lat": 4.1733,
+   "lon": 73.5245
+  },
+  {
+   "name": "Banana Reef",
+   "lat": 4.2342,
+   "lon": 73.534
+  }
+ ],
+ "inle-lake": [
+  {
+   "name": "Nyaungshwe",
+   "lat": 20.6583,
+   "lon": 96.9355
+  },
+  {
+   "name": "Indein",
+   "lat": 20.4611,
+   "lon": 96.8414
+  }
+ ],
+ "mohenjo-daro": [
+  {
+   "name": "Great Bath",
+   "lat": 27.3292,
+   "lon": 68.1389
+  },
+  {
+   "name": "Larkana",
+   "lat": 27.56,
+   "lon": 68.2264
   }
  ]
 }

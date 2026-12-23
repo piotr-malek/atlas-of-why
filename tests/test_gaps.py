@@ -196,3 +196,21 @@ def test_report_lists_what_is_left_for_the_editor(con, data_dir):
     path = gaps.report("k", "text", found, found[:1], 0, [])
     assert "Still open: 1." in path.read_text()
     assert json.loads(path.with_suffix(".json").read_text())["left"][0]["kind"] == "evidence"
+
+
+def test_list_like_takes_the_quoted_paragraph():
+    from atlas import gaps
+    from atlas.verify import sentence_key
+
+    text = (
+        "---\ntitle: T\n---\n## Change\n\nThe pumping has not stopped. [c:r1] A project began in 2023. [c:r2]\n\n"
+        "Other para here. [c:r3]\n\n## Questions readers ask\n\n**Why?** Because. [c:r4]\n"
+    )
+    found = gaps.list_like(
+        text, ["The pumping has not stopped. ... A project began", "The Questions section is a list"]
+    )
+    assert [g.kind for g in found] == ["flow"]
+    assert found[0].keys == [
+        sentence_key("The pumping has not stopped. [c:r1]"),
+        sentence_key("A project began in 2023. [c:r2]"),
+    ]

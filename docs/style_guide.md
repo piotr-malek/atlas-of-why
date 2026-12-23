@@ -1,6 +1,6 @@
-# Style guide (v4)
+# Style guide (v5)
 
-Learned from the three gold entries (Salt Lake, Kuttanad, Sri Lanka tanks), the first pipeline drafts and Piotr's reviews of the Salt Lake story (2026-12-17: it left a reader with more questions than answers; 2026-12-18: the sentence-by-sentence copies read as lists of facts and lost the reader; the narrative copy was "excellent").
+Learned from the three gold entries (Salt Lake, Kuttanad, Sri Lanka tanks), the first pipeline drafts and Piotr's reviews of the Salt Lake story (2026-12-17: it left a reader with more questions than answers; 2026-12-18: the sentence-by-sentence copies read as lists of facts and lost the reader; the narrative copy was "excellent"; 2026-12-23: paragraphs in the Hulhumalé Change section still read like bullet points: fluent paragraphs throughout).
 
 The promise: a reader finds every answer on the page and never needs to search elsewhere. Where no source answers, the page says so.
 
@@ -9,6 +9,9 @@ The promise: a reader finds every answer on the page and never needs to search e
 - A reader stops the moment a page turns into a list. Write a story: decide its spine first (the puzzle, the turn, the payoff) and let every paragraph serve it. A fact that does not serve it goes to the key figures or the reader questions, or stays out. Fewer, better facts beat more facts.
 - Open on something happening: a person, an act, a moment, a sight, drawn from the claims. At most one number in the opening; end it on the question in the reader's words.
 - Paragraphs of 3 to 6 sentences, each with one job. Link sentences by cause and contrast (because, so, but, yet, which is why) and vary their length. Two or three related facts may share a sentence.
+- A paragraph is one line of thought, not a set of facts on one topic. Each sentence picks up something from the one before (a cause, a result, a contrast, the next step in time, an example of it) and its first words show the link. Test: if two sentences could swap places, or one could go, without the reader noticing, the paragraph is a list; rewrite it, or move the stray fact out.
+- Don't open a paragraph or section on "But" or "And" with nothing before it to push against. A string of short flat statements ("The pumping has not stopped. X sees… A project began… In 2026…") is a list, however true each line is.
+- The Change section tells what is happening now as a story with a direction (what changed, what it costs, what comes next), not a news digest.
 - Explain each mechanism the way a good teacher would, in the order things happen, so the reader could explain it to a friend.
 - End each section on a fact that makes the reader want the next one.
 

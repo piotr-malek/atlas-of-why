@@ -116,7 +116,35 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
             first, second = sorted(pair, key=order.get)
             problem = f"tells again what “{plain(by_key[first][1])[:80]}” already told"
             gaps[f"repeat:{second}"] = Gap(f"repeat:{second}", "repeat", by_key[second][0], problem, [second])
+        if not note and not latest.checklist.K9.passed:
+            for flow in list_like(text, latest.checklist.K9.failures):
+                gaps[flow.id] = flow
     return list(gaps.values())
+
+
+def list_like(text: str, failures: list[str]) -> list[Gap]:
+    """Paragraphs of the four sections that the first reader quoted as reading like a list of facts."""
+    _, body = lint.split_entry(text)
+    found: dict[str, Gap] = {}
+    for name, part in lint.sections(body):
+        if name not in SECTION_LIMITS:
+            continue
+        for para in part.split("\n\n"):
+            sentences = lint.sentences(para)
+            flat = plain(" ".join(sentences))
+            hits = [f for f in failures if len(plain(f)) > 15 and _quoted(plain(f), flat)]
+            if sentences and hits:
+                keys = [verify.sentence_key(s) for s in sentences]
+                problem = (
+                    "the first reader says this paragraph reads like a list of facts, not a line of thought "
+                    f"(quoted: “{hits[0][:120]}”)"
+                )
+                found[f"flow:{keys[0]}"] = Gap(f"flow:{keys[0]}", "flow", name, problem, keys)
+    return list(found.values())
+
+
+def _quoted(quote: str, para: str) -> bool:
+    return any(part.strip() and part.strip() in para for part in re.split(r"\.\.\.|…", quote))
 
 
 def visit_question(ask_id: str) -> str:
@@ -264,6 +292,12 @@ def close(
         checked = verify.verify(con, slug, reuse=results, client=checker)
     if not slug.startswith("note-"):
         review.review(con, slug, client=reviewer)
+        flow = [g for g in find(con, slug) if g.kind == "flow"]
+        if flow and (done := repair.repair(con, slug, flow, client=reviser)):
+            fixed += done
+            tried |= {g.id: g for g in flow}
+            results = json.loads(checked.with_suffix(".json").read_text())
+            checked = verify.verify(con, slug, reuse=results, client=checker)
     left = find(con, slug)
     pages = sorted({u for g in tried.values() for u in g.pages})
     path = report(slug, entry.path.read_text(), list(tried.values()), left, fixed, pages)

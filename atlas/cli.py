@@ -176,6 +176,27 @@ def _place_names(con, question_id: str, point_id: str | None) -> list[str]:
     return [n for n in dict.fromkeys(names) if n]
 
 
+def _set_reader(name: str | None) -> str | None:
+    import os
+
+    from atlas import read
+
+    if name:
+        if name not in read.READERS:
+            raise typer.BadParameter(f"use one of {', '.join(read.READERS)}")
+        os.environ["ATLAS_READER"] = name
+    return name
+
+
+Reader = Annotated[
+    str | None,
+    typer.Option(
+        callback=_set_reader,
+        help="Who reads the pages: gemma (local, free, the default) or haiku (Claude subscription, faster).",
+    ),
+]
+
+
 @app.command("review")
 def review_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
@@ -194,6 +215,7 @@ def review_cmd(
 def notes_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
     refresh: Annotated[bool, typer.Option(help="Ask again even if done for this text.")] = False,
+    reader: Reader = None,
 ) -> None:
     """Write science notes for the mechanisms a story relies on, verify and repair them, link them in the story."""
     from atlas import entries, gaps, notes
@@ -264,6 +286,7 @@ def lint_front(path) -> dict:
 def visit_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
     refresh: Annotated[bool, typer.Option(help="Find, read and write again even if done before.")] = False,
+    reader: Reader = None,
 ) -> None:
     """Research and write the visitor block (place line, what you'll see, getting there, best time), then verify."""
     from atlas import dig, entries, llm, verify
@@ -326,6 +349,7 @@ def story_cmd(
         bool, typer.Option(help="Replace another question's entry under this slug if it is still a draft.")
     ] = False,
     refresh: Annotated[bool, typer.Option(help="Redo planning, sourcing and drafting even if done before.")] = False,
+    reader: Reader = None,
 ) -> None:
     """Plan, source, read, write, verify, repair, close gaps and review one story; a rerun skips finished steps."""
     import time
@@ -384,6 +408,7 @@ def story_cmd(
 def gaps_cmd(
     slug: Annotated[str, typer.Argument(help="Entry slug.")],
     url: Annotated[list[str] | None, typer.Option(help="A page to read for the gaps as well; repeat for more.")] = None,
+    reader: Reader = None,
 ) -> None:
     """Verify, repair and close gaps in a finished draft (reading extra pages if given); report what is left."""
     from atlas import entries, llm, verify

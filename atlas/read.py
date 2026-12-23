@@ -1,4 +1,7 @@
 import json
+import os
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
@@ -11,6 +14,7 @@ from atlas.http import Http
 from atlas.webtext import fetch
 from atlas.workbench import workbench
 
+READERS = ("gemma", "haiku")
 KIND = {"scholarly": "scholarly", "official": "official", "press": "press", "wikipedia": "wikipedia"}
 
 
@@ -49,6 +53,14 @@ def host(url: str) -> str:
 
 def blocked(url: str) -> bool:
     return host(url) in config.settings()["read"]["blocked_hosts"]
+
+
+def reader_client() -> llm.Ollama | llm.ClaudeCode:
+    """The local model unless ATLAS_READER (set by --reader) or [read] reader asks for Haiku."""
+    name = os.environ.get("ATLAS_READER") or config.settings()["read"]["reader"]
+    if name not in READERS:
+        raise ValueError(f"unknown reader {name!r}: use one of {', '.join(READERS)}")
+    return llm.ClaudeCode() if name == "haiku" else llm.Ollama()
 
 
 def chunks(text: str, size: int) -> list[str]:
@@ -97,44 +109,37 @@ def read(
     asks: dict[str, str] | None = None,
     topic: str = "reader_question",
 ) -> tuple[list[dict], list[dict]]:
-    """The local model reads every page for the questions; code keeps a claim only if its quote is there."""
+    """The reader (gemma or Haiku) goes through every page; code keeps a claim only if its quote is there."""
     settings = config.settings()["read"]
     widen = config.settings()["thresholds"]["span_widen_sentences"]
     fuzzy = config.settings()["thresholds"]["quote_fuzzy_min"]
     sections = plans.section_of(story_plan) if asks is None else {}
     ids = plans.question_ids(story_plan) if asks is None else asks
     questions = "\n".join(f"{qid}: {q}" for qid, q in ids.items())
-    client = client or llm.Ollama()
+    client = client or reader_client()
     kept: list[dict] = []
     rejected: list[dict] = []
     seen: set[str] = set()
-    for n, page in enumerate(pages, start=1):
-        if page.url in seen:
-            continue
-        seen.add(page.url)
-        if blocked(page.url):
-            rejected.append({"url": page.url, "claim": "", "quote": "", "reason": "blocked host", "score": 0})
-            continue
-        text, title = page.text, page.title
-        if text is None:
-            fetched = fetch(http, page.url)
-            text, title = (fetched.text, title or fetched.title) if fetched else (None, title)
-        if not text:
-            rejected.append({"url": page.url, "claim": "", "quote": "", "reason": "page not fetchable", "score": 0})
-            continue
+    waiting: deque = deque()
+
+    def ask(entity: str, passage: str) -> Reads:
+        reads, _ = llm.chat_json(
+            con.cursor(),
+            llm.prompt("read"),
+            {"question": question.text, "questions": questions, "passage": passage},
+            Reads,
+            step="read",
+            entity=entity,
+            num_ctx=settings["num_ctx"],
+            client=client,
+        )
+        return reads
+
+    def take(n: int, page: Page, title: str | None, text: str, jobs: list) -> None:
         kind = KIND.get(page.family or gather.family_of(page.url)[0], "other")
-        for i, passage in enumerate(chunks(text[: settings["max_chars"]], settings["chunk_chars"])):
+        for i, job in enumerate(jobs):
             try:
-                reads, _ = llm.chat_json(
-                    con,
-                    llm.prompt("read"),
-                    {"question": question.text, "questions": questions, "passage": passage},
-                    Reads,
-                    step="read",
-                    entity=f"{question.id}:{page.url}#{i}",
-                    num_ctx=settings["num_ctx"],
-                    client=client,
-                )
+                reads = job.result()
             except ValidationError as error:
                 reason = f"passage {i}: reader answer unusable ({str(error).splitlines()[1].strip()[:120]})"
                 rejected.append({"url": page.url, "claim": "", "quote": "", "reason": reason, "score": 0})
@@ -160,6 +165,33 @@ def read(
                 )
         if progress:
             progress(n, len(pages), len(kept))
+
+    pool = ThreadPoolExecutor(settings["haiku_workers"] if isinstance(client, llm.ClaudeCode) else 1)
+    try:
+        for n, page in enumerate(pages, start=1):
+            if page.url in seen:
+                continue
+            seen.add(page.url)
+            if blocked(page.url):
+                rejected.append({"url": page.url, "claim": "", "quote": "", "reason": "blocked host", "score": 0})
+                continue
+            text, title = page.text, page.title
+            if text is None:
+                fetched = fetch(http, page.url)
+                text, title = (fetched.text, title or fetched.title) if fetched else (None, title)
+            if not text:
+                reason = "page not fetchable"
+                rejected.append({"url": page.url, "claim": "", "quote": "", "reason": reason, "score": 0})
+                continue
+            passages = chunks(text[: settings["max_chars"]], settings["chunk_chars"])
+            jobs = [pool.submit(ask, f"{question.id}:{page.url}#{i}", passage) for i, passage in enumerate(passages)]
+            waiting.append((n, page, title, text, jobs))
+            while waiting and all(job.done() for job in waiting[0][-1]):
+                take(*waiting.popleft())
+        while waiting:
+            take(*waiting.popleft())
+    finally:
+        pool.shutdown(cancel_futures=True)
     return dedupe(con, question, kept, client=client), rejected
 
 
@@ -167,6 +199,8 @@ def dedupe(con: duckdb.DuckDBPyConnection, question: dig.Question, kept: list[di
     """Drop a claim that says what an earlier one already says (bge-m3 cosine)."""
     if not kept:
         return kept
+    if isinstance(client, llm.ClaudeCode):
+        client = None  # embeddings always come from the local bge-m3
     import numpy as np
 
     from atlas import embed

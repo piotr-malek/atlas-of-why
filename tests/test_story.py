@@ -2,6 +2,8 @@ import json
 import re
 import subprocess
 
+import pytest
+
 from atlas import dig, draft, entries, llm, repair, research, verify
 from atlas import plan as plans
 
@@ -256,3 +258,42 @@ def test_research_reads_local_sources_and_search_leads_and_replaces_the_claims(c
     rows = con.execute("SELECT summary, families, answers FROM claim_groups WHERE question_id = 'q1' ORDER BY position")
     assert rows.fetchall() == [("The land is low.", ["wikipedia"], ["q3"]), ("Farmers pump.", ["other"], ["q2"])]
     assert (data_dir / "workbench" / "research" / "q1.json").exists()
+
+
+def test_reader_is_gemma_unless_haiku_is_asked_for(monkeypatch):
+    from atlas import read
+
+    monkeypatch.delenv("ATLAS_READER", raising=False)
+    assert isinstance(read.reader_client(), llm.Ollama)
+    monkeypatch.setenv("ATLAS_READER", "haiku")
+    client = read.reader_client()
+    assert isinstance(client, llm.ClaudeCode) and client.model_for("read") == "haiku"
+    monkeypatch.setenv("ATLAS_READER", "gpt")
+    with pytest.raises(ValueError, match="unknown reader"):
+        read.reader_client()
+
+
+def test_haiku_reads_passages_in_parallel_and_keeps_page_order(con, monkeypatch):
+    import threading
+
+    from atlas import read
+
+    question = load_question(con)
+    together = threading.Barrier(2, timeout=10)
+
+    class Haiku(llm.ClaudeCode):
+        def chat(self, model, system, user, schema, num_ctx=0, temperature=0, **extra):
+            together.wait()
+            quote = "Farmers pump the fields dry." if "Farmers" in user else "The land is low."
+            claim = {"question_ids": ["q1"], "claim": quote, "quote": quote}
+            return {"message": {"content": json.dumps({"claims": [claim]})}}
+
+    monkeypatch.setattr(read, "dedupe", lambda con, question, kept, client=None: kept)
+    pages = [
+        read.Page(url="https://example.org/a", title="A", text="Farmers pump the fields dry."),
+        read.Page(url="https://example.org/b", title="B", text="The land is low."),
+    ]
+    kept, rejected = read.read(con, question, PLAN, pages, http=None, client=Haiku())
+    assert [c["url"] for c in kept] == ["https://example.org/a", "https://example.org/b"]
+    assert rejected == []
+    assert con.execute("SELECT count(*) FROM runs WHERE step = 'read' AND model = 'haiku'").fetchone()[0] == 2

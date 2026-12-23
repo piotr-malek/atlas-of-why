@@ -76,6 +76,8 @@ novelty = 0.2
 max_same_system_in_a_row = 2
 
 [read]
+reader = "gemma"  # or "haiku" (Claude Code subscription, ~$0.60 list price a story); one run: --reader haiku. 2026-12-23, 8 passages: haiku 88 claims, gemma 57, every haiku quote on the page
+haiku_workers = 4
 chunk_chars = 7000  # Salt Lake test 2026-12-18: gemma4:26b answers ≤ 1,751 tokens per 7k-char passage
 max_chars = 80000
 num_ctx = 16384
@@ -132,7 +134,7 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600
-models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus" }
+models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus", read = "haiku" }
 
 [entry]
 title_max_chars = 90

@@ -128,16 +128,3 @@ points:
     river: {lat: 26.100, lon: 86.450}
     aoi_km: 5
     water: true
-  - id: bang-ban
-    name: Bang Ban, Ayutthaya
-    country: TH
-    pin: {lat: 14.374, lon: 100.486}
-    river: {lat: 14.430, lon: 100.450}
-    aoi_km: 5
-    water: true
-  - id: khun-samut-chin
-    name: Ban Khun Samut Chin
-    country: TH
-    pin: {lat: 13.507, lon: 100.531}
-    aoi_km: 5
-    water: true

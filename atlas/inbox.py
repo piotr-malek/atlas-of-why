@@ -215,6 +215,7 @@ PR_BODY = """Review page for `{slug}`, rebuilt by `atlas inbox`. The full story 
 
 - Comment on any line that needs a change.
 - Then set the label **approved** or **needs changes** (GitHub does not let a PR's author approve it).
+- **approved** also accepts the suggested fix for every sentence still flagged on the page.
 - Tell Claude when you are done: approved entries get published, the rest updated and pushed here again.
 
 This PR is never merged; it is closed once the entry is approved for its current text."""

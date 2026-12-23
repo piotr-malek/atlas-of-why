@@ -1,4 +1,4 @@
-# Style guide (v5)
+# Style guide (v6)
 
 Learned from the three gold entries (Salt Lake, Kuttanad, Sri Lanka tanks), the first pipeline drafts and Piotr's reviews of the Salt Lake story (2026-12-17: it left a reader with more questions than answers; 2026-12-18: the sentence-by-sentence copies read as lists of facts and lost the reader; the narrative copy was "excellent"; 2026-12-23: paragraphs in the Hulhumalé Change section still read like bullet points: fluent paragraphs throughout).
 
@@ -14,6 +14,11 @@ The promise: a reader finds every answer on the page and never needs to search e
 - The Change section tells what is happening now as a story with a direction (what changed, what it costs, what comes next), not a news digest.
 - Explain each mechanism the way a good teacher would, in the order things happen, so the reader could explain it to a friend.
 - End each section on a fact that makes the reader want the next one.
+
+## What belongs here
+
+- Every story shows people doing something clever, skilled or lasting with the nature around them. Hard facts are welcome when that is the heart of the story. A disaster, a decline or a political fight with no skill or perseverance in it is not a story for this site.
+- Give the last word to what people do about it, as far as the facts allow; never invent hope.
 
 ## Voice
 
@@ -37,6 +42,8 @@ The promise: a reader finds every answer on the page and never needs to search e
 - Numbers in metric, with the unit; local money with euros or dollars beside it. Give a comparison where size matters ("about the area of …").
 - When sources give different numbers, give one rounded range or an "about" and cite every side: a range is just a range, never "sources differ". Only when sources contradict each other on how or why something happens, say what the disagreement is about, once, plainly. Do not pick one date silently.
 - Data facts (rain, wettest month, season to date) use the site's own figures: "About 1,190 mm falls here in an average year." Do not mix them with a source's rainfall figure in one sentence.
+
+- Travel warnings: write "many governments advise against all travel to…", never "the UK" or "the FCDO", and tell the reader to check their own government's advice. The site speaks to readers everywhere.
 
 ## Shape
 

@@ -3,10 +3,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 data/
-spikes/cache/
-spikes/a14_dbt/target/
-spikes/a14_dbt/logs/
-spikes/a14_dbt/*.duckdb
 .DS_Store
 site/node_modules/
 site/dist/

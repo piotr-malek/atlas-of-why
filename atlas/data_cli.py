@@ -460,6 +460,7 @@ def pulse_physics_cmd(
     pulse = [PulseRow.model_validate(r) for r in json.loads((marts / "mart_entry_pulse.json").read_text())]
     climate = [ClimateRow.model_validate(r) for r in json.loads((marts / "mart_entry_climate.json").read_text())]
     found = pulse_physics.lags(pulse, climate)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(pulse_physics.report(found))
     for lag in found:
         typer.echo(f"pulse_physics {lag.point_id}: lag {lag.lag_months} months ({'ok' if lag.ok else 'inspect'})")

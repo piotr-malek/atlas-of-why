@@ -4,7 +4,7 @@ from pathlib import Path
 
 from atlas import advice
 
-PAGE = json.loads((Path(__file__).parents[1] / "spikes" / "results" / "a13_india.json").read_text())
+PAGE = json.loads((Path(__file__).parent / "fixtures" / "advice" / "india.json").read_text())
 NOW = datetime(2026, 12, 12, 9)
 
 

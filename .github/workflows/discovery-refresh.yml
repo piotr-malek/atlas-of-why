@@ -22,7 +22,7 @@ jobs:
     outputs:
       countries: ${{ steps.list.outputs.countries }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: list
         env:
           ONLY: ${{ github.event.inputs.countries }}
@@ -44,7 +44,7 @@ jobs:
       matrix:
         country: ${{ fromJson(needs.plan.outputs.countries) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
@@ -68,8 +68,8 @@ jobs:
       ATLAS_RAW: ${{ github.workspace }}/data-branch/raw
       ATLAS_DBT_DB: ${{ github.workspace }}/dbt.duckdb
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           ref: data
           path: data-branch

@@ -64,8 +64,6 @@ flowchart LR
 | `static-geo` | manual | rebuilds release `hydro-v1` and gates it on the halves check |
 | `build-site` | push, or after any data job | Astro site + dbt docs to Pages |
 
-The full plan is in [docs/plan.md](docs/plan.md); progress is in [docs/handoff.md](docs/handoff.md).
-
 ## Licences and data credits
 
 Code: MIT ([LICENSE](LICENSE)). Story text and claim files: CC BY-NC-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).

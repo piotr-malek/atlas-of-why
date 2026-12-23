@@ -4,8 +4,8 @@ diagram:
   - [Story sentence, Note link, Panel opens]
   - [Reader returns, Panel closes, Note text]
 sources:
-  - title: Atlas of Why plan (this project)
-    url: https://github.com/piotr-malek/atlas-of-why/blob/main/docs/plan.md
+  - title: Atlas of Why repository (this project)
+    url: https://github.com/piotr-malek/atlas-of-why
     family: other
     accessed: 2026-12-17
 published: 2026-12-17

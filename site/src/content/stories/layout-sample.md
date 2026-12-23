@@ -21,8 +21,8 @@ notice:
 open_questions:
   - An "Open questions" box lists what readers ask that no published source we found answers, each with a link to send a source.
 sources:
-  - title: Atlas of Why plan (this project)
-    url: https://github.com/piotr-malek/atlas-of-why/blob/main/docs/plan.md
+  - title: Atlas of Why repository (this project)
+    url: https://github.com/piotr-malek/atlas-of-why
     family: other
     accessed: 2026-12-12
 published: 2026-12-12

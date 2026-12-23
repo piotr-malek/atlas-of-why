@@ -1,0 +1,261 @@
+{
+ "slug": "note-floating-mats-peat-lake-weed-gardens",
+ "title": "How can a mat of peat and weed float and carry crops?",
+ "question_id": "note-floating-mats-peat-lake-weed-gardens",
+ "content_hash": "16608b7706ca227d",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r019",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r019",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r019",
+     "claim": "Farmers create gardens by cutting the mats into strips, moving them to stilt villages, adding layers of silt and mud, planting seeds, and securing them with bamboo poles.",
+     "quote": "After 20 to 30 years, those floating mats of leaves, sediment, and debris (about one meter thick) are capable of bearing a significant amount of weight. Farmers saw them into strips, tow them to one of several stilt villages on the lake, load them with layers of mud and silt, sow them with seeds or seedlings, and stake them down with bamboo poles to prevent them from drifting away",
+     "quote_en": null,
+     "source": {
+      "title": "Floating Farms (NASA Earth Observatory)",
+      "url": "https://earthobservatory.nasa.gov/images/85606/floating-farms",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r001",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r001",
+     "claim": "Vegetative mats are held together by their root systems.",
+     "quote": "The vegetative mats are held together by their root systems",
+     "quote_en": null,
+     "source": {
+      "title": "Floating mat",
+      "url": "https://en.wikipedia.org/wiki/Floating_mat",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r005",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r005",
+     "claim": "Natural floating islands consist of vegetation that grows on a mat made of plant roots or organic debris that provides buoyancy.",
+     "quote": "Natural floating islands are composed of vegetation growing on a buoyant mat of plant roots or other organic detritus",
+     "quote_en": null,
+     "source": {
+      "title": "Floating island",
+      "url": "https://en.wikipedia.org/wiki/Floating_island",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r013",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r013",
+     "claim": "Decomposing mass releases gases that help keep a floating bog afloat.",
+     "quote": "As decaying mass decomposes it releases gases which keep the bog floating",
+     "quote_en": null,
+     "source": {
+      "title": "Floating island",
+      "url": "https://en.wikipedia.org/wiki/Floating_island",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r009",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r009",
+     "claim": "When water depth increases and roots cannot reach the bottom, plants use oxygen in their root mass to stay buoyant and use surrounding vegetation for support.",
+     "quote": "They typically occur when growths of cattails, bulrush, sedge, and reeds extend outward from the shoreline of a wetland area. As the water gets deeper, the roots no longer reach the bottom, so they use the oxygen in their root mass for buoyancy, and the surrounding vegetation for support to retain their top-side-up orientation",
+     "quote_en": null,
+     "source": {
+      "title": "Floating island",
+      "url": "https://en.wikipedia.org/wiki/Floating_island",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r002",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r002",
+     "claim": "Reeds or rushes at the lakeshore can detach the mats to create floating islands.",
+     "quote": "Reeds or rushes growing by the lakeshore can eventually cut these mats off, which results in a floating island",
+     "quote_en": null,
+     "source": {
+      "title": "Floating mat",
+      "url": "https://en.wikipedia.org/wiki/Floating_mat",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r010",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r010",
+     "claim": "Storm events can detach entire sections of a floating island from the shore.",
+     "quote": "The area beneath these floating mats is exceptionally rich in aquatic lifeforms. Eventually, storm events tear whole sections free from the shore, and the islands thus formed migrate around a lake with changing winds, eventually either reattaching to a new area of the shore or breaking up in heavy weather",
+     "quote_en": null,
+     "source": {
+      "title": "Floating island",
+      "url": "https://en.wikipedia.org/wiki/Floating_island",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r015",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r015",
+     "claim": "Floating mats consisting of leaves, debris, and sediment can reach a thickness of about one meter and support heavy weight after 20 to 30 years.",
+     "quote": "After 20 to 30 years, those floating mats of leaves, sediment, and debris (about one meter thick) are capable of bearing a significant amount of weight",
+     "quote_en": null,
+     "source": {
+      "title": "Floating Farms (NASA Earth Observatory)",
+      "url": "https://earthobservatory.nasa.gov/images/85606/floating-farms",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g001",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:g001",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:g001",
+     "claim": "In Bangladesh, plants are grown on floating beds made of water hyacinth and other plant residues.",
+     "quote": "Floating gardens have developed in parts of Bangladesh most affected by floods and where water remains for a long time. Various plants can be grown on the floating bed made of water hyacinth and other plant residues",
+     "quote_en": null,
+     "source": {
+      "title": "Floating garden agricultural practices, Bangladesh (FAO)",
+      "url": "https://www.fao.org/giahs/giahs-around-the-world/bangladesh-floating-garden-agricultural-practices/en",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g002",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:g002",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:g002",
+     "claim": "The floating gardens of Dal Lake in Kashmir are matted vegetation and earth.",
+     "quote": "Floating gardens, labelled the 'Rad' in the Kashmiri language are a special feature of the lake. They basically constitute of matted vegetation and earth, but are floating",
+     "quote_en": null,
+     "source": {
+      "title": "Dal Lake",
+      "url": "https://en.wikipedia.org/wiki/Dal_Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r004",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r004",
+     "claim": "Peat forms beneath the mats and sinks to gradually fill the water body.",
+     "quote": "Beneath the floating mats, peat is formed, which slowly sinks downwards and gradually fills the water body",
+     "quote_en": null,
+     "source": {
+      "title": "Floating mat",
+      "url": "https://en.wikipedia.org/wiki/Floating_mat",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-floating-mats-peat-lake-weed-gardens:r008",
+   "claims": [
+    {
+     "claim_id": "note-floating-mats-peat-lake-weed-gardens:r008",
+     "claim": "The expansion of floating gardens has caused the amount of open water on the lake to decrease.",
+     "quote": "The publication of research noting the decreasing amount of open water on Lake Inle led to misleading news stories that suggested the lake was in the process of drying up, Martin noted. “Actually, the total lake area is relatively stable; it’s the open water that has shrunk over time due to the rapid expansion of the floating gardens",
+     "quote_en": null,
+     "source": {
+      "title": "Floating Farms (NASA Earth Observatory)",
+      "url": "https://earthobservatory.nasa.gov/images/85606/floating-farms",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2418 @@
+{
+ "slug": "inle-lake",
+ "title": "Why does Inle Lake rise about 1.5 metres every rainy season and then fall again?",
+ "question_id": "Q1043461-8e4a9b18",
+ "content_hash": "87d6e06fd9b1b947",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r033",
+   "group_id": "Q1043461-8e4a9b18:r033",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r033",
+     "claim": "Male fishermen use a unique leg-rowing technique where they stand at the stern on one leg and wrap the other around the oar to see over reeds and floating plants.",
+     "quote": "The Insar are also well known for their unusual leg-rowing techniques. Most transportation on the lake is traditionally by small boats, or by somewhat larger boats fitted with 'long-tail' motors that are necessary because of the usual shallowness of the lake. Local fishermen are known for practicing a distinctive rowing style, which involves standing at the stern on one leg and wrapping the other leg around the oar. This unique style evolved for the reason that the lake is covered by reeds and floating plants, making it difficult to see above them while sitting. Standing provides the rower with a view beyond the reeds",
+     "quote_en": null,
+     "source": {
+      "title": "Intha people",
+      "url": "https://en.wikipedia.org/w/index.php?title=Intha_people&oldid=1385894692",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "Q1043461-8e4a9b18:r007",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r007",
+     "claim": "Floating garden beds are made by gathering lake-bottom weeds and anchoring them with bamboo poles, allowing them to rise and fall with water levels.",
+     "quote": "The farmers gather up lake-bottom weeds from the deeper parts of the lake, bring them back in boats and make them into floating beds in their garden areas, anchored by bamboo poles. These gardens rise and fall with changes in the water level, and so are resistant to flooding",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r168",
+   "group_id": "Q1043461-8e4a9b18:r168",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r168",
+     "claim": "Floating gardens are resistant to flooding because they rise and fall with the water level.",
+     "quote": "The floating garden beds are formed by extensive manual labor. The farmers gather up lake-bottom weeds from the deeper parts of the lake, bring them back in boats and make them into floating beds in their garden areas, anchored by bamboo poles. These gardens rise and fall with changes in the water level, and so are resistant to flooding",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Inle_Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "Q1043461-8e4a9b18:r035",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r035",
+     "claim": "Inle Lake is a shallow lake located in central Myanmar, southeast of Mandalay.",
+     "quote": "Inle Lake is a shallow lake in the middle of Myanmar, southeast of Mandalay",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikivoyage.org/w/index.php?title=Inle_Lake&oldid=5405183",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r342",
+   "group_id": "Q1043461-8e4a9b18:r342",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r342",
+     "claim": "Inle Lake and its catchments are located in southern Shan State, Myanmar.",
+     "quote": "Inle Lake and its catchments, located in southern Shan State, Myanmar, covers an area of \napproximately 3,640 km2 of significant environmental, economic, social and cultural value to the \nMyanmar people",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v172",
+   "group_id": "Q1043461-8e4a9b18:v172",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v172",
+     "claim": "Inle Lake is located in the Shan Hills of Myanmar.",
+     "quote": "Located in the Shan Hills of Myanmar, Inle Lake attracts visitors from far and wide for its unique and authentic cultural charm",
+     "quote_en": null,
+     "source": {
+      "title": "How to get to Inle Lake",
+      "url": "https://www.weseektravel.com/how-to-get-to-inle-lake/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "Q1043461-8e4a9b18:r002",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r002",
+     "claim": "The water level can increase by 5 feet (1.5 m) during the rainy season.",
+     "quote": "During the dry season, the average water depth is 7 feet (2.1 m), with the deepest point being 12 feet (3.7 m). During the rainy season, this can increase by 5 feet (1.5 m)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r053",
+   "group_id": "Q1043461-8e4a9b18:r053",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r053",
+     "claim": "The depth of the lake can increase by as much as 1.5 metres during the rainy season.",
+     "quote": "During rainy season, the lake’s depth can increase by up to 1.5 metres",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake designated biosphere reserve",
+      "url": "http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "Q1043461-8e4a9b18:r016",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r016",
+     "claim": "Inle Lake is a natural reservoir located in a depression in the middle of the Shan Plateau.",
+     "quote": "အင်းလေးကန်သည် ရှမ်းတောင်တန်းကြီးများ၏ ရင်ခွင်အလယ်တွင် ခွက်ဝင်နေသော သဘာဝရေလှောင်ကန်ကြီး ဖြစ်သည်။",
+     "quote_en": null,
+     "source": {
+      "title": "အင်းလေးကန်",
+      "url": "https://my.wikipedia.org/w/index.php?title=%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B8%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%94%E1%80%BA&oldid=1059429",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "my",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r166",
+   "group_id": "Q1043461-8e4a9b18:r166",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r166",
+     "claim": "High hills rim the lake on both sides.",
+     "quote": "High hills rim the lake on \nboth sides; the lakeshore and lake islands \nbear 17 villages on stilts, mostly inhabited \nby the Intha people.’2",
+     "quote_en": null,
+     "source": {
+      "title": "Peoples of the Buddhist World",
+      "url": "https://people-groups.asiaharvest.org/Myanmar/Intha.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "Q1043461-8e4a9b18:r017",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r017",
+     "claim": "The lake formed as a graben (a sunken valley) between fault lines running east and west.",
+     "quote": "အင်းလေးကန်၏ ဖြစ်တည်ပုံမှာ အရှေ့ဘက်နှင့် အနောက်ဘက်တွင် သွယ်တန်းနေသော ပြတ်ရွေ့ကြော (Fault lines) များအကြား မြေနိမ့်ဆင်းသွားရာမှ ဖြစ်ပေါ်လာသော \"Graben\" ခေါ် ချိုင့်ဝှမ်းတစ်ခု ဖြစ်သည်။",
+     "quote_en": null,
+     "source": {
+      "title": "အင်းလေးကန်",
+      "url": "https://my.wikipedia.org/w/index.php?title=%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B8%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%94%E1%80%BA&oldid=1059429",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "my",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r235",
+   "group_id": "Q1043461-8e4a9b18:r235",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r235",
+     "claim": "The basin was likely formed by active faulting and is oriented north-south.",
+     "quote": "The formation of the basin was presumably\ncontrolled by active faulting, with the lake oriented\nnorth–south and bounded on the east by the steep\nlinear front of the Sinduang Range",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r272",
+   "group_id": "Q1043461-8e4a9b18:r272",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r272",
+     "claim": "The Inle Lake region is characterized by a large, flat valley running N to S, surrounded by mountain ranges.",
+     "quote": "The Inle Lake region is characterized by \na large, flat valley running N to S, surrounded by mountain ranges",
+     "quote_en": null,
+     "source": {
+      "title": "Geochemical, mineralogical and isotopic investigation of Inle Lake (Thin et al.)",
+      "url": "https://meral.edu.mm/record/5182/files/Geochemical, mineralogical and isotopic investigation of Inle Lake (Southern Shan State, Myanmar).pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r304",
+   "group_id": "Q1043461-8e4a9b18:r304",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r304",
+     "claim": "The Let Moung Gway Range to the west and the Hsin Taung Range to the east flank the lake.",
+     "quote": "The Let Moung Gway Range to the West (around 3000 feet) and the Hsin Taung Range to the \nEast (around 5000 feet) flank Inle Lake, running parallel to it from north to south",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r328",
+   "group_id": "Q1043461-8e4a9b18:r328",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r328",
+     "claim": "The Western Mountain Range serves as the primary drainage area for Inle Lake, with four perennial streams flowing through it and transporting significant amounts of silt.",
+     "quote": "The Western Mountain Range has a much higher incidence \nof shifting cultivation. This mountain range is the prime drainage area for Inle Lake, as all four \nperennial streams run down through it, carrying heavy loads of silt",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r079",
+   "group_id": "Q1043461-8e4a9b18:r079",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r079",
+     "claim": "The total size of the Inle Lake catchment is 4368.25 km2.",
+     "quote": "The outlet of the catchment was set manually at the narrowest point at the Inle Lake outlet since there is no gauging station for observed discharge data. The watershed delineation creates a total catchment size of 4368.25 km2",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r238",
+   "group_id": "Q1043461-8e4a9b18:r238",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r238",
+     "claim": "The lake's drainage area is estimated to be 5,612 square kilometers.",
+     "quote": "The foot of these mountains\ntypically sets from 1 to several kilometers back from\nthe lake. The relatively ﬂat lands adjacent to the lake\nare cultivated, as are most of the lower foot slopes and\nwetlands along the lake margins. The drainage area\nand storage capacity of the lake have been estimated at\n5,612 km2 and 3.5 · 107 m3, respectively, while annual\ninﬂow and water residence time are estimated as\n1.1 · 108 m3 year–1 and 0.32 year (Volk et al. 1996;\nNgwe Sint and Catalan 2000; Su and Jassby 2000)",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r067",
+   "group_id": "Q1043461-8e4a9b18:r067",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r067",
+     "claim": "In 2020, the open water area of the lake was 38 km2, while the total area including wetlands, stilt houses, and floating gardens was approximately 128 km2.",
+     "quote": "In this study, the lake area refers to the open water area that is not covered by hydroponics or wetland. The total area of the shallow freshwater lake was defined within the scope of this study by a land use classification of 2020 resulting in a value of 38 km2, whereas the whole lake area in 2020 including floating gardens, stilt houses, and wetlands accounts for about 128 km2",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "d.inle-lake.climate_annual_rain",
+   "data_fact": "inle-lake:climate_annual_rain",
+   "text": "About 1,090 mm of rain falls here in a normal year (1991–2020)."
+  },
+  {
+   "ref": "d.inle-lake.climate_wettest_month",
+   "data_fact": "inle-lake:climate_wettest_month",
+   "text": "August is the wettest month."
+  },
+  {
+   "ref": "r064",
+   "group_id": "Q1043461-8e4a9b18:r064",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r064",
+     "claim": "The region experiences three seasons: a cold dry winter (November to February), a hot dry summer (March to May), and a rainy season (June to October).",
+     "quote": "The Inle Lake catchment experiences a tropical savannah (Aw) climate in the south and is dominated by a temperate climate (Cwa) beginning with the mountainous areas in northern and eastern Myanmar according to the Köppen-Geiger climate classification (MIMU, 2018). The region has three prevailing seasons: a cold dry winter from November to February, a hot dry summer from March to May, and a rainy season from June to October",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r065",
+   "group_id": "Q1043461-8e4a9b18:r065",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r065",
+     "claim": "Approximately 70% of the annual rainfall occurs between July and September.",
+     "quote": "The average annual temperature is between 23 and 35 °C (Ballot et al., 2017). Data from the Department of Hydrology and Meteorology (DMH) shows that precipitation is generally higher in mountainous regions in the south of the catchment (\\~ 2200 mm/a at Pinlaung weather station) and lowest in the flat regions around Heho (\\~ 1100 mm/a at Heho weather station) (DMH, 2019). About 70% of the annual rainfall is received in the months from July to September (Sidle et al., 2007)",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r276",
+   "group_id": "Q1043461-8e4a9b18:r276",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r276",
+     "claim": "The climate is a tropical monsoon with three seasons, and about 70% of the annual rain falls in July, August, and September.",
+     "quote": "The climate in the lake area is tropical monsoon with three \nseasons: hot dry, rainy and winter season. Approximately 70% of the annual rainfall occurs \nduring the months of July, August, and September: the mean annual rainfall is 920 mm, \ngenerally occurring on 70–75 individual days",
+     "quote_en": null,
+     "source": {
+      "title": "Geochemical, mineralogical and isotopic investigation of Inle Lake (Thin et al.)",
+      "url": "https://meral.edu.mm/record/5182/files/Geochemical, mineralogical and isotopic investigation of Inle Lake (Southern Shan State, Myanmar).pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r318",
+   "group_id": "Q1043461-8e4a9b18:r318",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r318",
+     "claim": "The lake is primarily fed by four perennial streams located on the north and the west, while streams on the east side are seasonal.",
+     "quote": "The Lake is mainly fed by four perennial streams located on the north and the west; streams \non the east side are all seasonal",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r319",
+   "group_id": "Q1043461-8e4a9b18:r319",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r319",
+     "claim": "The four perennial streams that feed the lake are Nam Lat, Nei Gyar (Yay Pei), Kalaw (Thann Daung), and Bilu (Indein).",
+     "quote": "There are 29 major streams flowing into the Lake, of which the following four are perennial and \nthe remaining seasonal:\n1. Nam Lat\n2. Nei Gyar ( Yay Pei )\n3. Kalaw (Thann Daung)\n4. Bilu (Indein)",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r018",
+   "group_id": "Q1043461-8e4a9b18:r018",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r018",
+     "claim": "The Nam Lat stream and many other small streams flow into the lake.",
+     "quote": "ကန်အတွင်းသို့ နမ့်လတ်ချောင်းနှင့် အခြားသော စမ်းချောင်းငယ်များစွာ စီးဝင်ပြီး၊ ဘီလူးချောင်းမှတစ်ဆင့် လောပိတ ရေအားလျှပ်စစ်စက်ရုံအတွက် အဓိကကျသော ရေအရင်းအမြစ်ကို ပံ့ပိုးပေးထားသည်။",
+     "quote_en": null,
+     "source": {
+      "title": "အင်းလေးကန်",
+      "url": "https://my.wikipedia.org/w/index.php?title=%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B8%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%94%E1%80%BA&oldid=1059429",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "my",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "Q1043461-8e4a9b18:r003",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r003",
+     "claim": "The lake drains through the Nam Pilu or Balu Chaung on its southern end.",
+     "quote": "The lake drains through the Nam Pilu or Balu Chaung on its southern end",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r020",
+   "group_id": "Q1043461-8e4a9b18:r020",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r020",
+     "claim": "The lake's waters flow out through the Bilu stream (Nampi Lu) at the southern end.",
+     "quote": "== အင်းလေးကန်၏ ပထဝီဝင်ဖြစ်တည်မှုသမိုင်း ==\nအင်းလေးကန်သည် ဘူမိဗေဒသဘောတရားအရ တက်တိုးနစ် (Tectonic origin) ကြောင့် ဖြစ်ပေါ်လာသော ရှေးဟောင်းကန်ကြီးတစ်ခု ဖြစ်ပြီး ရှမ်းကုန်းပြင်မြင့်၏ အလယ်ဗဟိုတွင် တည်ရှိကာ လွန်ခဲ့သော နှစ်ပေါင်း ၁.၅ သန်းခန့် (Pliocene-Pleistocene epoch) ကတည်းက ဖြစ်တည်ခဲ့သည်ဟု ပညာရှင်များက ယူဆကြသည်။ အင်းလေးကန်၏ ဖြစ်တည်ပုံမှာ အရှေ့ဘက်နှင့် အနောက်ဘက်တွင် သွယ်တန်းနေသော ပြတ်ရွေ့ကြော (Fault lines) များအကြား မြေနိမ့်ဆင်းသွားရာမှ ဖြစ်ပေါ်လာသော \"Graben\" ခေါ် ချိုင့်ဝှမ်းတစ်ခု ဖြစ်သည်။ ထို့ပြင် အင်းလေးကန် တည်ရှိရာ ဒေသသည် ထုံးကျောက် (Limestone) များပြားသော ကာ့စ် (Karst) မြေမျက်နှာသွင်ပြင် ဖြစ်သောကြောင့် ထုံးကျောက်များ ရေတိုက်စားခြင်းနှင့် မြေအောက်လှိုဏ်ဂူများ ပြိုကျခြင်းတို့က ကန်၏ အနက်နှင့် ပုံသဏ္ဌာန်ကို နှစ်သန်းပေါင်းများစွာအတွင်း ပြောင်းလဲစေခဲ့သည်။ သုတေသနပြုချက်များအရ ရှေးယခင်က ယခုထက် များစွာကြီးမားသော \"ရှေးဦးအင်းလေးကန်ကြီး\" ရှိခဲ့ဖူးပြီး၊ ရာသီဥတုပြောင်းလဲမှုနှင့် နုန်းမြေအနည်ထိုင်မှုများကြောင့် ယနေ့ မြင်တွေ့ရသော အရွယ်အစားသို့ တဖြည်းဖြည်း ကျုံ့ဝင်သွားခြင်း ဖြစ်သည်။\nပထဝီဝင်ဆိုင်ရာ ထူးခြားချက်များအနေဖြင့် အင်းလေးကန်သည် ပင်လယ်ရေမျက်နှာပြင်အထက် ၈၈၀ မီတာ (၂,၉၀၀ ပေ) ခန့်တွင် တည်ရှိသဖြင့် အရှေ့တောင်အာရှရှိ မြင့်မားသော ကုန်းမြင့်ကန် (Highland Lake) များထဲတွင် တစ်ခုအပါအဝင် ဖြစ်သည်။ အကျယ်အဝန်းအားဖြင့် ခန့်မှန်းခြေ ၄၄.၉ စတုရန်းမိုင် (၁၁၆ စတုရန်း ကီလိုမီတာ) ခန့်ရှိပြီး တောင်နှင့်မြောက် အလျား ကိုးမိုင်ခန့်ရှည်လျားကာ အရှေ့နှင့်အနောက် အကျယ်ဆုံးနေရာ၌ သုံးမိုင်ခွဲခန့် ရှိသည်။ ခြောက်သွေ့သော နွေရာသီတွင် ရေအနက် ၇ ပေ (၂.၁ မီတာ) ခန့်နှင့် ရေနက်သောနေရာများ၌ ၁၂ ပေ (၃.၇ မီတာ) ခန့် ရှိပြီး၊ မိုးရာသီတွင် ရေမျက်နှာပြင်သည် ၅ ပေ (၁.၅ မီတာ) ခန့် မြင့်တက်လာလေ့ရှိသည်။ ထို့ပြင် ကန်အတွင်းသို့ စီးဝင်သော ချောင်းပေါင်း ၃၀ ကျော်မှ နှစ်စဉ် နုန်းနှင့် သဲအမြောက်အမြား သယ်ဆောင်လာသဖြင့် ကန်၏ အနက်မှာ တဖြည်းဖြည်း တိမ်ကောလာလျက်ရှိသည်။ အင်းလေးကန်သည် Polymictic lake အမျိုးအစားဖြစ်သဖြင့် ရေအပူချိန်မှာ အနက်အလိုက် အလွှာလိုက်ကွဲပြားခြင်းမရှိဘဲ ရေထုတစ်ခုလုံး မကြာခဏ ရောနှောလှုပ်ရှားနေသည့် သဘာဝရှိပြီး ကန်၏ ရေများသည် တောင်ဘက်စွန်မှ ဘီလူးချောင်း (နမ်ပီလူး) အဖြစ် စီးထွက်သွားသည်။",
+     "quote_en": null,
+     "source": {
+      "title": "အင်းလေးကန်",
+      "url": "https://my.wikipedia.org/w/index.php?title=%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B8%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%94%E1%80%BA&oldid=1059429",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "my",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r347",
+   "group_id": "Q1043461-8e4a9b18:r347",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r347",
+     "claim": "The lake has a single outlet that flows south and enters the Thanlwin River through a weir.",
+     "quote": "Inle Lake is a shallow high-altitude water body lying at about 900 metres altitude in an elongated, \nflat-bottomed valley that runs almost north – south and is bordered by parallel mountain ranges of \nmostly limestone base rocks that rise up to 1500 m in altitude. The lake, formed by solution \nprocesses, receives most of its run-off from four major sub-catchments, Namlet, Negya, Kalaw \n(Thandaung) and Indein (Upper Balu), which have a total catchment area of 3,640 km2 (MOECAF \n2013). The lake has one outlet which flows to the south entering the Thanlwin River via a weir",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r177",
+   "group_id": "Q1043461-8e4a9b18:r177",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r177",
+     "claim": "There is no measured discharge data available for the outflow of Inle Lake.",
+     "quote": "since there is no measured discharge data from the outflow of Inle Lake to validate the SWAT + model, the 2020 model’s water balance components precipitation, water yield, and evapotranspiration were evaluated",
+     "quote_en": null,
+     "source": {
+      "title": "Socio-hydrological DPSIR study of Inle Lake catchment (Environ. Monit. Assess. 2023)",
+      "url": "https://link.springer.com/article/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r279",
+   "group_id": "Q1043461-8e4a9b18:r279",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r279",
+     "claim": "The lake water undergoes strong evaporation during the summer season when temperatures rise and humidity is low.",
+     "quote": "At the end of winter, but mostly \nduring the summer season, with rising temperatures, the lake water is subject to strong \nevaporation under low relative humidity conditions",
+     "quote_en": null,
+     "source": {
+      "title": "Geochemical, mineralogical and isotopic investigation of Inle Lake (Thin et al.)",
+      "url": "https://meral.edu.mm/record/5182/files/Geochemical, mineralogical and isotopic investigation of Inle Lake (Southern Shan State, Myanmar).pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r355",
+   "group_id": "Q1043461-8e4a9b18:r355",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r355",
+     "claim": "The volume of water entering the lake is typically replaced every three months by run-off and through flow, though exchange is slower at the lake edges.",
+     "quote": "The volume of water flowing into the lake as a rule is replaced every three months by the \nrelatively high flow of run-off and through flow, although water on the lake edges has a \nslower exchange rate (IID 2012a)",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r313",
+   "group_id": "Q1043461-8e4a9b18:r313",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r313",
+     "claim": "Water flows from Inle Lake south to Saga Lake and Mobye Reservoir before reaching the Than Lwin River.",
+     "quote": "Inle Lake is interconnected with Saga Lake and Mobye` Reservoir to the south by Bilu Stream. \nThis stream originates from Pinlaung Township and flows into Inle Lake at its south western \npart. It then flows south to Saga Lake, Mobye` Reservoir and ultimately into the Than Lwin River",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r069",
+   "group_id": "Q1043461-8e4a9b18:r069",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r069",
+     "claim": "The lake's outflow connects to Saga lake, the Lawpita hydroelectric power plant, and eventually the Thanlwin river.",
+     "quote": "The outflow connects to the downstream Saga lake, serves the hydroelectric power plant of Lawpita (May, 2007), and further downstream the Thanlwin river (Khaung et al., 2021)",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r348",
+   "group_id": "Q1043461-8e4a9b18:r348",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r348",
+     "claim": "Inle Lake is the first of three lakes that flow into the Myobe Reservoir, which provides water for the Law Pi Ta hydro power station.",
+     "quote": "Inle \nLake is the first of a series of three lakes flowing into the Myobe Reservoir, which supplies the Law Pi \nTa hydro power station",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r303",
+   "group_id": "Q1043461-8e4a9b18:r303",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r303",
+     "claim": "The Bilu stream used to flow out of Inle Lake to join the Pun stream to the south, which then flowed into the Thanlwin (Salween) River.",
+     "quote": "Originally, the Bilu stream flowed out of Inle Lake to join the Pun stream to the south, which \nthen continued to flow into the Thanlwin (Salween) River",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r133",
+   "group_id": "Q1043461-8e4a9b18:r133",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r133",
+     "claim": "The Intha people live in the littoral zone of Inle Lake and rely on the lake ecosystem for their livelihoods.",
+     "quote": "In the Inle \nLake ecoregion, ecosystem degradation poses \nchallenges to the livelihoods of rural poor \nbecause most rural people rely mainly on \nnatural resources, especially forest ecosystem \nservices, for their livelihoods [2]. The Intha \ncommunities are predominant ethnic groups \nwho have been living in littoral zone of Inle Lake \nand depend on the lake ecosystem services for \ntheir livelihoods [3]",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Floating Vegetation Linking Cultural Identity of the Intha Farmers Responding to Deforestation on Upland Catchment",
+      "url": "https://doi.org/10.35762/aer.2020.42.2.5",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r136",
+   "group_id": "Q1043461-8e4a9b18:r136",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r136",
+     "claim": "The Intha people live in the flood plain area of the lake and practice agriculture using floating vegetation, primarily growing tomatoes as a cash crop.",
+     "quote": "The Inle Lake \necosystem contributes several socio-economic \nbenefits to the local people. The local people \nwho live in Inle Lake ecoregion rely on three \nmain ecosystems; forest ecosystem, agroecosystem and wetland ecosystem. There are \nabout 38 Intha villages, the major indigenous \ngroup, who are living in the flood plain area of \nthe lake and practicing floating vegetation \nagriculture, mainly growing tomato as a major \ncash crop",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Floating Vegetation Linking Cultural Identity of the Intha Farmers Responding to Deforestation on Upland Catchment",
+      "url": "https://doi.org/10.35762/aer.2020.42.2.5",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r241",
+   "group_id": "Q1043461-8e4a9b18:r241",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r241",
+     "claim": "More than 55,000 people live in 15 villages located within Inle Lake, where they primarily make a living through agricultural production on floating gardens and fishing.",
+     "quote": "More than 55,000 of the people in this\nregion reside in 15 scattered villages built within Inle\nLake, where their livelihood is supported largely by\nagricultural production from ﬂoating gardens (Fig. 4c)\nand, to a lesser extent, ﬁshing (Ngwe Sint and Catalan\n2000)",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r179",
+   "group_id": "Q1043461-8e4a9b18:r179",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r179",
+     "claim": "There were approximately 60,000 inhabitants living on the lake in 2012.",
+     "quote": "The population on the lake itself encompasses about 60,000 inhabitants in 2012",
+     "quote_en": null,
+     "source": {
+      "title": "Socio-hydrological DPSIR study of Inle Lake catchment (Environ. Monit. Assess. 2023)",
+      "url": "https://link.springer.com/article/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "Q1043461-8e4a9b18:r005",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r005",
+     "claim": "Most people live in simple houses made of wood and woven bamboo on stilts.",
+     "quote": "Most are devout Buddhists and live in simple houses of wood and woven bamboo on stilts; they are largely self-sufficient farmers",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "Q1043461-8e4a9b18:r015",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r015",
+     "claim": "Almost all houses in the village on the lake are built on stilts and made of woven bamboo.",
+     "quote": "Almost all the houses in the village on the lake itself sit on stilts and are made of woven bamboo",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r032",
+   "group_id": "Q1043461-8e4a9b18:r032",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r032",
+     "claim": "Most transportation on the lake is done via small boats or larger boats with long-tail motors due to the lake's shallowness.",
+     "quote": "Most transportation on the lake is traditionally by small boats, or by somewhat larger boats fitted with 'long-tail' motors that are necessary because of the usual shallowness of the lake",
+     "quote_en": null,
+     "source": {
+      "title": "Intha people",
+      "url": "https://en.wikipedia.org/w/index.php?title=Intha_people&oldid=1385894692",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r242",
+   "group_id": "Q1043461-8e4a9b18:r242",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r242",
+     "claim": "Floating gardens are made of large blocks of organic-rich soil that are less dense than water and are excavated from the surrounding wetlands.",
+     "quote": "Floating gardens consist of large blocks of organic-rich soils of low bulk density (i.e., less than\nwater) that are excavated from wetlands around the\nlake (Fig. 5c)",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r243",
+   "group_id": "Q1043461-8e4a9b18:r243",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r243",
+     "claim": "The organic soil blocks used for gardens are typically one meter deep and have an upper surface that sits 10 to 20 centimeters above the water level.",
+     "quote": "Blocks of these organic soils about\n2 · 40 m are cut and transported into places along the\nlake margin where they are staked by bamboo poles\n(Su and Jassby 2000). The organic blocks are typically\n£1 m deep, with the upper surface extending 10–20 cm\nabove the water",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r425",
+   "group_id": "Q1043461-8e4a9b18:r425",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r425",
+     "claim": "Farmers create floating gardens by sawing mats into strips, towing them to stilt villages, loading them with mud and silt, sowing seeds, and staking them with bamboo.",
+     "quote": "After 20 to 30 years, those floating mats of leaves, sediment, and debris (about one meter thick) are capable of bearing a significant amount of weight. Farmers saw them into strips, tow them to one of several stilt villages on the lake, load them with layers of mud and silt, sow them with seeds or seedlings, and stake them down with bamboo poles to prevent them from drifting away",
+     "quote_en": null,
+     "source": {
+      "title": "NASA note on Inle Lake open water and floating gardens",
+      "url": "https://science.nasa.gov/?p=1134369",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r083",
+   "group_id": "Q1043461-8e4a9b18:r083",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r083",
+     "claim": "Floating gardens are hydroponic in nature, allowing farmers to grow tomatoes in two or sometimes three seasons per year regardless of seasonal cycles.",
+     "quote": "The floating garden’s hydroponic character makes it possible to detach from seasonal cycles and most farmers indicated that they grow tomatoes in two seasons per year, sometimes even three",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r086",
+   "group_id": "Q1043461-8e4a9b18:r086",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r086",
+     "claim": "Ninety percent of the floating gardens are used for growing tomatoes.",
+     "quote": "Tomatoes are grown on 90% of the floating gardens (Michalon, 2014)",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r365",
+   "group_id": "Q1043461-8e4a9b18:r365",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r365",
+     "claim": "Over 75% of the 90,000 tonnes of tomatoes produced annually are exported, requiring wood for packaging containers.",
+     "quote": "MOECAF (2013; 2014) suggest that alternatives to wood-based containers for packaging \ntomatoes can significantly reduce wood consumption; 90,000 tonnes of tomatoes are \nproduced annually (including 300 tonnes per day during peak season), and over 75% of this \nharvest is exported to Yangon and other states",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r121",
+   "group_id": "Q1043461-8e4a9b18:r121",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r121",
+     "claim": "Floating gardens have increased by 390% over the last 40 years.",
+     "quote": "To identify land use and land cover changes (LUCC), a post-classification comparison method was employed using historical Corona images (1968) and Landsat data (1989, 2000 and 2009). A supervised classification was performed for the Landsat datasets, whereas a visual interpretation was used for the Corona images. During the last 40 years, the dominant landscape transformation processes were urbanization (+203%), crop expansion (+34%) with a particular increase of floating gardens (+390%), land abandonment (+167%), deforestation (−49%) and wetland losses in marshlands (−83%) and waterbodies (−16%)",
+     "quote_en": null,
+     "source": {
+      "title": "Transformation processes in farming systems and surrounding areas of Inle Lake, Myanmar, during the last 40 years",
+      "url": "https://doi.org/10.1080/1747423x.2013.878764",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r244",
+   "group_id": "Q1043461-8e4a9b18:r244",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r244",
+     "claim": "Farmers move floating gardens to the edge of the lake once they lose fertility, which usually happens after about three years, a practice that contributes to the loss of lake surface area.",
+     "quote": "A common practice is to ‘transport’ the ﬂoating\ngardens to the perimeter of the lake once their fertility\nis exhausted; normally this is about a 3-year period\n(Fig. 4d). Thus, this practice contributes to the apparent disappearance of the lake surface",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r171",
+   "group_id": "Q1043461-8e4a9b18:r171",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r171",
+     "claim": "Floating beds eventually become solid ground, encroaching on the lake area.",
+     "quote": "This practice encroaches on the diminishing area of the lake, since over time, the floating beds become solid ground",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Inle_Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "Q1043461-8e4a9b18:r008",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r008",
+     "claim": "The open water area of Inle Lake decreased by 32.4% between 1935 and 2000, dropping from 69.10 square kilometres to 46.69 square kilometres.",
+     "quote": "During the 65-year period from 1935 to 2000, the net open water area of Inle Lake decreased from 69.10 square kilometres (26.68 sq mi) to 46.69 square kilometres (18.03 sq mi), a loss of 32.4%, with development of floating garden agriculture, which occurs largely on the west side of the lake (a practice introduced in the 1960s)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r247",
+   "group_id": "Q1043461-8e4a9b18:r247",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r247",
+     "claim": "The lake lost about 34% of its open water area over a 65-year period.",
+     "quote": "By 2000, this area\nhad decreased substantially to approximately\n45.77 km2 (Fig. 2b). This equates to a loss of 23.33 km2\nof open water over the 65-year period, a reduction of\nabout 34%",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r350",
+   "group_id": "Q1043461-8e4a9b18:r350",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r350",
+     "claim": "The loss of open water area was a 32.4% reduction between 1935 and 2000, primarily caused by the expansion of floating island agriculture since the 1960s and the placement of derelict gardens near the shores.",
+     "quote": "Sidle et al. (2007) quantifies the loss of open water as a 32.4% reduction in area from 1935 \nto 2000, with the primary cause being expansion of floating island agriculture from the \n1960’s and the resultant placement of derelict gardens around the lake shores (Figure 2)",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r248",
+   "group_id": "Q1043461-8e4a9b18:r248",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r248",
+     "claim": "About 93% of the loss in open water area over 65 years was due to new floating gardens or the movement of depleted gardens to the lake edges.",
+     "quote": "The comparison of lake features based on the 1935/\n1937 topographic maps versus the 2000 Landsat Enhanced Thematic Mapper + imagery shows that about\n93% of the 22.41 km2 ‘‘loss’’ of open water in the 65year period was attributed to new ﬂoating gardens and\nthe transport of depleted ﬂoating gardens to the lake\nmargins",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r044",
+   "group_id": "Q1043461-8e4a9b18:r044",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r044",
+     "claim": "The development of floating garden agriculture, primarily on the west side of the lake, is responsible for about 93% of the recent loss in open water area.",
+     "quote": "About 93% (i.e., 20.84 km2) of the recent loss in open water area of the lake is due to the development of floating garden agriculture, largely along the west side of the lake",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Lake Inle, Myanmar",
+      "url": "https://doi.org/10.1007%2Fs11625-006-0020-7",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r209",
+   "group_id": "Q1043461-8e4a9b18:r209",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r209",
+     "claim": "Forest cover in the catchment decreased from 30.40% in 1990 to 16.95% in 2020.",
+     "quote": "Nowadays, fishery is mostly restricted \nto subsistence activities because the population of fish \nTable 5 Land use classes \nfor 1990 and 2020, share of \ncatchment, and net change\nLand use class Share of catchment \nin 1990 (%)\nShare of catchment \nin 2020 (%)\nNet change from \n1990 to 2020 (%)\nMixed agriculture 37.29% 50.36% + 13.07%\nForest 30.40% 16.95% − 13.45%",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake DPSIR study (open-access PDF)",
+      "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00005916//s10661-022-10730-4.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r132",
+   "group_id": "Q1043461-8e4a9b18:r132",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r132",
+     "claim": "Bare soil in degraded forest areas cannot hold water well, causing large sediment loads to be carried into the lake by rapid runoff.",
+     "quote": "In the \ndegraded forest area of upland catchment, the \nbare soil is not able to maintain water \nsufficiently and large sediment loads are \ntransported into the lake through rapid runoff",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Floating Vegetation Linking Cultural Identity of the Intha Farmers Responding to Deforestation on Upland Catchment",
+      "url": "https://doi.org/10.35762/aer.2020.42.2.5",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r211",
+   "group_id": "Q1043461-8e4a9b18:r211",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r211",
+     "claim": "Surface runoff has increased by 53 mm/a.",
+     "quote": "Overall changes can be seen in the increased water \nyield and surface runoff by 43 and 53 mm/a",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake DPSIR study (open-access PDF)",
+      "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00005916//s10661-022-10730-4.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r216",
+   "group_id": "Q1043461-8e4a9b18:r216",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r216",
+     "claim": "The loss of vegetation and altered soil management from increased agricultural activity explains the changes in evapotranspiration and water yield.",
+     "quote": "(1234567890)\nOverall changes can be seen in the increased water \nyield and surface runoff by 43 and 53 mm/a. Evapotranspiration has decreased by 37  mm/a. Since the \nonly changed parameter between the models is land \nuse, these developments can be explained by the loss \nof vegetation and altered management of the soil by \nincreased agricultural activity (Foley et  al., 2005)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake DPSIR study (open-access PDF)",
+      "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00005916//s10661-022-10730-4.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r351",
+   "group_id": "Q1043461-8e4a9b18:r351",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r351",
+     "claim": "Sedimentation appears to be restricted to the edges of the lake, near floating gardens, villages, and navigation channels.",
+     "quote": "Jensen (2012) points out that although there is a general perception that Inle Lake is filling \nwith sediment, it appears to be restricted to the edges and near floating gardens, villages \nand navigation channels",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r372",
+   "group_id": "Q1043461-8e4a9b18:r372",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r372",
+     "claim": "Silt accumulating around villages and under floating gardens causes significant shallowing of the areas near the shore.",
+     "quote": "• Furuichi (2008) concluded that sediments accumulating on the Indein and Kalaw deltas \nprovide farmers with benefits in fertility for agricultural crops. However, this also results in \nsignificant shallowing of near-shore areas around the edge of the lake, as silt accumulates \naround villages and under floating gardens",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r353",
+   "group_id": "Q1043461-8e4a9b18:r353",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r353",
+     "claim": "An investigation found that sedimentation did not significantly decrease the water holding capacity of the lake, as only 1% of sediment is retained in the lake and 5% flows through to the outlet stream.",
+     "quote": "An investigation by Furuichi (2008) undertaken in 2005-2007 found that the water holding \ncapacity of Inle Lake did not significantly decrease by sedimentation, with only 1% of \nsediment retained in the lake, and 5% flowing through into the outlet stream",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "Q1043461-8e4a9b18:r014",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r014",
+     "claim": "High temperatures in the summer of 2010 caused the lake level to drop to its lowest point in nearly 50 years.",
+     "quote": "The summer of 2010 registered very high temperatures causing the water level of the lake to drop so low, the lowest in nearly 50 years, that drinking water had to be fetched from elsewhere and the floating market was in danger of disappearing",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r309",
+   "group_id": "Q1043461-8e4a9b18:r309",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r309",
+     "claim": "In the dry season of 2010, the lake volume and level fell suddenly due to low rainfall from a severe drought.",
+     "quote": "The issue came up at centre stage during the dry season of 2010, when there was a sudden \nfall in the volume and level of the Lake water, due to low rainfall caused by severe drought; \nthe Irrigation Department had to take on the task of frantically clearing / dredging channels \nfor boat traffic",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r156",
+   "group_id": "Q1043461-8e4a9b18:r156",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r156",
+     "claim": "In Lae Thit village, 25% of households converted floating vegetation areas into farmland over the last 10 years because high sediment deposition caused shallow water levels and dry land.",
+     "quote": "In the \nLae Thit village, 25% of households changed \nfloating vegetation to farm land since last 10 \nyears ago because high sediment deposition \ncaused shallow water level and dry land",
+     "quote_en": null,
+     "source": {
+      "title": "Sustainable Floating Vegetation Linking Cultural Identity of the Intha Farmers Responding to Deforestation on Upland Catchment",
+      "url": "https://doi.org/10.35762/aer.2020.42.2.5",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r234",
+   "group_id": "Q1043461-8e4a9b18:r234",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r234",
+     "claim": "The annual lake level can change by as much as 3 meters between the wet and dry seasons.",
+     "quote": "the annual lake level may\nﬂuctuate by as much as 3 m between wet and dry\nseasons (Su and Jassby 2000)",
+     "quote_en": null,
+     "source": {
+      "title": "Contemporary changes in open water surface area of Inle Lake (PDF)",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Contemporary_changes_in_open_water_surface_area_of.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r371",
+   "group_id": "Q1043461-8e4a9b18:r371",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r371",
+     "claim": "The lake margins may fluctuate from year to year due to the naturally shallow nature of the lake, climate anomalies, and sediment input dynamics.",
+     "quote": "Given the \nnaturally shallow nature of this solution lake, climate anomalies, and the dynamics of \nsediment inputs, it is understandable that the lake margins may fluctuate from year to year",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r422",
+   "group_id": "Q1043461-8e4a9b18:r422",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r422",
+     "claim": "The height variation of the water level is 1.939 m.",
+     "quote": "Links\nGo\nNot logged in\nUsername\nPassword\nSign in\nRegister\nPassword forgotten\nInle, Lake (38979)\nMyanmar (Burma), Asia\nGeneral\nMap\nWater Level\nVolume Variation\nGeneral Info\nTarget Name:\nInle, Lake\nContinent:\nAsia\nCountry:\nMyanmar (Burma)\nTarget Type:\nLake\nLongitude:\n96.9175076757339 °E\nLatitude:\n20.5325 °N\nDAHITI-ID:\n38979\nWater Level from Satellite Altimetry\nPeriod:\n2016-10-14 15:19:18 - 2026-11-03 15:19:46\nData Points:\n96\nMin./Max./Avg. Height:\n882.262 m / 884.201 m / 883.198 m\nHeight Variations:\n1.939 m",
+     "quote_en": null,
+     "source": {
+      "title": "DAHITI – Inle Lake satellite altimetry water level",
+      "url": "https://dahiti.dgfi.tum.de/en/38979/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "Q1043461-8e4a9b18:r001",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r001",
+     "claim": "The average water depth during the dry season is 7 feet (2.1 m).",
+     "quote": "During the dry season, the average water depth is 7 feet (2.1 m), with the deepest point being 12 feet (3.7 m)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r052",
+   "group_id": "Q1043461-8e4a9b18:r052",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r052",
+     "claim": "The average water depth of the lake is 2.1 metres.",
+     "quote": "At present, the length of the lake from north to south is 38.6 kilometres; its original length was 60 miles. The average water depth is 2.1 metres, with the deepest point being 3.7 metres deep",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake designated biosphere reserve",
+      "url": "http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r074",
+   "group_id": "Q1043461-8e4a9b18:r074",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r074",
+     "claim": "The maximum depth of Inle Lake is 3.7 m and the mean depth is 1.52 m.",
+     "quote": "The volume of Inle Lake is defined by Ballot et al. (2017) with a maximum depth of 3.7 m and a mean depth of 1.52 m",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r297",
+   "group_id": "Q1043461-8e4a9b18:r297",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r297",
+     "claim": "Dr. Takahisa Furuichi measured the deepest part of the lake at 2.8 meters.",
+     "quote": "Takahisa Furuichi, then a scholar at the Centre for Resource and Environmental Studies, \nThe Australian National University, conducted a study of Inle Lake over a period of 3 years. \nHe submitted his final report to the Forest Department in March 2008, in which he stated that \naccording to his measurements, the north to south axis is about 18km (11.2 miles) and east to \nwest axis about 5 km (3.11 miles). The deepest part of the Lake was 2.8 m (9.2 feet)",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r106",
+   "group_id": "Q1043461-8e4a9b18:r106",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r106",
+     "claim": "Survey participants estimated the rainy season water depth to be about 2.37 m and the dry season depth to be 0.98 m.",
+     "quote": "A declining water depth was perceived by the participants of the survey, estimating the water depth in rainy season to about 2.37 m and 0.98 m in dry season (Personal Interviews, 2020)",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r295",
+   "group_id": "Q1043461-8e4a9b18:r295",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r295",
+     "claim": "In the early twentieth century, the deepest part of Inle Lake was 20 feet during the rainy season and 12 feet during the dry season.",
+     "quote": "Long Term Restoration and Conservation Plan for Inle Lake 3\nAccording to a survey of Inle Lake conducted in the early twentieth century, the total open \nwater surface area was known to be around 100.4 square miles; length from North to South 36 \nmiles; width from West to East 8 miles; deepest part of the Lake 20 feet in the rainy season and \n12 feet in the dry season",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r296",
+   "group_id": "Q1043461-8e4a9b18:r296",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r296",
+     "claim": "A 2007 survey showed the deepest part of the lake was 12 feet in the rainy season and approximately 6 feet in the dry season.",
+     "quote": "Long Term Restoration and Conservation Plan for Inle Lake 3\nAccording to a survey of Inle Lake conducted in the early twentieth century, the total open \nwater surface area was known to be around 100.4 square miles; length from North to South 36 \nmiles; width from West to East 8 miles; deepest part of the Lake 20 feet in the rainy season and \n12 feet in the dry season. A survey conducted by the Forest Department and the Land Records \nDepartment in 2007 revealed that the total area of open water surface was only 63 square miles; \nlength from North to South 11 miles; width from West to East 4 miles; deepest part of the Lake \n12 feet in the rainy season and around 6 feet in the dry season",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r379",
+   "group_id": "Q1043461-8e4a9b18:r379",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r379",
+     "claim": "There is a lack of active stream or river gauges to measure flow and sediment in the catchment area.",
+     "quote": "• There is a conspicuous lack of hydrology data. To the best of our knowledge, there are no \nactive stream or river gauges with the greater catchment area and there is no systematic \ncollection of flow and sediment data",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r395",
+   "group_id": "Q1043461-8e4a9b18:r395",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r395",
+     "claim": "There is currently no surface hydrology data available for the streams or rivers that drain into Inle Lake.",
+     "quote": "No surface hydrology data exists for any of the streams/rivers draining into Inle Lake",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r396",
+   "group_id": "Q1043461-8e4a9b18:r396",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r396",
+     "claim": "Researchers lack the streamflow and rainfall data necessary to create nutrient or sediment budgets for the lake.",
+     "quote": "• No surface hydrology data exists for any of the streams/rivers draining into Inle Lake. As \nsuch, there is no way to construct meaningful nutrient or sediment budgets, even if these \nparameters are measured at specific periods",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r178",
+   "group_id": "Q1043461-8e4a9b18:r178",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r178",
+     "claim": "The assumed runoff coefficient for the Inle Lake catchment is 0.27.",
+     "quote": "Considering these overall differences from the Inle Lake catchment, the ratio of 0.27 is assumed to be plausible",
+     "quote_en": null,
+     "source": {
+      "title": "Socio-hydrological DPSIR study of Inle Lake catchment (Environ. Monit. Assess. 2023)",
+      "url": "https://link.springer.com/article/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r199",
+   "group_id": "Q1043461-8e4a9b18:r199",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r199",
+     "claim": "The water yield for the Inle Lake catchment is 413.42 mm per year.",
+     "quote": "In Table 4, it is observable that precipitation differs strongly among the \nTable 3 USLE parameter \nsettings in SWAT + Factor SWAT + default Calibrated value Source\nKUSLE 0.65 0.02 (Htwe et al., 2015)\nCUSLE AGRL: 0.2 0.45 (Htwe et al., 2015)\nTOMA/EGGP: 0.03 0.01 (Htwe et al., 2015)\nRICE/CORN: 0.03/0.14 0.35 (Htwe et al., 2015)\nRNGB: 0.003 0.01 (Htwe et al., 2015)\nFRSD: 0.001 0.001 (Htwe et al., 2015)\nWETL: 0.003 0.01 (Htwe et al., 2015)\nlat_sed 0–5000 18.0 Calibrated (in comparison to \n41.4–62 (Aghsaei et al., 2020))\nTable 4 Comparison of runoff coefficients in Myanmar catchments\nInle Lake Toungoo Chindwin Bago\nCatchment size \n(km2) 4368 14,543 115,300 3170\nPrecipitation \n(mm/a)\n1514.01 2210.75 2848.40 3093.01\nWater yield \n(mm/a)\n413.42 661.24 1280.10 1617.93",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake DPSIR study (open-access PDF)",
+      "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00005916//s10661-022-10730-4.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r341",
+   "group_id": "Q1043461-8e4a9b18:r341",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r341",
+     "claim": "The Myanmar Government established a three-tiered management structure consisting of National/Union, Shan State, and Township levels.",
+     "quote": "In \nthis context, the Myanmar Government developed a Long Term Conservation Plan (2010-25) for Inle \nLake and two associated rolling 5-year Action Plans (2010-15; 2015-20) to implement the Long Term \nPlan. In addition, it established a three tiered structure for the overall management of Inle Lake; at \nthe National/Union (policy) level; the Shan State (supervisory) level and the Township \n(implementation) level, and it also initiated a process of decentralisation (but rarely devolution) of \nresponsibilities from the Union level to the Shan State and Township levels",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r376",
+   "group_id": "Q1043461-8e4a9b18:r376",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r376",
+     "claim": "The Shan State Irrigation Department manages sediment issues by dredging the lake, removing water hyacinths and old floating gardens, and clearing check dams.",
+     "quote": "The Shan State Irrigation Department (ID) is dealing with some of the sediment issues and is \nin charge of: \no Dredging the lake; \no Removing water hyacinths (300 acres/yr) and old floating gardens; \no Check dams which are cleared once a year, especially Nanlet catchment",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r114",
+   "group_id": "Q1043461-8e4a9b18:r114",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r114",
+     "claim": "The Inle Lake Development Authority (ILDA) was established in 2019 to oversee the implementation of conservation measures.",
+     "quote": "The declaration as an ASEAN Heritage Park in 2003 and UNESCO Biosphere Reserve in 2015 were first steps to improve the conservation activities in the 1985 established Inle Lake Wildlife Sanctuary and Bird Preservation Area (Khurtsia, 2015). Conservation activities were implemented under the Inle Lake Conservation and Restoration Plan of MOECAF since 2010. Since cooperation between responsible departments was identified an obstacle, the Inle Lake Development Authority (ILDA) was founded in 2019 to supervise the actual implementation of conservation measures",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "Q1043461-8e4a9b18:r013",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r013",
+     "claim": "The lake's surface water contains low dissolved oxygen and high levels of nitrite, nitrate, and phosphate, making it unsafe for consumption.",
+     "quote": "Some studies of the lake's surface water quality indicates that the water is not safe for consumption. Water from Inle Lake has dissolved oxygen ranges lower than those necessary for fisheries and aquatic life, while nitrite, nitrate and phosphate ranges are unusually high",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r049",
+   "group_id": "Q1043461-8e4a9b18:r049",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r049",
+     "claim": "Coliform bacteria levels indicate the water is not safe for drinking, though some people drink it.",
+     "quote": "The concentrations of coliform bacteria indicated that the lake water was unfit to drink, but some people use it for drinking anyway",
+     "quote_en": null,
+     "source": {
+      "title": "Surface water quality and information about the environment surrounding Inle Lake in Myanmar",
+      "url": "https://doi.org/10.1007%2Fs10201-006-0165-1",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r050",
+   "group_id": "Q1043461-8e4a9b18:r050",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r050",
+     "claim": "Bacteria may enter the lake via direct latrine systems.",
+     "quote": "The bacteria could enter the lake through the direct latrine system used there",
+     "quote_en": null,
+     "source": {
+      "title": "Surface water quality and information about the environment surrounding Inle Lake in Myanmar",
+      "url": "https://doi.org/10.1007%2Fs10201-006-0165-1",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r048",
+   "group_id": "Q1043461-8e4a9b18:r048",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r048",
+     "claim": "The lake is in a eutrophic state.",
+     "quote": "The alkalinity of the lake water was 3829–4114 acid-neutralizing capacity (ANC) (pH 7.8–8.0); it can be attenuated by Ca2+. The concentrations of PO4-P, NO2-N, and NO3-N were relatively high; these could originate from domestic and agriculture uses. The trophic state is eutropic",
+     "quote_en": null,
+     "source": {
+      "title": "Surface water quality and information about the environment surrounding Inle Lake in Myanmar",
+      "url": "https://doi.org/10.1007%2Fs10201-006-0165-1",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "Q1043461-8e4a9b18:r010",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r010",
+     "claim": "Silt from the hills fills up the lake, while nutrients promote the growth of algae and weeds.",
+     "quote": "During the 65-year period from 1935 to 2000, the net open water area of Inle Lake decreased from 69.10 square kilometres (26.68 sq mi) to 46.69 square kilometres (18.03 sq mi), a loss of 32.4%, with development of floating garden agriculture, which occurs largely on the west side of the lake (a practice introduced in the 1960s).\nLumber removal and unsustainable cultivation practices (slash and burn farming techniques) on the hills surrounding the lake are causing ever-increasing amounts of silt and nutrients to run off into the rivers that feed the lake, especially along its western and northern watershed areas. This silt fills up the lake; the nutrients encourage the growth of weeds and algae",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r419",
+   "group_id": "Q1043461-8e4a9b18:r419",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r419",
+     "claim": "Lake water is no longer considered suitable for drinking, so villagers living on the lake must use springs.",
+     "quote": "The lake water is no longer considered suitable for drinking, so lake villagers have to \nuse springs",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r420",
+   "group_id": "Q1043461-8e4a9b18:r420",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r420",
+     "claim": "Sixty percent of villages obtain household water from springs through pipes to a central village location, but forty percent must transport water in containers or cans by boat.",
+     "quote": "ILCDA estimate that 60% of villages now get their household water from \nsprings via pipes to a central location in the village. However 40% do not have \naccess to springs and have to transport water (e.g. in containers / cans by boat)",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r220",
+   "group_id": "Q1043461-8e4a9b18:r220",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r220",
+     "claim": "TDS and conductivity levels increased between December 2019 and March 2020.",
+     "quote": "In general, the values for TDS and conductivity increased \nfrom December 2019 to March 2020 and in each \nmeasurement campaign the stations 4 and 5 had the \nhighest rates among the stations on the lake",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake DPSIR study (open-access PDF)",
+      "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00005916//s10661-022-10730-4.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r298",
+   "group_id": "Q1043461-8e4a9b18:r298",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r298",
+     "claim": "If sedimentation rates remain constant and no dredging occurs, the Peat Marshes will be filled in 120 years and the lake could disappear in 2200 years, or potentially 700 years if the Mass Accumulation Rate is higher.",
+     "quote": "He calculated \nthat the Peat Marshes would be infilled within 120 years and the Lake would disappear in \napproximately 2200 years (higher Mass Accumulation Rate – MAR suggests this would be \n700 years), if the sedimentation rates estimated in this study were uniformly applied to the entire \nlake and marsh areas and dredging did not occur",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r112",
+   "group_id": "Q1043461-8e4a9b18:r112",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r112",
+     "claim": "The Irrigation Department dredges sediment from the main inflowing streams and deposits it on the shores to combat sedimentation.",
+     "quote": "Measures against the increasing sedimentation of the lake are taken by the Irrigation Department that dredges the sediment regularly from the main inflowing streams and deposits it at the shores",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r092",
+   "group_id": "Q1043461-8e4a9b18:r092",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r092",
+     "claim": "The Irrigation Department dredges an estimated 73,440 tonnes of sediment per year from the major streams flowing into the lake.",
+     "quote": "Located close to the central dry zone, the Inle Lake is threatened by sedimentation, which is caused mainly by the soil erosion in the catchment (Furuichi & Wasson, 2011). The Irrigation Department is responsible for dredging sediments from the major inflowing streams, which have been estimated to amount for 73,440 t/year (Furuichi & Wasson, 2011)",
+     "quote_en": null,
+     "source": {
+      "title": "Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis",
+      "url": "https://doi.org/10.1007/s10661-022-10730-4",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r310",
+   "group_id": "Q1043461-8e4a9b18:r310",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r310",
+     "claim": "The Irrigation Department has been heaping dredged material on either side of dredged channels because they lacked the resources to find places outside the lake for silt removal.",
+     "quote": "In MoECAF’s “Action Plan for Environmental Conservation and \nSustainable Management of Inlay Lake (2010 – 11 to 2014 – 2015)” under the heading - Detailed \nactivities of Action Plan, page 9, sub-paragraph B. “Protection from erosion and sedimentation”, \nsub-sub paragraph (1), Systematic removal of deposits of silt from the Lake, it clearly states that \n– “It is needed to find places outside the Lake where deposition removal from the Lake is to \nbe kept”; but it was not to be, as the Irrigation Department lacking necessary resources had to \ncontinue heaping the dredged material on either side of the dredged channels",
+     "quote_en": null,
+     "source": {
+      "title": "Long Term Restoration and Conservation Plan for Inle Lake (2014)",
+      "url": "https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "d.inle-lake.climate_season_to_date",
+   "data_fact": "inle-lake:climate_season_to_date",
+   "text": "Rain since 1 March 2026: 1,400 mm, 131% of normal for the same dates."
+  },
+  {
+   "ref": "r429",
+   "group_id": "Q1043461-8e4a9b18:r429",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r429",
+     "claim": "The Southwest monsoon is expected to begin between May 31st and June 5th, 2026.",
+     "quote": "Southwest monsoon is likely to set into the whole country during (31st of May  – 5th of June), 2026",
+     "quote_en": null,
+     "source": {
+      "title": "DMH General Weather Forecast for 2026 Rainy Season",
+      "url": "https://moezala.gov.mm/en/node/129299",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r430",
+   "group_id": "Q1043461-8e4a9b18:r430",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r430",
+     "claim": "The Southwest monsoon is expected to retreat from the country during the second week of October 2026.",
+     "quote": "Southwest monsoon is likely to set into the whole country during (31st of May  – 5th of June), 2026. Southwest monsoon is likely to retreat from the whole country 2nd week of October, 2026",
+     "quote_en": null,
+     "source": {
+      "title": "DMH General Weather Forecast for 2026 Rainy Season",
+      "url": "https://moezala.gov.mm/en/node/129299",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r432",
+   "group_id": "Q1043461-8e4a9b18:r432",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r432",
+     "claim": "The mid-monsoon period occurs from July 1st through the end of August.",
+     "quote": "Mid Monsoon period is a period of starting from 1st July to the end of August",
+     "quote_en": null,
+     "source": {
+      "title": "DMH General Weather Forecast for 2026 Rainy Season",
+      "url": "https://moezala.gov.mm/en/node/129299",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r410",
+   "group_id": "Q1043461-8e4a9b18:r410",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r410",
+     "claim": "Intha fishermen use a unique leg-rowing technique to see fish better and keep their hands free for nets.",
+     "quote": "Intha fishermen are also famous for their unique leg-rowing style, which enables them to \nsee fish from a greater height, and leaves their hands free to manage the fishing net",
+     "quote_en": null,
+     "source": {
+      "title": "ACIAR final report SMCN-2014-050 (Inle catchment)",
+      "url": "https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r034",
+   "group_id": "Q1043461-8e4a9b18:r034",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:r034",
+     "claim": "The town of Nyaungshwe serves as a tourist hub for visiting Inle Lake and Inlay Lake Wetland Sanctuary.",
+     "quote": "Nyaungshwe is the tourist hub for visiting Inle Lake and Inlay Lake Wetland Sanctuary",
+     "quote_en": null,
+     "source": {
+      "title": "Nyaungshwe",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nyaungshwe&oldid=1376948941",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v124",
+   "group_id": "Q1043461-8e4a9b18:v124",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v124",
+     "claim": "A local market is held daily and rotates through five different sites around the lake.",
+     "quote": "A local market serves most common shopping needs and is held daily but the location of the event rotates through five different sites around the lake area, thus each of them hosting an itinerant market every fifth day",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v125",
+   "group_id": "Q1043461-8e4a9b18:v125",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v125",
+     "claim": "When the market is on the lake, trading happens from small boats.",
+     "quote": "A local market serves most common shopping needs and is held daily but the location of the event rotates through five different sites around the lake area, thus each of them hosting an itinerant market every fifth day. When held on the lake itself, trading is conducted from small boats",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v122",
+   "group_id": "Q1043461-8e4a9b18:v122",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v122",
+     "claim": "Houses in the village on the lake are made of woven bamboo and sit on stilts.",
+     "quote": "Almost all the houses in the village on the lake itself sit on stilts and are made of woven bamboo",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g008",
+   "group_id": "Q1043461-8e4a9b18:g008",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:g008",
+     "claim": "The UK advises against all but essential travel to southern and eastern Shan State.",
+     "quote": "FCDO advises against all but essential travel to:\n\n- Shan State South and East",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar travel advice: warnings and insurance (GOV.UK)",
+      "url": "https://www.gov.uk/foreign-travel-advice/myanmar/warnings-and-insurance",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v005",
+   "group_id": "Q1043461-8e4a9b18:v005",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v005",
+     "claim": "The nearest airport is in Heho, which is a 45-minute taxi ride from the main town of Nyaungshwe.",
+     "quote": "The closest airport is in Heho, about 45 minutes away by taxi from the main town by Lake Nyaungshwe (walk down the road towards the main highway to negotiate a better rate)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikivoyage.org/w/index.php?title=Inle_Lake&oldid=5405183",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v144",
+   "group_id": "Q1043461-8e4a9b18:v144",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v144",
+     "claim": "Nyaungshwe is located on the northern edge of the lake.",
+     "quote": "Nyaungshwe, on the northern edge of the lake, is the base for setting out on motorboat trips – every hotel and guesthouse in town can help arrange one, or just wait for a boat captain to approach you in the street",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar's water world: exploring Inle Lake",
+      "url": "https://www.lonelyplanet.com/articles/how-to-visit-inle-lake-burma",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v204",
+   "group_id": "Q1043461-8e4a9b18:v204",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v204",
+     "claim": "Boats travel down the Nyaung Shwe canal to reach the lake.",
+     "quote": "Firstly, boats depart the docks and head down the Nyaung Shwe canal before entering the broad, Inle Lake",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake boat trip",
+      "url": "https://www.weseektravel.com/inle-lake-boat-trip/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v099",
+   "group_id": "Q1043461-8e4a9b18:v099",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v099",
+     "claim": "The climate is a tropical monsoon with a dry season from November to February, a hot season from March to May, and a rainy season from June to October.",
+     "quote": "The climate is tropical monsoon with variable seasons (dry from November to February, hot from March to May, rainy season from June to October)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v098",
+   "group_id": "Q1043461-8e4a9b18:v098",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v098",
+     "claim": "The lake is home to approximately 20,000 migratory gulls between November and January.",
+     "quote": "Additionally, the lake is home to about 45 species of freshwater snails, 30 of them endemic, along with a small endemic freshwater crab, Inlethelphusa acanthica. It hosts approximately 20,000 migratory gulls from November to January",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v108",
+   "group_id": "Q1043461-8e4a9b18:v108",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v108",
+     "claim": "The average water depth is 7 feet during the dry season, but can increase by 5 feet during the rainy season.",
+     "quote": "During the dry season, the average water depth is 7 feet (2.1 m), with the deepest point being 12 feet (3.7 m). During the rainy season, this can increase by 5 feet (1.5 m)",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v050",
+   "group_id": "Q1043461-8e4a9b18:v050",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v050",
+     "claim": "The pheasant-tailed Jacana is best seen in its breeding plumage during the rainy season.",
+     "quote": "Some are rare species difficult to see anywhere else. December and January are the best times, although some birds, like the spectacular pheasant-tailed Jacana, are best seen in their breeding plumage during the rainy season",
+     "quote_en": null,
+     "source": {
+      "title": "Inle Lake",
+      "url": "https://en.wikivoyage.org/w/index.php?title=Inle_Lake&oldid=5405183",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v189",
+   "group_id": "Q1043461-8e4a9b18:v189",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v189",
+     "claim": "International tourists must pay a 15,000 Myanmar Kyat (approximately $10 USD) fee to enter the Inle Zone.",
+     "quote": "nle Zone fee:** all International tourists are required to pay 15,000 Myanmar Kyat (± $10 USD) Inle Zone Fe",
+     "quote_en": null,
+     "source": {
+      "title": "How to get to Inle Lake",
+      "url": "https://www.weseektravel.com/how-to-get-to-inle-lake/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v190",
+   "group_id": "Q1043461-8e4a9b18:v190",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v190",
+     "claim": "The Inle Zone tourist fee is collected by a collector on the bus at a checkpoint outside Nyaung Shwe.",
+     "quote": "Similarly to Bagan, entering the Inle Lake area requires the payment of a tourist fee. This is collected at a checkpoint just outside of Nyaung Shwe. Your bus driver will stop here, and a collector will board the bus and prompt you for payment to enter",
+     "quote_en": null,
+     "source": {
+      "title": "How to get to Inle Lake",
+      "url": "https://www.weseektravel.com/how-to-get-to-inle-lake/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v131",
+   "group_id": "Q1043461-8e4a9b18:v131",
+   "claims": [
+    {
+     "claim_id": "Q1043461-8e4a9b18:v131",
+     "claim": "Floating gardens and wooden homes on stilts are visible at the lake.",
+     "quote": "In the unique watery world of Inle Lake, Intha fisherman row canoes with one leg, gardens float, and wooden homes perch above the water on rickety stilts",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar's water world: exploring Inle Lake",
+      "url": "https://www.lonelyplanet.com/articles/how-to-visit-inle-lake-burma",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

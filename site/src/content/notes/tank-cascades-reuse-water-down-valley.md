@@ -13,19 +13,19 @@ sources:
   url: https://cgspace.cgiar.org/bitstreams/ada146e7-9e7d-44f3-bbff-ba07e9581d1a/download
   family: scholarly
   accessed: '2026-12-19'
-published: '2026-12-20'
-last_verified: '2026-12-20'
+published: '2026-12-23'
+last_verified: '2026-12-23'
 ---
 
 In monsoon lands, harvesting rainwater is seen as a sustainable way to farm. [^1] A tank collects rain running off the land and stores it to water crops. [^1]
 
-Tanks can also be built in a chain. [^2] This chain is called a cascade. [^2] Water from a higher tank flows into the lower ones. [^2] Each tank has a spillway, or overflow outlet, that sends extra water on to the tank below. [^3]
+Tanks can also be built in a chain, called a cascade, in which water from a higher tank flows into the lower ones. [^2] Each tank has a spillway, an overflow outlet, that sends its extra water on to the tank below. [^3]
 
-The key idea is reuse. [^4] Water that farmers use on their fields does not all vanish. [^4] Some drains off the fields again. [^4] Engineers call this return flow. [^4] In a cascade, it can be used again by the next tank's fields. [^4] This raised the share of the collected water that people could actually use. [^5]
+The point of the chain is reuse. [^4] In a cascade, the water that drains back off one tank's fields, called return flow, can be used again by the next tank's fields. [^4] This raised the share of the collected water that people could actually use. [^5]
 
-Tanks also change where rain ends up. [^6] In one measured Indian cascade, the tanks cut runoff by nearly 75 % and raised recharge, the water sinking into the ground, by more than 40 %. [^6] The return flows were so large that the lowest tank sent out more than twice its own capacity. [^7]
+Tanks also change where the rain ends up. [^6] In one measured Indian cascade, the tanks cut runoff by nearly 75% and raised recharge, the water sinking into the ground, by more than 40%. [^6] The return flows there were so large that the lowest tank sent out more than twice its own capacity. [^7]
 
-In Sri Lanka, several tanks are often linked together by a canal. [^8] So a cascade should be managed as one system, not as separate ponds. [^8]
+In Sri Lanka, several tanks are often linked together by a canal, so a cascade should be managed as one system. [^8]
 
 [^1]: The socioecohydrology of rainwater harvesting in India: understanding water storage and release dynamics across spatial scales: "Rainwater harvesting (RWH), the small-scale collection and storage of runoff for irrigated agriculture, is recognized as a sustainable strategy for ensuring food security, especially in monsoonal landscapes in the developing world" <https://hess.copernicus.org/articles/20/2629/2016/hess-20-2629-2016.html>
 [^2]: Irrigation tank (Wikipedia): "A **tank cascade** is a system of irrigation tanks in single or multiple chains where water from a higher tank flows into lower tanks" <https://en.wikipedia.org/wiki/Irrigation_tank>

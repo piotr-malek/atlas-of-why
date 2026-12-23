@@ -1,0 +1,303 @@
+{
+ "slug": "note-storm-surge-funnel-coast-high-tide",
+ "title": "Why does a cyclone push the sea onto low coasts?",
+ "question_id": "note-storm-surge-funnel-coast-high-tide",
+ "content_hash": "cfe796a8c5deff47",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r013",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r013",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r013",
+     "claim": "Low atmospheric pressure under a cyclone makes the open-ocean water level rise, roughly 10 mm per millibar of pressure drop.",
+     "quote": "The pressure effects of a tropical cyclone will cause the water level in the open ocean to rise in regions of low atmospheric pressure and fall in regions of high atmospheric pressure. The rising water level will counteract the low atmospheric pressure such that the total pressure at some plane beneath the water surface remains constant. This effect is estimated at a 10 mm (0.39 in) increase in sea level for every millibar (hPa) drop in atmospheric pressure",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r017",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r017",
+     "claim": "A major storm with a 100 millibar pressure drop would raise the water level by about 1.0 m from the pressure effect alone.",
+     "quote": "For example, a major storm with a 100 millibar pressure drop would be expected to have a 1.0 m (3.3 ft) water level rise from the pressure effect",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r001",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r001",
+     "claim": "Wind stress makes water pile up on the downwind shore while the upwind shore drops, a effect called wind setup.",
+     "quote": "Wind stresses cause a phenomenon referred to as wind setup, which is the tendency for water levels to increase at the downwind shore and to decrease at the upwind shore",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r005",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r005",
+     "claim": "The storm blows water toward one side of the basin in the direction of its winds.",
+     "quote": "Intuitively, this is caused by the storm blowing the water toward one side of the basin in the direction of its winds",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r011",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r011",
+     "claim": "On a shallow, gently sloping shelf the surge has little room to disperse and is driven ashore by the storm's wind, whereas in deep water it can spread away from the hurricane.",
+     "quote": "The difference is due to how much flow area the storm surge can dissipate to. In deeper water, there is more area and a surge can be dispersed down and away from the hurricane. On a shallow, gently sloping shelf, the surge has less room to disperse and is driven ashore by the wind forces of the hurricane",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r007",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r007",
+     "claim": "A wide, shallow shelf produces a higher storm surge with relatively smaller waves.",
+     "quote": "A wide shelf, with shallower water, tends to produce a higher storm surge with relatively smaller waves",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r010",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r010",
+     "claim": "The passage says cyclone impacts are especially catastrophic on the Bay of Bengal, Gulf of Mexico, South China Sea and Mozambique Channel coasts because the cyclone tracks are typically perpendicular to them, the bays converge, and the bathymetry is shallow.",
+     "quote": "While cyclones occur within 15°-wide bands in the northern and \nsouthern hemisphere, a few areas account for the bulk of the casualties and damage including: the \nBay of Bengal, the Gulf of Mexico, the South China Sea and the Mozambique Channel. Cyclone \nimpacts are particularly catastrophic on these coasts due to the typically perpendicular cyclone \ntracks, converging bays and shallow bathymetries",
+     "quote_en": null,
+     "source": {
+      "title": "FAO report chapter on storm surges",
+      "url": "https://fao.org/docrep/pdf/010/ag127e/ag127e03.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r030",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r030",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r030",
+     "claim": "Sitrang's peak surge of about 1.7 m reached Sitakund, about 130 km right of the landfall point, because of strong onshore winds in the cyclone's right forward quadrant and the funnel-shaped head of the Bay of Bengal along the Chattogram-Sitakund coast.",
+     "quote": "(iii) Astronomical tide of about 5-6 m \nheight is likely along & off West \nBengal-Bangladesh coast on 25th \nOctober. \nThe peak storm surge of \nabout 1.7 m above \nastronomical tide occurred \naround Sitakund area of \nBangladesh, whereas the \nmaximum storm surge of \nabout 0.5 m occurred along \nthe West Bengal coast \n(Sunderbans). This peak \nstorm surge occurred near \nSitakund at a distance of \nabout 130 km to the right of \nthe cyclone's landfall point \nmainly because of the \nstrong onshore winds in the \ncyclone's right forward \nquadrant at a distance equal \nto radius of maximum wind \nand the funnelling shape of \nthe head BoB along the \ncoastal stretch between \nChattogram and Sitakund of \nBangladesh",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge (IMD RSMC New Delhi)",
+      "url": "https://rsmcnewdelhi.imd.gov.in/images/storm_surge.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r004",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r004",
+     "claim": "Wind-driven surges are pushed into bays in the same way as the astronomical tide, and high winds make the sea surge toward the coast over a long fetch.",
+     "quote": "The main meteorological factor contributing to a storm surge is high-speed wind pushing water towards the coast over a long fetch",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r028",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r028",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r028",
+     "claim": "The cyclone made landfall in the evening of 12 November, around the same time as the local high tide.",
+     "quote": "The cyclone made landfall on the East Pakistan coastline during the evening of 12 November, around the same time as the local high tide",
+     "quote_en": null,
+     "source": {
+      "title": "1970 Bhola cyclone",
+      "url": "https://en.wikipedia.org/wiki/1970_Bhola_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r031",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r031",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r031",
+     "claim": "At Chittagong port the storm tide reached about 4 metres above average sea level, of which about 1.2 metres was storm surge.",
+     "quote": "In the port at Chittagong, the storm tide peaked at about 4 m (13 ft) above the average sea level, 1.2 m (3.9 ft) of which was the storm surge.\\[6\\]",
+     "quote_en": null,
+     "source": {
+      "title": "1970 Bhola cyclone",
+      "url": "https://en.wikipedia.org/wiki/1970_Bhola_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r008",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r008",
+     "claim": "Areas where land lies less than a few metres above sea level are at particular risk of storm surge inundation.",
+     "quote": "Areas, where the land lies less than a few meters above sea level, are at particular risk from storm surge inundation",
+     "quote_en": null,
+     "source": {
+      "title": "Storm surge",
+      "url": "https://en.wikipedia.org/wiki/Storm_surge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r027",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r027",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r027",
+     "claim": "At landfall the storm produced a storm surge about 10 metres high at the Ganges Delta.",
+     "quote": "\\[edit\\]\nThe meteorological station in Chittagong, 95 km (59 mi) to the east of where the storm made landfall, recorded winds of 144 km/h (89 mph) before its anemometer was blown off at about 2200 UTC on 12 November. A ship anchored in the port in the same area recorded a peak gust of 222 km/h (138 mph) about 45 minutes later.\\[6\\] As the storm made landfall, it caused a 10-metre (33 ft) high storm surge at the Ganges Delta.\\[22\\]",
+     "quote_en": null,
+     "source": {
+      "title": "1970 Bhola cyclone",
+      "url": "https://en.wikipedia.org/wiki/1970_Bhola_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r024",
+   "group_id": "note-storm-surge-funnel-coast-high-tide:r024",
+   "claims": [
+    {
+     "claim_id": "note-storm-surge-funnel-coast-high-tide:r024",
+     "claim": "The deaths were mainly caused by the storm surge, which flooded much of the low-lying islands of the Ganges Delta.",
+     "quote": "At least 300,000 people died in the storm, possibly as many as 500,000, primarily as a result of the storm surge that flooded much of the low-lying islands of the Ganges Delta",
+     "quote_en": null,
+     "source": {
+      "title": "1970 Bhola cyclone",
+      "url": "https://en.wikipedia.org/wiki/1970_Bhola_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

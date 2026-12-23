@@ -2,8 +2,8 @@
  "slug": "sri-lanka-tanks",
  "title": "Why is the dry plain around Tissa Wewa in Anuradhapura dotted with thousands of tanks?",
  "question_id": "gold-sri-lanka-tanks",
- "content_hash": "69ac9b62d74ecaae",
- "published": "2026-12-20",
+ "content_hash": "458a97d23db27df7",
+ "published": "2026-12-23",
  "citations": [
   {
    "ref": "r310",
@@ -198,11 +198,6 @@
    "ref": "d.sri-lanka-tanks.climate_annual_rain",
    "data_fact": "sri-lanka-tanks:climate_annual_rain",
    "text": "About 1,190 mm of rain falls here in a normal year (1991–2020)."
-  },
-  {
-   "ref": "d.sri-lanka-tanks.climate_rainy_months",
-   "data_fact": "sri-lanka-tanks:climate_rainy_months",
-   "text": "Rainy months (150 mm or more): Oct–Dec. Driest: June."
   },
   {
    "ref": "d.sri-lanka-tanks.climate_wettest_month",
@@ -2835,6 +2830,11 @@
    ]
   },
   {
+   "ref": "d.sri-lanka-tanks.climate_rainy_months",
+   "data_fact": "sri-lanka-tanks:climate_rainy_months",
+   "text": "Rainy months (150 mm or more): Oct–Dec. Driest: June."
+  },
+  {
    "ref": "v125",
    "group_id": "gold-sri-lanka-tanks:v125",
    "claims": [
@@ -2871,6 +2871,69 @@
       "oldid": null,
       "lang": null,
       "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r406",
+   "group_id": "gold-sri-lanka-tanks:r406",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r406",
+     "claim": "During the two humid periods of the year, surface runoff is kept in tanks and then sent to paddy fields located downhill during the dry season.",
+     "quote": "Intermonsoonal rainfall occurs during a small rainy season between March and May while the majority of the\nannual rainfall falls in October and November (Domrös & Ranatunge, 1993; Schütt et al., 2013).\nIn the dry zone of Sri Lanka, the storage of rainfall and surface runoff in human-made reservoirs has been practiced\nsince ancient times and provides water for paddy irrigation throughout the year. During the two annual humid periods\nsurface runoff is stored in these reservoirs, the so-called tanks or wewas, and is distributed during the dry period to the\npaddy fields located downslope",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r423",
+   "group_id": "gold-sri-lanka-tanks:r423",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r423",
+     "claim": "Tanks serve as a buffer against extreme climate events like droughts and floods.",
+     "quote": "The storage function of the tanks buffers effects of climatic extreme events like floods and droughts (Emerton, 2005;\nGeekiyanage & Pushpakumara, 2013; Hewawasam & Matsui, 2022; Schütt et al., 2013)",
+     "quote_en": null,
+     "source": {
+      "title": "Bebermeier et al. 2023, Domestication of water (WIREs Water)",
+      "url": "https://www.geo.fu-berlin.de/geog/fachrichtungen/physgeog/medien/download/WIREs-Water---2023---Bebermeier---Domestication-of-water-Management-of-water-resources-in-the-dry-zone-of-Sri-Lanka-as.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r670",
+   "group_id": "gold-sri-lanka-tanks:r670",
+   "claims": [
+    {
+     "claim_id": "gold-sri-lanka-tanks:r670",
+     "claim": "Heavy rains and flash floods can damage tanks and irrigation canals.",
+     "quote": "Heavy rains and flash floods are damaging community infrastructure, including irrigation canals and the tanks themselves",
+     "quote_en": null,
+     "source": {
+      "title": "World Bank: Rehabilitating tank cascades",
+      "url": "https://www.worldbank.org/en/news/feature/2023/03/22/sri-lanka-s-ancient-treasure-trove-rehabilitating-tank-cascades-to-champion-climate-resilience",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
       "archived_url": null
      }
     }

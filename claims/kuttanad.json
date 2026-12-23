@@ -2,8 +2,8 @@
  "slug": "kuttanad",
  "title": "Why do Kuttanad's farmers grow rice below sea level, lower than the lake beside them?",
  "question_id": "gold-kuttanad",
- "content_hash": "c86954c13f27d3e5",
- "published": "2026-12-20",
+ "content_hash": "4c276afb1d210062",
+ "published": "2026-12-23",
  "citations": [
   {
    "ref": "r001",
@@ -1596,27 +1596,6 @@
    ]
   },
   {
-   "ref": "r181",
-   "group_id": "gold-kuttanad:r181",
-   "claims": [
-    {
-     "claim_id": "gold-kuttanad:r181",
-     "claim": "The 2018 floods left nearly the entire Kuttanad region submerged for weeks.",
-     "quote": "Seven years have passed since the devastating floods of 2018, when nearly the entire Kuttanad region remained submerged for week",
-     "quote_en": null,
-     "source": {
-      "title": "In Kuttanad, Kerala’s ‘rice bowl’, an arterial road is symbolic of the state’s changing relationship with its wetlands and floodplains",
-      "url": "https://www.downtoearth.org.in/water/in-kuttanad-keralas-rice-bowl-an-arterial-road-is-symbolic-of-the-states-changing-relationship-with-its-wetlands-and-floodplains",
-      "family": "press",
-      "oldid": null,
-      "lang": null,
-      "accessed": "2026-12-19",
-      "archived_url": null
-     }
-    }
-   ]
-  },
-  {
    "ref": "r235",
    "group_id": "gold-kuttanad:r235",
    "claims": [
@@ -1670,6 +1649,27 @@
      "source": {
       "title": "Why are residents of low-lying Kuttanad abandoning their homes?",
       "url": "https://india.mongabay.com/2021/08/why-are-residents-of-low-lying-kuttanad-abandoning-their-homes/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r181",
+   "group_id": "gold-kuttanad:r181",
+   "claims": [
+    {
+     "claim_id": "gold-kuttanad:r181",
+     "claim": "The 2018 floods left nearly the entire Kuttanad region submerged for weeks.",
+     "quote": "Seven years have passed since the devastating floods of 2018, when nearly the entire Kuttanad region remained submerged for week",
+     "quote_en": null,
+     "source": {
+      "title": "In Kuttanad, Kerala’s ‘rice bowl’, an arterial road is symbolic of the state’s changing relationship with its wetlands and floodplains",
+      "url": "https://www.downtoearth.org.in/water/in-kuttanad-keralas-rice-bowl-an-arterial-road-is-symbolic-of-the-states-changing-relationship-with-its-wetlands-and-floodplains",
       "family": "press",
       "oldid": null,
       "lang": null,

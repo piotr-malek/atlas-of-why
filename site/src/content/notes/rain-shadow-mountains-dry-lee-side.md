@@ -9,11 +9,15 @@ sources:
   url: https://en.wikipedia.org/wiki/Orographic_lift
   family: wikipedia
   accessed: '2026-12-18'
-published: '2026-12-20'
-last_verified: '2026-12-20'
+published: '2026-12-23'
+last_verified: '2026-12-23'
 ---
 
-The land on the far side of a mountain range can turn dry. [^1] Here is how it forms. [^2] It starts with moist air on the move. [^2] When the air meets a mountain, it is pushed up the slope. [^2] Higher up, the air expands and cools. [^2][^3] As it cools, its water vapour turns into droplets, which can form clouds and fall as rain. [^2][^3] So rain starts to fall as the air rises towards the peak. [^2] Then the air crosses the top and sinks down the far side. [^4] By now it has lost much of its moisture. [^4] As the air sinks, it is squeezed, and the squeezing warms it. [^1] Warm air can take up more water. [^1] The result is a dry region. [^5] The change can be sudden. [^5] On the sheltered side, rainfall may be low only about 25 km from the very wet zone. [^5] The same thing happens elsewhere too. [^6][^7] In Sri Lanka, the Central Highlands shelter the northeast from the summer monsoon. [^6] In New Zealand, rainfall drops steeply just east of the Southern Alps. [^7]
+The land on the far side of a mountain range can turn dry, and the reason lies in what happens to moist air on its way over. [^1][^2] When the air meets a mountain, it is pushed up the slope, and higher up it expands and cools. [^2][^3] As it cools, its water vapour turns into droplets, which can form clouds and fall as rain, so rain starts to fall as the air rises towards the peak. [^2][^3]
+
+By the time the air crosses the top and sinks down the far side, it has lost much of its moisture. [^4] As it sinks it is squeezed, the squeezing warms it, and warm air can take up more water. [^1] The result is a dry region, and the change can be sudden: on the sheltered side, rainfall may be low only about 25 km from the very wet zone. [^5]
+
+The same thing happens elsewhere: in Sri Lanka, the Central Highlands shelter the northeast from the summer monsoon, and in New Zealand, rainfall drops steeply just east of the Southern Alps. [^6][^7]
 
 [^1]: Rain shadow (Wikipedia): "Typically, descending air also gets warmer because of adiabatic compression (as with foehn winds) down the leeward side of the mountain, which increases the amount of moisture that it can absorb and creates an arid region" <https://en.wikipedia.org/wiki/Rain_shadow>
 [^2]: Rain shadow (Wikipedia): "When encountering elevated landforms, the moist air is driven upslope towards the peak, where it expands, cools, and its moisture condenses and starts to precipitate" <https://en.wikipedia.org/wiki/Rain_shadow>

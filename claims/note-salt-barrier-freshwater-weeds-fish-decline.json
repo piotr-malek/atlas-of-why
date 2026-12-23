@@ -1,9 +1,9 @@
 {
  "slug": "note-salt-barrier-freshwater-weeds-fish-decline",
- "title": "Why does a barrier against sea salt make a lake weedy?",
+ "title": "Why does a barrier against sea salt fill the water with weeds?",
  "question_id": "note-salt-barrier-freshwater-weeds-fish-decline",
- "content_hash": "b730d88d2d3d2370",
- "published": "2026-12-20",
+ "content_hash": "8a5dbb10984dd6c5",
+ "published": "2026-12-23",
  "citations": [
   {
    "ref": "r001",
@@ -69,6 +69,48 @@
    ]
   },
   {
+   "ref": "g001",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:g001",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:g001",
+     "claim": "The Maka-Diama dam on the Senegal River keeps salt water from flowing upstream.",
+     "quote": "A second dam, Maka-Diama, is situated along Senegal’s border with Mauritania; its purpose is to prevent saltwater from flowing into upstream waters",
+     "quote_en": null,
+     "source": {
+      "title": "Senegal River ecosystem (EBSCO)",
+      "url": "https://www.ebsco.com/research-starters/science/senegal-river-ecosystem",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g004",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:g004",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:g004",
+     "claim": "The Nakdong barrage in South Korea was built from 1983 to 1987 to supply water and control salt intrusion.",
+     "quote": "The Nakdong River is the longest river in South Korea, with a drainage area of approximately 23,384 km2 and length of 510 km. The NRE barrage, located at the lowest reach of the Nakdong River system (35°08’20.3”, 128°57’26.2”, in the south-eastern part of the Korean Peninsula) and 2-3km from the river mouth, was constructed from 1983 to 1987 to provide a sustainable water supply and control salt intrusion",
+     "quote_en": null,
+     "source": {
+      "title": "Nakdong River Estuary reopening (Frontiers in Marine Science, 2024)",
+      "url": "https://www.frontiersin.org/articles/10.3389/fmars.2024.1337392/full",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
    "ref": "r005",
    "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r005",
    "claims": [
@@ -76,27 +118,6 @@
      "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r005",
      "claim": "The Thanneermukkom barrier was built to stop tides and salt water entering the Kuttanad lowlands, and it splits the lake in two.",
      "quote": "Thanneermukkom Bund was constructed in 1974 and is functional since 1976. It is the largest mud regulator in India. This barrier essentially divides the lake into two parts - one with brackish water perennially and the other half with fresh water fed by the rivers draining into the lake",
-     "quote_en": null,
-     "source": {
-      "title": "Thanneermukkom Bund",
-      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
-      "family": "wikipedia",
-      "oldid": null,
-      "lang": "en",
-      "accessed": "2026-12-19",
-      "archived_url": null
-     }
-    }
-   ]
-  },
-  {
-   "ref": "r008",
-   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r008",
-   "claims": [
-    {
-     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r008",
-     "claim": "Fish in the Kuttanad backwaters need some salt water to breed, and the barrier has cut catches.",
-     "quote": "\\[edit\\]\nThis barrier has helped the farmers in Kuttanad - where farming occurs below sea level. It has however also created ecological problems, primarily, the rampant propagation of the Water Hyacinth in fresh water. The backwaters which were abundant with fish and part of the staple food of the people of the region require a small amount of salt water for their breeding",
      "quote_en": null,
      "source": {
       "title": "Thanneermukkom Bund",
@@ -153,6 +174,27 @@
    ]
   },
   {
+   "ref": "g002",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:g002",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:g002",
+     "claim": "Damming made aquatic plants such as Typha, Pistia and Salvinia proliferate in the Senegal River.",
+     "quote": "Due to the damming of the river, aquatic plants such as *Typha australis, Pistia stratiotes,* and *Salvinia molesta* have proliferated in the river’s distributaries and in the irrigation canals",
+     "quote_en": null,
+     "source": {
+      "title": "Senegal River ecosystem (EBSCO)",
+      "url": "https://www.ebsco.com/research-starters/science/senegal-river-ecosystem",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
    "ref": "r007",
    "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r007",
    "claims": [
@@ -189,6 +231,69 @@
       "oldid": null,
       "lang": "en",
       "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:r008",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:r008",
+     "claim": "Fish in the Kuttanad backwaters need some salt water to breed, and the barrier has cut catches.",
+     "quote": "\\[edit\\]\nThis barrier has helped the farmers in Kuttanad - where farming occurs below sea level. It has however also created ecological problems, primarily, the rampant propagation of the Water Hyacinth in fresh water. The backwaters which were abundant with fish and part of the staple food of the people of the region require a small amount of salt water for their breeding",
+     "quote_en": null,
+     "source": {
+      "title": "Thanneermukkom Bund",
+      "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g003",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:g003",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:g003",
+     "claim": "The spread of these plants reduces fish production and gets in the way of commercial fishing.",
+     "quote": "Due to the damming of the river, aquatic plants such as *Typha australis, Pistia stratiotes,* and *Salvinia molesta* have proliferated in the river’s distributaries and in the irrigation canals. Their growth reduces flow velocities and encourages insects and diseases that displace other species, reduce fish production, and impede fishing as a commercial enterprise",
+     "quote_en": null,
+     "source": {
+      "title": "Senegal River ecosystem (EBSCO)",
+      "url": "https://www.ebsco.com/research-starters/science/senegal-river-ecosystem",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g005",
+   "group_id": "note-salt-barrier-freshwater-weeds-fish-decline:g005",
+   "claims": [
+    {
+     "claim_id": "note-salt-barrier-freshwater-weeds-fish-decline:g005",
+     "claim": "Fish catch in the Nakdong estuary has fallen steadily since the barrage was built.",
+     "quote": "Non-native species has begun to dominate the freshwater-estuary ecosystem through trophic and spatial alterations () as they are typically better at adapting to disconnected habitats which are characterised as lotic and eutrophic environments (). Together with the destruction of lotic and brackish zones, biodiversity degradation induced by non-native species has eventually led to a decrease in fisheries in NRE. The total fish catch has been steadily decreasing since the construction of the NRE barrage",
+     "quote_en": null,
+     "source": {
+      "title": "Nakdong River Estuary reopening (Frontiers in Marine Science, 2024)",
+      "url": "https://www.frontiersin.org/articles/10.3389/fmars.2024.1337392/full",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
       "archived_url": null
      }
     }

@@ -1,0 +1,261 @@
+{
+ "slug": "note-cooperative-hunting-between-dolphins-and-fishers",
+ "title": "Why do wild animals hunt together with people?",
+ "question_id": "note-cooperative-hunting-between-dolphins-and-fishers",
+ "content_hash": "40aa3d60f2eddecf",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r021",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r021",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r021",
+     "claim": "Cooperative hunting can only evolve when hunting together yields a larger net gain for each hunter than hunting alone.",
+     "quote": "For cooperative hunting to evolve, in single hunters the net gain (benefits less costs) of hunting together exceeds the net gain of hunting alone",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r016",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r016",
+     "claim": "For a single small prey that one animal can monopolize, cooperation rarely pays, since group members effectively compete for one meal and solitary hunting usually dominates.",
+     "quote": "When a species hunts a single prey small enough to be monopolized by an individual, cooperative hunting is rarely ever an ESS, since group members in essence all compete for a single meal. Unless individual prey-tracking and capture-efficiency is extremely low, solitary hunting is always the dominant strategy, since solitaries don't have to share their kill",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r011",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r011",
+     "claim": "When hunters chase multiple prey, cooperation always pays because each cooperator can make its own kill without having to share meat.",
+     "quote": "On the other hand, cooperative hunting is always an ESS when attacking multiple prey, both large and small. This is because cooperators no longer have to pay costs of dividing meat if they can each make their own kill",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r026",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r026",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r026",
+     "claim": "Group attacks give more chances to catch prey before it scatters, and can confuse prey so it runs into another hunter.",
+     "quote": "Another advantage of cooperative hunting is that attacking in a group allows more opportunities to make a kill before the prey scatters and gets away.\\[9\\] There is also the potential to confuse the prey species so they may run into another hunter approaching from a different direction",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r022",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r022",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r022",
+     "claim": "Groupers signal moray eels to join a hunt by a visual cue, such as a head shake, after visiting the eels at their resting places.",
+     "quote": "Groupers visit moray eels at their resting places and provide visual signals (such as a head shake) to engage morays in the hunt",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r029",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r029",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r029",
+     "claim": "Guiding behavior in honeyguides is likely partly innate but is further reinforced and refined through learning in environments where humans cooperate.",
+     "quote": "In honeyguides, guiding behavior is likely partly innate, but further reinforced and refined through learning in environments in which humans cooperate",
+     "quote_en": null,
+     "source": {
+      "title": "Cram et al. review on dolphin cooperation (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r039",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r039",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r039",
+     "claim": "Dolphins learn the cooperative fishing behavior socially, both from their mothers and from their peers.",
+     "quote": "Dolphins socially learn how to cooperate with fishers, both vertically (from their mothers; Simões‐Lopes et al., 1998) and horizontally (from their peers; Daura‐Jorge et al., 2012; Simões‐Lopes et al., 2016)",
+     "quote_en": null,
+     "source": {
+      "title": "Cram et al. review on dolphin cooperation (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r003",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r003",
+     "claim": "Mutualism is defined as an ecological interaction in which each species involved receives a net benefit.",
+     "quote": "**Mutualism** describes the ecological interaction between two or more species where each species has a net benefit",
+     "quote_en": null,
+     "source": {
+      "title": "Mutualism (biology)",
+      "url": "https://en.wikipedia.org/wiki/Mutualism_(biology)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r020",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r020",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r020",
+     "claim": "Mutualisms are not permanent and can be lost through evolution, and there are many documented examples of mutualism breakdown.",
+     "quote": "There are many examples of mutualism breakdown",
+     "quote_en": null,
+     "source": {
+      "title": "Mutualism (biology)",
+      "url": "https://en.wikipedia.org/wiki/Mutualism_(biology)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r025",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r025",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r025",
+     "claim": "Sachs and Simms suggest that mutualisms can break down in four main ways, including a partner turning parasitic, abandoning the partnership, going extinct, or being replaced by another species.",
+     "quote": "\\[edit\\]\nMutualisms are not static, and can be lost by evolution.\\[49\\] Sachs and Simms (2006) suggest that this can occur via four main pathways:",
+     "quote_en": null,
+     "source": {
+      "title": "Mutualism (biology)",
+      "url": "https://en.wikipedia.org/wiki/Mutualism_(biology)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r035",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r035",
+     "claim": "Cooperative hunting groups are vulnerable to cheaters and scavengers who take the benefits of the hunt without its costs, so the hunt's benefits must outweigh these free-riders' advantage.",
+     "quote": "This is usually due to a prey species being too large to be taken down by a single individual predator, meaning hunting efficiency is low and hunting cost is high. In this case, the increased benefit in hunting efficiency from cooperation must compensate for the division of available meat among cooperators. Furthermore, cooperatively hunting groups are prone to invasion by cheaters and scavengers who avoid the drawbacks of hunting, so the added benefit of cooperative hunting must also outweigh these costs",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r040",
+   "group_id": "note-cooperative-hunting-between-dolphins-and-fishers:r040",
+   "claims": [
+    {
+     "claim_id": "note-cooperative-hunting-between-dolphins-and-fishers:r040",
+     "claim": "A cheater joins the hunt only when it finds the prey first and otherwise lets another animal make the kill.",
+     "quote": "A *cheater* only engages when it is the first to find prey, but lets another individual make the kill if it arrives second",
+     "quote_en": null,
+     "source": {
+      "title": "Pack hunter",
+      "url": "https://en.wikipedia.org/wiki/Cooperative_hunting",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

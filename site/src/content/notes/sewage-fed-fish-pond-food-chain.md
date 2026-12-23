@@ -5,19 +5,15 @@ sources:
   url: https://www.fao.org/3/t0551e/t0551e09.htm
   family: official
   accessed: '2026-12-18'
-published: '2026-12-20'
-last_verified: '2026-12-20'
+published: '2026-12-23'
+last_verified: '2026-12-23'
 ---
 
-The aim of adding waste to a fish pond is to grow natural food for the fish. [^1]
+Adding waste to a fish pond has one aim: to grow natural food for the fish. [^1] It works through a chain. Bacteria break down the solid waste, which frees nutrients, and tiny floating algae (called phytoplankton) take those nutrients up. [^2] Plankton are the main natural food in such a pond, so most of the fish should be filter feeders, to make the most of them. [^3] The fish in turn keep the pond in balance: by grazing on the algae, they keep the algae in step with the waste added. [^4]
 
-The chain has several steps. [^2] Bacteria break down the solid waste. [^2] This frees nutrients. [^2] Tiny floating algae (called phytoplankton) take up those nutrients. [^2] Plankton are the main natural food in such a pond. [^3] So most of the fish should be filter feeders, to make the most of the plankton. [^3]
+Too much waste, though, can cause trouble. [^5] [^5] By day the algae make most of the pond's oxygen, but at night breathing is the main drain on it, and plankton breathing can lower it by 8 to 10 milligrams per litre overnight. [^6] Extra organic waste can also raise the bacteria's demand for oxygen, and fish may die when it runs short. [^5]
 
-The pond needs balance. [^4] Fish grazing on the algae keeps the algae in balance with the waste added. [^4]
-
-Too much waste can cause trouble. [^5] By day the algae make most of the pond's oxygen, but at night breathing is the main drain on it, and plankton breathing can lower it by 8 to 10 milligrams per litre overnight. [^6] Extra organic waste can also raise the bacteria's demand for oxygen, and fish may die when it runs short. [^5]
-
-For health reasons, raw sewage should be kept out of fish ponds. [^7] This is because some fish feed straight on faecal solids. [^7]
+Raw sewage is a different matter: for health reasons it should be kept out of fish ponds, because some fish feed straight on faecal solids. [^7]
 
 [^1]: Wastewater use in aquaculture (FAO): "The objective in fertilizing an aquaculture pond with excreta, nightsoil or wastewater is to produce natural food for fish" <https://www.fao.org/3/t0551e/t0551e09.htm>
 [^2]: Wastewater use in aquaculture (FAO): "Inorganic nutrients released in the bacterial degredation of organic solids in sewage, nightsoil or excreta are taken up by phytoplankton" <https://www.fao.org/3/t0551e/t0551e09.htm>

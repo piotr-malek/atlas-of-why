@@ -1,0 +1,261 @@
+{
+ "slug": "note-echolocation-finds-prey-in-muddy-water",
+ "title": "How can dolphins find fish in water too muddy to see?",
+ "question_id": "note-echolocation-finds-prey-in-muddy-water",
+ "content_hash": "7c23466cb95c8ccd",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r002",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r002",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r002",
+     "claim": "Biosonar is especially valuable to dolphins and other whales because vision in water is often extremely limited in range due to absorption or turbidity.",
+     "quote": "\\[edit\\]\nBiosonar is valuable to both toothed whales (suborder Odontoceti), including dolphins, porpoises, river dolphins, killer whales and sperm whales, and baleen whales (suborder Mysticeti), including right, bowhead, pygmy right, and gray whales and rorquals, because they live in an underwater habitat that has favourable acoustic characteristics and where vision is often extremely limited in range due to absorption or turbidity",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r022",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r022",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r022",
+     "claim": "Toothed whales have very well-developed underwater hearing, most sensitive in the ultrasonic range, which is linked to echolocation, and echolocation is their primary sense.",
+     "quote": "Most odontocetes rely on suction feeding to catch their prey, although many species have numerous conical teeth designed for grabbing fish or squid. They have very well-developed underwater hearing, with highest sensitivity in the ultrasonic range, which is linked to their echolocation. Echolocation is the primary sense of odontocetes and they are able to survive on their own, even if completely blind",
+     "quote_en": null,
+     "source": {
+      "title": "Toothed whale",
+      "url": "https://en.wikipedia.org/wiki/Toothed_whale",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r001",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r001",
+     "claim": "Echolocating animals make calls and listen for the echoes that bounce back from objects near them, using those echoes to locate and identify the objects.",
+     "quote": "Echolocating animals emit calls and listen to the echoes of those calls that return from various objects near them. They use these echoes to locate and identify the objects",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r006",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r006",
+     "claim": "Echolocation is active sonar that uses sounds the animal makes itself.",
+     "quote": "Echolocation is active sonar, using sounds made by the animal itself",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r038",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r038",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r038",
+     "claim": "Most toothed whales use clicks in a series called a click train for echolocation, while sperm whales may produce single clicks.",
+     "quote": "Most toothed whales use clicks in a series, or click train, for echolocation, while the sperm whale may produce clicks individually",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r011",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r011",
+     "claim": "Distance is worked out by timing the gap between the animal's own sound and the returning echo.",
+     "quote": "Ranging is achieved by measuring the time delay between the animal's own sound emission and any echoes that return from the environment",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r016",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r016",
+     "claim": "The animal has one sound source and two ears set slightly apart, and the echoes reach the ears at different times and loudnesses depending on where the object is.",
+     "quote": "Unlike some human-made sonars that rely on many extremely narrow beams and many receivers to localize a target (multibeam sonar), animal echolocation has only one transmitter and two receivers (the ears) positioned slightly apart. The echoes returning to the ears arrive at different times and at different intensities, depending on the position of the object generating the echoes",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r021",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r021",
+     "claim": "Differences in loudness and arrival time between the two ears show the horizontal direction the echo comes from.",
+     "quote": "\\[edit\\]\nEcholocation is active sonar, using sounds made by the animal itself. Ranging is achieved by measuring the time delay between the animal's own sound emission and any echoes that return from the environment. The relative intensity of sound received at each ear, as well as the time delay between arrival at the two ears, provide information about the horizontal angle (azimuth) from which the reflected sound waves arrive",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r037",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r037",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r037",
+     "claim": "Toothed whales receive sound through the throat and a fat-filled cavity to the inner ear, because their bodies have little difference between outer and inner environments for sound transmission.",
+     "quote": "In whales, and other marine mammals, no great difference exists between the outer and inner environments. Instead of sound passing through the outer ear to the middle ear, whales receive sound through the throat, from which it passes through a low-impedance, fat-filled cavity to the inner ear",
+     "quote_en": null,
+     "source": {
+      "title": "Toothed whale",
+      "url": "https://en.wikipedia.org/wiki/Toothed_whale",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r018",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r018",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r018",
+     "claim": "As a bat nears its prey, it shortens its calls and fires them more often, which lets it call rapidly without the call overlapping its echo.",
+     "quote": "A single echolocation call (a call being a single continuous trace on a sound spectrogram, and a series of calls comprising a sequence or pass) can last anywhere from less than 3 to over 50 milliseconds in duration. Pulse duration is around 3 milliseconds in FM bats such as Phyllostomidae and some Vespertilionidae; between 7 and 16 milliseconds in Quasi-constant-frequency (QCF) bats such as other Vespertilionidae, Emballonuridae, and Molossidae; and between 11 milliseconds (Hipposideridae) and 52 milliseconds (Rhinolophidae) in CF bats.\\[27\\]\nDuration depends also on the stage of prey-catching behavior that the bat is engaged in, usually decreasing when the bat is in the final stages of prey capture – this enables the bat to call more rapidly without overlap of call and echo",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r023",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r023",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r023",
+     "claim": "Bats increase how often they call (shorten the gap between pulses) as they home in on a target, which gives them fresh location information faster when it matters most.",
+     "quote": "The time interval between subsequent echolocation calls (or pulses) determines two aspects of a bat's perception. First, it establishes how quickly the bat's auditory scene information is updated. For example, bats increase the repetition rate of their calls (that is, decrease the pulse interval) as they home in on a target. This allows the bat to get new information regarding the target's location at a faster rate when it needs it most",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-echolocation-finds-prey-in-muddy-water:r007",
+   "claims": [
+    {
+     "claim_id": "note-echolocation-finds-prey-in-muddy-water:r007",
+     "claim": "Environmental change selected for odontocetes that could locate and catch prey in turbid river waters, letting them feed below the sunlit zone.",
+     "quote": "Global cooling at the Eocene-Oligocene boundary caused a change from a greenhouse to an icehouse world. Tectonic openings created the Southern Ocean with a free flowing Antarctic Circumpolar Current.\\[68\\]\\[69\\]\\[70\\] These events encouraged selection for the ability to locate and capture prey in turbid river waters, which enabled the odontocetes to invade and feed at depths below the photic zone",
+     "quote_en": null,
+     "source": {
+      "title": "Animal echolocation",
+      "url": "https://en.wikipedia.org/wiki/Animal_echolocation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "slug": "note-coral-reefs-break-waves-protect-coasts",
+ "title": "How do coral reefs shield islands from waves?",
+ "question_id": "note-coral-reefs-break-waves-protect-coasts",
+ "content_hash": "c07cf5e726b98da2",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r037",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r037",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r037",
+     "claim": "Coral reefs function as submerged breakwaters that break waves and dissipate energy away from the shore.",
+     "quote": "Coral reefs act like submerged breakwaters by breaking waves and dissipating their energy offshore before they flood coastal properties and communities",
+     "quote_en": null,
+     "source": {
+      "title": "Role of reefs in coastal protection (USGS)",
+      "url": "https://www.usgs.gov/centers/pcmsc/science/role-reefs-coastal-protection",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r038",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r038",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r038",
+     "claim": "Wave breaking first occurs at the reef crest, which is the seaward edge and often the shallowest part of the reef.",
+     "quote": "The reef crest is the seaward edge and often the shallowest part of the reef, and where wave breaking first occurs",
+     "quote_en": null,
+     "source": {
+      "title": "Coral reef coastal protection paper (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4354160",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r009",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r009",
+     "claim": "A plunging wave occurs when the ocean floor has sudden depth changes, such as from a reef or sandbar.",
+     "quote": "A plunging wave occurs when the ocean floor is steep or has sudden depth changes, such as from a reef or sandbar",
+     "quote_en": null,
+     "source": {
+      "title": "Breaking wave",
+      "url": "https://en.wikipedia.org/wiki/Breaking_wave",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r013",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r013",
+     "claim": "Plunging waves release most of their energy at once through a violent impact.",
+     "quote": "\\[edit\\]\nA plunging wave occurs when the ocean floor is steep or has sudden depth changes, such as from a reef or sandbar. The crest of the wave becomes much steeper than a spilling wave, becomes vertical, then curls over and drops onto the trough of the wave, releasing most of its energy at once in a relatively violent impact",
+     "quote_en": null,
+     "source": {
+      "title": "Breaking wave",
+      "url": "https://en.wikipedia.org/wiki/Breaking_wave",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r022",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r022",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r022",
+     "claim": "The reef crest is the shallowest part of the reef where waves break first and it dissipates 86 percent of wave energy.",
+     "quote": "The reef crest, or shallowest part of the reef where the waves break first, **dissipates 86 percent of wave energy** on its own",
+     "quote_en": null,
+     "source": {
+      "title": "Coral reefs are critical for risk reduction (USGS)",
+      "url": "https://www.usgs.gov/news/coral-reefs-are-critical-risk-reduction-adaptation",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r033",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r033",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r033",
+     "claim": "Coral reefs protect tropical coastlines from large waves and storm damage by breaking waves and using bottom friction to dissipate energy.",
+     "quote": "Coral reefs provide important protection for tropical coastlines against the impact of large waves and storm damage by energy dissipation through wave breaking and bottom friction",
+     "quote_en": null,
+     "source": {
+      "title": "Role of reefs in coastal protection (USGS)",
+      "url": "https://www.usgs.gov/centers/pcmsc/science/role-reefs-coastal-protection",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r014",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r014",
+     "claim": "Coral reefs can decrease coastal flooding and erosion by dissipating up to 97 percent of incoming wave energy.",
+     "quote": "Coral reefs, in particular, can substantially reduce coastal flooding and erosion by dissipating as much as 97 percent of incident wave energy",
+     "quote_en": null,
+     "source": {
+      "title": "Role of reefs in coastal protection (USGS)",
+      "url": "https://www.usgs.gov/centers/pcmsc/science/role-reefs-coastal-protection",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r015",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r015",
+     "claim": "The loss of living coral cover and habitat complexity leads to reef flattening.",
+     "quote": "Such perturbations usually reduce living coral cover and subsequently habitat structural complexity, thereby leading to reef flattening, a process observed worldwide15",
+     "quote_en": null,
+     "source": {
+      "title": "Coral reef structural complexity loss exposes coastlines to waves",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9887012/",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r019",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r019",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r019",
+     "claim": "If the structural complexity of a healthy reef is reduced by half, extreme wave run-up heights that happen once every 100 years will occur 50 times more often.",
+     "quote": "We find that if the structural complexity of healthy coral reefs conditions is halved, extreme wave run-up heights that occur once in a 100-years will become 50 times more frequent, threatening reef-backed coastal communities with increased waves, erosion, and flooding",
+     "quote_en": null,
+     "source": {
+      "title": "Coral reef structural complexity loss exposes coastlines to waves",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9887012/",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r011",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r011",
+     "claim": "Rising sea levels can increase water depth on reef platforms, which may weaken the breakwater effect and increase island exposure to hazards.",
+     "quote": "Increased water depth across reef platforms due sea‐level rise (SLR) can compromise this breakwater effect and enhance island exposure to these hazards, but reef accretion in response to SLR may positively contribute to island",
+     "quote_en": null,
+     "source": {
+      "title": "Role of reefs in coastal protection (USGS)",
+      "url": "https://www.usgs.gov/centers/pcmsc/science/role-reefs-coastal-protection",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r016",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r016",
+     "claim": "Cays are small, low islands made of sand that form on coral reefs from piles of eroded material.",
+     "quote": "ays** – small, low-elevation, sandy islands formed on the surface of coral reefs from eroded material that piles up, creating an area above sea level",
+     "quote_en": null,
+     "source": {
+      "title": "Coral reef",
+      "url": "https://en.wikipedia.org/wiki/Coral_reef",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r007",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r007",
+     "claim": "Coral reefs provide a natural breakwater effect that helps control erosion and flooding on low-lying sedimentary islands.",
+     "quote": "Coral reefs are widely recognised for providing a natural breakwater effect that modulates erosion and flooding hazards on low‐lying sedimentary reef islands",
+     "quote_en": null,
+     "source": {
+      "title": "Role of reefs in coastal protection (USGS)",
+      "url": "https://www.usgs.gov/centers/pcmsc/science/role-reefs-coastal-protection",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-coral-reefs-break-waves-protect-coasts:r008",
+   "claims": [
+    {
+     "claim_id": "note-coral-reefs-break-waves-protect-coasts:r008",
+     "claim": "Reefs can grow upward to keep pace with rising sea levels.",
+     "quote": "As communities established themselves, the reefs grew upward, keeping pace with rising sea levels",
+     "quote_en": null,
+     "source": {
+      "title": "Coral reef",
+      "url": "https://en.wikipedia.org/wiki/Coral_reef",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

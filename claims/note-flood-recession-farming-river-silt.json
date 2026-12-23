@@ -1,0 +1,303 @@
+{
+ "slug": "note-flood-recession-farming-river-silt",
+ "title": "How do farmers grow crops on a river's yearly flood?",
+ "question_id": "note-flood-recession-farming-river-silt",
+ "content_hash": "60c3296ab9ea6306",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "note-flood-recession-farming-river-silt:r001",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r001",
+     "claim": "The receding water kills off competing plants and leaves behind a layer of soft silt that is easy to work.",
+     "quote": "**Recessional agriculture,** also known as **flood-retreat agriculture,** is a form of agricultural cultivation that takes place on a floodplain. Farmers practice recessional agriculture by successively planting in the formerly flooded areas after the waters recede.\\[1\\] Seeds are scattered on the fertile silt deposited by the receding flood. Similarly to how fire deployed in slash-and-burn agriculture creates a field, the receding flood drowns all competing vegetation and deposits a layer of soft, easily worked silt as it recedes",
+     "quote_en": null,
+     "source": {
+      "title": "Recessional agriculture",
+      "url": "https://en.wikipedia.org/wiki/Recessional_agriculture",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-flood-recession-farming-river-silt:r002",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r002",
+     "claim": "Farmers plant crops in areas that were previously flooded once the water begins to pull back.",
+     "quote": "**Recessional agriculture,** also known as **flood-retreat agriculture,** is a form of agricultural cultivation that takes place on a floodplain. Farmers practice recessional agriculture by successively planting in the formerly flooded areas after the waters recede",
+     "quote_en": null,
+     "source": {
+      "title": "Recessional agriculture",
+      "url": "https://en.wikipedia.org/wiki/Recessional_agriculture",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-flood-recession-farming-river-silt:r005",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r005",
+     "claim": "Seeds are spread across the fertile silt left behind by the retreating floodwaters.",
+     "quote": "Seeds are scattered on the fertile silt deposited by the receding flood",
+     "quote_en": null,
+     "source": {
+      "title": "Recessional agriculture",
+      "url": "https://en.wikipedia.org/wiki/Recessional_agriculture",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g001",
+   "group_id": "note-flood-recession-farming-river-silt:g001",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:g001",
+     "claim": "As floods recede in the dry season, the Tonle Sap floodplains give fertile soil for crops.",
+     "quote": "As the floods recede during the dry season, the floodplains become a \nspawning ground for fishes and provide a fertile soil for crop production",
+     "quote_en": null,
+     "source": {
+      "title": "Rice production in Tonle Sap floodplains (University of Washington thesis)",
+      "url": "https://digital.lib.washington.edu/bitstreams/bd67d9e6-9d59-485d-959b-93a2718c389f/download",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g002",
+   "group_id": "note-flood-recession-farming-river-silt:g002",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:g002",
+     "claim": "Recession rice around the Tonle Sap uses the retained floodwater.",
+     "quote": "the recession rice, where farms take advantage of the retained floodwater",
+     "quote_en": null,
+     "source": {
+      "title": "Rice production in Tonle Sap floodplains (University of Washington thesis)",
+      "url": "https://digital.lib.washington.edu/bitstreams/bd67d9e6-9d59-485d-959b-93a2718c389f/download",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "note-flood-recession-farming-river-silt:r014",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r014",
+     "claim": "In the Indus region, inundation agriculture during the winter Rabi season was the dominant method of farming along the Indus and its tributaries.",
+     "quote": "For the arid Indus region, river floods have always been far more important and reliable for agriculture than rainfall. As during the Harappan era (7, 10, 20), inundation agriculture during the *Rabi* season (winter crops) was dominant along the Indus and its tributaries (10, 38, *SI Text*) prior to the development of the largest irrigation system in the world in 20th century Pakistan",
+     "quote_en": null,
+     "source": {
+      "title": "PMC paper on Indus monsoon and flood-based agriculture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r012",
+   "group_id": "note-flood-recession-farming-river-silt:r012",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r012",
+     "claim": "The water supply for the Harappans was controlled by the Indian monsoon and the melting of Himalayan ice and snow.",
+     "quote": "Between the Indus and Ganges watersheds, a now largely defunct smaller drainage system, the Ghaggar-Hakra, was also heavily populated during Harappan times (4, 5). Controlled by the Indian monsoon and the melting of Himalayan snow and glaciers (2, 11, 12), the highly variable hydrologic regime, with recurring droughts and floods, must have been a critical concern for Harappans, as it is today for almost a billion people living on the Indo-Gangetic Plain in Pakistan, northern India, and Bangladesh",
+     "quote_en": null,
+     "source": {
+      "title": "PMC paper on Indus monsoon and flood-based agriculture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-flood-recession-farming-river-silt:r009",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r009",
+     "claim": "High-intensity monsoon storms deliver most sediment to the Indus through floods.",
+     "quote": "Most sediment is delivered to the Indus by floods after high-intensity monsoon storms (43), but the bulk of Indus water discharge is dependent on snow melt (11)",
+     "quote_en": null,
+     "source": {
+      "title": "PMC paper on Indus monsoon and flood-based agriculture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r039",
+   "group_id": "note-flood-recession-farming-river-silt:r039",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r039",
+     "claim": "The plains of northwest South Asia get rain during the Indian summer monsoon from June to September and the winter monsoon from December to March.",
+     "quote": "The plains of northwest South Asia receive rainfall during both the Indian\nsummer (June–September) and winter (December–March) monsoon",
+     "quote_en": null,
+     "source": {
+      "title": "Climate of the Past 2019: Indian monsoon and the 4.2 ka event",
+      "url": "https://cp.copernicus.org/articles/15/73/2019/",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-flood-recession-farming-river-silt:r013",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r013",
+     "claim": "Intensive agriculture was supported by floods that were regular enough to avoid the need for canal irrigation and were generally benign.",
+     "quote": "In this context, however, the preferential occurrence of Harappan urban sites on interfluves, but in close proximity to floodable, agriculturally viable land (20, 24), suggests awareness of devastating floods that can occur on Himalayan rivers. Settling of the Ghaggar-Hakra river system is the best example of an adaptation strategy that takes advantage of smaller floods along monsoonal rivers, where monsoon rains are not augmented by meltwater. However, most floods, whether in entrenched valleys in Punjab, along overspills in Sindh, or along the smaller rivers of the Ghaggar-Hakra system, must have been predominantly benign in character to be able to foster intensive agriculture and also regular enough not to require canal irrigation",
+     "quote_en": null,
+     "source": {
+      "title": "PMC paper on Indus monsoon and flood-based agriculture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r036",
+   "group_id": "note-flood-recession-farming-river-silt:r036",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r036",
+     "claim": "A reduction in rainfall from both the IWM and ISM can lead to a decline in overbank flooding.",
+     "quote": "In a situation when rainfall in both seasons is reduced over extended periods, step shifts in the natural environment may occur that are difficult to reverse (e.g., desertification, lake desiccation, regional vegetation changes, decline in overbank flooding, and shift in river avulsion patterns)",
+     "quote_en": null,
+     "source": {
+      "title": "Climate of the Past 2019: Indian monsoon and the 4.2 ka event",
+      "url": "https://cp.copernicus.org/articles/15/73/2019/",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r022",
+   "group_id": "note-flood-recession-farming-river-silt:r022",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r022",
+     "claim": "As aridity increased, the floods that were augmented by the monsoon became less intense or occurred less frequently.",
+     "quote": "Good preservation of numerous archaeological sites at locations seemingly vulnerable to flooding, erosion, or burial suggest that, as aridity intensified, monsoon-augmented floods became less frequent and/or less intense",
+     "quote_en": null,
+     "source": {
+      "title": "PMC paper on Indus monsoon and flood-based agriculture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-flood-recession-farming-river-silt:r011",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r011",
+     "claim": "As the monsoon grew weaker, rivers that were fed by the monsoon eventually dried up or only flowed during certain seasons, which changed where people could live.",
+     "quote": "Contrary to earlier assumptions that a large glacier-fed Himalayan river, identified by some with the mythical Sarasvati, watered the Harappan heartland on the interfluve between the Indus and Ganges basins, we show that only monsoonal-fed rivers were active there during the Holocene. As the monsoon weakened, monsoonal rivers gradually dried or became seasonal, affecting habitability along their courses",
+     "quote_en": null,
+     "source": {
+      "title": "PMC paper on Indus monsoon and flood-based agriculture",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r023",
+   "group_id": "note-flood-recession-farming-river-silt:r023",
+   "claims": [
+    {
+     "claim_id": "note-flood-recession-farming-river-silt:r023",
+     "claim": "The weakening of the IWM led to a shift toward more drought-tolerant summer season crops in Gujarat and at Harappa.",
+     "quote": "With a weakening of the IWM at ∼4.1 ka, eastern regions with more access to ISM rainfall may have been more favorable locations for agriculture. This may also help explain the broad shift in population towards more rural settlements in the northeastern extent of the Indus Civilization that occurred by ∼3.9 ka (Possehl, 1997; Petrie et al., 2017) and a shift to more drought-tolerant kharif (summer) season crops in Gujarat (Pokharia et al., 2017) and at Harappa (Madella and Fuller, 2006; Weber, 2003)",
+     "quote_en": null,
+     "source": {
+      "title": "Climate of the Past 2019: Indian monsoon and the 4.2 ka event",
+      "url": "https://cp.copernicus.org/articles/15/73/2019/",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

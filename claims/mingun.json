@@ -1,0 +1,2119 @@
+{
+ "slug": "mingun",
+ "title": "Why do wild dolphins help fishermen catch fish on the Irrawaddy near Mingun?",
+ "question_id": "Q1018161-bb77cfa1",
+ "content_hash": "727a222a9a8b1f24",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r442",
+   "group_id": "Q1018161-bb77cfa1:r442",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r442",
+     "claim": "The fishing happens on the Irrawaddy about 10 miles upstream from Mandalay, where the fisherman calls the dolphins by tapping a teak dowel on his boat's hull to make a xylophone-like beat.",
+     "quote": "On a recent sweltering afternoon on the Irrawaddy River, about 10 miles upstream from the city of Mandalay, a Burmese fisherman tapped a small teak dowel against the hull of his squat wooden boat, producing a xylophonic beat",
+     "quote_en": null,
+     "source": {
+      "title": "Fragile partnership: dolphins help catch fish in Myanmar",
+      "url": "https://pulitzercenter.org/reporting/fragile-partnership-dolphins-help-catch-fish-myanmar",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r508",
+   "group_id": "Q1018161-bb77cfa1:r508",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r508",
+     "claim": "The fisher calls the dolphins by rapping the side of the canoe with a stick and making a throaty, high-pitched purr.",
+     "quote": "Maung Lay crouched at the front of his canoe, rapping the gunwale with a short stick. He then made a throaty, high-pitched purr, like the ringtone of an old telephone: his call for assistance",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r509",
+   "group_id": "Q1018161-bb77cfa1:r509",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r509",
+     "claim": "The fisher also calls individual dolphins by name, such as Thangina and Thandima.",
+     "quote": "He would call out their names—Thangina and Thandima were his favorite dolphins",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r506",
+   "group_id": "Q1018161-bb77cfa1:r506",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r506",
+     "claim": "Dolphins arrive and exhale and breach the surface on the fisher's call, with their job being to corral schools of fish around the canoe.",
+     "quote": "More dolphins arrived, exhaling heavily as they breached the surface, their mission to corral schools of fish around the canoe",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r507",
+   "group_id": "Q1018161-bb77cfa1:r507",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r507",
+     "claim": "A dolphin signals readiness by flicking its tailfin out of the water, and the fisher answers by casting the net in a wide arc.",
+     "quote": "After about a minute, a dolphin flicked its tailfin out of the water, a sort of aquatic thumbs up. Maung Lay responded by casting his net in a wide arc into the tea-brown water",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r438",
+   "group_id": "Q1018161-bb77cfa1:r438",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r438",
+     "claim": "The dolphins are not fed by the fishers. They learned to cooperate on their own, and may benefit by stealing fish tangled in the net.",
+     "quote": "But he never gave any to the dolphins — they had learned to cooperate with the fishermen independently, perhaps because they could steal fish tangled in the net",
+     "quote_en": null,
+     "source": {
+      "title": "Fragile partnership: dolphins help catch fish in Myanmar",
+      "url": "https://pulitzercenter.org/reporting/fragile-partnership-dolphins-help-catch-fish-myanmar",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r403",
+   "group_id": "Q1018161-bb77cfa1:r403",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r403",
+     "claim": "The dolphins benefit by eating fish they herd and also the dispersed fish that escape the net during casting and hauling.",
+     "quote": "The first boat must queue at the last position of the fishing boats when \nit has finished its net hauling. By following the queuing order, fishing boats can throw their nets one after \nanother in serial order and can avoid dispersal of fishes by net throw from other fishing boats. \nThe dolphins eat fish while they are herding fish and they eat dispersed fish that escaped from the net while \nfisherman is casting and pulling his net",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r492",
+   "group_id": "Q1018161-bb77cfa1:r492",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r492",
+     "claim": "Dolphins live along the river between Katha and Mandalay, but cooperative fishing with dolphins survives only between Kyauk Myaung and Mingun in Sagaing Region.",
+     "quote": "Although the Irrawaddy dolphins can be found in the stretch of waterway between Katha and Mandalay, the area between the riverside towns of Kyauk Myaung and Mingun in Sagaing Region is the only area where cooperative fishing with the dolphins can still be seen",
+     "quote_en": null,
+     "source": {
+      "title": "Dolphins need lifeline (The Irrawaddy)",
+      "url": "https://www.irrawaddy.com/magazine/dolphins-need-lifeline.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r728",
+   "group_id": "Q1018161-bb77cfa1:r728",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r728",
+     "claim": "Dolphin groups in the Ayeyarwady are not known to move between river sections, possibly because fast water in narrow gorges separates the braided channels where the dolphins live.",
+     "quote": "No movement has been recorded between sections of the Ayeyarwady where dolphins \noccur, possibly because of the fast-flowing water in the narrow defiles that separate the \nbraided channels where the dolphins are found",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r688",
+   "group_id": "Q1018161-bb77cfa1:r688",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r688",
+     "claim": "The Mingun/Kyauk Myaung downstream section is 72 km long, was declared a protected area in 2005, and supports an estimated 28 dolphins.",
+     "quote": "The Mingun/Kyauk Myaung (downstream) section (72 km long), which was \ndeclared as a protected area in 2005, supports an estimated 28 individuals",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r012",
+   "group_id": "Q1018161-bb77cfa1:r012",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r012",
+     "claim": "Monsoon rains between mid-May and mid-October make the volume of the Irrawaddy and its tributaries vary greatly over the year.",
+     "quote": "Due to monsoonal rains, which occur between mid-May and mid-October, the volume of the Irrawaddy and its tributaries varies greatly throughout the year. In summer, the melting of the snow and glaciers in Northern Burma add to the volume",
+     "quote_en": null,
+     "source": {
+      "title": "Irrawaddy River",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irrawaddy_River&oldid=1390561564",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "d.mingun.climate_annual_rain",
+   "data_fact": "mingun:climate_annual_rain",
+   "text": "About 1,010 mm of rain falls here in a normal year (1991–2020)."
+  },
+  {
+   "ref": "d.mingun.climate_rainy_months",
+   "data_fact": "mingun:climate_rainy_months",
+   "text": "Rainy months (150 mm or more): Aug–Oct and May. Driest: February."
+  },
+  {
+   "ref": "r014",
+   "group_id": "Q1018161-bb77cfa1:r014",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r014",
+     "claim": "At Mandalay the water level rises and falls by about 9.66 to 11.37 metres between low water and flood, peaking in August and bottoming out in February.",
+     "quote": "At Mandalay and Prome, a range of 9.66 to 11.37 metres (31.7–37.3 ft) has been measured between low-water level and flood level respectively. Because of the monsoonal character of the rain, the highest point is recorded in August, the lowest in February",
+     "quote_en": null,
+     "source": {
+      "title": "Irrawaddy River",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irrawaddy_River&oldid=1390561564",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r606",
+   "group_id": "Q1018161-bb77cfa1:r606",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r606",
+     "claim": "The study was carried out at fishing grounds near Myay Zun, Indown, The' Kyun and Hsithe on the Ayeyarwady River in November and December 2006 and 2007.",
+     "quote": "A study of the catch composition of a cooperative fishery practiced between cast-net fishermen and Irrawaddy dolphins (Orcaella brevirostris) in the Ayeyarwady River, Myanmar, was conducted at fishing grounds near Myay Zun, Indown, The' Kyun and Hsithe during November and December 2006 and 2007",
+     "quote_en": null,
+     "source": {
+      "title": "FAO AGRIS record: catch composition of cooperative cast-net fishery (Smith et al. 2009)",
+      "url": "https://agris.fao.org/search/ru/records/65de62786eef00c2cea07ed8",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r611",
+   "group_id": "Q1018161-bb77cfa1:r611",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r611",
+     "claim": "Overall fish catch was meagre, partly because the timing of the flow recession was abnormal in both study years.",
+     "quote": "Overall, fish catch could be described as meager, which may partially be explained by the abnormal timing of flow recession during both years",
+     "quote_en": null,
+     "source": {
+      "title": "FAO AGRIS record: catch composition of cooperative cast-net fishery (Smith et al. 2009)",
+      "url": "https://agris.fao.org/search/ru/records/65de62786eef00c2cea07ed8",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "Q1018161-bb77cfa1:r006",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r006",
+     "claim": "The river carries fine silt and fertile sediment downstream, which keeps the water turbid and replenishes the soils.",
+     "quote": "Because the Yangon River is only a minor channel, the flow of water is insufficient to prevent Yangon Harbour from silting up, and dredging is necessary. The relief of the delta's landscape is low but not flat. The soils consist of fine silt, which is replenished continuously by fertile alluvium carried downstream by the river",
+     "quote_en": null,
+     "source": {
+      "title": "Irrawaddy River",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irrawaddy_River&oldid=1390561564",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r050",
+   "group_id": "Q1018161-bb77cfa1:r050",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r050",
+     "claim": "The Irrawaddy (called the Ayerwaddy in the passage) is very wide near Mingun and its water is muddy, though the passage does not connect this to dolphins or fishing.",
+     "quote": "There is not much to see as you float down the river as it is very wide so you won’t see villages at the side etc, just plenty of muddy river water and hundreds of boats",
+     "quote_en": null,
+     "source": {
+      "title": "Mingun and the unfinished pagoda",
+      "url": "http://myanmartravelblog.com/mingun-and-the-unfinished-pagoda",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r618",
+   "group_id": "Q1018161-bb77cfa1:r618",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r618",
+     "claim": "The Irrawaddy dolphin is a critically endangered species that lives in the murky waters of rivers and estuaries.",
+     "quote": "The Irrawaddy Dolphin is a critically endangered species that inhabits murky waters of rivers and estuaries in Southeast and South Asia",
+     "quote_en": null,
+     "source": {
+      "title": "WCS Myanmar: Irrawaddy Dolphin Conservation",
+      "url": "https://programs.wcs.org/myanmar/Wildlife/Dolphin.aspx",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r617",
+   "group_id": "Q1018161-bb77cfa1:r617",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r617",
+     "claim": "Irrawaddy dolphins use echolocation, like bats, to find fish, navigate and interact with each other.",
+     "quote": "Similar to bats and other dolphins, the Irrawaddy dolphin uses echolocation to find fish, navigate and interact with each other",
+     "quote_en": null,
+     "source": {
+      "title": "WCS Myanmar: Irrawaddy Dolphin Conservation",
+      "url": "https://programs.wcs.org/myanmar/Wildlife/Dolphin.aspx",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r393",
+   "group_id": "Q1018161-bb77cfa1:r393",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r393",
+     "claim": "The cooperative method places fishermen on a riverbank or sandbank while dolphins work the mid-river, herding fish toward the boats and the bank.",
+     "quote": "The main strategy of cooperative fishing technique with Irrawaddy dolphin is: fishermen are positioned at a \nriver-bank or sand-bank side while dolphins are positioned at mid-water side of the river in order to trap fishes \nagainst the fishing boat(s) and river/sand bank",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r480",
+   "group_id": "Q1018161-bb77cfa1:r480",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r480",
+     "claim": "When the dolphins accept the calls they swim in semicircles to herd fish toward the boats, while other dolphins wait farther out to stop fish escaping.",
+     "quote": "When the dolphins accept the fishermen’s calls, they swim in semi-circles, herding the fish. When a decent amount of fish are driven close to the boats, the dolphins wave their tails, signaling that it is time for the fishermen to cast their nets. Other dolphins wait further out to prevent fish from escaping",
+     "quote_en": null,
+     "source": {
+      "title": "Dolphins need lifeline (The Irrawaddy)",
+      "url": "https://www.irrawaddy.com/magazine/dolphins-need-lifeline.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r1096",
+   "group_id": "Q1018161-bb77cfa1:r1096",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r1096",
+     "claim": "Dolphins spit water to herd fish into tight groups so they are easier to catch.",
+     "quote": "Irrawaddy dolphins also have a quirky trick—they spit water. It’s not just for fun, though. They use it to herd fish into tight groups so they’re easier to catch",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic 2025",
+      "url": "https://www.nationalgeographic.com/animals/article/irrawaddy-dolphin-disappearing",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r610",
+   "group_id": "Q1018161-bb77cfa1:r610",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r610",
+     "claim": "The main difference was that non-cooperative casts came up empty far more often (68.3% in 2006 and 71.3% in 2007) than cooperative casts (13.7% in 2006 and 31.6% in 2007).",
+     "quote": "These analyses indicated that catch per cast, defined by the number of fish, their weight and economic value, was higher (Mann-Whitney P \\<0.001) during both 2006 (about double for all parameters) and 2007 (about triple for all parameters) while the dolphins were cooperating with fishermen. Differences in catch between cooperative and non-cooperative net casts were primarily explained by the much higher frequency of empty catches (Chi-square P \\<0.001, df=3 during both 2006 and 2007) recorded during non-cooperative casts (68.3% and 71.3% in 2006 and 2007, respectively) versus cooperative casts (13.7% and 31.6% in 2006 and 2007, respectively)",
+     "quote_en": null,
+     "source": {
+      "title": "FAO AGRIS record: catch composition of cooperative cast-net fishery (Smith et al. 2009)",
+      "url": "https://agris.fao.org/search/ru/records/65de62786eef00c2cea07ed8",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r384",
+   "group_id": "Q1018161-bb77cfa1:r384",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r384",
+     "claim": "Fishers and dolphins communicate during fishing: fishers use a pin, net, paddle and mouth, while dolphins signal by aerial displays of their body parts.",
+     "quote": "During the cooperative fishing, fishermen and dolphins communicate with each other. Fishermen use conical \nwooden pin (Fig. 3), castnet (Fig. 4), paddle (Fig. 5 and 6), and mouth whereas dolphins send signals to the \nfishermen by aerial display of its body parts during the cooperative fishing",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r380",
+   "group_id": "Q1018161-bb77cfa1:r380",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r380",
+     "claim": "Each cooperative fishing boat carries two fishers: a net man at the bow who throws the net and a rower at the stern.",
+     "quote": "RESULTS \nFISHING WITH IRRAWADDY DOLPHIN \nThe dolphins help only in castnet fishing. There are two fishermen in a boat. Net man took position at bow and \nrower took position at stern",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r422",
+   "group_id": "Q1018161-bb77cfa1:r422",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r422",
+     "claim": "A series of short drum-roll-like strikes on the boat with a conical wooden pin means come and help.",
+     "quote": "This sound, trat tat tat tat...., like a \nseries of short-pulsed decrescendo \ndrum rolls, is made by striking on a \nside of boat with a conical wooden \npin",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r421",
+   "group_id": "Q1018161-bb77cfa1:r421",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r421",
+     "claim": "Fishermen make a guttural call by mouth, which signals come and help, and that they are fishing and ready.",
+     "quote": "Fishermen make this sound \n(Karururu..) by his mouth",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r427",
+   "group_id": "Q1018161-bb77cfa1:r427",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r427",
+     "claim": "A dolphin slapping the water with its fluke means it is herding fish and to get ready.",
+     "quote": "Slapping Dolphin slaps water surface with its \nfluke. \nDolphin is herding fish",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r424",
+   "group_id": "Q1018161-bb77cfa1:r424",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r424",
+     "claim": "Fishermen chop the water surface with a paddle edge to tell dolphins they are not ready to throw yet and to show up where the dolphins are.",
+     "quote": "Not ready to throw yet",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r394",
+   "group_id": "Q1018161-bb77cfa1:r394",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r394",
+     "claim": "A dolphin herds fish and drives them toward a fishing boat with a forceful sideways sweep of its half-submerged tail fluke, positioned at a net-throwing distance.",
+     "quote": "(2) Fishing phase \nIn this phase, the dolphins respond to the fishermen call with their fluke signal and engage in fishing. Dolphins \nherd fish and then drive them towards a fishing boat by a forceful lateral wave of halfway-submerged fluke in \nthe direction of a fishing boat at a net-throw distance",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r429",
+   "group_id": "Q1018161-bb77cfa1:r429",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r429",
+     "claim": "A strong fluke wave means the dolphin can control a shoal and the fish are big, signalling the fishers to throw the net.",
+     "quote": "Strong fluke \nwave \nDolphin waves its fluke like a fish \nstrongly. \n1. Able to control a shoal of fish",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r504",
+   "group_id": "Q1018161-bb77cfa1:r504",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r504",
+     "claim": "The dolphins take their share of the catch themselves by snapping up fish that escape the net as it is hauled in, rather than being fed by the fishers.",
+     "quote": "The dolphins take their share of the catch by snapping up fish that try to wriggle free from the net as it's pulled up",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r859",
+   "group_id": "Q1018161-bb77cfa1:r859",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r859",
+     "claim": "Dolphins are thought to find it easier to reach fish schools that are disrupted by barriers or fishing gear, though this benefit has not been precisely measured.",
+     "quote": "While precise benefits are yet to be quantified, honeyguides rarely have access to beeswax without human intervention (Isack & Reyer, 1989), and it is hypothesized that dolphins are more easily able to access fish schools disrupted by barriers or fishing gear (Simões‐Lopes et al., 1998; M.C. & F.G.D.‐J., unpublished data)",
+     "quote_en": null,
+     "source": {
+      "title": "Review on cooperative fishing/cultural transmission (PMC9540276)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r557",
+   "group_id": "Q1018161-bb77cfa1:r557",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r557",
+     "claim": "Once the net is cast, the dolphins dart around its edges and snatch fish that try to escape.",
+     "quote": "The dolphins dart around the edges as it sinks to the bottom, snatching up tiny fish trying to escape",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r392",
+   "group_id": "Q1018161-bb77cfa1:r392",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r392",
+     "claim": "Dolphins keep helping only as long as they stay interested, so several throws can follow from one encounter.",
+     "quote": "Dolphins render their help not just for one throw. Several throws can be done as \nlong as the dolphins are attracted and interested in cooperation",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r397",
+   "group_id": "Q1018161-bb77cfa1:r397",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r397",
+     "claim": "In the terminating phase the dolphins lose interest and swim away, or the fishermen stop signalling, and the partnership ends.",
+     "quote": "(3) Terminating phase. \nIn this phase, dolphins show no more interest in cooperative fishing by neglecting the fishermen’s signals and \nswim away, or fishermen stop sending signals to dolphins",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r531",
+   "group_id": "Q1018161-bb77cfa1:r531",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r531",
+     "claim": "Records show that cooperative fishing with dolphins has been practised in Myanmar for at least 150 years.",
+     "quote": "Records show that cooperative fishing with dolphins has been going on in Myanmar for at least 150 years",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r1000",
+   "group_id": "Q1018161-bb77cfa1:r1000",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r1000",
+     "claim": "An 1879 report described fishers taking rival fishers to native courts to claim a share of fish from nets that their own dolphin had helped fill.",
+     "quote": "The fishermen attempt to gain the attention of the dolphins through various efforts such as using a cone-shaped wooden stick to drum the side of their canoes, striking their paddles to the surface of the water, jingling their nets, or making calls that sound turkey-like. A pod of dolphins that agrees to work alongside the fisherman will entrap a school of fish in a semicircle, guiding them towards the boat.\\[32\\] In return, the dolphins are rewarded with some of the fishers' bycatch.\\[33\\] Historically, Irrawaddy River fishers claimed particular dolphins were associated with individual fishing villages and chased fish into their nets. An 1879 report indicated legal claims were frequently brought into native courts by fishers to recover a share of the fish from the nets of a rival fisher that the plaintiff's dolphin was claimed to have helped fill.\\[8\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Irrawaddy dolphin – Wikipedia",
+      "url": "https://EN.wikipedia.com/wiki/Irrawaddy_dolphin",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r999",
+   "group_id": "Q1018161-bb77cfa1:r999",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r999",
+     "claim": "Historically, Irrawaddy River fishers believed particular dolphins belonged to individual fishing villages and chased fish into their nets.",
+     "quote": "Historically, Irrawaddy River fishers claimed particular dolphins were associated with individual fishing villages and chased fish into their nets",
+     "quote_en": null,
+     "source": {
+      "title": "Irrawaddy dolphin – Wikipedia",
+      "url": "https://EN.wikipedia.com/wiki/Irrawaddy_dolphin",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r577",
+   "group_id": "Q1018161-bb77cfa1:r577",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r577",
+     "claim": "The local origin story says a dolphin promised a fisherman's wife, who was worried about feeding her family, that the dolphins would help the fishers if the fishers would protect the dolphins.",
+     "quote": "The local origin myth tells of a fisherman’s wife crying on the riverbank, worried about how to feed her family when there were so few fish. Seeing her distress, a dolphin approached and promised her that they would help the fishermen, but only so long as the fishermen promised to protect the dolphins in return",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r444",
+   "group_id": "Q1018161-bb77cfa1:r444",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r444",
+     "claim": "The fisherman learned the practice from his brother and uncle, so it is passed down through family.",
+     "quote": "Thin Myu, 44, says he thinks it started in the times of his great-grandfather, who was a fisherman as well. Mr. Thin Myu said he had learned how to fish with dolphins from his brother and uncle",
+     "quote_en": null,
+     "source": {
+      "title": "Fragile partnership: dolphins help catch fish in Myanmar",
+      "url": "https://pulitzercenter.org/reporting/fragile-partnership-dolphins-help-catch-fish-myanmar",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r848",
+   "group_id": "Q1018161-bb77cfa1:r848",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r848",
+     "claim": "Dolphins learn to cooperate with fishers socially, both from their mothers and from peer dolphins.",
+     "quote": "Dolphins socially learn how to cooperate with fishers, both vertically (from their mothers; Simões‐Lopes et al., 1998) and horizontally (from their peers; Daura‐Jorge et al., 2012; Simões‐Lopes et al., 2016)",
+     "quote_en": null,
+     "source": {
+      "title": "Review on cooperative fishing/cultural transmission (PMC9540276)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r1099",
+   "group_id": "Q1018161-bb77cfa1:r1099",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r1099",
+     "claim": "Electro-fishing stuns fish with electric current, which depletes the fish dolphins rely on and can injure or kill the dolphins themselves.",
+     "quote": "These rivers and coastal areas are often close to intense human activity, so in addition to gill nets, they face additional threats from pollution, habitat degradation from reduced or altered freshwater flows due to dams and embankments, coal-carrying ships, and illegal \"electro-fishing\"—a practice in which fishers send electric currents through the water to stun fish. This not only depletes the fish populations that dolphins rely on, but it can also injure or kill the dolphins themselves",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic 2025",
+      "url": "https://www.nationalgeographic.com/animals/article/irrawaddy-dolphin-disappearing",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r484",
+   "group_id": "Q1018161-bb77cfa1:r484",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r484",
+     "claim": "In electro-fishing, when dolphins signal a cast, fishers put high-voltage iron rods in the water, stunning fish that float up, and the current can kill nearby dolphins instantly or later.",
+     "quote": "Some fishermen that practice electro-fishing also use the dolphins to herd fish. When the dolphins give the signal to cast a net, the fishermen place high-voltage powered iron rods into the water instead, causing shocked fish to float to the surface.\n\nThe electric current is strong enough to kill some dolphins—that are often just meters from the school of fish—instantly, while others die later",
+     "quote_en": null,
+     "source": {
+      "title": "Dolphins need lifeline (The Irrawaddy)",
+      "url": "https://www.irrawaddy.com/magazine/dolphins-need-lifeline.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r483",
+   "group_id": "Q1018161-bb77cfa1:r483",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r483",
+     "claim": "Dolphins became afraid of fishers because electro-fishers had used the same dolphin-herding method with high-voltage shockers that kill fish and hurt dolphins.",
+     "quote": "They call the dolphins to herd the school of fish like we do. But instead of casting the net on the school, they use the high-voltage electric shockers to kill the fish and that also hurts the dolphins,” he explained. “That’s why the dolphins are \\[now\\] afraid to approach the fishermen’s boa",
+     "quote_en": null,
+     "source": {
+      "title": "Dolphins need lifeline (The Irrawaddy)",
+      "url": "https://www.irrawaddy.com/magazine/dolphins-need-lifeline.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r415",
+   "group_id": "Q1018161-bb77cfa1:r415",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r415",
+     "claim": "Electric fishing (battery fishing) has made dolphins hard to call into cast-net cooperation.",
+     "quote": "Regarding cooperative fishing, dolphins are now difficult to call to take part in castnet fishing because of the bad \nelectric fishing practice",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r627",
+   "group_id": "Q1018161-bb77cfa1:r627",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r627",
+     "claim": "The Ayeyawady Dolphin Protected Area was set up in December 2005 as Myanmar's first national aquatic protected area, by the Department of Fisheries with WCS support.",
+     "quote": "In December 2005, the Ayeyawady Dolphin Protected Area (ADPA) was established as the first national aquatic protected area in Myanmar by the Department of Fisheries, with support from WCS, to protect this critically endangered species and a biologically unique human-dolphin cooperative fishery",
+     "quote_en": null,
+     "source": {
+      "title": "WCS Myanmar: Irrawaddy Dolphin Conservation",
+      "url": "https://programs.wcs.org/myanmar/Wildlife/Dolphin.aspx",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r588",
+   "group_id": "Q1018161-bb77cfa1:r588",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r588",
+     "claim": "WCS and the government together run two patrols per month, but shortages of equipment and funding limit how well they work.",
+     "quote": "WCS and the government are currently running two patrols per month, but equipment shortages and funding limit their effectiveness",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r546",
+   "group_id": "Q1018161-bb77cfa1:r546",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r546",
+     "claim": "Electro-fishing gangs now work in teams of up to a dozen boats with bigger engines that can outrun river police and conservation patrols.",
+     "quote": "Electro-fishing gangs, ever more brazen, have begun working in teams of up to a dozen boats, equipped with bigger engines, that can easily outrun river police and conservation patrols",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r574",
+   "group_id": "Q1018161-bb77cfa1:r574",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r574",
+     "claim": "Only about 65 fishers in the Mandalay area still know how to fish with dolphins, according to WCS.",
+     "quote": "WCS reports that only about 65 fishermen in the Mandalay area still have the knowledge to fish with dolphins",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g145",
+   "group_id": "Q1018161-bb77cfa1:g145",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g145",
+     "claim": "Conservation efforts for the Irrawaddy dolphin are still underway according to the Native Species Conservation & Identification group, but security problems from the conflict that began with the 2021 military coup uprising make them difficult.",
+     "quote": "The Native Species Conservation & Identification told DVB that conservation efforts for the Irrawaddy dolphin are underway, but remains a challenge due to security issues because of the conflict since the uprising to the 2021 military coup began",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar’s Irrawaddy dolphins at 'grave' risk of extinction",
+      "url": "https://english.dvb.no/myanmars-irrawaddy-dolphins-in-grave-risk-of-extinction/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g161",
+   "group_id": "Q1018161-bb77cfa1:g161",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g161",
+     "claim": "Following the 2021 coup, conservation organizations can no longer safely access the dolphin protection zones.",
+     "quote": "Following the 2021 coup, conservation organizations can no longer safely access dolphin protection zones",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g152",
+   "group_id": "Q1018161-bb77cfa1:g152",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g152",
+     "claim": "The most recent count was in June 2020, when the number rose slightly to 79, and no documentation has been carried out since then.",
+     "quote": "In June 2020, this number increased slightly to 79. No documentation of the dolphins has been carried out since then",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar’s Irrawaddy dolphins at 'grave' risk of extinction",
+      "url": "https://english.dvb.no/myanmars-irrawaddy-dolphins-in-grave-risk-of-extinction/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g165",
+   "group_id": "Q1018161-bb77cfa1:g165",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g165",
+     "claim": "Aung San's village was largely burned, leaving only about 20 of its roughly 500 homes, and he now lives on a sandbank across a stream from it.",
+     "quote": "U Aung San has been able to return to his village for only a few months after crossing the river last year and fleeing to Sagaing Township. However, the threat of military forces and jet fighters prevented him from staying. Now, he lives on a sandbank across a stream from what remains of his village, where most of the 500 homes were burned, leaving only about 20 homes remaining",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g172",
+   "group_id": "Q1018161-bb77cfa1:g172",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g172",
+     "claim": "Aung San, a fisherman in his fifties, described how the dolphin raised its tail to signal when to cast the net, and that fish could be caught in piles before the coup.",
+     "quote": "The fish can always be caught in piles.  It’s easy.  Some even weigh 24, 25, or 28 pounds per fish*,” he said",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g173",
+   "group_id": "Q1018161-bb77cfa1:g173",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g173",
+     "claim": "Aung San lives in Irrawaddy Dolphin Protected Area No.1 in Mattaya Township, Mandalay Region, where he fishes with dolphins.",
+     "quote": "He lives in the Irrawaddy Dolphin Protected Area No.1, located in Mattaya Township, Mandalay Region",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g169",
+   "group_id": "Q1018161-bb77cfa1:g169",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g169",
+     "claim": "Fishing with dolphins has become much harder; the dolphins now come far less easily than before the coup.",
+     "quote": "This nostalgic scene belongs to the past – before the military coup in 2021. Nowadays each time Aung San goes to the river, the dolphins come far less easily",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g184",
+   "group_id": "Q1018161-bb77cfa1:g184",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g184",
+     "claim": "The alliance continues in villages across central Myanmar, where fishers and dolphins work together rather than using modern fishing tools.",
+     "quote": "In villages across central Myanmar, this unique alliance endures: fishers and dolphins work together to catch fish, bound by mutual understanding rather than the tools of modern fishing, turning a century-old bond into a sustainable way of life for river communities",
+     "quote_en": null,
+     "source": {
+      "title": "Century-old cooperation: Irrawaddy dolphins help Myanmar communities harvest fish, boost tourism",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/23/century-old-cooperation-irrawaddy-dolphins-help-myanmar-communities-harvest-fish-boost-tourism",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g185",
+   "group_id": "Q1018161-bb77cfa1:g185",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g185",
+     "claim": "Maung Lay, 67, from Sin Kyun Village in Madaya Township, Mandalay Region, began fishing with dolphins in 1984.",
+     "quote": "For local fishers like Maung Lay, 67, from Sin Kyun Village in Madaya Township of the Mandalay Region, the bond with dolphins is deeply personal, as he began fishing with the help of Irrawaddy dolphins in 1984",
+     "quote_en": null,
+     "source": {
+      "title": "Century-old cooperation: Irrawaddy dolphins help Myanmar communities harvest fish, boost tourism",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/23/century-old-cooperation-irrawaddy-dolphins-help-myanmar-communities-harvest-fish-boost-tourism",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g189",
+   "group_id": "Q1018161-bb77cfa1:g189",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g189",
+     "claim": "Maung Lay now leads training in villages across Mandalay and Sagaing regions on protecting dolphins, communicating with them, and cooperative fishing.",
+     "quote": "Now a fisher leader, Maung Lay provides training in villages across Mandalay and Sagaing regions, teaching fishers how to protect Irrawaddy dolphins, communicate with them and practice cooperative fishing",
+     "quote_en": null,
+     "source": {
+      "title": "Century-old cooperation: Irrawaddy dolphins help Myanmar communities harvest fish, boost tourism",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/23/century-old-cooperation-irrawaddy-dolphins-help-myanmar-communities-harvest-fish-boost-tourism",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r609",
+   "group_id": "Q1018161-bb77cfa1:r609",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r609",
+     "claim": "Catch per cast, measured by number of fish, their weight and economic value, was higher when dolphins were cooperating, about double in 2006 and about triple in 2007, with the difference statistically significant.",
+     "quote": "These analyses indicated that catch per cast, defined by the number of fish, their weight and economic value, was higher (Mann-Whitney P \\<0.001) during both 2006 (about double for all parameters) and 2007 (about triple for all parameters) while the dolphins were cooperating with fishermen",
+     "quote_en": null,
+     "source": {
+      "title": "FAO AGRIS record: catch composition of cooperative cast-net fishery (Smith et al. 2009)",
+      "url": "https://agris.fao.org/search/ru/records/65de62786eef00c2cea07ed8",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r607",
+   "group_id": "Q1018161-bb77cfa1:r607",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r607",
+     "claim": "Researchers recorded 4,139 fish from 42 species plus five crustaceans across 1,099 net casts made in 33 fishing sessions.",
+     "quote": "A total of 4139 fish from 42 species and five crustaceans from a single species were recorded in 1099 net casts made during 33 fishing sessions",
+     "quote_en": null,
+     "source": {
+      "title": "FAO AGRIS record: catch composition of cooperative cast-net fishery (Smith et al. 2009)",
+      "url": "https://agris.fao.org/search/ru/records/65de62786eef00c2cea07ed8",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r1116",
+   "group_id": "Q1018161-bb77cfa1:r1116",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r1116",
+     "claim": "Fishers with cast nets generally have a friendly relationship with the dolphins, but not every part of the river is as hospitable.",
+     "quote": "While these fishers and their cast nets generally have a friendly relationship with the dolphins, not everywhere in the river is as hospitable",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic 2025",
+      "url": "https://www.nationalgeographic.com/animals/article/irrawaddy-dolphin-disappearing",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r404",
+   "group_id": "Q1018161-bb77cfa1:r404",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r404",
+     "claim": "Gillnets are a documented killer of dolphins: 12 of 26 dead dolphins reported in 2001–2013 in the upper Ayeyawady were confirmed caught in gillnets.",
+     "quote": "Accidental killing of the Irrawaddy dolphins in upper reaches of the Ayeyawady River has been reported and it \nwas found that 12 out of 26 dead dolphins reported between 2001-2013 were confirmed caught in gill nets",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r408",
+   "group_id": "Q1018161-bb77cfa1:r408",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r408",
+     "claim": "The 2005 notification bans gillnets obstructing the watercourse, bank-to-bank gillnets, and driftnets longer than 300 feet, and requires gaps of more than 600 feet between nets.",
+     "quote": "Driftnet longer than 300 feet \n4. Fishing implements and fishing methods that prohibited by the Department of Fisheries from time to time. \nIt is stipulated that fishermen shall make a gap more than 600 feet between net by net which are not the \nprohibited implement",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r414",
+   "group_id": "Q1018161-bb77cfa1:r414",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r414",
+     "claim": "Fishermen must release any dolphin accidentally caught in their net alive and without delay.",
+     "quote": "It also instructs that in the case of the dolphin being accidentally caught by fishing \nnet, fishermen shall release them alive without delay",
+     "quote_en": null,
+     "source": {
+      "title": "Kyoto Univ. repository paper on Irrawaddy dolphin cooperative fishing",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b604f2a7-a7d1-405d-9e6e-918bb7ae11cd/content",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r455",
+   "group_id": "Q1018161-bb77cfa1:r455",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r455",
+     "claim": "Irrawaddy dolphins also live in Bangladesh and Indonesia, but only the Myanmar population has been documented cooperating with people, which is one of the few known cases of human and wild animal cooperation.",
+     "quote": "Thin Myu is one of a few dozen fishermen left in Myanmar who know how to cooperate with Irrawaddy dolphins to fill their nets. Dwindling numbers of the endangered dolphins live in freshwater rivers and bays, including in Bangladesh and Indonesia, but only the population in Myanmar has been definitively documented as cooperating with humans. It is one of the few known instances of cooperation between humans and wild animals in the world",
+     "quote_en": null,
+     "source": {
+      "title": "Fragile partnership: dolphins help catch fish in Myanmar",
+      "url": "https://pulitzercenter.org/reporting/fragile-partnership-dolphins-help-catch-fish-myanmar",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r235",
+   "group_id": "Q1018161-bb77cfa1:r235",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r235",
+     "claim": "In Laguna, dolphins herd mullet schools toward a fishers' barrier on the shore and wait for a stereotyped body cue (tail slap, head slap, back presentation, or partial emersion).",
+     "quote": "In Laguna, there is a resident population of bottlenose dolphins (\\~ 60 individuals) \\[16\\], in which some individuals specialized in foraging with net-casting artisanal fishers \\[17\\]. Dolphins herd mullet schools toward a fishers’ barrier on the shore awaiting a “stereotyped” behavioral cue by the dolphins—tail slap, head slap, back presentation, or partial emersion \\[18\\]",
+     "quote_en": null,
+     "source": {
+      "title": "The ability of artisanal fishers to recognize the dolphins they cooperate with",
+      "url": "https://doi.org/10.1186/s13002-020-00383-3",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r236",
+   "group_id": "Q1018161-bb77cfa1:r236",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r236",
+     "claim": "Fishers treat the dolphins' cue as the signal to cast their nets.",
+     "quote": "In Laguna, there is a resident population of bottlenose dolphins (\\~ 60 individuals) \\[16\\], in which some individuals specialized in foraging with net-casting artisanal fishers \\[17\\]. Dolphins herd mullet schools toward a fishers’ barrier on the shore awaiting a “stereotyped” behavioral cue by the dolphins—tail slap, head slap, back presentation, or partial emersion \\[18\\]. Such cues are understood by the fishers as the right moment to cast their nets",
+     "quote_en": null,
+     "source": {
+      "title": "The ability of artisanal fishers to recognize the dolphins they cooperate with",
+      "url": "https://doi.org/10.1186/s13002-020-00383-3",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r940",
+   "group_id": "Q1018161-bb77cfa1:r940",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r940",
+     "claim": "Studies describe dolphins cooperating with artisanal fishers in Laguna, Santa Catarina, in southern Brazil.",
+     "quote": "Good dolphins”, fishes and fishermen: About the conjoint fishing in Laguna (Santa Catarina, Brazil)",
+     "quote_en": null,
+     "source": {
+      "title": "Review on cooperative fishing/cultural transmission (PMC9540276)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r242",
+   "group_id": "Q1018161-bb77cfa1:r242",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r242",
+     "claim": "The Roman naturalist Pliny the Elder described a cooperative hunt between fishers and dolphins during the mullet season in southern France around 70 A.D.",
+     "quote": "One of the first reports was done by the Roman naturalist Pliny the Elder (A.D. 32–79), who described a cooperative hunt between fishers and dolphins during the mullet season in southern France *circa* 70 A.D. \\[10\\]",
+     "quote_en": null,
+     "source": {
+      "title": "The ability of artisanal fishers to recognize the dolphins they cooperate with",
+      "url": "https://doi.org/10.1186/s13002-020-00383-3",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r899",
+   "group_id": "Q1018161-bb77cfa1:r899",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r899",
+     "claim": "Dolphin cooperation with fishers in Moreton Bay, Australia, reportedly disappeared after European settlers deliberately killed a dolphin.",
+     "quote": "Cooperation with Indo‐Pacific bottlenose dolphins (*Tursiops aduncus*) in Moreton Bay, Australia, reportedly disappeared because European settlers deliberately killed a dolphin, extinguishing the dolphin population's motivation to cooperate (Neil, 2002)",
+     "quote_en": null,
+     "source": {
+      "title": "Review on cooperative fishing/cultural transmission (PMC9540276)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540276",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r580",
+   "group_id": "Q1018161-bb77cfa1:r580",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r580",
+     "claim": "The catch is mostly tiny fish, a few inches long, some slender and some like small puffer fish.",
+     "quote": "Some are long and slender, others resemble tiny puffer fish, but each is no more than a few inches long",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r581",
+   "group_id": "Q1018161-bb77cfa1:r581",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r581",
+     "claim": "These small fish are an important food source for local people, who often fry them whole and eat them with rice.",
+     "quote": "Myanmar has the largest number of small-scale fisheries in the world, accounting for 8 percent of the nation’s GDP. Though tiny, these fish form a critical source of food for local people, who often eat them fried whole and mixed with rice",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r458",
+   "group_id": "Q1018161-bb77cfa1:r458",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r458",
+     "claim": "Fishers keep part of the catch for their families and sell the excess at market on better days, while a small catch may be only a few fish.",
+     "quote": "Mr. Thin Myu yanked a half-dozen small fish from the net, not yet enough for a full meal for his family. On better days, he would sell his excess catch at the market",
+     "quote_en": null,
+     "source": {
+      "title": "Fragile partnership: dolphins help catch fish in Myanmar",
+      "url": "https://pulitzercenter.org/reporting/fragile-partnership-dolphins-help-catch-fish-myanmar",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g135",
+   "group_id": "Q1018161-bb77cfa1:g135",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g135",
+     "claim": "The UK travel advice advises against all travel to Sagaing Region, which it lists among the border areas.",
+     "quote": "FCDO advises against all travel to the following border areas: Kachin State, Chin State, Kayah State, Kayin State, Sagaing Region, Rakhine State, Shan State North and Tanintharyi Region (excluding Myeik township, and the archipelago and townships south of Tanintharyi township)",
+     "quote_en": null,
+     "source": {
+      "title": "Regional risks",
+      "url": "https://www.gov.uk/foreign-travel-advice/myanmar/regional-risks",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g139",
+   "group_id": "Q1018161-bb77cfa1:g139",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g139",
+     "claim": "Myanmar has suffered prolonged internal conflicts involving many ethnic armed organisations and other armed groups, and violence is severe and unpredictable.",
+     "quote": "Myanmar has suffered from prolonged internal conflicts, involving a number of ethnic armed organisations and other armed groups across the country. Violence is severe and the situation is unpredictable",
+     "quote_en": null,
+     "source": {
+      "title": "Regional risks",
+      "url": "https://www.gov.uk/foreign-travel-advice/myanmar/regional-risks",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v001",
+   "group_id": "Q1018161-bb77cfa1:v001",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:v001",
+     "claim": "Mingun is a village tract in Sagaing Township, Sagaing Region, in north-west Myanmar, about 11 km up the Ayeyarwady River on the west bank from Mandalay.",
+     "quote": "Mingun (Burmese: မင်းကွန်းမြို့, MLCTS: mang: kwan mrui. [mɪ́ɰ̃ɡʊ́ɰ̃ mjo̰]) is a village tract in Sagaing Township of Sagaing Region, north-west Myanmar, located 11 km up the Ayeyarwady River on the west bank from Mandalay. Its main attraction is the ruined Mingun Pahtodawgyi",
+     "quote_en": null,
+     "source": {
+      "title": "Mingun",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mingun&oldid=1380716316",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g142",
+   "group_id": "Q1018161-bb77cfa1:g142",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g142",
+     "claim": "The FCDO advises against all travel to North Mandalay Region, specifically the townships north of Mandalay City and Pyin Oo Lwin.",
+     "quote": "North Mandalay Region; the townships north of Mandalay City and Pyin Oo Lwin",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar travel advice",
+      "url": "https://www.gov.uk/foreign-travel-advice/myanmar",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g158",
+   "group_id": "Q1018161-bb77cfa1:g158",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g158",
+     "claim": "Before the 2021 coup, the dolphin conservation zone drew about 1,000 international visitors a year, which supported jobs and income for young people, fishers and vendors.",
+     "quote": "Before the 2021 coup, the Irrawaddy Dolphin Conservation Zone supported a thriving tourism industry, attracting approximately 1,000 international visitors each year",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g160",
+   "group_id": "Q1018161-bb77cfa1:g160",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g160",
+     "claim": "After the coup, tourism stopped and conservation efforts were left struggling to survive.",
+     "quote": "However, after the coup, tourism ceased, leaving conservation efforts struggling for survival",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g168",
+   "group_id": "Q1018161-bb77cfa1:g168",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g168",
+     "claim": "The military authorities announced renewed dolphin-watching tours, but locals and visitors remain wary of the area.",
+     "quote": "While the coup’s military authorities announced renewed dolphin-watching tours earlier this year, locals and visitors alike remain wary of the area",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g153",
+   "group_id": "Q1018161-bb77cfa1:g153",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g153",
+     "claim": "The last dolphin census, in 2020, counted 79 living dolphins; it was run by conservation organizations and the Fisheries Department.",
+     "quote": "79 living dolphins were observed in 2020 a census conducted by conservation organizations and the Fisheries Department",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r691",
+   "group_id": "Q1018161-bb77cfa1:r691",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r691",
+     "claim": "Dolphin deaths have been recorded since 2009, and 2020 had eight deaths, the highest single-year count on record.",
+     "quote": "Direct count \nabundance surveys, which have been conducted annually since 2011, indicate a relatively \nstable aggregate population over this period. Dolphin mortality has been monitored since \n2009. Eight deaths were recorded in 2020, which is the highest single-year number on \nrecord",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r692",
+   "group_id": "Q1018161-bb77cfa1:r692",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r692",
+     "claim": "The 2020 rise in dolphin deaths is thought to come from more fishing during the economic hardship of the Covid-19 pandemic.",
+     "quote": "Dolphin mortality has been monitored since \n2009. Eight deaths were recorded in 2020, which is the highest single-year number on \nrecord. It is thought that the apparent increase in mortality in 2020 is a result of increased \nfishing due to the economic challenges related to the Covid-19 pandemic",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g154",
+   "group_id": "Q1018161-bb77cfa1:g154",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g154",
+     "claim": "Since the coup, at least six Irrawaddy dolphins have reportedly died amid the chaos.",
+     "quote": "Due to the chaotic situation following the military coup, however, at least six Irrawaddy dolphins have reportedly died",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g156",
+   "group_id": "Q1018161-bb77cfa1:g156",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g156",
+     "claim": "Dolphin deaths are attributed to illegal electrofishing and artillery shelling, along with gunfire, during the conflict.",
+     "quote": "Illegal electrofishing (using electric shocks in the water) and artillery shelling have dominated life over the past three years, and local residents report a resulting and tragic loss of dolphin life",
+     "quote_en": null,
+     "source": {
+      "title": "Unsettled Waters: Irrawaddy Dolphins Caught in the Crossfire",
+      "url": "https://visualrebellion.org/timeline/unsettled-waters-irrawaddy-dolphins-caught-in-the-crossfire",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r816",
+   "group_id": "Q1018161-bb77cfa1:r816",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r816",
+     "claim": "The yearly WCS abundance surveys use direct counts and give no precision estimates, which limits their ability to detect trends.",
+     "quote": "Another concern is that, because they are \nbased on direct counts, the yearly abundance surveys conducted by WCS do not provide \nestimates of precision, and this severely limits their value for detecting patterns and trends",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r817",
+   "group_id": "Q1018161-bb77cfa1:r817",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r817",
+     "claim": "The workshop recommends adding an acoustic detection component to annual abundance surveys, without disrupting the existing visual count series.",
+     "quote": "We recommend \nthat teams conducting annual abundance surveys in the Ayeyarwady incorporate an \nacoustic detection component into their methodology",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r776",
+   "group_id": "Q1018161-bb77cfa1:r776",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r776",
+     "claim": "Electrofishing may threaten dolphins directly and their prey, but its significance is not fully understood and electrocution is hard to confirm by necropsy.",
+     "quote": "The significance of electrofishing, both as a \ndirect threat to dolphins and to their prey, is not yet fully understood and it is difficult to \ndetermine by necropsy if a given death was caused by electrocution (see Thomas et al. \n2019)",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r514",
+   "group_id": "Q1018161-bb77cfa1:r514",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r514",
+     "claim": "Two dolphins found dead in December 2014 showed no sign of net entanglement or toxics, and autopsies pointed to electro-fishing.",
+     "quote": "We saw no injury or sign of them becoming entangled in nets,\" said Kyaw Hlay Thein of the WCS, flicking through photos of the dolphins' carcasses on his cell phone. \"We found no sign of toxics",
+     "quote_en": null,
+     "source": {
+      "title": "National Geographic: Irrawaddy dolphins, electro-fishing, Mandalay",
+      "url": "https://www.nationalgeographic.com/science/article/150217-irrawaddy-dolphins-myanmar-electro-fishing-mandalay",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r820",
+   "group_id": "Q1018161-bb77cfa1:r820",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r820",
+     "claim": "A 2019 study by Thomas et al. examined whether electrofishing really electrocutes dolphins and causes significant deaths, which challenges that assumption.",
+     "quote": "For example, electrofishing has been considered \none of the most critical direct threats to the Ayeyarwady dolphins. However, while \nacknowledging the destructive impacts of electrofishing on riverine fisheries, the recent \npublication by Thomas et al. (2019) on the impacts of this type of fishing analyzed the \nassumption that electric fishing actually leads to electrocution (and is a significant cause of \ndeath) of dolphins (Thomas et al 2019)",
+     "quote_en": null,
+     "source": {
+      "title": "2020 Trinational Irrawaddy Workshop Report (MMC)",
+      "url": "https://www.mmc.gov/wp-content/uploads/2020-Trinational-Irrawaddy-Workshop-Report.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r499",
+   "group_id": "Q1018161-bb77cfa1:r499",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r499",
+     "claim": "Fishers switch off the engine and row with oars after choosing a spot beside the dolphin group, and they work from small motorized wooden boats.",
+     "quote": "In a few small motorized wooden boats, the fishermen headed to the area where about 15 Irrawaddy dolphins were playing. They killed the engine and began rowing with oars after selecting a place to fish alongside the group of dolphins that included two baby calves swimming with their mothers",
+     "quote_en": null,
+     "source": {
+      "title": "Dolphins need lifeline (The Irrawaddy)",
+      "url": "https://www.irrawaddy.com/magazine/dolphins-need-lifeline.html",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r579",
+   "group_id": "Q1018161-bb77cfa1:r579",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r579",
+     "claim": "The fisher throws the net by twisting his whole body, and the net opens in midair and sinks with weights.",
+     "quote": "Just as I wonder what the fishermen are waiting for, one dolphin arches its back and waggles its dorsal fin — a signal. U Kyaw Soe twists his entire body, flinging the net out towards the dolphin",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r583",
+   "group_id": "Q1018161-bb77cfa1:r583",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r583",
+     "claim": "The dolphins favour this western shore away from the construction, and the river has steep, sandy eroding banks.",
+     "quote": "“They’re up here,” says Thant Zin, pointing ahead towards the western shore, where a handful of fishermen pulled their boats against the bank. “The dolphins like it over here, away from the construction",
+     "quote_en": null,
+     "source": {
+      "title": "Electrofishing Threatens A Rare Dolphin-Human Partnership",
+      "url": "https://blog.nature.org/2018/10/24/electrofishing-threatens-a-rare-dolphin-human-partnership/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v199",
+   "group_id": "Q1018161-bb77cfa1:v199",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:v199",
+     "claim": "The dolphins are grey with a blunt forehead and nose, and they surface in a rolling motion and sometimes lift their tail flukes clear of the water when diving.",
+     "quote": "The Irrawaddy Dolphin is a critically endangered species that inhabits murky waters of rivers and estuaries in Southeast and South Asia. This dolphin species is characterized by having a blunt forehead and nose, in contrast to the pointed nose of many oceanic species of dolphin",
+     "quote_en": null,
+     "source": {
+      "title": "WCS Myanmar: Irrawaddy Dolphin Conservation",
+      "url": "https://programs.wcs.org/myanmar/Wildlife/Dolphin.aspx",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v200",
+   "group_id": "Q1018161-bb77cfa1:v200",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:v200",
+     "claim": "The dolphins surface in a rolling fashion and often lift their tail flukes clear of the water for a deep dive.",
+     "quote": "The dolphin surfaces in a rolling fashion and often lifts its flukes (tail fins) clear of the water for a deep dive",
+     "quote_en": null,
+     "source": {
+      "title": "WCS Myanmar: Irrawaddy Dolphin Conservation",
+      "url": "https://programs.wcs.org/myanmar/Wildlife/Dolphin.aspx",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v101",
+   "group_id": "Q1018161-bb77cfa1:v101",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:v101",
+     "claim": "Mandalay has a semi-tropical climate with a dry, cold winter from November to February and a summer from March to May.",
+     "quote": "Mandalay has a semi-tropical climate. Winter (which is dry and cold) lasts from Nov-Feb, and summer lasts from Mar-May",
+     "quote_en": null,
+     "source": {
+      "title": "Wikivoyage: Mandalay",
+      "url": "https://en.wikivoyage.org/wiki/Mandalay",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g144",
+   "group_id": "Q1018161-bb77cfa1:g144",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g144",
+     "claim": "Travel insurance could be invalidated if a traveller goes against FCDO advice.",
+     "quote": "Your travel insurance could be invalidated if you travel against advice from the Foreign, Commonwealth & Development Office (FCDO)",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar travel advice",
+      "url": "https://www.gov.uk/foreign-travel-advice/myanmar",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g143",
+   "group_id": "Q1018161-bb77cfa1:g143",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:g143",
+     "claim": "The FCDO gives as its reason that the conflict in Myanmar is increasingly volatile, the security situation may worsen at short notice, and the military regime can introduce travel restrictions at any time.",
+     "quote": "The conflict is Myanmar is increasingly volatile. The security situation may deteriorate at short notice and the military regime can introduce travel restrictions at any time",
+     "quote_en": null,
+     "source": {
+      "title": "Myanmar travel advice",
+      "url": "https://www.gov.uk/foreign-travel-advice/myanmar",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "Q1018161-bb77cfa1:r015",
+   "claims": [
+    {
+     "claim_id": "Q1018161-bb77cfa1:r015",
+     "claim": "Low water makes some river sectors very shallow, with the shallowest point near 60 centimetres, and ports need separate landing points for low and high water.",
+     "quote": "This variation in water level makes it necessary for ports along the river to have separate landing ports for low- and high-water. Still, low water levels have caused problems for ports along the river, as in the Bamaw–Mandalay–Pyay sectors, the shallowest point is as shallow as 60 centimetres (2.0 ft)",
+     "quote_en": null,
+     "source": {
+      "title": "Irrawaddy River",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irrawaddy_River&oldid=1390561564",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

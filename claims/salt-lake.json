@@ -2,8 +2,8 @@
  "slug": "salt-lake",
  "title": "Why does Kolkata send its sewage to the fish ponds of the East Kolkata Wetlands?",
  "question_id": "gold-salt-lake",
- "content_hash": "cd719358c6396b09",
- "published": "2026-12-20",
+ "content_hash": "d5cdd04e7a63dacd",
+ "published": "2026-12-23",
  "citations": [
   {
    "ref": "r028",
@@ -279,16 +279,6 @@
    ]
   },
   {
-   "ref": "d.salt-lake.climate_annual_rain",
-   "data_fact": "salt-lake:climate_annual_rain",
-   "text": "About 1,620 mm of rain falls here in a normal year (1991–2020)."
-  },
-  {
-   "ref": "d.salt-lake.climate_rainy_months",
-   "data_fact": "salt-lake:climate_rainy_months",
-   "text": "Rainy months (150 mm or more): Jun–Sep. Driest: December."
-  },
-  {
    "ref": "r457",
    "group_id": "gold-salt-lake:r457",
    "claims": [
@@ -308,6 +298,16 @@
      }
     }
    ]
+  },
+  {
+   "ref": "d.salt-lake.climate_annual_rain",
+   "data_fact": "salt-lake:climate_annual_rain",
+   "text": "About 1,620 mm of rain falls here in a normal year (1991–2020)."
+  },
+  {
+   "ref": "d.salt-lake.climate_rainy_months",
+   "data_fact": "salt-lake:climate_rainy_months",
+   "text": "Rainy months (150 mm or more): Jun–Sep. Driest: December."
   },
   {
    "ref": "r480",
@@ -2541,34 +2541,13 @@
    ]
   },
   {
-   "ref": "v145",
-   "group_id": "gold-salt-lake:v145",
+   "ref": "g001",
+   "group_id": "gold-salt-lake:g001",
    "claims": [
     {
-     "claim_id": "gold-salt-lake:v145",
-     "claim": "The wetlands are situated on the eastern edge of Kolkata.",
-     "quote": "The wetlands are located on the eastern edge of Kolkata",
-     "quote_en": null,
-     "source": {
-      "title": "Airial: East Kolkata Wetlands",
-      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
-      "family": "other",
-      "oldid": null,
-      "lang": null,
-      "accessed": "2026-12-20",
-      "archived_url": null
-     }
-    }
-   ]
-  },
-  {
-   "ref": "v108",
-   "group_id": "gold-salt-lake:v108",
-   "claims": [
-    {
-     "claim_id": "gold-salt-lake:v108",
-     "claim": "Visitors can reach the area by taking a taxi or a bus to Salt Lake.",
-     "quote": "To reach the Eastern Wetlands in Kolkata, take public transportation like a taxi or bus to the Salt Lake area",
+     "claim_id": "gold-salt-lake:g001",
+     "claim": "The East Kolkata Wetlands is a Ramsar site located on the eastern outskirts of Kolkata.",
+     "quote": "India is home to wetlands which are also Ramsar sites. Not many people know that Kolkata also has a wetland—the East Kolkata Wetlands (EKW). Designated as a Ramsar site in 2002, it is located on the eastern outskirts of Kolkata, with Salt Lake township on one side and the new Rajarhat township on the other",
      "quote_en": null,
      "source": {
       "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
@@ -2583,13 +2562,13 @@
    ]
   },
   {
-   "ref": "v109",
-   "group_id": "gold-salt-lake:v109",
+   "ref": "g003",
+   "group_id": "gold-salt-lake:g003",
    "claims": [
     {
-     "claim_id": "gold-salt-lake:v109",
-     "claim": "Access is possible via the EM Bypass or VIP Road.",
-     "quote": "You can access it by travelling along the EM Bypass or VIP Road",
+     "claim_id": "gold-salt-lake:g003",
+     "claim": "Visitors can reach the wetlands by taking a bus or taxi to Salt Lake and traveling via the EM Bypass or VIP Road.",
+     "quote": "To reach the Eastern Wetlands in Kolkata, take public transportation like a taxi or bus to the Salt Lake area. Navigate towards Sector V and take the road leading to the East Kolkata Wetlands. You can access it by travelling along the EM Bypass or VIP Road",
      "quote_en": null,
      "source": {
       "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
@@ -2604,17 +2583,38 @@
    ]
   },
   {
-   "ref": "v148",
-   "group_id": "gold-salt-lake:v148",
+   "ref": "g024",
+   "group_id": "gold-salt-lake:g024",
    "claims": [
     {
-     "claim_id": "gold-salt-lake:v148",
-     "claim": "Public transportation is hard to find once inside the wetlands.",
-     "quote": "Public transport is limited within the wetlands themselves",
+     "claim_id": "gold-salt-lake:g024",
+     "claim": "The wetlands feature narrow dirt trails and a network of single-lane, bumpy dirt roads.",
+     "quote": "Hold on,” one of the guides warned, as we entered the wetlands’ network of single-lane, bumpy dirt roads – the city fading behind us",
      "quote_en": null,
      "source": {
-      "title": "Airial: East Kolkata Wetlands",
-      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "title": "Momentum Magazine piece on cycling the Kolkata wetlands",
+      "url": "https://momentummag.com/?p=29112",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g005",
+   "group_id": "gold-salt-lake:g005",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:g005",
+     "claim": "Organisations offer cycling tours to explore the wetlands.",
+     "quote": "Several organisations host walking and cycling tours in the area",
+     "quote_en": null,
+     "source": {
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
       "family": "other",
       "oldid": null,
       "lang": null,
@@ -2625,17 +2625,17 @@
    ]
   },
   {
-   "ref": "v147",
-   "group_id": "gold-salt-lake:v147",
+   "ref": "v104",
+   "group_id": "gold-salt-lake:v104",
    "claims": [
     {
-     "claim_id": "gold-salt-lake:v147",
-     "claim": "Bicycles are a popular way to travel through the area.",
-     "quote": "Cycling is also a popular way to explore the area, with several organized rides taking place",
+     "claim_id": "gold-salt-lake:v104",
+     "claim": "Walking and cycling tours are available through several organizations.",
+     "quote": "Several organisations host walking and cycling tours in the area",
      "quote_en": null,
      "source": {
-      "title": "Airial: East Kolkata Wetlands",
-      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
       "family": "other",
       "oldid": null,
       "lang": null,
@@ -2709,48 +2709,6 @@
    ]
   },
   {
-   "ref": "v150",
-   "group_id": "gold-salt-lake:v150",
-   "claims": [
-    {
-     "claim_id": "gold-salt-lake:v150",
-     "claim": "There are generally no entry tickets for the public to access the wetlands.",
-     "quote": "Generally, there are no specific entry tickets for general access to the wetlands",
-     "quote_en": null,
-     "source": {
-      "title": "Airial: East Kolkata Wetlands",
-      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
-      "family": "other",
-      "oldid": null,
-      "lang": null,
-      "accessed": "2026-12-20",
-      "archived_url": null
-     }
-    }
-   ]
-  },
-  {
-   "ref": "v155",
-   "group_id": "gold-salt-lake:v155",
-   "claims": [
-    {
-     "claim_id": "gold-salt-lake:v155",
-     "claim": "Facilities are very limited, so visitors should bring their own food and water.",
-     "quote": "Facilities are minimal. It's advisable to carry your own water and snacks",
-     "quote_en": null,
-     "source": {
-      "title": "Airial: East Kolkata Wetlands",
-      "url": "https://airial.travel/attractions/india/east-kolkata-wetlands-AcamzOVP",
-      "family": "other",
-      "oldid": null,
-      "lang": null,
-      "accessed": "2026-12-20",
-      "archived_url": null
-     }
-    }
-   ]
-  },
-  {
    "ref": "v110",
    "group_id": "gold-salt-lake:v110",
    "claims": [
@@ -2766,6 +2724,90 @@
       "oldid": null,
       "lang": null,
       "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g006",
+   "group_id": "gold-salt-lake:g006",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:g006",
+     "claim": "A local guide can be hired to help with directions.",
+     "quote": "Alternatively, hire a local guide or use navigation apps for accurate directions",
+     "quote_en": null,
+     "source": {
+      "title": "Outlook Traveller: Kolkata wetlands Ramsar site",
+      "url": "https://www.outlooktraveller.com/experiences/places-of-interest/did-you-know-about-the-wetlands-in-kolkata-that-is-a-ramsar-site",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-20",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r076",
+   "group_id": "gold-salt-lake:r076",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r076",
+     "claim": "The water bodies consist of 268 units that rarely exceed one metre in depth and generally hold water year-round.",
+     "quote": "Depth of water in the water bodies (268 in number) is rarely more than one metre and they will normally\nhave water throughout the year except when these are drained out for the drying of the bed which takes\nabout 3 to 4 weeks time before water is again introduced",
+     "quote_en": null,
+     "source": {
+      "title": "Microsoft Word - IN013RIS E.doc",
+      "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r053",
+   "group_id": "gold-salt-lake:r053",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r053",
+     "claim": "Heavy rains during the summer monsoon can cause water-logging that interrupts transportation networks.",
+     "quote": "Water-logging, caused by heavy rains during the summer monsoon, sometimes interrupts transportation networks",
+     "quote_en": null,
+     "source": {
+      "title": "Kolkata",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kolkata&oldid=1391682607",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-19",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r036",
+   "group_id": "gold-salt-lake:r036",
+   "claims": [
+    {
+     "claim_id": "gold-salt-lake:r036",
+     "claim": "The wetland acts as a natural reservoir that holds excess rainwater and helps prevent city pollution.",
+     "quote": "কারণ এই জলাভূমিটি একটি প্রাকৃতিক জলধারক যা মাত্রাতিরিক্ত বৃষ্টির জল ধারণ করে নেয় এবং সামান্য হলেও শহরের দূষণ রোধে সহায়তা করে।",
+     "quote_en": null,
+     "source": {
+      "title": "পূর্ব কলকাতা জলাভূমি",
+      "url": "https://bn.wikipedia.org/w/index.php?title=%E0%A6%AA%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%AC_%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%BE%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF&oldid=7939981",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "bn",
+      "accessed": "2026-12-19",
       "archived_url": null
      }
     }

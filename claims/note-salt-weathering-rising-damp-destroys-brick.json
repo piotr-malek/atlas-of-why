@@ -1,0 +1,408 @@
+{
+ "slug": "note-salt-weathering-rising-damp-destroys-brick",
+ "title": "How does salty groundwater crumble old brick walls?",
+ "question_id": "note-salt-weathering-rising-damp-destroys-brick",
+ "content_hash": "017dbcdc62d1d816",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r006",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r006",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r006",
+     "claim": "Rising damp is the movement of fluid from the ground up through masonry or concrete via capillary action.",
+     "quote": "Capillary penetration of fluid from the ground up through concrete or masonry is known as \"rising damp\" and is governed by the shape and porosity of the construction materials through which this evaporation-limited capillary penetration takes place",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r016",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r016",
+     "claim": "Rising damp is the movement of water up the bottom parts of walls and other structures supported by the ground through capillary action in porous materials.",
+     "quote": "Rising damp is the common term for the transport of water in the lower sections of walls and other ground-supported structures by capillary action in porous materials",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r031",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r031",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r031",
+     "claim": "The height that damp rises in a wall is determined by the thickness of the wall, how much it absorbs, and how fast it evaporates.",
+     "quote": "A physical model of rising damp was developed by Christopher Hall and William D Hoff in their paper \"Rising damp: capillary rise dynamics in walls\".\\[51\\] The analysis is based on experimentally well established properties of porous building materials and the physics of evaporation from building surfaces.\\[58\\] Hall and Hoff show that the model can be used to predict the height to which damp will rise in a wall. The height of rise depends on the wall thickness, the sorptivity of the wall structure and the rate of evaporation",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r014",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r014",
+     "claim": "The tide mark on a wall is caused by soluble salts like chlorides and nitrates found in groundwater.",
+     "quote": "Rising damp can be identified by a characteristic \"tide mark\" on the lower section of affected walls. This tide mark is caused by soluble salts (particularly nitrates and chlorides) contained in the groundwater",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r019",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r019",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r019",
+     "claim": "Salts accumulate at the highest point of the rising damp due to evaporation.",
+     "quote": "Due to evaporation, these salts accumulate at the \"peak\" of the rising damp",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r007",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r007",
+     "claim": "Salt crystallization occurs in places where evaporation concentrates salts.",
+     "quote": "Salt crystallization can take place wherever salts are concentrated by evaporation",
+     "quote_en": null,
+     "source": {
+      "title": "Weathering",
+      "url": "https://en.wikipedia.org/wiki/Salt_weathering",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r001",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r001",
+     "claim": "Salt grains draw in more dissolved salts through capillary action, which causes salt lenses to grow and exert high pressure on the rock.",
+     "quote": "\\[edit\\]\n*Salt crystallization* (also known as **salt weathering**, **salt wedging** or haloclasty) causes disintegration of rocks when saline solutions seep into cracks and joints in the rocks and evaporate, leaving salt crystals behind. As with ice segregation, the surfaces of the salt grains draw in additional dissolved salts through capillary action, causing the growth of salt lenses that exert high pressure on the surrounding rock",
+     "quote_en": null,
+     "source": {
+      "title": "Weathering",
+      "url": "https://en.wikipedia.org/wiki/Salt_weathering",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r008",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r008",
+     "claim": "Salt crystals can clog the pores of porous materials, causing destruction through internal water pressure and spalling.",
+     "quote": "On porous construction materials it may present a cosmetic outer problem only (primary efflorescence causing staining), but can sometimes indicate internal structural weakness (migration/degradation of component materials).\\[1\\] Efflorescence may clog the pores of porous materials, resulting in the destruction of those materials by internal water pressure, as seen in the spalling of brick",
+     "quote_en": null,
+     "source": {
+      "title": "Efflorescence",
+      "url": "https://en.wikipedia.org/wiki/Efflorescence",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r032",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r032",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r032",
+     "claim": "Changes in relative humidity cause salts to partially crystallize and dissolve.",
+     "quote": "Once a salt is in a porous material, its movement will be strongly dependent on ambient conditions—i.e., temperature and relative humidity—as well as the presence of other salts. Changes in relative humidity result in its partial crystallization and dissolution",
+     "quote_en": null,
+     "source": {
+      "title": "Salts in the Deterioration of Porous Materials: An Overview (JAIC)",
+      "url": "https://cool.culturalheritage.org/jaic/articles/jaic39-03-002.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r028",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r028",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r028",
+     "claim": "The cycle of expansion and contraction from wet-dry cycles can cause material fatigue.",
+     "quote": "Upon subjection to wet-dry, or moist-dry cycling, the resulting expansion and contraction can induce material fatigue (Snethlage and Wendler 1997)",
+     "quote_en": null,
+     "source": {
+      "title": "Salts in the Deterioration of Porous Materials: An Overview (JAIC)",
+      "url": "https://cool.culturalheritage.org/jaic/articles/jaic39-03-002.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r009",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r009",
+     "claim": "Rising damp is identified by a tide mark on the bottom of affected walls.",
+     "quote": "Rising damp can be identified by a characteristic \"tide mark\" on the lower section of affected walls",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r017",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r017",
+     "claim": "A band of salt often appears at the highest point where the damp reaches.",
+     "quote": "One indicator that is often used to determine if the source of dampness is rising damp (rather than other forms of dampness) is to look for the presence of salts – in particular a tell tale \"salt band\" or \"tide mark\" at the peak of the damp's rise",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r004",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r004",
+     "claim": "External symptoms of dampness include the crumbling of mortar and the appearance of salt stains on walls.",
+     "quote": "Externally, mortar may crumble, and salt stains may appear on the walls",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r024",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r024",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r024",
+     "claim": "Common types of damage to stone and masonry include scaling and powdering.",
+     "quote": "These are movement of both water/moisture and salts within the pore system; influence of the presence of salts in moisture absorption; effect of the simultaneous presence of more than one salt; salt distribution in masonry; deterioration mechanisms; and weathering patterns. Of the latter, the most ubiquitous are powdering and scaling, and they have been found to occur on most stone types",
+     "quote_en": null,
+     "source": {
+      "title": "Salts in the Deterioration of Porous Materials: An Overview (JAIC)",
+      "url": "https://cool.culturalheritage.org/jaic/articles/jaic39-03-002.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r034",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r034",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r034",
+     "claim": "The area closest to the ground shows less damage than the second zone, which is generally the most deteriorated.",
+     "quote": "He differentiates four zones: the first (A), close to the ground, shows less damage than the second (B), which in general is the most deteriorated one",
+     "quote_en": null,
+     "source": {
+      "title": "Salts in the Deterioration of Porous Materials: An Overview (JAIC)",
+      "url": "https://cool.culturalheritage.org/jaic/articles/jaic39-03-002.html",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r030",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r030",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r030",
+     "claim": "Applying hard cement render to the base of walls is a poor treatment because damp rises in the masonry behind it and emerges above the render.",
+     "quote": "Rendering the base of walls \nin a hard cement render is a very \ncommon, but poor treatment. \nThe damp simply rises in the \nmasonry behind and comes out \nabove the render, which in this \ncase has already been extended \nonce",
+     "quote_en": null,
+     "source": {
+      "title": "Salt attack and rising damp guide (NSW Government)",
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/salt-attack-and-rising-damp-guide.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r035",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r035",
+     "claim": "Using hard cement mortar to repoint lime mortar joints can drive damp higher up a wall and damage bricks.",
+     "quote": "don’t use hard cement mortar to repoint failed lime \nmortar joints — that will just drive the damp further up \nthe wall and may also damage the bricks",
+     "quote_en": null,
+     "source": {
+      "title": "Salt attack and rising damp guide (NSW Government)",
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/salt-attack-and-rising-damp-guide.pdf",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r010",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r010",
+     "claim": "Using impermeable materials can worsen rain penetration by trapping moisture inside.",
+     "quote": "Modifications to a building involving impermeable materials can also exacerbate the symptoms of rain penetration by trapping moisture",
+     "quote_en": null,
+     "source": {
+      "title": "Damp (structural)",
+      "url": "https://en.wikipedia.org/wiki/Rising_damp",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "note-salt-weathering-rising-damp-destroys-brick:r015",
+   "claims": [
+    {
+     "claim_id": "note-salt-weathering-rising-damp-destroys-brick:r015",
+     "claim": "Old water repellents caused more problems by trapping moisture inside masonry walls.",
+     "quote": "This will reduce efflorescence, spalling and scaling that can occur from water being trapped inside the brick substrate and freezing during cold weather. Years ago, the water repellents trapped moisture in the masonry wall creating more problems than they solved",
+     "quote_en": null,
+     "source": {
+      "title": "Efflorescence",
+      "url": "https://en.wikipedia.org/wiki/Efflorescence",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

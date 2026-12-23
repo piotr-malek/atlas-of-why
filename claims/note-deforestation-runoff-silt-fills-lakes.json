@@ -1,0 +1,450 @@
+{
+ "slug": "note-deforestation-runoff-silt-fills-lakes",
+ "title": "How does clearing hillside forest silt up a lake?",
+ "question_id": "note-deforestation-runoff-silt-fills-lakes",
+ "content_hash": "2739fa5be2e190ed",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r001",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r001",
+     "claim": "Surface runoff occurs if the soil is saturated or if the rainfall rate exceeds the rate of water infiltration into the soil.",
+     "quote": "If the soil is saturated, or if the rainfall rate is greater than the rate at which water can infiltrate into the soil, surface runoff occurs",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r036",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r036",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r036",
+     "claim": "Vegetation decreases runoff by increasing how much water the soil can absorb.",
+     "quote": "\\[edit\\]\nVegetation acts as an interface between the atmosphere and the soil. It increases the permeability of the soil to rainwater, thus decreasing runoff",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r038",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r038",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r038",
+     "claim": "Plant roots bind soil together into a solid mass that resists water and wind erosion.",
+     "quote": "It increases the permeability of the soil to rainwater, thus decreasing runoff.\\[73\\] It shelters the soil from winds, which results in decreased wind erosion,\\[74\\] as well as advantageous changes in microclimate.\\[75\\] The roots of the plants bind the soil together, and interweave with other roots, forming a more solid mass that is less susceptible to both water\\[76\\] and wind erosio",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r040",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r040",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r040",
+     "claim": "Removing vegetation increases the rate of surface erosion.",
+     "quote": "The removal of vegetation increases the rate of surface erosion",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r021",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r021",
+     "claim": "Agricultural activities can leave soil bare and vulnerable to erosion.",
+     "quote": "\\[edit\\]\nThe amount and intensity of precipitation is the main climatic factor governing soil erosion by water. The relationship is particularly strong if heavy rainfall occurs at times when, or in locations where, the soil's surface is not well protected by vegetation. This might be during periods when agricultural activities leave the soil bare,\\[62\\] or in semi-arid regions where vegetation is naturally spa",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r017",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r017",
+     "claim": "Heavy rainfall causes more soil erosion when the soil surface lacks protection from vegetation.",
+     "quote": "\\[edit\\]\nThe amount and intensity of precipitation is the main climatic factor governing soil erosion by water. The relationship is particularly strong if heavy rainfall occurs at times when, or in locations where, the soil's surface is not well protected by vegetation",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r005",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r005",
+     "claim": "Runoff with enough flow energy can move loosened soil particles down a slope.",
+     "quote": "If the runoff has sufficient flow energy, it will transport loosened soil particles (sediment) down the slope",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r009",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r009",
+     "claim": "Rill erosion creates small, temporary flow paths that act as systems for delivering sediment from hillslopes.",
+     "quote": "Rill erosion* refers to the development of small, ephemeral concentrated flow paths which function as both sediment sources and sediment delivery systems for erosion on hillslope",
+     "quote_en": null,
+     "source": {
+      "title": "Soil erosion",
+      "url": "https://en.wikipedia.org/wiki/Soil_erosion",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r037",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r037",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r037",
+     "claim": "Sediment can be moved along the bottom of a stream as bed load through sliding and rolling grains.",
+     "quote": "The sediments entrained in a flow can be transported along the bed as bed load in the form of sliding and rolling grains, or in suspension as suspended load advected by the main flow",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r039",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r039",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r039",
+     "claim": "Sediment can be carried through the main flow as suspended load.",
+     "quote": "The sediments entrained in a flow can be transported along the bed as bed load in the form of sliding and rolling grains, or in suspension as suspended load advected by the main flow",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r007",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r007",
+     "claim": "Small particles have a slower settling velocity than heavier particles.",
+     "quote": "Small particles will have a slower settling velocity than heavier particles, as seen in the figure",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r011",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r011",
+     "claim": "The distance a particle travels downstream is affected by its settling velocity.",
+     "quote": "The Stokes settling velocity can be thought of as the terminal velocity resulting from balancing a particle's buoyant force (proportional to the cross-sectional area) with the gravitational force (proportional to the mass). Small particles will have a slower settling velocity than heavier particles, as seen in the figure. This has implications for many aspects of sediment transport, for example, how far downstream a particle might be advected in a river",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r015",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r015",
+     "claim": "Sedimentation is caused by the deceleration of water flow.",
+     "quote": "Among the drawbacks of this curve are that it does not take the water depth into account and more importantly, that it does not show that sedimentation is caused by flow velocity *deceleration* and erosion is caused by flow *acceleration*",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r004",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r004",
+     "claim": "Sediment that enters a reservoir created by a dam forms a delta.",
+     "quote": "Sediment discharge into a reservoir formed by a dam forms a reservoir delta",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r023",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r023",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r023",
+     "claim": "The capacity of the Lam Phra Phloeng Reservoir has been reduced by sedimentation.",
+     "quote": "To predict the lifespan of Lam Phra Phloeng Reservoir, in which the capacity has been reduced by sedimentation, both sediment inflow volumes generated from upstream areas of the catchment and deposition in the reservoir were calculated",
+     "quote_en": null,
+     "source": {
+      "title": "Forest cover change and sedimentation, Lam Phra Phloeng Reservoir, Thailand",
+      "url": "https://rd.springer.com/chapter/10.1007/978-4-431-46503-4_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r008",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r008",
+     "claim": "A reservoir delta can fill the entire basin of a reservoir.",
+     "quote": "This delta will fill the basin, and eventually, either the reservoir will need to be dredged or the dam will need to be removed",
+     "quote_en": null,
+     "source": {
+      "title": "Sediment transport",
+      "url": "https://en.wikipedia.org/wiki/Sediment_transport",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g001",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:g001",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:g001",
+     "claim": "Heavy deforestation and soil erosion have trapped a large amount of sediment behind the Péligre Dam in Haiti.",
+     "quote": "The problems of heavy deforestation and soil erosion in rainy seasons have caused a large amount of sediment to become trapped in the dam, reducing its functionality",
+     "quote_en": null,
+     "source": {
+      "title": "Péligre Dam",
+      "url": "https://en.wikipedia.org/wiki/P%C3%A9ligre_Dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g002",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:g002",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:g002",
+     "claim": "Silt halved the storage of the Péligre reservoir in 60 years.",
+     "quote": "the silt in the Péligre reservoir has decreased the reservoir storage capacity from 600 million cubic metres to 300 MCM in 60 years",
+     "quote_en": null,
+     "source": {
+      "title": "Péligre Dam",
+      "url": "https://en.wikipedia.org/wiki/P%C3%A9ligre_Dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r032",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r032",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r032",
+     "claim": "The shift from subsistence farming to cash crops in Thailand has led to the conversion of forests into cultivated lands, causing rapid deforestation and serious soil erosion in crop fields.",
+     "quote": "Since the 1960s, the agriculture of Thailand has shifted from subsistence farming to a cash crop culture to develop the social economy. This shift has resulted in the conversion of forests to cultivated lands. As a result, rapid deforestation has occurred, and soil erosion in crop fields has become a serious problem with regard to resource degradation",
+     "quote_en": null,
+     "source": {
+      "title": "Forest cover change and sedimentation, Lam Phra Phloeng Reservoir, Thailand",
+      "url": "https://rd.springer.com/chapter/10.1007/978-4-431-46503-4_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r026",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r026",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r026",
+     "claim": "A 73.57% decrease in forest area between 1970 and 1983 coincided with an annual sediment volume of 2.23 Mm3 and an erosion rate of 2.72 mm/year/km2.",
+     "quote": "The rating curve of the relationship between discharge and sediment at station M.145 from 1996 to 2000 obtained using water level discharge and a sediment estimation (LQS) showed that the annual sediment volume resulting from inflow to the Lam Phra Phloeng catchment (820 km2) was 0.36553 Mm3 (million cubic meters). The siltation rate and annual sediment volume in the reservoir were obtained for a series of periods. During the first period, from 1970 to 1983, the annual sediment volume was 2.23 Mm3 and the erosion rate was 2.72 mm/year/km2. This period coincided with a 73.57% decrease in forest area",
+     "quote_en": null,
+     "source": {
+      "title": "Forest cover change and sedimentation, Lam Phra Phloeng Reservoir, Thailand",
+      "url": "https://rd.springer.com/chapter/10.1007/978-4-431-46503-4_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r029",
+   "group_id": "note-deforestation-runoff-silt-fills-lakes:r029",
+   "claims": [
+    {
+     "claim_id": "note-deforestation-runoff-silt-fills-lakes:r029",
+     "claim": "Between 1983 and 1991, the annual sediment volume was 1.625 Mm3 and the erosion rate was 1.98 mm/year/km2 while forest area increased by 1.05%.",
+     "quote": "The second period, from 1983 to 1991, had a lower annual sediment volume of 1.625 Mm3 and a lower erosion rate of 1.98 mm/year/km2. The forest area increased 1.05% during this period",
+     "quote_en": null,
+     "source": {
+      "title": "Forest cover change and sedimentation, Lam Phra Phloeng Reservoir, Thailand",
+      "url": "https://rd.springer.com/chapter/10.1007/978-4-431-46503-4_15",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

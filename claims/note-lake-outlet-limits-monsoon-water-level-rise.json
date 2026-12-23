@@ -1,0 +1,261 @@
+{
+ "slug": "note-lake-outlet-limits-monsoon-water-level-rise",
+ "title": "Why does a lake with one outlet rise in the rainy season?",
+ "question_id": "note-lake-outlet-limits-monsoon-water-level-rise",
+ "content_hash": "fdf6c788efc554a9",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r001",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r001",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r001",
+     "claim": "The water balance of a system is determined by the relationship between inflows, outflows, and the change in storage.",
+     "quote": "The law of **water balance** states that the inflows to any water system or area is equal to its outflows plus change in storage during a time interval",
+     "quote_en": null,
+     "source": {
+      "title": "Water balance",
+      "url": "https://en.wikipedia.org/wiki/Water_balance",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r006",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r006",
+     "claim": "A lake is a type of water resource system that must follow the law of water balance.",
+     "quote": "A WRS, such as a river, an aquifer or a lake, must obey water balance",
+     "quote_en": null,
+     "source": {
+      "title": "Water balance",
+      "url": "https://en.wikipedia.org/wiki/Water_balance",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r015",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r015",
+     "claim": "Precipitation, runoff from streams and channels in the catchment area, groundwater, and artificial sources act as inputs to a lake.",
+     "quote": "Significant input sources are precipitation onto the lake, runoff carried by streams and channels from the lake's catchment area, groundwater channels and aquifers, and artificial sources from outside the catchment area",
+     "quote_en": null,
+     "source": {
+      "title": "Lake",
+      "url": "https://en.wikipedia.org/wiki/Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r016",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r016",
+     "claim": "Evaporation, surface and groundwater flows, and human extraction serve as outputs for a lake.",
+     "quote": "Output sources are evaporation from the lake, surface and groundwater flows, and any extraction of lake water by humans",
+     "quote_en": null,
+     "source": {
+      "title": "Lake",
+      "url": "https://en.wikipedia.org/wiki/Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r014",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r014",
+     "claim": "Lake levels are determined by the difference between what enters the lake and what leaves it relative to the total volume.",
+     "quote": "Changes in the level of a lake are controlled by the difference between the input and output compared to the total volume of the lake",
+     "quote_en": null,
+     "source": {
+      "title": "Lake",
+      "url": "https://en.wikipedia.org/wiki/Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r026",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r026",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r026",
+     "claim": "A lake's water level remains constant when the inflow matches the losses.",
+     "quote": "Steady-state hydrological\nconditions were adopted for the calculations (the lake’s water level stays constant because the inﬂow matches losses;\nTweed et al., 2009; Gibson and Reid, 2010; Skrzypek et\nal., 2015)",
+     "quote_en": null,
+     "source": {
+      "title": "HESS 2025 lake water-balance study",
+      "url": "https://hess.copernicus.org/articles/29/3993/2025/hess-29-3993-2025.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r008",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r008",
+     "claim": "If the volume of water in a system decreases, it is because the inflow was less than the outflow.",
+     "quote": "This means that the volume of water in a WRS decreased after a decade, i.e., inflow was less than outflow during that time interval",
+     "quote_en": null,
+     "source": {
+      "title": "Water balance",
+      "url": "https://en.wikipedia.org/wiki/Water_balance",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r009",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r009",
+     "claim": "Most lakes have at least one natural outflow like a river or stream that drains extra water to keep the average level stable.",
+     "quote": "Most lakes have at least one natural outflow in the form of a river or stream, which maintains a lake's average level by draining excess water",
+     "quote_en": null,
+     "source": {
+      "title": "Lake",
+      "url": "https://en.wikipedia.org/wiki/Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r003",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r003",
+     "claim": "A Vlei is a name used in South Africa for a shallow lake that experiences significant seasonal changes in its water level.",
+     "quote": "- Ephemeral lake is a short-lived lake or pond.\\[50\\] If it fills with water and dries up (disappears) seasonally it is known as an *intermittent lake*\\[51\\] They often fill poljes.\\[52\\]\n- Dry lake is a popular name for an ephemeral lake that contains water only intermediately at irregular and infrequent intervals.\\[37\\]\\[53\\]\n- Perennial lake is a lake that has water in its basin throughout the year and is not subject to extreme fluctuations in level.\\[37\\]\\[50\\]\n- Playa lake is a typically shallow, intermittent lake that covers or occupies a playa either in wet seasons or in especially wet years but subsequently drying up in an arid or semiarid region.\\[37\\]\\[53\\]\n- Vlei is a name used in South Africa for a shallow lake which varies considerably in level with the seasons",
+     "quote_en": null,
+     "source": {
+      "title": "Lake",
+      "url": "https://en.wikipedia.org/wiki/Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r017",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r017",
+     "claim": "Fluctuations in lake levels are caused by changes in climate and human water needs.",
+     "quote": "As climate conditions and human water requirements vary, these will create fluctuations in the lake level",
+     "quote_en": null,
+     "source": {
+      "title": "Lake",
+      "url": "https://en.wikipedia.org/wiki/Lake",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r034",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r034",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r034",
+     "claim": "Years with positive net flow occur when inflow is greater than outflow, leading to water gain.",
+     "quote": "This increased outﬂow, coupled with the decreasing\ninﬂow, points to a period of signiﬁcant net water loss for\nGGS, potentially impacting the lake’s water levels. Positive\nnet ﬂow values in 2011, 2018, and 2022 indicate years when\ninﬂow exceeds outﬂow, contributing to the lake’s water gain",
+     "quote_en": null,
+     "source": {
+      "title": "HESS 2025 lake water-balance study",
+      "url": "https://hess.copernicus.org/articles/29/3993/2025/hess-29-3993-2025.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "note-lake-outlet-limits-monsoon-water-level-rise:r035",
+   "claims": [
+    {
+     "claim_id": "note-lake-outlet-limits-monsoon-water-level-rise:r035",
+     "claim": "Years with high outflow and decreasing inflow result in net water loss.",
+     "quote": "This increased outﬂow, coupled with the decreasing\ninﬂow, points to a period of signiﬁcant net water loss for\nGGS, potentially impacting the lake’s water levels",
+     "quote_en": null,
+     "source": {
+      "title": "HESS 2025 lake water-balance study",
+      "url": "https://hess.copernicus.org/articles/29/3993/2025/hess-29-3993-2025.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

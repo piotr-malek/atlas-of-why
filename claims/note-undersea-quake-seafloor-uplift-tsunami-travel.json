@@ -1,0 +1,513 @@
+{
+ "slug": "note-undersea-quake-seafloor-uplift-tsunami-travel",
+ "title": "How does an undersea earthquake send a wave across an ocean?",
+ "question_id": "note-undersea-quake-seafloor-uplift-tsunami-travel",
+ "content_hash": "b432b090b8695f7b",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r021",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r021",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r021",
+     "claim": "In a subduction zone, the overriding plate bulges due to strain, causing tectonic uplift.",
+     "quote": "Over-riding plate bulges under strain, causing tectonic uplift",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r016",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r016",
+     "claim": "Tsunamis can be caused by thrust faults at convergent or destructive plate boundaries that move suddenly, displacing water through vertical movement.",
+     "quote": "Tsunamis can be generated when the sea floor abruptly deforms and vertically displaces the overlying water. Tectonic earthquakes are a particular kind of earthquake that are associated with the Earth's crustal deformation; when these earthquakes occur beneath the sea, the water above the deformed area is displaced from its equilibrium position.\\[38\\] More specifically, a tsunami can be generated when thrust faults associated with convergent or destructive plate boundaries move abruptly, resulting in water displacement, owing to the vertical component of movement involved",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r011",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r011",
+     "claim": "Tsunamis are created when the seafloor undergoes sudden deformation and moves the water above it vertically.",
+     "quote": "Tsunamis can be generated when the sea floor abruptly deforms and vertically displaces the overlying water",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r037",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r037",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r037",
+     "claim": "Not every earthquake results in a major tsunami.",
+     "quote": "Not every earthquake produces large tsunamis: on 28 March 2005, a magnitude 8.7 earthquake hit roughly the same area of the Indian Ocean but did not result in a major tsunami",
+     "quote_en": null,
+     "source": {
+      "title": "2004 Indian Ocean earthquake and tsunami",
+      "url": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r032",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r032",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r032",
+     "claim": "Vertical motion of the seabed is more likely to produce a tsunami that causes damage far from the source than horizontal motion.",
+     "quote": "A tsunami that causes damage far away from its source is sometimes called a teletsunami and is much more likely to be produced by the vertical motion of the seabed than by horizontal motion",
+     "quote_en": null,
+     "source": {
+      "title": "2004 Indian Ocean earthquake and tsunami",
+      "url": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r007",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r007",
+     "claim": "Researchers are currently trying to understand why some large earthquakes do not produce tsunamis while smaller ones do.",
+     "quote": "The Ancient Greek historian Thucydides suggested in his 5th century BC *History of the Peloponnesian War* that tsunamis were related to submarine earthquakes,\\[12\\]\\[13\\] but the understanding of tsunamis remained slim until the 20th century, and much remains unknown. Major areas of current research include determining why some large earthquakes do not generate tsunamis while other smaller ones do",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r008",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r008",
+     "claim": "In the deep ocean, a tsunami can have a wavelength of up to 200 kilometres.",
+     "quote": "While everyday wind waves have a wavelength (from crest to crest) of about 100 metres (330 ft) and a height of roughly 2 metres (6.6 ft), a tsunami in the deep ocean has a much larger wavelength of up to 200 kilometres (120 mi)",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r013",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r013",
+     "claim": "A tsunami in the deep ocean travels at speeds exceeding 800 kilometres per hour.",
+     "quote": "While everyday wind waves have a wavelength (from crest to crest) of about 100 metres (330 ft) and a height of roughly 2 metres (6.6 ft), a tsunami in the deep ocean has a much larger wavelength of up to 200 kilometres (120 mi). Such a wave travels at well over 800 kilometres per hour (500 mph), but owing to the enormous wavelength the wave oscillation at any given point takes 20 or 30 minutes to complete a cycle and has an amplitude of only about 1 metre (3.3 ft)",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r018",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r018",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r018",
+     "claim": "A tsunami in the deep ocean has an amplitude of approximately 1 metre.",
+     "quote": "While everyday wind waves have a wavelength (from crest to crest) of about 100 metres (330 ft) and a height of roughly 2 metres (6.6 ft), a tsunami in the deep ocean has a much larger wavelength of up to 200 kilometres (120 mi). Such a wave travels at well over 800 kilometres per hour (500 mph), but owing to the enormous wavelength the wave oscillation at any given point takes 20 or 30 minutes to complete a cycle and has an amplitude of only about 1 metre (3.3 ft)",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r028",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r028",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r028",
+     "claim": "The deep ocean acts as shallow water for a tsunami because the wave's horizontal wavelength is so large in comparison.",
+     "quote": "This is the formula used for calculating the velocity of shallow-water waves. Even the deep ocean is shallow in this sense because a tsunami wave is so long (horizontally from crest to crest) by comparison",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r003",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r003",
+     "claim": "Offshore tsunamis have a very long wavelength and a small wave height, which allows them to pass unnoticed at sea.",
+     "quote": "namis have a small wave height offshore, and a very long wavelength (often hundreds of kilometres long, whereas normal ocean waves have a wavelength of only 30 or 40 metres),\\[41\\] which is why they generally pass unnoticed at sea, forming only a slight swell usually about 300 millimetres (12 in) above the normal sea surf",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r009",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r009",
+     "claim": "As a tsunami approaches the coast and the water gets shallower, the wave's speed drops below 80 kilometres per hour (50 mph).",
+     "quote": "As the tsunami approaches the coast and the waters become shallow, wave shoaling compresses the wave and its speed decreases below 80 kilometres per hour (50 mph)",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r014",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r014",
+     "claim": "Shoaling causes the tsunami's wavelength to shrink to under 20 kilometres (12 mi) and its amplitude to increase significantly.",
+     "quote": "As the tsunami approaches the coast and the waters become shallow, wave shoaling compresses the wave and its speed decreases below 80 kilometres per hour (50 mph). Its wavelength diminishes to less than 20 kilometres (12 mi) and its amplitude grows enormously—in accord with Green's law",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r004",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r004",
+     "claim": "Tsunamis increase in height as they enter shallower water through a process called shoaling.",
+     "quote": "Tsunamis have a small wave height offshore, and a very long wavelength (often hundreds of kilometres long, whereas normal ocean waves have a wavelength of only 30 or 40 metres),\\[41\\] which is why they generally pass unnoticed at sea, forming only a slight swell usually about 300 millimetres (12 in) above the normal sea surface. They grow in height when they reach shallower water, in a wave shoaling process described below",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g016",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g016",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g016",
+     "claim": "Every wave consists of a ridge and a trough.",
+     "quote": "All waves have a positive and negative peak; that is, a ridge and a trough",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g021",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g021",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g021",
+     "claim": "Either the ridge or the trough can be the first part of the wave to reach the shore.",
+     "quote": "All waves have a positive and negative peak; that is, a ridge and a trough. In the case of a propagating wave like a tsunami, either may be the first to arrive",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g022",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g022",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g022",
+     "claim": "In approximately 50% of tsunami events, the first wave to reach the coast is a trough, which causes the water to retreat and reveal the sea floor across a much larger area than a low tide.",
+     "quote": "In about half of tsunami cases, the initial wave arrival at the coast is a trough, meaning that the water will draw down and appear to retreat, exposing the sea floor over a much larger area that an extremely low tide",
+     "quote_en": null,
+     "source": {
+      "title": "About Tsunamis FAQ (Humboldt)",
+      "url": "https://rctwg.humboldt.edu/about-tsunamis/faq",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g026",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g026",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g026",
+     "claim": "A drawdown occurs when a trough is the first part of the wave to arrive at the shore.",
+     "quote": "In the case of a propagating wave like a tsunami, either may be the first to arrive. If the first part to arrive at the shore is the ridge, a massive breaking wave or sudden flooding will be the first effect noticed on land. However, if the first part to arrive is a trough, a drawback will occur as the shoreline recedes dramatically, exposing normally submerged areas",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g012",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g012",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g012",
+     "claim": "The recession of water, or drawdown, is caused by the depression that comes before the large inbound wave crest.",
+     "quote": "**Drawdown-** Five to 10 minutes before it strikes, a tsunami usually gives a powerful warning that's hard to miss from the shore. This visible indication is the recession of water otherwise known as a drawdown. The drawdown is caused by the depression preceding the advancing large inbound wave crest",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami 101 (University of Washington)",
+      "url": "https://courses.washington.edu/larescue/Tsunami101/Tsunami101.htm",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g030",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g030",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g030",
+     "claim": "The receding of the sea is a sign of danger because the water will return.",
+     "quote": "Generally, the sea receding is a danger sign. One way or another, the water is coming back",
+     "quote_en": null,
+     "source": {
+      "title": "When the sea recedes (JSTOR Daily)",
+      "url": "https://daily.jstor.org/when-the-sea-recedes",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g010",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g010",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:g010",
+     "claim": "People who see the water recede can survive if they immediately go to high ground or the upper floors of buildings.",
+     "quote": "People who observe drawback (many survivors report an accompanying sucking sound) can survive only if they immediately run for high ground or seek the upper floors of nearby buildings",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r005",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r005",
+     "claim": "Tsunamis are usually a series of waves that arrive in a wave train with periods lasting from minutes to hours.",
+     "quote": "Tsunamis generally consist of a series of waves, with periods ranging from minutes to hours, arriving in a so-called \"wave train\".\\[11",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r010",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r010",
+     "claim": "Large tsunamis can consist of multiple waves that arrive over several hours with significant intervals between crests.",
+     "quote": "A large tsunami may feature multiple waves arriving over a period of hours, with significant time between the wave crests",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r015",
+   "group_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r015",
+   "claims": [
+    {
+     "claim_id": "note-undersea-quake-seafloor-uplift-tsunami-travel:r015",
+     "claim": "The first wave to hit the shore is not necessarily the one with the highest run-up.",
+     "quote": "Run up is measured in metres above a reference sea level.\\[62\\] A large tsunami may feature multiple waves arriving over a period of hours, with significant time between the wave crests. The first wave to reach the shore may not have the highest run-up",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

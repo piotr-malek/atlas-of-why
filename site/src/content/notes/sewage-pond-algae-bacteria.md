@@ -5,17 +5,17 @@ sources:
   url: https://en.wikipedia.org/wiki/Waste_stabilization_pond
   family: wikipedia
   accessed: '2026-12-18'
-published: '2026-12-20'
-last_verified: '2026-12-20'
+published: '2026-12-23'
+last_verified: '2026-12-23'
 ---
 
-A sewage pond cleans water with a partnership between two kinds of tiny life. [^1][^2] Bacteria eat most of the waste in sewage. [^1] But they also use up oxygen as they do it. [^1] Algae are the second kind of tiny life in the pond. [^2] They make their own food, a process called photosynthesis, and they give off oxygen. [^2] That extra oxygen helps everything in the pond that breathes oxygen, including the bacteria. [^1][^2]
+A sewage pond cleans water through a partnership between two kinds of tiny life. [^1][^2] Bacteria eat most of the waste in the sewage, but they use up oxygen as they do it. [^1] Algae help: they make their own food, a process called photosynthesis, and give off oxygen, which helps everything in the pond that breathes oxygen. [^2][^1]
 
-The same sunlight helps kill germs. [^3] Because algae make their food this way, the pond water has a high pH, meaning it is alkaline (the opposite of acidic). [^3] This high pH works together with warmth, the ultraviolet rays in sunlight and oxygen-driven reactions to kill disease germs. [^3]
+The same process helps kill germs. [^3] Because the algae make their food this way, the pond water has a high pH, meaning it is alkaline (the opposite of acidic), and that works together with warmth, the ultraviolet rays in sunlight and oxygen-driven reactions to kill disease germs. [^3]
 
-Shape matters. [^4] Ponds called maturation ponds are kept shallow, about a metre deep or less, and wide, so more oxygen can dissolve into the water for the bacteria. [^4] In such ponds, worm eggs and the cysts of single-celled organisms are also removed, mostly by settling out of the water. [^5]
+Shape matters too. [^4] Maturation ponds are kept shallow, about a metre deep or less, and wide, so more oxygen can dissolve into the water for the bacteria. [^4] In such ponds, worm eggs and the cysts of single-celled organisms are also removed, mostly by settling out of the water. [^5]
 
-There are limits. [^6] Deep ponds with no oxygen can give off a gas that smells like rotten eggs if they are badly run. [^6] And ponds need a lot of land, so they are hard to use near towns where land is costly. [^7]
+The method has limits. [^6] Ponds with no oxygen can give off a gas that smells like rotten eggs if they are badly run, and ponds need a lot of land, so they may not be practical near towns where land is costly. [^6][^7]
 
 [^1]: Waste stabilization pond (Wikipedia): "In ponds, the most important group of microorganisms are bacteria, which utilize most of the organic matter from the wastewater, but also consume oxygen" <https://en.wikipedia.org/wiki/Waste_stabilization_pond>
 [^2]: Waste stabilization pond (Wikipedia): "Algae are another essential group of microorganisms. They do not depend on the organic material from the influent. Instead, they undertake photosynthesis, in which they produce the organic matter for their own consumption and, very importantly here, they release oxygen. The excess oxygen released supports the respiration done by the aerobic organisms in the pond" <https://en.wikipedia.org/wiki/Waste_stabilization_pond>

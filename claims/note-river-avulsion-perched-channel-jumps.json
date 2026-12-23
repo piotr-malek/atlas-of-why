@@ -1,0 +1,408 @@
+{
+ "slug": "note-river-avulsion-perched-channel-jumps",
+ "title": "Why do rivers sometimes jump to a new course?",
+ "question_id": "note-river-avulsion-perched-channel-jumps",
+ "content_hash": "6ca8a59f95985273",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r032",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r032",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r032",
+     "claim": "The shape of a natural levee is formed by coarse material being deposited next to the channel as water slows down during a flood.",
+     "quote": "Naturally occurring levees form on river floodplains following flooding. Sediment and alluvium are deposited on the banks and settle, forming a ridge that increases the river channel's capacity. The levee's shape is due to the coarser load of the river immediately depositing adjacent to the channel as the water loses velocity during flooding, with progressively finer sediments settling further on the floodplain on each side of the channel, creating a gentle slope on each side of the U-shaped channel",
+     "quote_en": null,
+     "source": {
+      "title": "Levee",
+      "url": "https://en.wikipedia.org/wiki/Levee",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r035",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r035",
+     "claim": "Natural levees are ridges made of silt or mud that form next to the cut banks of lowland rivers and creeks.",
+     "quote": "\\[edit\\]\nNatural levees commonly form around lowland rivers and creeks without human intervention. They are elongated ridges of mud and/or silt that form on the river floodplains immediately adjacent to the cut banks",
+     "quote_en": null,
+     "source": {
+      "title": "Levee",
+      "url": "https://en.wikipedia.org/wiki/Levee",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r001",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r001",
+     "claim": "A river's bed rises because reduced slope decreases shear stress on the bed, causing more sediment to deposit within the channel.",
+     "quote": "If the river could breach its natural levees (i.e., during a flood), it would spill out onto a new course with a shorter route to the ocean, thereby obtaining a more stable steeper slope.\\[2\\] Second, as its slope is reduced, the amount of shear stress on the bed will decrease, resulting in deposition of more sediment within the channel and thus raising of the channel bed relative to the floodplain",
+     "quote_en": null,
+     "source": {
+      "title": "Avulsion (river)",
+      "url": "https://en.wikipedia.org/wiki/Avulsion_(river)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r006",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r006",
+     "claim": "Aggradation is the process where land elevation increases in a river system because sediment is deposited.",
+     "quote": "radation** (or **alluviation**) in geology is the increase in land elevation, typically in a river system, due to the deposition of sedim",
+     "quote_en": null,
+     "source": {
+      "title": "Aggradation",
+      "url": "https://en.wikipedia.org/wiki/Aggradation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r011",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r011",
+     "claim": "Aggradation happens when a river receives more sediment than it can actually move through the system.",
+     "quote": "**Aggradation** (or **alluviation**) in geology is the increase in land elevation, typically in a river system, due to the deposition of sediment. Aggradation occurs in areas in which the supply of sediment is greater than the amount of material that the system is able to transport",
+     "quote_en": null,
+     "source": {
+      "title": "Aggradation",
+      "url": "https://en.wikipedia.org/wiki/Aggradation",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r007",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r007",
+     "claim": "An avulsion is likely to occur when the river bed aggrades enough to be one channel-depth higher than the surrounding floodplain.",
+     "quote": "On average, an avulsion will occur every time the bed of a river channel aggrades enough that the river channel is superelevated above the floodplain by one channel-depth",
+     "quote_en": null,
+     "source": {
+      "title": "Avulsion (river)",
+      "url": "https://en.wikipedia.org/wiki/Avulsion_(river)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r021",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r021",
+     "claim": "Avulsion is the process where a river abandons its current channel belt to build a new one at a different position on the floodplain.",
+     "quote": "At much longer intervals, the river may abandon the channel belt and build a new one at another position on the floodplain. This process is called avulsion and occurs at intervals of 10–1000 years",
+     "quote_en": null,
+     "source": {
+      "title": "Floodplain",
+      "url": "https://en.wikipedia.org/wiki/Floodplain",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r002",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r002",
+     "claim": "A river channel becomes unstable when its slope decreases, making it prone to breaching natural levees during a flood to find a steeper, more direct route.",
+     "quote": "As the slope of the river channel decreases, it becomes unstable for two reasons. First, water under the force of gravity will tend to flow in the most direct course downslope. If the river could breach its natural levees (i.e., during a flood), it would spill out onto a new course with a shorter route to the ocean, thereby obtaining a more stable steeper slope",
+     "quote_en": null,
+     "source": {
+      "title": "Avulsion (river)",
+      "url": "https://en.wikipedia.org/wiki/Avulsion_(river)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r012",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r012",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r012",
+     "claim": "Large floods can provide the power necessary to cause an avulsion and rapidly change the landscape.",
+     "quote": "Avulsion typically occurs during large floods which carry the power necessary to rapidly change the landscape",
+     "quote_en": null,
+     "source": {
+      "title": "Avulsion (river)",
+      "url": "https://en.wikipedia.org/wiki/Avulsion_(river)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r033",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r033",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r033",
+     "claim": "A breach occurs when a part of the levee is eroded or breaks, creating an opening for water to flood protected land.",
+     "quote": "The most frequent (and dangerous) is a levee breach. Here, a part of the levee actually breaks or is eroded away, leaving a large opening for water to flood land otherwise protected by the levee",
+     "quote_en": null,
+     "source": {
+      "title": "Levee",
+      "url": "https://en.wikipedia.org/wiki/Levee",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r036",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r036",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r036",
+     "claim": "Breaches can happen suddenly or gradually through surface erosion or subsurface weakness.",
+     "quote": "A breach can be a sudden or gradual failure, caused either by surface erosion or by subsurface weakness in the levee",
+     "quote_en": null,
+     "source": {
+      "title": "Levee",
+      "url": "https://en.wikipedia.org/wiki/Levee",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r028",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r028",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r028",
+     "claim": "Sometimes a channel fails to fully avulse and instead creates crevasse-splay deposits that contribute to further channel-belt aggradation.",
+     "quote": "Sometimes, these criteria are met but the channel does not avulse, generating crevasse-splay deposits that further help to aggrade the channel-belt (; Nienhuis et al., 2018; van Toorenenburg et al., 2018)",
+     "quote_en": null,
+     "source": {
+      "title": "Frontiers in Earth Science (2020): aggradation and superelevation in avulsion",
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2020.00053/full",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r003",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r003",
+     "claim": "A partial avulsion occurs when the slope of a new channel is approximately the same as the old channel's slope, resulting in both channels being used by flow.",
+     "quote": "Where the new channel's slope is about the same as the old channel's slope, a *partial avulsion* will occur in which both channels are occupied by flow",
+     "quote_en": null,
+     "source": {
+      "title": "Avulsion (river)",
+      "url": "https://en.wikipedia.org/wiki/Avulsion_(river)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r031",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r031",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r031",
+     "claim": "Avulsions can be categorized into different styles, such as annexational, which involves rapid switching, or progradational, which involves sequential phases of flooding and crevasse development.",
+     "quote": "ABSTRACT: The rarely witnessed process of river avulsion repositions channels across ﬂoodplains, which inﬂuences\nﬂoodplain geomorphology and stratigraphic architecture. The way avulsions redirect water and sediment is typically\ngeneralized into one of two styles. Avulsions proceeding through rapid channel switching and producing little to no\nﬂoodplain disturbance are annexational, while those that involve sequential phases of crevassing, ﬂooding, and eventual\ndevelopment of a new channel are progradational",
+     "quote_en": null,
+     "source": {
+      "title": "NSF PAR: river avulsion research paper",
+      "url": "https://par.nsf.gov/servlets/purl/10342909",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r004",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r004",
+     "claim": "Deposition in deltas fills channels and creates a geologic record of channel avulsion within sedimentary basins.",
+     "quote": "This deposition fills the channels and leaves a geologic record of channel avulsion in sedimentary basins",
+     "quote_en": null,
+     "source": {
+      "title": "Avulsion (river)",
+      "url": "https://en.wikipedia.org/wiki/Avulsion_(river)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r025",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r025",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r025",
+     "claim": "The 1855 Yellow River flood and the 2008 Kosi River flood are examples of avulsions that caused catastrophic flooding.",
+     "quote": "Historical avulsions leading to catastrophic flooding include the 1855 Yellow River flood and the 2008 Kosi River flood",
+     "quote_en": null,
+     "source": {
+      "title": "Floodplain",
+      "url": "https://en.wikipedia.org/wiki/Floodplain",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "note-river-avulsion-perched-channel-jumps:r010",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:r010",
+     "claim": "The 2008 Kosi River avulsion created a flood zone that was 20 km wide and 100 km long.",
+     "quote": "The 2008 Kosi River avulsion on the border of\nBihar, India, and southeast Nepal broke through artiﬁcial levees and\ncreated a ﬂood zone 20 km wide and 100 km long before engineers\nredirected ﬂow back to its previous course (Sinha 2008, 2009; Chakraborty\net al. 2010)",
+     "quote_en": null,
+     "source": {
+      "title": "NSF PAR: river avulsion research paper",
+      "url": "https://par.nsf.gov/servlets/purl/10342909",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-21",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g001",
+   "group_id": "note-river-avulsion-perched-channel-jumps:g001",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:g001",
+     "claim": "The Yellow River's bed is raised by silt and flows between natural levees in its lower reaches.",
+     "quote": "Due to its heavy load of silt the Yellow River is a depositing stream – that is, it deposits part of its carried burden of soil in its bed in stretches where it is flowing slowly. These deposits elevate the riverbed which flows between natural levees in its lower reaches",
+     "quote_en": null,
+     "source": {
+      "title": "Yellow River",
+      "url": "https://en.wikipedia.org/wiki/Yellow_River",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g002",
+   "group_id": "note-river-avulsion-perched-channel-jumps:g002",
+   "claims": [
+    {
+     "claim_id": "note-river-avulsion-perched-channel-jumps:g002",
+     "claim": "From 1128 to 1855 the Yellow River flowed south to the Yellow Sea instead of to the Bohai Sea.",
+     "quote": "From 1128 to 1855, the Yellow River did not flow in today's course towards Bohai Sea, instead, it flowed southward, merging with the Huai River and emptying into the Yellow Sea",
+     "quote_en": null,
+     "source": {
+      "title": "Yellow River",
+      "url": "https://en.wikipedia.org/wiki/Yellow_River",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

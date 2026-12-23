@@ -1,0 +1,324 @@
+{
+ "slug": "note-warm-sea-feeds-tropical-cyclone-growth",
+ "title": "How does warm sea water grow a cyclone?",
+ "question_id": "note-warm-sea-feeds-tropical-cyclone-growth",
+ "content_hash": "c4e7e9145f859a7a",
+ "published": "2026-12-23",
+ "citations": [
+  {
+   "ref": "r021",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r021",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r021",
+     "claim": "Warm sea surface temperatures are required for tropical cyclones to form and strengthen, with a commonly accepted minimum of about 26–27 °C.",
+     "quote": "Warm sea surface temperatures are required for tropical cyclones to form and strengthen. The commonly accepted minimum temperature range for this to occur is 26–27 °C (79–81 °F), however, multiple studies have proposed a lower minimum of 25.5 °C (77.9 °F).\\[60\\]\\[61\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r002",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r002",
+     "claim": "A tropical cyclone draws its energy from evaporation of ocean surface water, which condenses into clouds and rain when moist air rises and cools to saturation.",
+     "quote": "Tropical cyclones typically form over large bodies of relatively warm water. They derive their energy through the evaporation of water from the ocean surface, which ultimately condenses into clouds and rain when moist air rises and cools to saturation",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r004",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r004",
+     "claim": "The strong rotating winds of a cyclone come from conservation of angular momentum imparted by Earth's rotation as air flows inward toward the axis of rotation.",
+     "quote": "This energy source differs from that of mid-latitude cyclonic storms, such as nor'easters and European windstorms, which are powered primarily by horizontal temperature contrasts. Tropical cyclones are typically between 100 and 2,000 km (62 and 1,243 mi) in diameter. The strong rotating winds of a tropical cyclone are a result of the conservation of angular momentum imparted by the Earth's rotation as air flows inwards toward the axis of rotation",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r013",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r013",
+     "claim": "Tropical cyclones use warm, moist air as their fuel, so warmer ocean temperatures provide more of that fuel.",
+     "quote": "Tropical cyclones use warm, moist air as their fuel. As climate change is warming ocean temperatures, there is potentially more of this fuel available.\\[3\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r006",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r006",
+     "claim": "Air heated over the warm tropical ocean rises in parcels within a low-pressure area, forming towering thunderstorms that group into large clusters.",
+     "quote": "Within this broad area of low-pressure, air is heated over the warm tropical ocean and rises in discrete parcels, which causes towering thunderstorms to form.\\[6\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r007",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r007",
+     "claim": "A cyclone draws in moist air from a large area and concentrates its water content into precipitation over a much smaller area, replenishing moisture.",
+     "quote": "Tropical cyclones draw in air from a large area and concentrate the water content of that air into precipitation over a much smaller area",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r010",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r010",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r010",
+     "claim": "A tropical cyclone is a warm-cored low-pressure system over tropical or subtropical waters, with deep convection surrounding a well-defined center.",
+     "quote": "A tropical cyclone is the generic term for a warm-cored, non-frontal synoptic-scale low-pressure system over tropical or subtropical waters around the world.\\[4\\]\\[5\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r036",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r036",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r036",
+     "claim": "The Coriolis force imparts rotation on the flow as winds converge toward the lower pressure of a pre-existing disturbance.",
+     "quote": "The Coriolis force imparts rotation on the flow and arises as winds begin to flow in toward the lower pressure created by the pre-existing disturbance",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclogenesis",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclogenesis",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r008",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r008",
+     "claim": "The opposite directions of cyclone rotation (counterclockwise in the Northern Hemisphere, clockwise in the Southern) are due to the Coriolis effect.",
+     "quote": "*Cyclone* refers to their winds moving in a circle, whirling round their central clear eye, with their surface winds blowing counterclockwise in the Northern Hemisphere and clockwise in the Southern Hemisphere. The opposite direction of circulation is due to the Coriolis effect",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r040",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r040",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r040",
+     "claim": "Near the equator, where Coriolis force is very small or absent, pressure gradient force and friction alone cannot produce the large-scale rotation needed for cyclogenesis.",
+     "quote": "\\[edit\\]\nA minimum distance of 500 km (310 mi) from the equator (about 4.5 degrees from the equator) is normally needed for tropical cyclogenesis.\\[3\\] The Coriolis force imparts rotation on the flow and arises as winds begin to flow in toward the lower pressure created by the pre-existing disturbance. In areas with a very small or non-existent Coriolis force (e.g. near the Equator), the only significant atmospheric forces in play are the *pressure gradient force* (the pressure difference that causes winds to blow from high to low pressure\\[15\\]) and a smaller friction force; these two alone would not cause the large-scale rotation required for tropical cyclogenesis",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclogenesis",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclogenesis",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r012",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r012",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r012",
+     "claim": "Cyclones rarely form within 5° of the equator because of the angular-momentum effect of Earth's rotation.",
+     "quote": "The strong rotating winds of a tropical cyclone are a result of the conservation of angular momentum imparted by the Earth's rotation as air flows inwards toward the axis of rotation. As a result, cyclones rarely form within 5° of the equator",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r003",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r003",
+     "claim": "Once a cyclone forms (mean surface winds above 35 kn), it is self-sustaining and can keep intensifying without help from its environment.",
+     "quote": "A tropical cyclone is the generic term for a warm-cored, non-frontal synoptic-scale low-pressure system over tropical or subtropical waters around the world.\\[4\\]\\[5\\] The systems generally have a well-defined center which is surrounded by deep atmospheric convection and a closed wind circulation at the surface.\\[4\\] A tropical cyclone is generally deemed to have formed once mean surface winds in excess of 35 kn (65 km/h; 40 mph) are observed.\\[1\\] It is assumed at this stage that a tropical cyclone has become self-sustaining and can continue to intensify without any help from its environment.\\[1\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r035",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r035",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r035",
+     "claim": "Tropical cyclones typically weaken over land because conditions are often unfavorable without oceanic energy supply.",
+     "quote": "Tropical cyclones typically weaken while situated over a landmass because conditions are often unfavorable as a result of the lack of oceanic forcing.\\[84\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r033",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r033",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r033",
+     "claim": "A tropical cyclone can dissipate when it moves over water significantly cooler than 26.5 °C, because it loses its warm core and thunderstorms near the center.",
+     "quote": "A tropical cyclone can dissipate when it moves over waters significantly cooler than 26.5 °C (79.7 °F). This will deprive the storm of such tropical characteristics as a warm core with thunderstorms near the center, so that it becomes a remnant low-pressure area",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r027",
+   "group_id": "note-warm-sea-feeds-tropical-cyclone-growth:r027",
+   "claims": [
+    {
+     "claim_id": "note-warm-sea-feeds-tropical-cyclone-growth:r027",
+     "claim": "Passage of a storm cools the upper ocean through wind-driven mixing of cold deeper water, a negative feedback that can inhibit development or cause weakening.",
+     "quote": "The passage of a tropical cyclone over the ocean causes the upper layers of the ocean to cool substantially, a process known as upwelling,\\[66\\] which can negatively influence subsequent cyclone development. This cooling is primarily caused by wind-driven mixing of cold water from deeper in the ocean with the warm surface waters. This effect results in a negative feedback process that can inhibit further development or lead to weakening",
+     "quote_en": null,
+     "source": {
+      "title": "Tropical cyclone",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-23",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

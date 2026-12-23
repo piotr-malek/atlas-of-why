@@ -36,6 +36,18 @@
    "lon": 76.32913482928083
   }
  ],
+ "mingun": [
+  {
+   "name": "Mandalay",
+   "lat": 21.983055555555556,
+   "lon": 96.08444444444444
+  },
+  {
+   "name": "Kyauk Myaung",
+   "lat": 22.583333,
+   "lon": 95.95
+  }
+ ],
  "salt-lake": [
   {
    "name": "Bantala",
@@ -93,6 +105,13 @@
    "name": "Anuradhapura",
    "lat": 8.335,
    "lon": 80.410833333333
+  }
+ ],
+ "surin-islands": [
+  {
+   "name": "Surin Tai",
+   "lat": 9.401572,
+   "lon": 97.8653235
   }
  ]
 }

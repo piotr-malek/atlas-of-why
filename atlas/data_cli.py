@@ -320,10 +320,17 @@ def seasonality_cmd(
     cache: Annotated[Path, typer.Option(help="Tile download cache.")] = Path("cache/jrc"),
 ) -> None:
     """JRC surface-water seasonality around each new or moved point: stats within 500 m and 2 km, map overlay."""
+    from rasterio.errors import RasterioIOError
+
     now = datetime.now(UTC)
     state = pointstate.load(root, "jrc")
     for point in pointstate.pending(config.points(), state, space_key):
-        rows = seasonality.run_point(point, root, cache, now)
+        try:
+            rows = seasonality.run_point(point, root, cache, now)
+        except RasterioIOError as error:  # during an outage JRC redirects tiles to an HTML page
+            (cache / seasonality.tile_name(point.pin.lat, point.pin.lon)).unlink(missing_ok=True)
+            typer.echo(f"jrc {point.id}: skipped, {error}")
+            continue
         pointstate.mark(root, "jrc", point, space_key)
         typer.echo(f"jrc {point.id}: water within 2 km {rows[-1].water_share:.0%}")
 

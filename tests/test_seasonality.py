@@ -47,3 +47,23 @@ def test_overlay_colours_by_class_and_leaves_dry_land_clear():
     assert rgba[0, 0, 3] == 0
     assert tuple(rgba[0, 1, :3]) == (0x84, 0xB8, 0xDD)
     assert tuple(rgba[0, 2, :3]) == (0x0B, 0x43, 0x74)
+
+
+def test_command_skips_a_point_when_the_tile_is_not_a_raster(tmp_path, monkeypatch):
+    from typer.testing import CliRunner
+
+    from atlas import data_cli, pointstate
+
+    def outage_page(name, cache):
+        cache.mkdir(parents=True, exist_ok=True)
+        (cache / name).write_text("<html>temporary unavailability</html>")
+        return cache / name
+
+    monkeypatch.setattr(config, "points", lambda: [point()])
+    monkeypatch.setattr(seasonality, "fetch_tile", outage_page)
+    cache = tmp_path / "cache"
+    result = CliRunner().invoke(data_cli.app, ["seasonality", "--root", str(tmp_path), "--cache", str(cache)])
+    assert result.exit_code == 0, result.output
+    assert "skipped" in result.output
+    assert list(cache.glob("*")) == []
+    assert not pointstate.load(tmp_path, "jrc")

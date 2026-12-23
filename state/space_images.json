@@ -41,6 +41,12 @@
   "datetime": "2026-12-23T06:11:36.953000+00:00",
   "water_fraction": 0.0457
  },
+ "phon-phisai": {
+  "file": "phon-phisai_20261221.webp",
+  "scene_id": "S2B_48QTE_20261221_0_L2A",
+  "datetime": "2026-12-21T03:53:21.374000+00:00",
+  "water_fraction": 0.0604
+ },
  "prayagraj": {
   "file": "prayagraj_20261223.webp",
   "scene_id": "S2C_44RNP_20261223_0_L2A",
@@ -64,5 +70,11 @@
   "scene_id": "S2C_47PLL_20261219_0_L2A",
   "datetime": "2026-12-19T04:05:44.031000+00:00",
   "water_fraction": 0.6302
+ },
+ "tanguar-haor": {
+  "file": "tanguar-haor_20261223.webp",
+  "scene_id": "S2A_46RBN_20261223_0_L2A",
+  "datetime": "2026-12-23T04:41:42.065000+00:00",
+  "water_fraction": 0.7606
  }
 }

@@ -1,4 +1,10 @@
 {
+ "araihazar": {
+  "file": "araihazar_20261223.webp",
+  "scene_id": "S2A_45QZG_20261223_0_L2A",
+  "datetime": "2026-12-23T04:41:57.331000+00:00",
+  "water_fraction": 0.0136
+ },
  "inle-lake": {
   "file": "inle-lake_20261217.webp",
   "scene_id": "S2B_46QHH_20261217_0_L2A",
@@ -6,16 +12,16 @@
   "water_fraction": 0.7682
  },
  "kuttanad": {
-  "file": "kuttanad_20261213.webp",
-  "scene_id": "S2C_43PFL_20261213_0_L2A",
-  "datetime": "2026-12-13T05:26:20.476000+00:00",
-  "water_fraction": 0.0422
+  "file": "kuttanad_20261223.webp",
+  "scene_id": "S2C_43PFL_20261223_0_L2A",
+  "datetime": "2026-12-23T05:26:22.089000+00:00",
+  "water_fraction": 0.066
  },
  "mohenjo-daro": {
-  "file": "mohenjo-daro_20261220.webp",
-  "scene_id": "S2A_42RVR_20261220_0_L2A",
-  "datetime": "2026-12-20T06:11:34.151000+00:00",
-  "water_fraction": 0.0537
+  "file": "mohenjo-daro_20261223.webp",
+  "scene_id": "S2B_42RVR_20261223_0_L2A",
+  "datetime": "2026-12-23T06:11:36.953000+00:00",
+  "water_fraction": 0.0457
  },
  "salt-lake": {
   "file": "salt-lake_20261216.webp",
@@ -28,5 +34,11 @@
   "scene_id": "S2C_44PMQ_20261120_0_L2A",
   "datetime": "2026-11-20T05:16:24.017000+00:00",
   "water_fraction": 0.1245
+ },
+ "surin-islands": {
+  "file": "surin-islands_20261219.webp",
+  "scene_id": "S2C_47PLL_20261219_0_L2A",
+  "datetime": "2026-12-19T04:05:44.031000+00:00",
+  "water_fraction": 0.6302
  }
 }

@@ -35,11 +35,23 @@
   "datetime": "2026-12-19T04:51:47.100000+00:00",
   "water_fraction": 0.57
  },
+ "chilika": {
+  "file": "chilika_20261217.webp",
+  "scene_id": "S2C_45QUB_20261217_0_L2A",
+  "datetime": "2026-12-17T05:03:18.044000+00:00",
+  "water_fraction": 0.7531
+ },
  "gandak": {
   "file": "gandak_20261222.webp",
   "scene_id": "S2A_44RQR_20261222_0_L2A",
   "datetime": "2026-12-22T05:11:09.287000+00:00",
   "water_fraction": 0.1313
+ },
+ "ihavandhoo": {
+  "file": "ihavandhoo_20261209.webp",
+  "scene_id": "S2C_43NBH_20261209_0_L2A",
+  "datetime": "2026-12-09T05:47:06.706000+00:00",
+  "water_fraction": 0.7823
  },
  "inle-lake": {
   "file": "inle-lake_20261217.webp",

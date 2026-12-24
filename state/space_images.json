@@ -143,6 +143,12 @@
   "datetime": "2026-12-24T04:52:30.441000+00:00",
   "water_fraction": 0.2619
  },
+ "samanalawewa": {
+  "file": "samanalawewa_20261127.webp",
+  "scene_id": "S2C_44NMN_20261127_0_L2A",
+  "datetime": "2026-11-27T05:06:58.668000+00:00",
+  "water_fraction": 0.1927
+ },
  "si-songkhram": {
   "file": "si-songkhram_20261223.webp",
   "scene_id": "S2C_48QVE_20261223_0_L2A",

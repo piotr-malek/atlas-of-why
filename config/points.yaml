@@ -80,7 +80,7 @@ points:
     name: The Sangam at Prayagraj
     country: IN
     pin: {lat: 25.422, lon: 81.892}
-    river: {lat: 25.420, lon: 81.900}
+    river: {lat: 25.325, lon: 81.925}
     aoi_km: 5
     water: true
   - id: tanguar-haor

@@ -1,4 +1,10 @@
 {
+ "alappuzha": {
+  "file": "alappuzha_20261223.webp",
+  "scene_id": "S2C_43PFL_20261223_0_L2A",
+  "datetime": "2026-12-23T05:26:22.089000+00:00",
+  "water_fraction": 0.4095
+ },
  "araihazar": {
   "file": "araihazar_20261223.webp",
   "scene_id": "S2A_45QZG_20261223_0_L2A",
@@ -28,6 +34,12 @@
   "scene_id": "S2C_43PFL_20261223_0_L2A",
   "datetime": "2026-12-23T05:26:22.089000+00:00",
   "water_fraction": 0.066
+ },
+ "matang": {
+  "file": "matang_20261108.webp",
+  "scene_id": "S2B_47NPF_20261108_0_L2A",
+  "datetime": "2026-11-08T03:46:56.542000+00:00",
+  "water_fraction": 0.0965
  },
  "mingun": {
   "file": "mingun_20261220.webp",

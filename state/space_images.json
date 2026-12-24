@@ -23,6 +23,18 @@
   "datetime": "2026-12-21T04:42:28.386000+00:00",
   "water_fraction": 0.1112
  },
+ "chalan-beel": {
+  "file": "chalan-beel_20261219.webp",
+  "scene_id": "S2B_45RXH_20261219_0_L2A",
+  "datetime": "2026-12-19T04:51:47.100000+00:00",
+  "water_fraction": 0.57
+ },
+ "gandak": {
+  "file": "gandak_20261222.webp",
+  "scene_id": "S2A_44RQR_20261222_0_L2A",
+  "datetime": "2026-12-22T05:11:09.287000+00:00",
+  "water_fraction": 0.1313
+ },
  "inle-lake": {
   "file": "inle-lake_20261217.webp",
   "scene_id": "S2B_46QHH_20261217_0_L2A",
@@ -96,10 +108,10 @@
   "water_fraction": 0.1189
  },
  "surin-islands": {
-  "file": "surin-islands_20261219.webp",
-  "scene_id": "S2C_47PLL_20261219_0_L2A",
-  "datetime": "2026-12-19T04:05:44.031000+00:00",
-  "water_fraction": 0.6302
+  "file": "surin-islands_20261224.webp",
+  "scene_id": "S2B_47PLL_20261224_0_L2A",
+  "datetime": "2026-12-24T04:05:45.550000+00:00",
+  "water_fraction": 0.6352
  },
  "tanguar-haor": {
   "file": "tanguar-haor_20261223.webp",

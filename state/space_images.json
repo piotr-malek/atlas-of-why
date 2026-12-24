@@ -113,6 +113,12 @@
   "datetime": "2026-12-21T03:53:21.374000+00:00",
   "water_fraction": 0.0604
  },
+ "phum-riang": {
+  "file": "phum-riang_20260803.webp",
+  "scene_id": "S2B_47PNL_20260803_0_L2A",
+  "datetime": "2026-08-03T03:55:41.786000+00:00",
+  "water_fraction": 0.1713
+ },
  "prayagraj": {
   "file": "prayagraj_20261223.webp",
   "scene_id": "S2C_44RNP_20261223_0_L2A",
@@ -142,6 +148,12 @@
   "scene_id": "S2C_44PMQ_20261120_0_L2A",
   "datetime": "2026-11-20T05:16:24.017000+00:00",
   "water_fraction": 0.1245
+ },
+ "sukkur": {
+  "file": "sukkur_20261223.webp",
+  "scene_id": "S2B_42RVR_20261223_0_L2A",
+  "datetime": "2026-12-23T06:11:36.953000+00:00",
+  "water_fraction": 0.1596
  },
  "supaul": {
   "file": "supaul_20261217.webp",

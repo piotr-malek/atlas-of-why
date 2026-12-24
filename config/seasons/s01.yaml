@@ -30,6 +30,19 @@ include:
   - Q388666  # Kumbalangi: topic 33 (rice, then prawns)
   - Q128569452  # Keti Bandar: topic 30 (the mangroves of the Indus Delta)
   - Q1020490  # Mirpur Khas: topic 31 (the bamboo houses of Pono)
+  - Q3346646  # Nazirpur Upazila: topic 37 (floating seedbeds)
+  - Q1747332  # Banni: topic 38 (sweet water over salt)
+  - Q97356124  # Pangti: topic 39 (the Amur falcons)
+  - Q6647  # Patan (Lalitpur): topic 40 (the stone spouts)
+  - Q242898  # Jaisalmer: topic 41 (desert wheat)
+  - Q130592377  # Kikruma: topic 42 (ruza ponds)
+  - Q2247441  # Kamrup district, for Dadara: topic 43 (the storks)
+  - Q868631  # Sukkur: topic 44 (the dolphin rescues)
+  - Q15839102  # Phum Riang: topic 45 (the crab bank)
+  - Q317217  # Kasaragod: topic 46 (tunnel wells)
+  - Q2047322  # Chilika Lake: topic 47 (the new sea mouth)
+  - Q2304596  # Ihavandhoo: topic 48 (the coral mosque)
+  - Q2216749  # Samanalawewa: topic 49 (the wind furnaces)
 
 systems:
   - id: indus

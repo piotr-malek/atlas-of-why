@@ -206,3 +206,75 @@ points:
     country: PK
     pin: {lat: 25.527, lon: 69.011}
     aoi_km: 5
+  - id: nazirpur
+    name: Nazirpur and its floating seedbeds
+    country: BD
+    pin: {lat: 22.770, lon: 89.980}
+    aoi_km: 5
+    water: true
+  - id: banni
+    name: The Banni grassland, Kutch
+    country: IN
+    pin: {lat: 23.664, lon: 69.598}
+    aoi_km: 5
+  - id: pangti
+    name: Pangti and the Doyang reservoir
+    country: IN
+    pin: {lat: 26.260, lon: 94.321}
+    aoi_km: 5
+    water: true
+  - id: patan
+    name: Patan, Kathmandu Valley
+    country: NP
+    pin: {lat: 27.678, lon: 85.326}
+    aoi_km: 5
+  - id: jaisalmer
+    name: Jaisalmer, Rajasthan
+    country: IN
+    pin: {lat: 26.917, lon: 70.917}
+    aoi_km: 5
+  - id: kikruma
+    name: Kikruma, Nagaland
+    country: IN
+    pin: {lat: 25.579, lon: 94.211}
+    aoi_km: 5
+  - id: dadara
+    name: Dadara, near Hajo, Assam
+    country: IN
+    pin: {lat: 26.218, lon: 91.626}
+    aoi_km: 5
+  - id: sukkur
+    name: Sukkur, on the Indus
+    country: PK
+    pin: {lat: 27.700, lon: 68.867}
+    aoi_km: 5
+    water: true
+  - id: phum-riang
+    name: Phum Riang, Ban Don Bay
+    country: TH
+    pin: {lat: 9.385, lon: 99.257}
+    aoi_km: 5
+    water: true
+  - id: kasaragod
+    name: Kasaragod, Kerala
+    country: IN
+    pin: {lat: 12.712, lon: 75.021}
+    aoi_km: 5
+  - id: chilika
+    name: Chilika Lake at Satapada
+    country: IN
+    pin: {lat: 19.669, lon: 85.437}
+    aoi_km: 5
+    water: true
+  - id: ihavandhoo
+    name: Ihavandhoo, Haa Alif Atoll
+    country: MV
+    pin: {lat: 6.955, lon: 72.926}
+    aoi_km: 5
+    water: true
+  - id: samanalawewa
+    name: Samanalawewa, near Balangoda
+    country: LK
+    pin: {lat: 6.682, lon: 80.780}
+    aoi_km: 5
+    water: true

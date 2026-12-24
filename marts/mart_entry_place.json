@@ -1,13 +1,11 @@
 [
 	{"point_id":"alappuzha","basin_id":4120029730,"main_basin_id":4120029730,"outlet_sea":"Laccadive Sea","half":"indian_ocean","systems":["s01/kerala_backwaters"],"override":null},
 	{"point_id":"araihazar","basin_id":4121520680,"main_basin_id":4120025450,"outlet_sea":"Bay of Bengal","half":"indian_ocean","systems":["s01/ganges_brahmaputra"],"override":null},
-	{"point_id":"bang-ban","basin_id":4121120970,"main_basin_id":4120018280,"outlet_sea":"Gulf of Thailand","half":"pacific","systems":["s01/chao_phraya"],"override":null},
 	{"point_id":"beel-dakatia","basin_id":4120986020,"main_basin_id":4120026040,"outlet_sea":"Bay of Bengal","half":"indian_ocean","systems":["s01/ganges_brahmaputra"],"override":null},
 	{"point_id":"bhola","basin_id":4120025490,"main_basin_id":4120025490,"outlet_sea":"Bay of Bengal","half":"indian_ocean","systems":["s01/ganges_brahmaputra"],"override":null},
 	{"point_id":"hulhumale","basin_id":null,"main_basin_id":null,"outlet_sea":"Laccadive Sea","half":"indian_ocean","systems":["s01/maldives_atolls"],"override":null},
 	{"point_id":"inle-lake","basin_id":4121037830,"main_basin_id":4120023060,"outlet_sea":"Gulf of Martaban","half":"indian_ocean","systems":["s01/irrawaddy_salween"],"override":null},
 	{"point_id":"kalapara","basin_id":4120025720,"main_basin_id":4120025720,"outlet_sea":"Bay of Bengal","half":"indian_ocean","systems":["s01/ganges_brahmaputra"],"override":null},
-	{"point_id":"khun-samut-chin","basin_id":4120018290,"main_basin_id":4120018290,"outlet_sea":"Gulf of Thailand","half":"pacific","systems":["s01/chao_phraya"],"override":null},
 	{"point_id":"kuttanad","basin_id":4120029720,"main_basin_id":4120029720,"outlet_sea":"Laccadive Sea","half":"indian_ocean","systems":["s01/kerala_backwaters"],"override":null},
 	{"point_id":"majuli","basin_id":4120862670,"main_basin_id":4120025450,"outlet_sea":"Bay of Bengal","half":"indian_ocean","systems":["s01/ganges_brahmaputra"],"override":null},
 	{"point_id":"matang","basin_id":4120021110,"main_basin_id":4120021110,"outlet_sea":"Strait of Malacca","half":"indian_ocean","systems":["s01/andaman_coast"],"override":null},

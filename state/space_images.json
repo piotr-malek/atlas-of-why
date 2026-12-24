@@ -95,6 +95,12 @@
   "datetime": "2026-12-16T04:52:27.986000+00:00",
   "water_fraction": 0.2721
  },
+ "skardu": {
+  "file": "skardu_20261214.webp",
+  "scene_id": "S2A_43SEV_20261214_0_L2A",
+  "datetime": "2026-12-14T05:49:09.851000+00:00",
+  "water_fraction": 0.5262
+ },
  "sri-lanka-tanks": {
   "file": "sri-lanka-tanks_20261120.webp",
   "scene_id": "S2C_44PMQ_20261120_0_L2A",

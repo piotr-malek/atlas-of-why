@@ -29,11 +29,23 @@
   "datetime": "2026-12-17T04:12:50.629000+00:00",
   "water_fraction": 0.7682
  },
+ "kalapara": {
+  "file": "kalapara_20261221.webp",
+  "scene_id": "S2C_45QZE_20261221_0_L2A",
+  "datetime": "2026-12-21T04:42:28.386000+00:00",
+  "water_fraction": 0.0943
+ },
  "kuttanad": {
   "file": "kuttanad_20261223.webp",
   "scene_id": "S2C_43PFL_20261223_0_L2A",
   "datetime": "2026-12-23T05:26:22.089000+00:00",
   "water_fraction": 0.066
+ },
+ "majuli": {
+  "file": "majuli_20261210.webp",
+  "scene_id": "S2A_46RFQ_20261210_1_L2A",
+  "datetime": "2026-12-10T04:31:06.865000+00:00",
+  "water_fraction": 0.0199
  },
  "matang": {
   "file": "matang_20261108.webp",

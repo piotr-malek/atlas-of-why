@@ -15,3 +15,9 @@ def test_clean_drops_inline_tags_and_legacy_font_paragraphs():
 def test_garbled_spares_real_text_with_a_few_symbols():
     assert not webtext.garbled("Rainfall is 2,900 mm ± 300 mm; temperature 28 °C; ½ of the fields flood.")
     assert not webtext.garbled("കുട്ടനാട് സമുദ്രനിരപ്പിനുതാഴെയുള്ള പ്രദേശമാണ്")
+
+
+def test_whole_joins_split_surrogates_and_replaces_lone_ones():
+    text = webtext.whole("x \ud835\udc65 y \ud835 z")
+    assert text == "x \U0001d465 y \ufffd z"
+    text.encode("utf-8")

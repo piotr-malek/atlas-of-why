@@ -51,6 +51,11 @@ def robots_ok(http: Http, url: str) -> bool:
     return parser.can_fetch(ROBOTS_AGENT, url)
 
 
+def whole(text: str) -> str:
+    """Join split surrogate pairs and replace lone ones: pypdf returns both for some maths fonts."""
+    return text.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
+
+
 def pdf_text(content: bytes) -> tuple[str | None, str]:
     from pypdf import PdfReader
 
@@ -62,7 +67,8 @@ def pdf_text(content: bytes) -> tuple[str | None, str]:
         except Exception:  # pypdf raises many types on damaged pages
             continue
     title = (reader.metadata or {}).get("/Title") if reader.metadata else None
-    return (str(title) if title else None), "\n\n".join(p.strip() for p in pages if p.strip())
+    text = "\n\n".join(p.strip() for p in pages if p.strip())
+    return (whole(str(title)) if title else None), whole(text)
 
 
 def html_text(content: bytes, url: str) -> tuple[str | None, str]:

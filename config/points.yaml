@@ -134,7 +134,7 @@ points:
     pin: {lat: 17.846, lon: 97.977}
     aoi_km: 5
   - id: gandak
-    name: The Gandak at Valmikinagar
+    name: The Gandaki River at Valmikinagar
     country: IN
     pin: {lat: 27.437, lon: 83.907}
     river: {lat: 27.425, lon: 83.875}

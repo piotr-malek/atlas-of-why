@@ -109,7 +109,7 @@ points:
     aoi_km: 5
     water: true
   - id: kalapara
-    name: Kalapara, Patuakhali
+    name: Kalapara Upazila, Patuakhali
     country: BD
     pin: {lat: 21.986, lon: 90.223}
     aoi_km: 5

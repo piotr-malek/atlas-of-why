@@ -1607,5 +1607,126 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Old_Friday_Mosque_and_Cemetery_Aerial_View_2023.jpg"
    }
   }
+ },
+ "kasaragod": {
+  "hero": {
+   "src": "photos/kasaragod.jpg",
+   "alt": "A person digging deep inside a shaft of red earth, seen from the bottom of a well in Kerala, March 2012",
+   "credit": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lady_digging_the_well(View_from_the_well).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/kasaragod-land-and-water.jpg",
+    "alt": "The Chandragiri river between rocks and green hills at Kanathur in Kasaragod district, May 2016",
+    "credit": "Anikatipalla",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chandragiri_River.jpg"
+   },
+   "people": {
+    "src": "photos/kasaragod-people.jpg",
+    "alt": "A person bending over in a bright green rice field in Kasaragod, July 2016",
+    "credit": "Sreehuledamana",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Farmer_woman_in_field,_Kasargod,_Kerala_(2016).jpg"
+   },
+   "change": {
+    "src": "photos/kasaragod-change.jpg",
+    "alt": "Rice growing on a dry slope beside a forest in Kasaragod district, August 2017",
+    "credit": "Vijayanrajapuram",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Punam_krishi.jpg"
+   }
+  }
+ },
+ "phum-riang": {
+  "hero": {
+   "src": "photos/phum-riang.jpg",
+   "alt": "A blue swimming crab on the sandy sea bed at night, photographed in Indonesia, 2017",
+   "credit": "Rickard Zerpe",
+   "license": "CC BY-SA 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blue_swimmer_crab_(Portunus_pelagicus)_(32853604361).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/phum-riang-land-and-water.jpg",
+    "alt": "Green sea and a wooded headland at Don Sak, elsewhere on the coast of Surat Thani, June 2018",
+    "credit": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Coastal_of_Don_Sak_District.jpg"
+   },
+   "people": {
+    "src": "photos/phum-riang-people.jpg",
+    "alt": "A small, brightly painted fishing boat at Cha-am, farther north on the Gulf of Thailand, 2012",
+    "credit": "Ian Gratton",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_boat,_Cha_am_(8289475418).jpg"
+   },
+   "change": {
+    "src": "photos/phum-riang-change.jpg",
+    "alt": "Fishing boats in shallow water at Chalok Lam on the island of Pha-ngan, elsewhere in Surat Thani province",
+    "credit": "Davide Dioporto",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ban_chalok_lam_-_panoramio.jpg"
+   }
+  }
+ },
+ "sukkur": {
+  "hero": {
+   "src": "photos/sukkur.jpg",
+   "alt": "The stone arches of the Sukkur Barrage mirrored in the Indus, 2013",
+   "credit": "Ashahid83",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sukkur_Barrage_in_daylight.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/sukkur-land-and-water.jpg",
+    "alt": "Wooden boats and buffalo on the muddy bank of the Indus between Rohri and Sukkur, September 1990",
+    "credit": "Ziegler175",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PkSukkurIndusBoote1.jpg"
+   },
+   "people": {
+    "src": "photos/sukkur-people.jpg",
+    "alt": "Two Indus river dolphins breaking the surface beside a steep bank",
+    "credit": "Christina H Lockyer and Gill T Braulik",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:B-Platanista-gangetica-in-natural-habitat.png"
+   },
+   "change": {
+    "src": "photos/sukkur-change.jpg",
+    "alt": "Sunset over the Indus behind the arches of the Sukkur Barrage, February 2023",
+    "credit": "Ghulamrasoolshar",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indus_river_Sukkur_barrage_sunset.jpg"
+   }
+  }
+ },
+ "samanalawewa": {
+  "hero": {
+   "src": "photos/samanalawewa.jpg",
+   "alt": "A forested mountain at Belihuloya, close to Samanalawewa, March 2018",
+   "credit": "Rehman Abubakr",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:UG-LK_Photowalk_-_2018-03-25_-_Views_from_Belihuloya_(1).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/samanalawewa-land-and-water.jpg",
+    "alt": "The Duvili Ella waterfall at Kaltota near Balangoda, February 2016",
+    "credit": "L Manju",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Duvili_Ella_Falls.jpg"
+   },
+   "change": {
+    "src": "photos/samanalawewa-change.jpg",
+    "alt": "The concrete spillway of the Samanalawewa dam between a rock wall and forest, March 2018",
+    "credit": "Rehman Abubakr",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:UG-LK_Photowalk_-_2018-03-25_-_Samanala_Dam_(3).jpg"
+   }
+  }
  }
 }

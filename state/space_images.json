@@ -12,16 +12,22 @@
   "water_fraction": 0.0136
  },
  "beel-dakatia": {
-  "file": "beel-dakatia_20261221.webp",
-  "scene_id": "S2C_45QYF_20261221_0_L2A",
-  "datetime": "2026-12-21T04:42:16.666000+00:00",
-  "water_fraction": 0.4565
+  "file": "beel-dakatia_20261224.webp",
+  "scene_id": "S2C_45QYF_20261224_0_L2A",
+  "datetime": "2026-12-24T04:52:12.450000+00:00",
+  "water_fraction": 0.452
  },
  "bhola": {
   "file": "bhola_20261221.webp",
   "scene_id": "S2C_45QZE_20261221_0_L2A",
   "datetime": "2026-12-21T04:42:28.386000+00:00",
   "water_fraction": 0.1112
+ },
+ "burigoalini": {
+  "file": "burigoalini_20261224.webp",
+  "scene_id": "S2C_45QYE_20261224_0_L2A",
+  "datetime": "2026-12-24T04:52:26.866000+00:00",
+  "water_fraction": 0.5196
  },
  "chalan-beel": {
   "file": "chalan-beel_20261219.webp",
@@ -90,10 +96,16 @@
   "water_fraction": 0.1393
  },
  "salt-lake": {
-  "file": "salt-lake_20261216.webp",
-  "scene_id": "S2A_45QXE_20261216_1_L2A",
-  "datetime": "2026-12-16T04:52:27.986000+00:00",
-  "water_fraction": 0.2721
+  "file": "salt-lake_20261224.webp",
+  "scene_id": "S2C_45QXE_20261224_0_L2A",
+  "datetime": "2026-12-24T04:52:30.441000+00:00",
+  "water_fraction": 0.2619
+ },
+ "si-songkhram": {
+  "file": "si-songkhram_20261223.webp",
+  "scene_id": "S2C_48QVE_20261223_0_L2A",
+  "datetime": "2026-12-23T03:43:18.878000+00:00",
+  "water_fraction": 0.1145
  },
  "skardu": {
   "file": "skardu_20261214.webp",

@@ -89,6 +89,12 @@
   "datetime": "2026-11-20T05:16:24.017000+00:00",
   "water_fraction": 0.1245
  },
+ "supaul": {
+  "file": "supaul_20261217.webp",
+  "scene_id": "S2C_45RVJ_20261217_0_L2A",
+  "datetime": "2026-12-17T05:01:33.600000+00:00",
+  "water_fraction": 0.1189
+ },
  "surin-islands": {
   "file": "surin-islands_20261219.webp",
   "scene_id": "S2C_47PLL_20261219_0_L2A",

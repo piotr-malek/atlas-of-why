@@ -1287,5 +1287,37 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Choudhri_land_-_panoramio.jpg"
    }
   }
+ },
+ "imamganj": {
+  "hero": {
+   "src": "photos/imamganj.jpg",
+   "alt": "Houses below a green, rocky hill at Lebura village, elsewhere in Gaya district, September 2024",
+   "credit": "Abhishek Raj yadav(gaurav)",
+   "license": "CC0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lebura_village,_gaya.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/imamganj-land-and-water.jpg",
+    "alt": "The wide, sandy bed of the Morhar river in Gaya district, almost dry in December 2015",
+    "credit": "Anup Sadi",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Morhar_River.JPG"
+   },
+   "people": {
+    "src": "photos/imamganj-people.jpg",
+    "alt": "A green field beside a raised earth bank near Buxar, elsewhere in southern Bihar",
+    "credit": "Ajay Pratap",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Landscape_of_Paddy_Fields_near_Buxar_Town,_Bihar.jpg"
+   },
+   "change": {
+    "src": "photos/imamganj-change.jpg",
+    "alt": "Shallow pools left in the sandy bed of the Phalgu river at Gaya, December 2015",
+    "credit": "Anup Sadi",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phalgu_or_Falgu_River.JPG"
+   }
+  }
  }
 }

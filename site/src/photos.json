@@ -1047,5 +1047,245 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Ziro_and_its_green_valley.jpg"
    }
   }
+ },
+ "burigoalini": {
+  "hero": {
+   "src": "photos/burigoalini.jpg",
+   "alt": "Honey collectors with covered faces around a smoking comb in the mangroves of the Sundarbans, 2011",
+   "credit": "Mustmamun",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Honey_Hunters.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/burigoalini-land-and-water.jpg",
+    "alt": "Wooden boats on the mud beside the wide Kholpetua river in Shyamnagar, north of Burigoalini, 2024",
+    "credit": "Cayambe",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bangladesh,_Kholpetua_River,_boats_near_Nowabenki_Ferry_Ghat_2024.jpg"
+   },
+   "people": {
+    "src": "photos/burigoalini-people.jpg",
+    "alt": "A honey collector reaching for a comb among hundreds of flying bees in the Sundarbans, 2015",
+    "credit": "Mustmamun",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Last_Honey_Hunters_of_the_Sundarbans.jpg"
+   },
+   "change": {
+    "src": "photos/burigoalini-change.jpg",
+    "alt": "Boat people under blue rain covers in a narrow creek between mangroves, 2016",
+    "credit": "Saikattanu",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boatman_life_in_Sundarbans.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/burigoalini-notice-0.jpg",
+    "alt": "Flat ponds divided by low earth walls in Shyamnagar, 2024",
+    "credit": "Cayambe",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rural_landscape_from_FS_Hospital_Shyamnagar_2024_30.jpg"
+   },
+   "2": {
+    "src": "photos/burigoalini-notice-2.jpg",
+    "alt": "Painted statues of Bonbibi, a tiger and a bearded man in a shrine in the Indian Sundarbans, 2017",
+    "credit": "Pinakpani",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bonobibi_in_Sundarban.jpg_03.jpg"
+   }
+  }
+ },
+ "si-songkhram": {
+  "hero": {
+   "src": "photos/si-songkhram.jpg",
+   "alt": "Two people fishing from a long, narrow boat on a misty river, elsewhere in Thailand",
+   "credit": "mohigan",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fishermen_in_the_Mist_-_panoramio.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/si-songkhram-land-and-water.jpg",
+    "alt": "Satellite view of northeast Thailand and Laos after heavy September rain, with flood water spread over the land beside the Mekong",
+    "credit": "NASA image created by Jesse Allen, Earth Observatory,",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flooding_on_the_Mekong_River_(13980).jpg"
+   },
+   "people": {
+    "src": "photos/si-songkhram-people.jpg",
+    "alt": "Large lift nets hanging over the water of the Chi river, elsewhere in northeast Thailand, 2007",
+    "credit": "Banchob Sripa, Sasithorn Kaewkes, Paiboon Sithithaworn, Eimo",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chi_River.jpg"
+   },
+   "change": {
+    "src": "photos/si-songkhram-change.jpg",
+    "alt": "Vegetable beds on the bank of the Mekong above a row of fishing boats",
+    "credit": "Jeremy Holton",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_boats_and_vegetable_gardens_on_the_banks_of_the_Mekong_River_below_our_arts_guesthouse_-_panoramio.jpg"
+   }
+  }
+ },
+ "san-pa-tong": {
+  "hero": {
+   "src": "photos/san-pa-tong.jpg",
+   "alt": "People carrying bundles of rice straw across harvested fields in Mae Wang, just west of San Pa Tong, 2014",
+   "credit": "Takeaway",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rice_farmers_Mae_Wang_Chiang_Mai_Province.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/san-pa-tong-land-and-water.jpg",
+    "alt": "The brown Mae Khan river running through a narrow gorge of pale rock west of San Pa Tong, 2026",
+    "credit": "ศุภฤกษ์ลายประวัติ",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Grand_Canyon_of_Ob_Khan_National_park,_Chiangmai,_Thailand.jpg"
+   },
+   "people": {
+    "src": "photos/san-pa-tong-people.jpg",
+    "alt": "A small water channel with a simple gate beside a green rice field near Chiang Mai, 2017",
+    "credit": "PA",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Thai_-_rizi%C3%A8re.jpg"
+   },
+   "change": {
+    "src": "photos/san-pa-tong-change.jpg",
+    "alt": "Water running over a sloping concrete weir on the Ping river at Chiang Mai, 2020",
+    "credit": "This Photo was taken by Supanut Arunoprayote. Feel free to u",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phaya_Ut_Concrete_weir_on_Ping_River_at_Chiang_Mai.jpg"
+   }
+  }
+ },
+ "arvari": {
+  "hero": {
+   "src": "photos/arvari.jpg",
+   "alt": "The Arvari river, wide and full between green banks in the monsoon at Hamirpur village, August 2013",
+   "credit": "Tarun Bharat Sangh (cropped)",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arvari_River.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/arvari-land-and-water.jpg",
+    "alt": "Two men beside a johad, an earth bank holding a pond of rainwater, below dry hills near Thanagazi",
+    "credit": "Suresh Raikwar",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Khoda_wala_johad_chaha_ka_baas_85.jpg"
+   },
+   "people": {
+    "src": "photos/arvari-people.jpg",
+    "alt": "Dozens of villagers standing together on the wall of a small dam at Hamirpur on the Arvari",
+    "credit": "Suresh Raikwar",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jabbr_sagar_hamirpur.jpg"
+   },
+   "change": {
+    "src": "photos/arvari-change.jpg",
+    "alt": "A long, low stone dam across a dry grassy valley at Kaled village, February 2022",
+    "credit": "Suresh Raikwar",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kaled_ka_chek_dam_(2).jpg"
+   }
+  }
+ },
+ "kumbalangi": {
+  "hero": {
+   "src": "photos/kumbalangi.jpg",
+   "alt": "Two wooden boats in a channel through a drained pokkali field at Kadamakkudy, north of Kumbalangi, 2015",
+   "credit": "SYNAN",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ernakulam_KadamakkudyDSC00346.JPG"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/kumbalangi-land-and-water.jpg",
+    "alt": "Coconut palms mirrored in the still backwater at Kumbalangi, 2011",
+    "credit": "Arun.pokkalath",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kumbalangi-backwater.jpg"
+   },
+   "people": {
+    "src": "photos/kumbalangi-people.jpg",
+    "alt": "A person throwing a round net into a flooded pokkali field at Kadamakkudy, 2023",
+    "credit": "Shantham11",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fisherman_casting_net_at_Pokkali_farm_in_Kadamakkudy_islands_in_Kochi.jpg"
+   },
+   "change": {
+    "src": "photos/kumbalangi-change.jpg",
+    "alt": "Wooden stakes and a mud bank at a pokkali field being made ready for fish, 2014",
+    "credit": "Francisdianish",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pokkali_Farm_Works.jpg"
+   }
+  }
+ },
+ "keti-bandar": {
+  "hero": {
+   "src": "photos/keti-bandar.jpg",
+   "alt": "Green mangroves standing in calm water at Keti Bandar, 2015",
+   "credit": "Agha Tahir Hussain",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mangrove-Keti_Bundar.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/keti-bandar-land-and-water.jpg",
+    "alt": "Satellite view of the Indus Delta, where the river splits into many creeks before the dark blue sea, May 2024",
+    "credit": "MODIS Land Rapid Response Team, NASA GSFC",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indus_River_Delta_and_Rann_of_Kutch_(MODIS_2024-05-28).jpg"
+   },
+   "people": {
+    "src": "photos/keti-bandar-people.jpg",
+    "alt": "Rows of young mangroves on a mudflat at Shah Bandar, elsewhere in the Indus Delta, 2013",
+    "credit": "Agha Tahir Hussain",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Newly_planted_mangroves.jpg"
+   },
+   "change": {
+    "src": "photos/keti-bandar-change.jpg",
+    "alt": "Mangroves and their upright breathing roots on the mud of the Indus Delta, 2017",
+    "credit": "Ayazan57",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mangrove_Forest_Sindh.jpg"
+   }
+  }
+ },
+ "mirpur-khas": {
+  "hero": {
+   "src": "photos/mirpur-khas.jpg",
+   "alt": "Round mud-plastered houses with pointed thatched roofs, designed by the architect Yasmeen Lari",
+   "credit": "BBC Urdu",
+   "license": "CC BY 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Yasmeen_Lari_Houses.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/mirpur-khas-land-and-water.jpg",
+    "alt": "Satellite view of green farmland and dark, swollen rivers in Pakistan after heavy monsoon rain in 2025",
+    "credit": "NASA Earth Observatory image by Wanmei Liang, using VIIRS da",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Monsoon_Rains_Flood_Pakistan_(154781_-_30909_lrg).jpg"
+   },
+   "people": {
+    "src": "photos/mirpur-khas-people.jpg",
+    "alt": "Buffalo feeding beside a village in Tando Allahyar, the district next to Mirpur Khas, 2021",
+    "credit": "Akhtar Bhatti (Sindhi) (cropped)",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nature_view_of_a_village_in_Tando_Allahyar,_Sindh,_Pakistan.jpg"
+   },
+   "change": {
+    "src": "photos/mirpur-khas-change.jpg",
+    "alt": "A flat green field under a wide sky near Mirpur Khas",
+    "credit": "asad balochzada",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Choudhri_land_-_panoramio.jpg"
+   }
+  }
  }
 }

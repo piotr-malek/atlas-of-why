@@ -819,5 +819,233 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Koshi_River_Barrage.jpg"
    }
   }
+ },
+ "mae-ngao": {
+  "hero": {
+   "src": "photos/mae-ngao.jpg",
+   "alt": "Large fish crowding a protected pool where fishing is banned, in Tham Pla park, elsewhere in Mae Hong Son Province",
+   "credit": "Beeverbkk",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B8%99%E0%B8%A7%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B9%83%E0%B8%99%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B8%9B%E0%B8%A5%E0%B8%B2_%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%AE%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%AD%E0%B8%99.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/mae-ngao-land-and-water.jpg",
+    "alt": "A brown river bending past forest and a sandbank at Mae Suat in Sop Moei District, near the Mae Ngao valley",
+    "credit": "::::=UT=::::",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mae_Suat,_Sop_Moei_District,_Mae_Hong_Son_58110,_Thailand_-_panoramio_(1).jpg"
+   },
+   "people": {
+    "src": "photos/mae-ngao-people.jpg",
+    "alt": "Long wooden boats moored on the bank of the Salween at Mae Sam Laep, with Myanmar across the water",
+    "credit": "Takeaway (talk) (cropped)",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Salawin_river_at_Mae_Sam_Laep.jpg"
+   },
+   "change": {
+    "src": "photos/mae-ngao-change.jpg",
+    "alt": "Forested hills fading into the distance in Mae Hong Son Province",
+    "credit": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mae_Hong_Son,_Forested_hills,_Thailand.jpg"
+   }
+  },
+  "notice": {
+   "2": {
+    "src": "photos/mae-ngao-notice-2.jpg",
+    "alt": "A blue mahseer in clear, shallow water over a stony stream bed in Thailand",
+    "credit": "dhfischer",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Neolissochilus_stracheyi_476544976.jpg"
+   }
+  }
+ },
+ "gandak": {
+  "hero": {
+   "src": "photos/gandak.jpg",
+   "alt": "A gharial with its long, thin jaws open on a sandbank, here on the Chambal river in northern India",
+   "credit": "Kandukuru Nagarjun",
+   "license": "CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Female_ghariyal_with_close_friend_(51912398570).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/gandak-land-and-water.jpg",
+    "alt": "Grassland and water below low, wooded hills at Valmikinagar, where the Gandak leaves the Himalayan foothills",
+    "credit": "Mywikieditbh",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Himalayan_Foot_Hills,_Valmikinagar,_Bihar,_India.jpg"
+   },
+   "people": {
+    "src": "photos/gandak-people.jpg",
+    "alt": "A male and a female gharial on the sandy bank of the Chambal river",
+    "credit": "Hari Mohan Meena",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gharial_male_and_female,_NCS,_India.jpg"
+   },
+   "change": {
+    "src": "photos/gandak-change.jpg",
+    "alt": "A young gharial at the Kukrail breeding centre in Lucknow, 2013",
+    "credit": "Snehil3",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Gharial.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/gandak-notice-0.jpg",
+    "alt": "An Indian skimmer flying past a gharial on a sandbank of the Chambal",
+    "credit": "Rito1987",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Co-existence_of_Rarities.jpg"
+   }
+  }
+ },
+ "chalan-beel": {
+  "hero": {
+   "src": "photos/chalan-beel.jpg",
+   "alt": "A road running dead straight through the flooded Chalan Beel, with water up to its edges on both sides, July 2016",
+   "credit": "Sowrov97",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%B2%E0%A6%A8_%E0%A6%AC%E0%A6%BF%E0%A6%B2_%E0%A6%8F%E0%A6%B0_%E0%A6%AE%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A6%B8%E0%A7%8D%E0%A6%A5_%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/chalan-beel-land-and-water.jpg",
+    "alt": "A homestead on a small island of trees in the middle of the flooded Chalan Beel, July 2007",
+    "credit": "Shahnoor Habib Munmun",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chalan_Beel_Natore_Bangladesh_(9).JPG"
+   },
+   "people": {
+    "src": "photos/chalan-beel-people.jpg",
+    "alt": "A long line of people walking across dry fields at Chalan Beel to fish together in what water is left",
+    "credit": "রহিম সৈকত",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%E0%A6%9A%E0%A6%B2%E0%A6%A8_%E0%A6%AC%E0%A6%BF%E0%A6%B2%E0%A7%87_%E0%A6%9B%E0%A7%81%E0%A6%9F%E0%A6%9B%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%89%E0%A6%A4%E0%A6%A6%E0%A6%B2.jpg"
+   },
+   "change": {
+    "src": "photos/chalan-beel-change.jpg",
+    "alt": "Wide, still water at Chalan Beel under grey clouds, June 2015",
+    "credit": "Ferdous",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chalanbil,_Nator_(1).jpg"
+   }
+  },
+  "notice": {
+   "4": {
+    "src": "photos/chalan-beel-notice-4.jpg",
+    "alt": "A person in a small boat beside a large bamboo lift net on Chalan Beel",
+    "credit": "Abdul Kader masum",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chalan_bill_bangladesh.jpg"
+   }
+  }
+ },
+ "meedhoo": {
+  "hero": {
+   "src": "photos/meedhoo.jpg",
+   "alt": "A person working in a small wooden fishing boat on clear blue water in the Maldives, 2005",
+   "credit": "Department of Foreign Affairs and Trade",
+   "license": "CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_boats._Maldives_2005._Photo-_AusAID_(10695262086).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/meedhoo-land-and-water.jpg",
+    "alt": "A ring of pale, shallow reef around a deep blue lagoon in Ari Atoll, south of Raa",
+    "credit": "Tetiana Stepanets (cropped)",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Reef_edge_in_Ari_Atoll_seen_from_a_seaplane_-_March_2025.jpg"
+   },
+   "people": {
+    "src": "photos/meedhoo-people.jpg",
+    "alt": "Fishers cleaning tuna on a beach in the Maldives, 2003",
+    "credit": "Miusam",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maldivesfish4.jpg"
+   },
+   "change": {
+    "src": "photos/meedhoo-change.jpg",
+    "alt": "A person with a fishing rod on the shore of Inguraidhoo in Raa Atoll at sunset",
+    "credit": "Mohamed Malik",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fisherman_at_Sunset.jpg"
+   }
+  },
+  "notice": {
+   "2": {
+    "src": "photos/meedhoo-notice-2.jpg",
+    "alt": "Silver sprats swimming in open blue water, photographed in the Red Sea",
+    "credit": "jujurenoult",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spratelloides_gracilis_school.jpg"
+   }
+  }
+ },
+ "skardu": {
+  "hero": {
+   "src": "photos/skardu.jpg",
+   "alt": "A patchwork of small green and golden fields in the Shigar Valley near Skardu, seen from a helicopter",
+   "credit": "Muhammad Hussain Abbass",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Shigar_Valley_skardu.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/skardu-land-and-water.jpg",
+    "alt": "Snow and ice on steep, bare mountains in Gilgit-Baltistan",
+    "credit": "Shukaib gilani",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Glaciers_in_GB.jpg"
+   },
+   "people": {
+    "src": "photos/skardu-people.jpg",
+    "alt": "The Indus winding past sandbanks and dense green trees at Skardu, seen from Kharphocho Fort",
+    "credit": "Uzair Ahmed Khan",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Photo_taken_from_Kharphocho_Fort_in_Skardu.jpg"
+   },
+   "change": {
+    "src": "photos/skardu-change.jpg",
+    "alt": "A stream between bare poplars and willows in Skardu in early spring, April 2017",
+    "credit": "Nazarhussain",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hargisa_nala_in_skardu.jpg"
+   }
+  }
+ },
+ "ziro": {
+  "hero": {
+   "src": "photos/ziro.jpg",
+   "alt": "Flooded rice fields divided by low, winding mud walls, with a few houses among them, in the Ziro Valley",
+   "credit": "Kuntal Narayan Chaudhuri",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Apatani_Rice_Paddies.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/ziro-land-and-water.jpg",
+    "alt": "Rice plots at different heights beside a pine-covered hill in the Ziro Valley",
+    "credit": "Mainaksinghabarma",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Apatani-Cultural-Landscape.jpg"
+   },
+   "people": {
+    "src": "photos/ziro-people.jpg",
+    "alt": "An Apatani woman bending among tall green rice plants",
+    "credit": "Bhrigu bayan",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Two_Mothers.jpg"
+   },
+   "change": {
+    "src": "photos/ziro-change.jpg",
+    "alt": "A woman walking along a narrow bank between bright green rice fields at Ziro",
+    "credit": "Arunachal2007",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ziro_and_its_green_valley.jpg"
+   }
+  }
  }
 }

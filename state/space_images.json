@@ -95,6 +95,18 @@
   "datetime": "2026-12-23T06:11:36.953000+00:00",
   "water_fraction": 0.0457
  },
+ "nazirpur": {
+  "file": "nazirpur_20261221.webp",
+  "scene_id": "S2C_45QYF_20261221_0_L2A",
+  "datetime": "2026-12-21T04:42:16.666000+00:00",
+  "water_fraction": 0.1262
+ },
+ "pangti": {
+  "file": "pangti_20261218.webp",
+  "scene_id": "S2C_46RFQ_20261218_0_L2A",
+  "datetime": "2026-12-18T04:31:05.259000+00:00",
+  "water_fraction": 0.0094
+ },
  "phon-phisai": {
   "file": "phon-phisai_20261221.webp",
   "scene_id": "S2B_48QTE_20261221_0_L2A",

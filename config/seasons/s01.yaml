@@ -16,6 +16,12 @@ include:
   - Q476423  # Phon Phisai: topic 14 (the Naga fireballs)
   - Q3346759  # Kalapara Upazila: topic 21 (the cyclone volunteers)
   - Q2341909  # Supaul: topic 11 (melons on the Kosi's sand)
+  - Q6652939  # Mae Ngao National Park: topic 26 (the tiny fish reserves)
+  - Q849494  # Gandaki River: topic 35 (the gharials)
+  - Q5068558  # Chalan Beel: topic 28 (the school boats)
+  - Q2916284  # Meedhoo, Raa Atoll: topic 32 (pole and line)
+  - Q976955  # Skardu: topic 22 (the glacier weddings)
+  - Q663062  # Ziro: topic 25 (rice and fish)
 
 systems:
   - id: indus
@@ -54,7 +60,7 @@ systems:
       countries_only: true
   - id: irrawaddy_salween
     name: Irrawaddy-Salween
-    countries: [MM]
+    countries: [MM, TH]
     advisory_check: true
     match:
       - main_basins_of:

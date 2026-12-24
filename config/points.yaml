@@ -128,3 +128,37 @@ points:
     river: {lat: 26.100, lon: 86.450}
     aoi_km: 5
     water: true
+  - id: mae-ngao
+    name: The Mae Ngao valley, Mae Hong Son
+    country: TH
+    pin: {lat: 17.846, lon: 97.977}
+    aoi_km: 5
+  - id: gandak
+    name: The Gandak at Valmikinagar
+    country: IN
+    pin: {lat: 27.437, lon: 83.907}
+    river: {lat: 27.425, lon: 83.875}
+    aoi_km: 5
+    water: true
+  - id: chalan-beel
+    name: Chalan Beel
+    country: BD
+    pin: {lat: 24.520, lon: 89.010}
+    aoi_km: 5
+    water: true
+  - id: meedhoo
+    name: Meedhoo, Raa Atoll
+    country: MV
+    pin: {lat: 5.458, lon: 72.956}
+    aoi_km: 5
+  - id: skardu
+    name: Skardu, Baltistan
+    country: PK
+    pin: {lat: 35.297, lon: 75.633}
+    aoi_km: 5
+    water: true
+  - id: ziro
+    name: The Ziro valley, Arunachal Pradesh
+    country: IN
+    pin: {lat: 27.595, lon: 93.839}
+    aoi_km: 5

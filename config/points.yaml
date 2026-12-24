@@ -162,3 +162,47 @@ points:
     country: IN
     pin: {lat: 27.595, lon: 93.839}
     aoi_km: 5
+  - id: burigoalini
+    name: Burigoalini, at the edge of the Sundarbans
+    country: BD
+    pin: {lat: 22.248, lon: 89.240}
+    aoi_km: 5
+    water: true
+  - id: si-songkhram
+    name: Si Songkhram and its flooded forest
+    country: TH
+    pin: {lat: 17.627, lon: 104.251}
+    aoi_km: 5
+    water: true
+  - id: san-pa-tong
+    name: San Pa Tong, Chiang Mai
+    country: TH
+    pin: {lat: 18.629, lon: 98.896}
+    aoi_km: 5
+  - id: arvari
+    name: The Arvari River, Rajasthan
+    country: IN
+    pin: {lat: 27.400, lon: 76.316}
+    aoi_km: 5
+  - id: imamganj
+    name: Imamganj, Gaya district
+    country: IN
+    pin: {lat: 24.453, lon: 84.585}
+    aoi_km: 5
+  - id: kumbalangi
+    name: Kumbalangi, Kerala
+    country: IN
+    pin: {lat: 9.880, lon: 76.284}
+    aoi_km: 5
+    water: true
+  - id: keti-bandar
+    name: Keti Bandar, Indus Delta
+    country: PK
+    pin: {lat: 24.144, lon: 67.451}
+    aoi_km: 5
+    water: true
+  - id: mirpur-khas
+    name: Mirpur Khas, Sindh
+    country: PK
+    pin: {lat: 25.527, lon: 69.011}
+    aoi_km: 5

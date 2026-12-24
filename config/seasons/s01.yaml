@@ -22,6 +22,14 @@ include:
   - Q2916284  # Meedhoo, Raa Atoll: topic 32 (pole and line)
   - Q976955  # Skardu: topic 22 (the glacier weddings)
   - Q663062  # Ziro: topic 25 (rice and fish)
+  - Q4998858  # Burigoalini: topic 36 (honey in the Sundarbans)
+  - Q476724  # Si Songkhram: topic 34 (the flooded forest)
+  - Q476622  # San Pa Tong: topic 27 (the shared weirs)
+  - Q4802364  # Arvari River: topic 23 (the river that came back)
+  - Q18125890  # Imamganj, Gaya: topic 24 (channels and ponds)
+  - Q388666  # Kumbalangi: topic 33 (rice, then prawns)
+  - Q128569452  # Keti Bandar: topic 30 (the mangroves of the Indus Delta)
+  - Q1020490  # Mirpur Khas: topic 31 (the bamboo houses of Pono)
 
 systems:
   - id: indus

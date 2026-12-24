@@ -96,7 +96,12 @@ class Http:
             stored = json.loads(path.read_text())
             body = base64.b64decode(stored["body_b64"])
             return CachedResponse(stored["url"], stored["status"], stored["headers"], body, True)
-        host = urlsplit(url).hostname or ""
+        try:
+            host = urlsplit(url).hostname or ""
+            host.encode("idna")
+            httpx.URL(url)
+        except (ValueError, httpx.InvalidURL) as error:
+            raise httpx.UnsupportedProtocol(f"malformed address: {url[:200]}") from error
         if host in self.dead_hosts:
             raise httpx.ConnectError(f"{host} was unreachable earlier in this run")
         retries = self.retries if retries is None else retries

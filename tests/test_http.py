@@ -93,3 +93,10 @@ def test_per_call_retries_and_an_unreachable_host_is_skipped_for_the_rest_of_the
     with pytest.raises(httpx.ConnectError):
         http.get("https://dead.example/page", cache=False)
     assert calls == ["/robots.txt", "/robots.txt"]
+
+
+@pytest.mark.parametrize("url", [f"https://example.org{'a' * 80}/x", "https://[broken/x"])
+def test_malformed_address_is_an_ordinary_http_error(url):
+    http, _ = make(lambda request: httpx.Response(200))
+    with pytest.raises(httpx.HTTPError):
+        http.get(url, cache=False)

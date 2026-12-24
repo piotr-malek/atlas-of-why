@@ -367,6 +367,457 @@
    "license": "CC BY-SA 4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Irrawaddy_a_Mingun.JPG"
   },
-  "sections": {}
+  "sections": {
+   "land-and-water": {
+    "src": "photos/mingun-land-and-water.jpg",
+    "alt": "An Irrawaddy dolphin at the surface; this one lives in the Mekong in Cambodia",
+    "credit": "Stefan Brending (2eight)",
+    "license": "CC BY-SA 3.0 de",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Irrawaddy_dolphin-Orcaella_brevirostris_by_2eight.jpg"
+   },
+   "people": {
+    "src": "photos/mingun-people.jpg",
+    "alt": "A person fishing from a small boat while an Irrawaddy dolphin surfaces just behind it, here in an estuary in Sarawak, Malaysia",
+    "credit": "Bernard DUPONT",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Irrawaddy_Dolphin_(Orcaella_brevirostris)_interested_by_fisherman_catch_(15658212230).jpg"
+   },
+   "change": {
+    "src": "photos/mingun-change.jpg",
+    "alt": "Boats tied up on the bank of the Irrawaddy at Mingun, 2018",
+    "credit": "David Stanley",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ayeyarwady_Riverboats_(43269955881).jpg"
+   }
+  }
+ },
+ "sohra": {
+  "hero": {
+   "src": "photos/sohra.jpg",
+   "alt": "Two living root bridges, one above the other, across a stream at Nongriat, below Sohra",
+   "credit": "PJeganathan",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Living_root_bridges_of_Nongriat_village_in_East_Khasi_Hills_district,_Meghalaya_JEG7387.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/sohra-land-and-water.jpg",
+    "alt": "Nohkalikai Falls near Sohra dropping from the edge of the plateau into a green valley",
+    "credit": "Kunal Dalui",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nohkalikai_Falls_Cherrapunji.JPG"
+   },
+   "people": {
+    "src": "photos/sohra-people.jpg",
+    "alt": "A person resting by the stream below the double root bridge at Nongriat, 2011",
+    "credit": "Arshiya Urveeja Bose",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Living_root_bridges,_Nongriat_village,_Meghalaya.jpg"
+   },
+   "change": {
+    "src": "photos/sohra-change.jpg",
+    "alt": "A person with an umbrella walking along a wet, misty road near Sohra in August",
+    "credit": "PP Yoonus",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Duwan_Sing_Syiem_View_Point_Dympep_Cherrapunjee_1046.JPG"
+   }
+  },
+  "notice": {
+   "1": {
+    "src": "photos/sohra-notice-1.jpg",
+    "alt": "Nohkalikai Falls as a thin thread of water in the dry season",
+    "credit": "Sujan Bandyopadhyay",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nohkalikai_Falls_in_dry_season.jpg"
+   },
+   "2": {
+    "src": "photos/sohra-notice-2.jpg",
+    "alt": "A long stone stairway leading down into a forested valley at Sohra",
+    "credit": "Jyoti Chiring",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stairway_descending_into_a_lush_forested_valley_in_Cherrapunji_(Sohra),_Meghalaya.jpg"
+   }
+  }
+ },
+ "beel-dakatia": {
+  "hero": {
+   "src": "photos/beel-dakatia.jpg",
+   "alt": "A person bringing a boatload of green bananas down a canal in Dumuria, the area around Beel Dakatia",
+   "credit": "Kazi Asadullah Al Emran",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Dumuria_khulna.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/beel-dakatia-land-and-water.jpg",
+    "alt": "A river embankment faced with concrete blocks in Khulna District",
+    "credit": "REACH (reachwater.org.uk)",
+    "license": "CC BY 2.0",
+    "source_url": "https://www.flickr.com/photos/133547065@N03/23200398244"
+   },
+   "people": {
+    "src": "photos/beel-dakatia-people.jpg",
+    "alt": "A person working at the muddy edge of the Bhadra river in south-west Bangladesh",
+    "credit": "REACH (reachwater.org.uk)",
+    "license": "CC BY 2.0",
+    "source_url": "https://www.flickr.com/photos/133547065@N03/31597458212"
+   },
+   "change": {
+    "src": "photos/beel-dakatia-change.jpg",
+    "alt": "A river winding between low fields at Kharnia in Dumuria, 2023",
+    "credit": "Ankit Chinmoy",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Natural_beauty_in_Bangladesh.jpg"
+   }
+  },
+  "notice": {
+   "2": {
+    "src": "photos/beel-dakatia-notice-2.jpg",
+    "alt": "Bamboo fish pens in shallow water beside an embankment in a polder in south-west Bangladesh",
+    "credit": "REACH (reachwater.org.uk)",
+    "license": "CC BY 2.0",
+    "source_url": "https://www.flickr.com/photos/133547065@N03/23460582149"
+   }
+  }
+ },
+ "prayagraj": {
+  "hero": {
+   "src": "photos/prayagraj.jpg",
+   "alt": "The tent city of the 2019 Kumbh Mela at Prayagraj, spread over the sand on both sides of a river channel",
+   "credit": "Ninara",
+   "license": "CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kumbh_Mela_2019_(46555446064).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/prayagraj-land-and-water.jpg",
+    "alt": "People standing in floodwater at the Sangam in Prayagraj during the monsoon, 30 July 2025",
+    "credit": "Gkm563 (cropped)",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flooded_Sangam_ghat_during_monsoon_high_water,_Prayagraj_(2025-07-30).jpg"
+   },
+   "people": {
+    "src": "photos/prayagraj-people.jpg",
+    "alt": "Rows of tents and streets reaching to the horizon at the Maha Kumbh Mela, January 2025",
+    "credit": "Vanshiikaa",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kumbh-view_01.jpg"
+   },
+   "change": {
+    "src": "photos/prayagraj-change.jpg",
+    "alt": "White and orange tents pitched on bare ground at the 2019 Kumbh Mela",
+    "credit": "Ninara",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kumbh_Mela_2019,_January_15_-_March_4_(33383307738).jpg"
+   }
+  },
+  "notice": {
+   "3": {
+    "src": "photos/prayagraj-notice-3.jpg",
+    "alt": "Pilgrims bathing in the shallow water at the Sangam in 2025",
+    "credit": "Gkm563 (cropped)",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Devotees_bathing_at_Triveni_Sangam,_Maha_Kumbh_Mela_2025,_Prayagraj_01.jpg"
+   }
+  }
+ },
+ "tanguar-haor": {
+  "hero": {
+   "src": "photos/tanguar-haor.jpg",
+   "alt": "A village packed onto a small island in Tanguar Haor, seen from the air, with boats moored around its edge",
+   "credit": "Amdadphoto",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_a_Floating_Village.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/tanguar-haor-land-and-water.jpg",
+    "alt": "Narrow ridges and lines of trees rising out of the flooded Tanguar Haor, with boats moored along one ridge",
+    "credit": "Amdadphoto",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boats_on_Tanguar_Haor.jpg"
+   },
+   "people": {
+    "src": "photos/tanguar-haor-people.jpg",
+    "alt": "Two people in a low wooden boat loaded with fishing nets on Tanguar Haor",
+    "credit": "Kiron2208",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_at_Tanguar_Hoar,_Sunamganj,_Bangladesh.jpg"
+   },
+   "change": {
+    "src": "photos/tanguar-haor-change.jpg",
+    "alt": "A tourist houseboat and a small covered boat on Tanguar Haor, near the Indian border",
+    "credit": "Rocky Masum This work was made by Masum-al-Hasan Rocky and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Masum-al-Hasan Rocky as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tanguar_haor_near_the_Indian_Border.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/tanguar-haor-notice-0.jpg",
+    "alt": "A glossy ibis in flight at Tanguar Haor in January",
+    "credit": "Ehsan Ali Biswas",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Glossy_ibis_(Plegadis_falcinellus)_in_flight,_Tanguar_Haor,_Sunamganj,_Bangladesh.jpg"
+   },
+   "3": {
+    "src": "photos/tanguar-haor-notice-3.jpg",
+    "alt": "A long wooden boat on the haor, with the blue hills of Meghalaya behind",
+    "credit": "Prosenjit Bangladesh",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Quiet_Livelihood_in_Tanguar_Haor.jpg"
+   }
+  }
+ },
+ "phon-phisai": {
+  "hero": {
+   "src": "photos/phon-phisai.jpg",
+   "alt": "A person standing in a narrow boat on the Mekong near Nong Khai at sunset",
+   "credit": "Fredrik Thommesen",
+   "license": "CC BY 2.0",
+   "source_url": "https://www.flickr.com/photos/26114241@N08/2730439323"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/phon-phisai-land-and-water.jpg",
+    "alt": "Vegetable gardens and fishing boats on the bank of the Mekong at Phon Phisai, with Laos across the water",
+    "credit": "Jeremy Holton",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_boats_and_vegetable_gardens_on_the_banks_of_the_Mekong_River_below_our_arts_guesthouse_-_panoramio.jpg"
+   },
+   "people": {
+    "src": "photos/phon-phisai-people.jpg",
+    "alt": "Two large statues of the Naga, the river serpent, on the Mekong promenade in Nong Khai",
+    "credit": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:N%C4%81ga_in_Nong_Khai_2.jpg"
+   },
+   "change": {
+    "src": "photos/phon-phisai-change.jpg",
+    "alt": "Streaks of light and fireworks over the Mekong on the fireball night of October 2013, photographed with a slow shutter",
+    "credit": "J A Forbes",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beung_Fai_Phraya_Nag_(187)_ball.JPG"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/phon-phisai-notice-0.jpg",
+    "alt": "A crowd on the dark river bank watching lights over the Mekong, October 2013",
+    "credit": "J A Forbes",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beung_Fai_Phraya_Nag_(183)_ball.JPG"
+   }
+  }
+ },
+ "alappuzha": {
+  "hero": {
+   "src": "photos/alappuzha.jpg",
+   "alt": "Fishers working on a net beside their wooden boats on the beach near Alappuzha",
+   "credit": "Christian Haugen",
+   "license": "CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kalavoor_Alleppey_Beach1.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/alappuzha-land-and-water.jpg",
+    "alt": "White surf running up a beach in Alappuzha district in the monsoon, July 2017",
+    "credit": "Vis M",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alappuzha_Beach_2017-07-07.jpg"
+   },
+   "people": {
+    "src": "photos/alappuzha-people.jpg",
+    "alt": "Two fishers untangling a net at the edge of the sea at Alappuzha",
+    "credit": "Challiyan (Dr. Vipin Challiyil)",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fishing_net_allepey.jpg"
+   },
+   "change": {
+    "src": "photos/alappuzha-change.jpg",
+    "alt": "The remains of the old pier at Alappuzha beach on a calm sea, September 2024",
+    "credit": "Krissubh",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alapuzha_Beach_Pier_by_KS.jpg"
+   }
+  },
+  "notice": {
+   "4": {
+    "src": "photos/alappuzha-notice-4.jpg",
+    "alt": "Strong waves under a dark sky at Alappuzha Beach in August",
+    "credit": "Ganesh Mohan T",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alappuzha_Beach_01.jpg"
+   }
+  }
+ },
+ "matang": {
+  "hero": {
+   "src": "photos/matang.jpg",
+   "alt": "Mangrove logs being unloaded from a boat at Kuala Sepetang, with the forest behind",
+   "credit": "udeyismail",
+   "license": "CC BY-SA 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kuala_Sepetang_Charcoal_Factory_(6130930618).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/matang-land-and-water.jpg",
+    "alt": "The estuary of the Sepetang river with mangrove forest on both banks",
+    "credit": "Slleong",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kuala_Sepetang_11.jpg"
+   },
+   "people": {
+    "src": "photos/matang-people.jpg",
+    "alt": "A worker stripping bark from mangrove logs outside a charcoal factory in Kuala Sepetang",
+    "credit": "udeyismail",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:UDE_7602_(6116328128).jpg"
+   },
+   "change": {
+    "src": "photos/matang-change.jpg",
+    "alt": "Smoke drifting from a charcoal factory beside a narrow creek in Kuala Sepetang, 2011",
+    "credit": "udeyismail",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Charcoal_factory,_Kuala_Sepetang_(6134069135).jpg"
+   }
+  },
+  "notice": {
+   "1": {
+    "src": "photos/matang-notice-1.jpg",
+    "alt": "A worker inside a kiln, with mangrove logs standing upright along its wall",
+    "credit": "udeyismail",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kuala_Sepetang_Charcoal_Factory_(6116751110).jpg"
+   },
+   "2": {
+    "src": "photos/matang-notice-2.jpg",
+    "alt": "The looping stilt roots of bakau mangroves (Rhizophora apiculata), photographed in Sarawak",
+    "credit": "Bernard DUPONT",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tall-stilt_Mangroves_(Rhizophora_apiculata)_(15851577945).jpg"
+   },
+   "3": {
+    "src": "photos/matang-notice-3.jpg",
+    "alt": "The Matang mangroves from space: a green belt cut by winding creeks along the coast",
+    "credit": "pingnews.com",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Matang_Mangrove_Forest,_Malaysia_(477879399).jpg"
+   }
+  }
+ },
+ "kalapara": {
+  "hero": {
+   "src": "photos/kalapara.jpg",
+   "alt": "A cyclone shelter on tall concrete pillars in Patuakhali, the district around Kalapara; on normal days it is a school",
+   "credit": "Helena Wright",
+   "license": "CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cyclone_Shelter_(15265520285).jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/kalapara-land-and-water.jpg",
+    "alt": "A wooden boat on the wide, misty mouth of the Andharmanik river at Kalapara",
+    "credit": "TanvirSdq",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Andharmanik_River_ferry_crossing_between_Kalapara_and_Taltali_20261212_112405.jpg"
+   },
+   "people": {
+    "src": "photos/kalapara-people.jpg",
+    "alt": "A wooden fishing boat on a river on the way to Kuakata, 2008",
+    "credit": "Salahuddin66",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boat_Catching_Fish_Bangladesh.jpg"
+   },
+   "change": {
+    "src": "photos/kalapara-change.jpg",
+    "alt": "A new cyclone shelter being built in Patuakhali district in 2013",
+    "credit": "Helena Wright",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cyclone_Shelter_Project_(15078949337).jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/kalapara-notice-0.jpg",
+    "alt": "A row of wooden fishing boats pulled up on the beach at Kuakata",
+    "credit": "TanvirSdq",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beached_wooden_fishing_boats_lined_along_Kuakata_East_Beach_20261211_085810.jpg"
+   }
+  }
+ },
+ "majuli": {
+  "hero": {
+   "src": "photos/majuli.jpg",
+   "alt": "A small bamboo and thatch house on stilts at the edge of green fields on Majuli",
+   "credit": "Joli Rumi",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_bamboo_and_thatch_house_in_Majuli,_Assam.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/majuli-land-and-water.jpg",
+    "alt": "A person rowing a long boat on the Brahmaputra at Majuli, with a low sandy bank behind",
+    "credit": "Paramasha",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brahmaputra_river_in_Majuli_Island.jpg"
+   },
+   "people": {
+    "src": "photos/majuli-people.jpg",
+    "alt": "A Mising chang ghar on Majuli: woven bamboo walls on a raised floor, with a goat and chickens below",
+    "credit": "Indranil Gayan",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Traditional_missing_chang_ghar,Majuli.jpg"
+   },
+   "change": {
+    "src": "photos/majuli-change.jpg",
+    "alt": "Ferries moored under a sandy bank of the Brahmaputra on Majuli at dusk",
+    "credit": "Shikhers",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boats_at_shore_of_Brahmaputra_2.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/majuli-notice-0.jpg",
+    "alt": "A house of woven bamboo standing on thin poles above wet ground on Majuli",
+    "credit": "Joli Rumi",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_bamboo_house_at_Chitadar_chuk,_Majuli,_Assam.jpg"
+   }
+  }
+ },
+ "supaul": {
+  "hero": {
+   "src": "photos/supaul.jpg",
+   "alt": "People casting a net from a boat on the Kosi between wide sandbanks, upstream of Supaul in Nepal",
+   "credit": "Ummidnp",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fishermen_in_koshi.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/supaul-land-and-water.jpg",
+    "alt": "People in wooden boats collecting driftwood left on the bank of the Kosi by a flood, in Nepal, October 2022",
+    "credit": "Resoun B Acharya",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wood_collectors_Resoun_B_Acharya.jpg"
+   },
+   "people": {
+    "src": "photos/supaul-people.jpg",
+    "alt": "Ripe watermelons lying along a row of plants in a field in Punjab, India",
+    "credit": "Tulspal (cropped)",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Watermelons_growing_in_an_agricultural_field_in_Punjab,_India.jpg"
+   },
+   "change": {
+    "src": "photos/supaul-change.jpg",
+    "alt": "A boat on the Kosi beside the Koshi Barrage, just upstream of Bihar, December 2021",
+    "credit": "Raiseson",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Koshi_River_Barrage.jpg"
+   }
+  }
  }
 }

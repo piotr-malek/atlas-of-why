@@ -1,0 +1,78 @@
+{
+ "years": [
+  2016,
+  2021
+ ],
+ "bounds": [
+  80.75725,
+  6.6595,
+  80.8025,
+  6.7045
+ ],
+ "attribution": "Source: EC JRC/Google",
+ "fetched_at": "2026-12-25T23:45:35.773702+00:00",
+ "all_year_share": 0.1212,
+ "months": [
+  {
+   "month": 1,
+   "water_share": 0.1665,
+   "hidden_share": 0.0
+  },
+  {
+   "month": 2,
+   "water_share": 0.1578,
+   "hidden_share": 0.0
+  },
+  {
+   "month": 3,
+   "water_share": 0.1426,
+   "hidden_share": 0.0
+  },
+  {
+   "month": 4,
+   "water_share": 0.1395,
+   "hidden_share": 0.0
+  },
+  {
+   "month": 5,
+   "water_share": 0.1281,
+   "hidden_share": 0.0036
+  },
+  {
+   "month": 6,
+   "water_share": 0.1556,
+   "hidden_share": 0.0007
+  },
+  {
+   "month": 7,
+   "water_share": 0.1392,
+   "hidden_share": 0.0006
+  },
+  {
+   "month": 8,
+   "water_share": 0.143,
+   "hidden_share": 0.0029
+  },
+  {
+   "month": 9,
+   "water_share": 0.102,
+   "hidden_share": 0.0409
+  },
+  {
+   "month": 10,
+   "water_share": 0.1429,
+   "hidden_share": 0.0006
+  },
+  {
+   "month": 11,
+   "water_share": 0.1456,
+   "hidden_share": 0.0028
+  },
+  {
+   "month": 12,
+   "water_share": 0.1578,
+   "hidden_share": 0.0
+  }
+ ],
+ "windows_read": 72
+}

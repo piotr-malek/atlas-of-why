@@ -7,8 +7,9 @@ from atlas import water_months as wm
 D, W, N = wm.DRY, wm.WET, wm.NO_DATA
 
 
-def test_history_url_follows_the_jrc_grid():
-    assert wm.history_url(2020, 7, 9.4, 76.42).endswith("/2020/2020_07/2020_07-0000280000-0001000000.tif")
+def test_history_url_follows_the_grid_and_the_folder_of_each_release():
+    assert wm.history_url(2020, 7, 9.4, 76.42).endswith("/downloads2020/monthly2020/2020_07/0000280000-0001000000.tif")
+    assert wm.history_url(2017, 7, 9.4, 76.42).endswith("/downloads2/monthly/2017_07/0000280000-0001000000.tif")
 
 
 def year_stack(*years: list[int]) -> np.ndarray:
@@ -40,3 +41,4 @@ def test_rgba_leaves_land_clear_and_shares_count_pixels():
     assert tuple(rgba[0, 3, :3]) == (0x0B, 0x3C, 0x6B)
     out = wm.summary({1: cls}, (2000, 2021), (1, 2, 3, 4), datetime(2026, 12, 22, tzinfo=UTC))
     assert out["months"] == [{"month": 1, "water_share": 0.5, "hidden_share": 0.25}]
+    assert out["all_year_share"] == 0.25

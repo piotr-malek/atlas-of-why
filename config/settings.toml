@@ -18,16 +18,18 @@ max_scene_cloud = 80
 backfill_start = "2019-01-01"
 backfill_candidates_per_month = 3
 recent_days = 30
+photo_lookback_days = 120
+photo_clear_share = 0.9
 max_new_points_per_run = 2
 max_minutes_per_run = 40
 image_quality = 80
 
 [water_months]
-first_year = 2000
+first_year = 2016  # first full year in Google's copy
 last_year = 2021  # last year of the JRC GSW 1.4 monthly history
-min_clear_years = 3
+min_clear_years = 2
 wet_share = 0.5
-workers = 2
+workers = 6
 min_read_share = 0.85
 
 [hydro]

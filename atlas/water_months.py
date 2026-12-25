@@ -8,7 +8,9 @@ import numpy as np
 from atlas import config, seasonality
 from atlas.config import Point
 
-HISTORY = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/LATEST/tiles/"
+# Google's public copy of the JRC monthly history starts in October 2015; JRC's own server is often down
+HISTORY = "https://storage.googleapis.com/global-surface-water/"
+FOLDERS = {2019: "downloads2/monthly2019", 2020: "downloads2020/monthly2020", 2021: "downloads2021/monthly2021"}
 NO_DATA, DRY, WET = 0, 1, 2  # JRC monthly history pixel values
 LAND, WATER, HIDDEN, ALL_YEAR = 0, 1, 2, 3
 COLOURS = {WATER: ("#2b9ad6", 230), HIDDEN: ("#b9bdb9", 150), ALL_YEAR: ("#0b3c6b", 235)}
@@ -21,7 +23,7 @@ def settings() -> dict:
 
 def history_url(year: int, month: int, lat: float, lon: float) -> str:
     tile = seasonality.tile_name(lat, lon).removeprefix("seasonality-")
-    return f"{HISTORY}{year}/{year}_{month:02d}/{year}_{month:02d}-{tile}"
+    return f"{HISTORY}{FOLDERS.get(year, 'downloads2/monthly')}/{year}_{month:02d}/{tile}"
 
 
 def _read(url: str, point: Point) -> tuple[np.ndarray, tuple[float, float, float, float]] | None:
@@ -74,6 +76,7 @@ def summary(classes: dict[int, np.ndarray], years: tuple[int, int], bounds, fetc
         "bounds": [round(b, 6) for b in bounds],
         "attribution": ATTRIBUTION,
         "fetched_at": fetched_at.isoformat(),
+        "all_year_share": round(float(np.any([c == ALL_YEAR for c in classes.values()], axis=0).mean()), 4),
         "months": [
             {"month": m, "water_share": share(c, WATER, ALL_YEAR), "hidden_share": share(c, HIDDEN)}
             for m, c in sorted(classes.items())

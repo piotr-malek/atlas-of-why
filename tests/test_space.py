@@ -124,3 +124,14 @@ def test_write_webp_stretches_and_saves(tmp_path):
     image = np.asarray(Image.open(tmp_path / "x.webp"))
     assert image.shape == (20, 20, 3)
     assert image.max() > 200
+
+
+def test_photo_row_prefers_the_newest_clear_scene_then_the_clearest():
+    def seen(scene_id: str, day: int, clear: float) -> space.SceneRow:
+        when = datetime(2026, 12, day, tzinfo=UTC)
+        return row(scene_id, when, usable=clear >= 0.7).model_copy(update={"aoi_clear_share": clear})
+
+    old, newer, hazy = seen("old", 1, 0.95), seen("newer", 5, 0.92), seen("hazy", 9, 0.75)
+    assert space.photo_row([old, hazy, newer]) == newer
+    assert space.photo_row([hazy, seen("clearer", 3, 0.85)]).scene_id == "clearer"
+    assert space.photo_row([seen("cloudy", 9, 0.4)]) is None

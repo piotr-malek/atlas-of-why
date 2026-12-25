@@ -272,5 +272,13 @@ def latest_usable(rows: list[SceneRow]) -> SceneRow | None:
     return max(usable, key=lambda r: (r.datetime, r.aoi_clear_share)) if usable else None
 
 
+def photo_row(rows: list[SceneRow]) -> SceneRow | None:
+    clear = [r for r in rows if r.aoi_clear_share >= settings()["photo_clear_share"]]
+    if clear:
+        return max(clear, key=lambda r: r.datetime)
+    usable = [r for r in rows if r.usable]
+    return max(usable, key=lambda r: (r.aoi_clear_share, r.datetime)) if usable else None
+
+
 def image_name(row: SceneRow) -> str:
     return f"{row.point_id}_{row.datetime:%Y%m%d}.webp"

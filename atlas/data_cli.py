@@ -161,18 +161,42 @@ def _space_recent(http: Http, point: config.Point, root: Path, now: datetime, fa
     return len(new)
 
 
+def _space_scenes(root: Path, point: config.Point) -> Path:
+    path = space.scenes_path(root, point.id)
+    marker = path.parent / "aoi.json"
+    fingerprint = pointstate.fingerprint(point, space_key)
+    if marker.exists() and json.loads(marker.read_text()) != fingerprint:
+        shutil.rmtree(path.parent)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(json.dumps(fingerprint))
+    return path
+
+
+def _space_photo(http: Http, point: config.Point, root: Path, now: datetime, failures: list[str]) -> int:
+    s = space.settings()
+    path = _space_scenes(root, point)
+    rows = space.read_rows(path)
+    before = len(rows)
+    seen = {r.scene_id for r in rows}
+    clear = [r.datetime.date() for r in rows if r.aoi_clear_share >= s["photo_clear_share"]]
+    start = max([now.date() - timedelta(days=s["photo_lookback_days"]), *clear])
+    for scene in space.search(http, point, start, now.date(), s["max_scene_cloud"]):
+        if scene.scene_id in seen:
+            continue
+        tried = len(rows)
+        _evaluate_all([scene], point, now, rows, failures)
+        if len(rows) > tried and rows[-1].aoi_clear_share >= s["photo_clear_share"]:
+            break
+    if len(rows) > before:
+        space.write_rows(rows, path)
+    return len(rows) - before
+
+
 def _space_backfill(
     http: Http, point: config.Point, root: Path, now: datetime, deadline: float, failures: list[str]
 ) -> bool:
     s = space.settings()
-    folder = space.scenes_path(root, point.id).parent
-    marker = folder / "aoi.json"
-    fingerprint = pointstate.fingerprint(point, space_key)
-    if marker.exists() and json.loads(marker.read_text()) != fingerprint:
-        shutil.rmtree(folder)
-    folder.mkdir(parents=True, exist_ok=True)
-    marker.write_text(json.dumps(fingerprint))
-    path = space.scenes_path(root, point.id)
+    path = _space_scenes(root, point)
     rows = space.read_rows(path)
     start = date.fromisoformat(s["backfill_start"])
     found = space.search(http, point, start, now.date(), s["max_scene_cloud"])
@@ -196,7 +220,8 @@ def _space_images(root: Path, out: Path, points: list[config.Point]) -> list[str
     images = json.loads(state_file.read_text()) if state_file.exists() else {}
     written = []
     for point in points:
-        latest = space.latest_usable(space.read_rows(space.scenes_path(root, point.id)))
+        rows = space.read_rows(space.scenes_path(root, point.id))
+        latest = space.latest_usable(rows) if point.water else space.photo_row(rows)
         if latest is None or images.get(point.id, {}).get("file") == space.image_name(latest):
             continue
         name = space.image_name(latest)
@@ -206,6 +231,7 @@ def _space_images(root: Path, out: Path, points: list[config.Point]) -> list[str
             "scene_id": latest.scene_id,
             "datetime": latest.datetime.isoformat(),
             "water_fraction": latest.water_fraction,
+            "photo_only": not point.water,
         }
         written.append(name)
     state_file.parent.mkdir(parents=True, exist_ok=True)
@@ -221,7 +247,7 @@ def space_cmd(
     ] = Path("out/space"),
     new_only: Annotated[bool, typer.Option(help="Backfill new or moved water points since 2019 (capped).")] = False,
 ) -> None:
-    """Sentinel-2 over each water point: monthly backfill since 2019 for new points, the last 30 days otherwise."""
+    """Sentinel-2 image of every point; water points also get monthly open water since 2019."""
     s = space.settings()
     http = Http()
     now = datetime.now(UTC)
@@ -240,7 +266,10 @@ def space_cmd(
     else:
         for point in pointstate.current(water, state, space_key):
             typer.echo(f"space {point.id}: {_space_recent(http, point, root, now, failures)} new scenes")
-    written = _space_images(root, out, water)
+        for point in config.points():
+            if not point.water:
+                typer.echo(f"space photo {point.id}: {_space_photo(http, point, root, now, failures)} new scenes")
+    written = _space_images(root, out, config.points())
     typer.echo(f"images written: {written or 'none'}")
     set_output("images", str(bool(written)).lower())
 
@@ -337,7 +366,7 @@ def seasonality_cmd(
 
 @app.command("water-months")
 def water_months_cmd(root: Root) -> None:
-    """JRC monthly water history around each new or moved point: one map frame per calendar month, 2000–2021."""
+    """JRC monthly water history around each new or moved point: one map frame per calendar month, 2016–2021."""
     from atlas import water_months
 
     now = datetime.now(UTC)

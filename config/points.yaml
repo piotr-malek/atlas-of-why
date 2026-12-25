@@ -31,7 +31,7 @@ points:
     name: Hulhumalé
     country: MV
     pin: {lat: 4.215, lon: 73.541}
-    aoi_km: 3
+    aoi_km: 5
   - id: inle-lake
     name: Inle Lake
     country: MM

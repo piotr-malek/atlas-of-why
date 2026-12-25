@@ -31,6 +31,7 @@ export interface SpaceImage {
   scene_id: string;
   datetime: string;
   water_fraction: number | null;
+  photo_only?: boolean;
 }
 
 export interface Space {
@@ -74,39 +75,10 @@ export function placeLine(pointId: string | undefined): string | null {
   return `Water here drains to ${sea}, on ${HALF_NAMES[row.half]}.`;
 }
 
-export interface WaterRow {
-  point_id: string;
-  water_share_500m: number;
-  permanent_share_500m: number;
-  seasonal_share_500m: number;
-  water_share_2km: number;
-  permanent_share_2km: number;
-  seasonal_share_2km: number;
-  seasonal_months_2km: number | null;
-  pin_months: number | null;
-  overlay_bounds: [number, number, number, number];
-}
-
-export interface Overlay {
-  url: string;
-  bounds: [number, number, number, number];
-}
-
-const waterRows = readJson<WaterRow[]>('marts/mart_entry_water_seasonality.json', []);
-
-export function waterFor(pointId: string | undefined): WaterRow | null {
-  return waterRows.find((r) => r.point_id === pointId) ?? null;
-}
-
-export function overlayFor(pointId: string | undefined, base: string): Overlay | null {
-  const row = waterFor(pointId);
-  if (!row || !existsSync(join('public', 'overlays', `${row.point_id}.webp`))) return null;
-  return { url: `${base}overlays/${row.point_id}.webp`, bounds: row.overlay_bounds };
-}
-
 export interface WaterMonths {
   years: [number, number];
   bounds: [number, number, number, number];
+  all_year_share: number;
   months: { month: number; water_share: number; hidden_share: number }[];
   frames: string[];
 }
@@ -120,21 +92,44 @@ export function monthsFor(pointId: string | undefined, base: string): WaterMonth
   return { ...data, frames };
 }
 
-export function waterLine(row: WaterRow): string | null {
-  const pct = (v: number) => Math.round(v * 100);
-  if (row.water_share_2km < 0.02) return null;
-  const parts = [`Within 2 km of the pin, water covers about ${pct(row.water_share_2km)}% of the ground in an average year`];
-  const detail: string[] = [];
-  if (row.permanent_share_2km >= 0.01) detail.push(`${pct(row.permanent_share_2km)}% all year round`);
-  if (row.seasonal_share_2km >= 0.01)
-    detail.push(
-      `${pct(row.seasonal_share_2km)}% for part of the year` +
-        (row.seasonal_months_2km ? ` (typically ${Math.round(row.seasonal_months_2km)} months)` : ''),
+const CLOUDY = 0.1;
+const MIN_SWING = 0.05;
+
+function extremes(water: WaterMonths) {
+  const clear = water.months.filter((m) => m.hidden_share < CLOUDY);
+  if (!clear.length) return null;
+  const most = clear.reduce((a, b) => (b.water_share > a.water_share ? b : a));
+  const least = clear.reduce((a, b) => (b.water_share + b.hidden_share < a.water_share + a.hidden_share ? b : a));
+  return most.water_share - least.water_share - least.hidden_share >= MIN_SWING ? { most, least } : null;
+}
+
+/** The water map is only worth showing where water comes and goes: the sea or a steady lake gives twelve equal months. */
+export const hasSeasons = (water: WaterMonths) => extremes(water) !== null;
+
+export function waterLine(water: WaterMonths): string {
+  const pct = (v: number) => `${Math.round(v * 100)}%`;
+  const allYear = water.all_year_share;
+  const lines = [
+    allYear >= 0.01
+      ? `About ${pct(allYear)} of this 5 km square is under water all year.`
+      : 'Almost none of this 5 km square is under water all year.',
+  ];
+  const range = extremes(water);
+  if (range) {
+    const { most, least } = range;
+    lines.push(
+      `Water covers the least in ${monthName(least.month, 'long')} (${pct(least.water_share)}) and the most in ${monthName(most.month, 'long')} (${pct(most.water_share)}).`,
     );
-  let line = parts[0] + (detail.length ? `: ${detail.join(' and ')}.` : '.');
-  if (row.pin_months && row.pin_months > 0)
-    line += ` At the pin itself, water lies about ${row.pin_months} ${row.pin_months === 1 ? 'month' : 'months'} a year.`;
-  return line;
+  }
+  const cloudy = water.months.filter((m) => m.hidden_share >= CLOUDY);
+  if (cloudy.length) {
+    const names = monthRuns(cloudy.map((m) => m.month)).flatMap((run) =>
+      runLength(run) > 2 ? [`${monthName(run[0], 'long')} to ${monthName(run[1], 'long')}`] : [...new Set(run)].map((m) => monthName(m, 'long')),
+    );
+    const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+    lines.push(`Clouds often block the view in ${list}, so there may be more water then than the map shows.`);
+  }
+  return lines.join(' ');
 }
 
 export interface ClimateMonth {

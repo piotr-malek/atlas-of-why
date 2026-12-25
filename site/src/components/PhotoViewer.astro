@@ -1,0 +1,149 @@
+<dialog class="viewer" aria-label="Photo">
+  <figure>
+    <img alt="" />
+    <figcaption>
+      <span class="viewer-text"></span>
+      <span class="viewer-credit">Photo: <a target="_blank" rel="noopener"></a><span></span></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="viewer-btn viewer-close" aria-label="Close">×</button>
+  <button type="button" class="viewer-btn viewer-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="viewer-btn viewer-next" aria-label="Next photo">›</button>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('dialog.viewer')!;
+  const image = viewer.querySelector('img')!;
+  const text = viewer.querySelector('.viewer-text')!;
+  const credit = viewer.querySelector<HTMLAnchorElement>('.viewer-credit a')!;
+  const license = viewer.querySelector('.viewer-credit span')!;
+  const photos = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-photo]'));
+  let current = 0;
+
+  function show(i: number) {
+    current = (i + photos.length) % photos.length;
+    const link = photos[current];
+    const { credit: name, license: terms, source } = link.dataset;
+    image.src = link.href;
+    image.alt = link.querySelector('img')?.alt ?? '';
+    text.textContent = image.alt;
+    credit.textContent = name ?? '';
+    credit.href = source ?? '';
+    license.textContent = `, ${terms}`;
+  }
+
+  photos.forEach((link, i) =>
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      show(i);
+      viewer.showModal();
+    }),
+  );
+  viewer.querySelectorAll<HTMLElement>('.viewer-prev, .viewer-next').forEach((b) => (b.hidden = photos.length < 2));
+  viewer.querySelector('.viewer-prev')!.addEventListener('click', () => show(current - 1));
+  viewer.querySelector('.viewer-next')!.addEventListener('click', () => show(current + 1));
+  viewer.querySelector('.viewer-close')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer || (event.target as Element).tagName === 'FIGURE') viewer.close();
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  let startX = 0;
+  viewer.addEventListener('touchstart', (event) => (startX = event.changedTouches[0].clientX), { passive: true });
+  viewer.addEventListener('touchend', (event) => {
+    const moved = event.changedTouches[0].clientX - startX;
+    if (Math.abs(moved) > 50) show(current + (moved < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0a1412;
+    color: #ffffff;
+  }
+  .viewer figure {
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0;
+    padding: 3.5rem 4.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+  .viewer img {
+    min-height: 0;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .viewer figcaption {
+    max-width: 720px;
+    text-align: center;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .viewer-credit {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+  .viewer a {
+    color: inherit;
+  }
+  .viewer-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .viewer-btn[hidden] {
+    display: none;
+  }
+  .viewer-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .viewer-close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  .viewer-prev,
+  .viewer-next {
+    top: calc(50% - 22px);
+  }
+  .viewer-prev {
+    left: 0.75rem;
+  }
+  .viewer-next {
+    right: 0.75rem;
+  }
+  @media (max-width: 700px) {
+    .viewer figure {
+      padding: 3.75rem 0.75rem 4.5rem;
+    }
+    .viewer-prev,
+    .viewer-next {
+      top: auto;
+      bottom: 0.75rem;
+    }
+  }
+</style>

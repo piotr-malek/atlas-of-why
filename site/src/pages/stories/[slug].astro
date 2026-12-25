@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ClimatePanel from '../../components/ClimatePanel.astro';
 import LazyMap from '../../components/LazyMap.astro';
+import PhotoViewer from '../../components/PhotoViewer.astro';
 import RiverPanel from '../../components/RiverPanel.astro';
 import SourceList from '../../components/SourceList.astro';
 import SpacePanel from '../../components/SpacePanel.astro';
@@ -9,6 +10,7 @@ import { citeCounts, citeHtml, citeLine } from '../../cites';
 import {
   climateFor,
   factFor,
+  hasSeasons,
   lastVerified,
   monthsFor,
   placeLine,
@@ -16,7 +18,6 @@ import {
   rainyMonthsLine,
   riverPeakLine,
   spaceFor,
-  waterFor,
   waterLine,
 } from '../../data';
 import Base from '../../layouts/Base.astro';
@@ -43,13 +44,17 @@ type Photo = { src: string; alt: string; credit: string; license: string; source
 type PhotoSet = { hero?: Photo; sections?: Record<string, Photo>; notice?: Record<string, Photo> };
 const photoSet: PhotoSet = (PHOTOS as Record<string, PhotoSet>)[story.id] ?? {};
 const src = (p: Photo) => (/^https?:/.test(p.src) ? p.src : url(p.src));
-const credit = (p: Photo) => `${p.license === 'PD' ? 'public domain' : p.license}, via Wikimedia Commons`;
+const credit = (p: Photo) =>
+  `${p.license === 'PD' ? 'public domain' : p.license}, via ${new URL(p.source_url).hostname.endsWith('flickr.com') ? 'Flickr' : 'Wikimedia Commons'}`;
+const viewerData = (p: Photo) => ({ 'data-photo': '', 'data-credit': p.credit, 'data-license': credit(p), 'data-source': p.source_url });
 const notice = d.notice.map((n, i) => {
   const line = citeLine(n, body, story.id, markers, 'i');
   markers = line.count;
   return { html: line.html, photo: photoSet.notice?.[String(i)] };
 });
-const noticePhotos = notice.some((n) => n.photo);
+const noticeCards = notice.filter((n) => n.photo);
+const noticeRest = notice.filter((n) => !n.photo);
+const noticeSpan = 3 - (noticeCards.length % 3);
 const allSources = [...d.sources, ...notes.flatMap((n) => n.data.sources)];
 const counts = citeCounts(body, ...notes.map((n) => n.body ?? ''));
 const plain = (md: string) =>
@@ -125,9 +130,9 @@ const rainy = factFor(d.point_id, 'climate_rainy_months') ?? (climate ? rainyMon
 const riverPeak = pulse ? riverPeakLine(pulse) : null;
 const space = spaceFor(d.point_id);
 const drains = placeLine(d.point_id);
-const water = waterFor(d.point_id);
-const waterText = water ? waterLine(water) : null;
-const months = monthsFor(d.point_id, import.meta.env.BASE_URL);
+const waterMonths = monthsFor(d.point_id, import.meta.env.BASE_URL);
+const months = waterMonths && hasSeasons(waterMonths) ? waterMonths : null;
+const waterText = months && waterLine(months);
 const photo: Photo | undefined = d.hero ?? photoSet.hero;
 const photoSrc = photo && src(photo);
 const noteAt = (html: string) => notes.filter((n) => html.includes(`/notes/${n.id}/`));
@@ -170,10 +175,11 @@ const jsonLd = {
     {
       photo && (
         <figure class="hero-photo">
-          <img src={photoSrc} alt={photo.alt} width="960" height="640" decoding="async" fetchpriority="high" />
+          <a href={photoSrc} {...viewerData(photo)}>
+            <img src={photoSrc} alt={photo.alt} width="960" height="640" decoding="async" fetchpriority="high" />
+          </a>
           <figcaption>
-            Photo: <a href={photo.source_url}>{photo.credit}</a>, {photo.license === 'PD' ? 'public domain' : photo.license}, via Wikimedia
-            Commons
+            Photo: <a href={photo.source_url}>{photo.credit}</a>, {credit(photo)}
           </figcaption>
         </figure>
       )
@@ -219,20 +225,27 @@ const jsonLd = {
                 When you're there, notice
               </dt>
               <dd>
-                <ul class="notice">
-                  {notice.map((n) => (
-                    <li class:list={{ 'has-photo': noticePhotos }}>
-                      {n.photo ? (
-                        <a href={n.photo.source_url} class="notice-photo" title={`Photo: ${n.photo.credit}, ${credit(n.photo)}`}>
-                          <img src={src(n.photo)} alt={n.photo.alt} loading="lazy" decoding="async" />
-                        </a>
-                      ) : (
-                        noticePhotos && <span class="notice-photo notice-blank" aria-hidden="true" set:html={VISIT_ICONS.notice} />
-                      )}
-                      <span set:html={n.html} />
-                    </li>
-                  ))}
-                </ul>
+                <div class="notice-grid">
+                  {noticeCards.length > 0 && (
+                    <ul class="notice-cards">
+                      {noticeCards.map((n) => (
+                        <li>
+                          <a href={src(n.photo!)} {...viewerData(n.photo!)}>
+                            <img src={src(n.photo!)} alt={n.photo!.alt} loading="lazy" decoding="async" />
+                          </a>
+                          <p set:html={n.html} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {noticeRest.length > 0 && (
+                    <ul class:list={['notice-rest', { wide: noticeSpan === 3 }]} style={`grid-column: span ${noticeSpan}`}>
+                      {noticeRest.map((n) => (
+                        <li set:html={n.html} />
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </dd>
             </div>
           </dl>
@@ -248,7 +261,7 @@ const jsonLd = {
     <a href="#story">Story</a>
     {hasQuestions && <a href="#ask">Readers ask</a>}
     {(climate || pulse) && <a href="#year">The year here</a>}
-    {(space || waterText) && <a href="#space">Seen from space</a>}
+    {(space || months) && <a href="#space">Seen from space</a>}
     {d.open_questions.length > 0 && <a href="#open">Open questions</a>}
     <a href="#sources">Sources</a>
   </nav>
@@ -327,7 +340,9 @@ const jsonLd = {
                 ))}
                 {i === 0 && photoSet.sections?.[s.id] && (
                   <figure class="inline-photo">
-                    <img src={src(photoSet.sections[s.id])} alt={photoSet.sections[s.id].alt} loading="lazy" decoding="async" />
+                    <a href={src(photoSet.sections[s.id])} {...viewerData(photoSet.sections[s.id])}>
+                      <img src={src(photoSet.sections[s.id])} alt={photoSet.sections[s.id].alt} loading="lazy" decoding="async" />
+                    </a>
                     <figcaption>
                       Photo: <a href={photoSet.sections[s.id].source_url}>{photoSet.sections[s.id].credit}</a>, {credit(photoSet.sections[s.id])}
                     </figcaption>
@@ -344,17 +359,18 @@ const jsonLd = {
                 {riverPeak && <p class="panel-line">{riverPeak}</p>}
               </section>
             )}
-            {s.id === spaceAfter && (space || waterText || months) && (
+            {s.id === spaceAfter && (space || months) && (
               <section id="space" class="inline-fig">
                 <h3 class="inline-title">Seen from space</h3>
+                {space && <SpacePanel space={space} />}
                 {months && (
                   <>
+                    <h4 class="water-title">Water through the year</h4>
                     <p class="panel-line">How much of the ground around the pin is under water, month by month. Pick a month.</p>
                     <LazyMap id="water-map" points={[{ lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour, n: 0 }]} label="Show the water map" months={months} />
                   </>
                 )}
                 {waterText && <p class="panel-line">{waterText}</p>}
-                {space && <SpacePanel space={space} />}
               </section>
             )}
           </>
@@ -606,6 +622,7 @@ const jsonLd = {
     </p>
   </div>
 
+  <PhotoViewer />
   <dialog class="note-panel" aria-label="Science note">
     <form method="dialog" class="note-panel-head">
       <button class="btn btn-quiet">Close</button>
@@ -773,15 +790,45 @@ const jsonLd = {
     font-size: 0.9375rem;
     line-height: 1.55;
   }
-  .visit-notice .notice {
+  .notice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+  .notice-cards {
+    display: contents;
+    list-style: none;
+  }
+  .notice-cards img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .notice-cards p {
+    margin: 0.55rem 0 0;
+  }
+  .notice-rest {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+  .notice-rest li {
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+  .notice-rest.wide {
     columns: 2 18rem;
     column-gap: 2rem;
-    margin: 0;
-    font-size: 0.9375rem;
   }
-  .visit-notice .notice li {
-    break-inside: avoid;
-    margin-bottom: 0.4rem;
+  a[data-photo] {
+    display: block;
+    cursor: zoom-in;
+  }
+  .water-title {
+    margin: 1.5rem 0 0;
+    font-size: 1.0625rem;
   }
   .visit-now {
     display: flex;
@@ -1179,8 +1226,7 @@ const jsonLd = {
     object-fit: cover;
     border-radius: 10px;
   }
-  .inline-photo figcaption,
-  .notice-photo {
+  .inline-photo figcaption {
     font-size: 0.75rem;
     color: var(--muted);
   }
@@ -1202,32 +1248,6 @@ const jsonLd = {
   }
   .note-inline .note-summary {
     margin: 0 0 0.75rem;
-  }
-  .notice li.has-photo {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    list-style: none;
-    margin-left: -1.25rem;
-  }
-  .notice-photo {
-    flex: none;
-  }
-  .notice-blank {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 54px;
-    border-radius: 6px;
-    background: #ffffff;
-    color: var(--accent2);
-  }
-  .notice-photo img {
-    display: block;
-    width: 72px;
-    height: 54px;
-    object-fit: cover;
-    border-radius: 6px;
   }
   .next {
     margin-top: 3rem;
@@ -1305,8 +1325,28 @@ const jsonLd = {
     .visit-title {
       font-size: 1.125rem;
     }
-    .visit-grid {
+    .visit-grid,
+    .notice-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .notice-rest {
+      grid-column: auto !important;
+    }
+    .notice-cards {
+      display: flex;
+      gap: 0.75rem;
+      margin: 0 -1.15rem;
+      padding: 0 1.15rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 1.15rem;
+    }
+    .notice-cards li {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+    .notice-cards li:only-child {
+      flex-basis: 100%;
     }
     .visit-now {
       flex-direction: column;

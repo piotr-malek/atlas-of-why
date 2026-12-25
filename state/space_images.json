@@ -11,6 +11,20 @@
   "datetime": "2026-12-23T04:41:57.331000+00:00",
   "water_fraction": 0.0136
  },
+ "arvari": {
+  "file": "arvari_20261224.webp",
+  "scene_id": "S2B_43RFL_20261224_0_L2A",
+  "datetime": "2026-12-24T05:41:23.081000+00:00",
+  "water_fraction": 0.0013,
+  "photo_only": true
+ },
+ "banni": {
+  "file": "banni_20261225.webp",
+  "scene_id": "S2C_42QWM_20261225_0_L2A",
+  "datetime": "2026-12-25T06:02:35.291000+00:00",
+  "water_fraction": 0.0,
+  "photo_only": true
+ },
  "beel-dakatia": {
   "file": "beel-dakatia_20261224.webp",
   "scene_id": "S2C_45QYF_20261224_0_L2A",
@@ -41,11 +55,25 @@
   "datetime": "2026-12-17T05:03:18.044000+00:00",
   "water_fraction": 0.7531
  },
+ "dadara": {
+  "file": "dadara_20261223.webp",
+  "scene_id": "S2A_46RCQ_20261223_0_L2A",
+  "datetime": "2026-12-23T04:41:09.666000+00:00",
+  "water_fraction": 0.0139,
+  "photo_only": true
+ },
  "gandak": {
   "file": "gandak_20261222.webp",
   "scene_id": "S2A_44RQR_20261222_0_L2A",
   "datetime": "2026-12-22T05:11:09.287000+00:00",
   "water_fraction": 0.1313
+ },
+ "hulhumale": {
+  "file": "hulhumale_20261116.webp",
+  "scene_id": "S2C_43NCE_20261116_0_L2A",
+  "datetime": "2026-11-16T05:37:51.566000+00:00",
+  "water_fraction": 0.7601,
+  "photo_only": true
  },
  "ihavandhoo": {
   "file": "ihavandhoo_20261209.webp",
@@ -53,11 +81,25 @@
   "datetime": "2026-12-09T05:47:06.706000+00:00",
   "water_fraction": 0.7823
  },
+ "imamganj": {
+  "file": "imamganj_20261225.webp",
+  "scene_id": "S2B_44RRN_20261225_0_L2A",
+  "datetime": "2026-12-25T05:11:52.820000+00:00",
+  "water_fraction": 0.0081,
+  "photo_only": true
+ },
  "inle-lake": {
   "file": "inle-lake_20261217.webp",
   "scene_id": "S2B_46QHH_20261217_0_L2A",
   "datetime": "2026-12-17T04:12:50.629000+00:00",
   "water_fraction": 0.7682
+ },
+ "jaisalmer": {
+  "file": "jaisalmer_20261225.webp",
+  "scene_id": "S2C_42RXQ_20261225_0_L2A",
+  "datetime": "2026-12-25T06:01:48.460000+00:00",
+  "water_fraction": 0.0016,
+  "photo_only": true
  },
  "kalapara": {
   "file": "kalapara_20261221.webp",
@@ -65,11 +107,25 @@
   "datetime": "2026-12-21T04:42:28.386000+00:00",
   "water_fraction": 0.0943
  },
+ "kasaragod": {
+  "file": "kasaragod_20261221.webp",
+  "scene_id": "S2B_43PDQ_20261221_0_L2A",
+  "datetime": "2026-12-21T05:35:26.197000+00:00",
+  "water_fraction": 0.0001,
+  "photo_only": true
+ },
  "keti-bandar": {
   "file": "keti-bandar_20261223.webp",
   "scene_id": "S2B_42QUM_20261223_0_L2A",
   "datetime": "2026-12-23T06:12:38.308000+00:00",
   "water_fraction": 0.6962
+ },
+ "kikruma": {
+  "file": "kikruma_20261218.webp",
+  "scene_id": "S2C_46RFP_20261218_0_L2A",
+  "datetime": "2026-12-18T04:31:19.721000+00:00",
+  "water_fraction": 0.0,
+  "photo_only": true
  },
  "kumbalangi": {
   "file": "kumbalangi_20261223.webp",
@@ -83,6 +139,13 @@
   "datetime": "2026-12-23T05:26:22.089000+00:00",
   "water_fraction": 0.066
  },
+ "mae-ngao": {
+  "file": "mae-ngao_20261224.webp",
+  "scene_id": "S2A_47QLV_20261224_2_L2A",
+  "datetime": "2026-12-24T04:13:26.788000+00:00",
+  "water_fraction": 0.0013,
+  "photo_only": true
+ },
  "majuli": {
   "file": "majuli_20261210.webp",
   "scene_id": "S2A_46RFQ_20261210_1_L2A",
@@ -95,11 +158,25 @@
   "datetime": "2026-11-08T03:46:56.542000+00:00",
   "water_fraction": 0.0965
  },
+ "meedhoo": {
+  "file": "meedhoo_20261221.webp",
+  "scene_id": "S2B_43NBG_20261221_0_L2A",
+  "datetime": "2026-12-21T05:37:28.683000+00:00",
+  "water_fraction": 0.9804,
+  "photo_only": true
+ },
  "mingun": {
   "file": "mingun_20261220.webp",
   "scene_id": "S2B_46QHK_20261220_0_L2A",
   "datetime": "2026-12-20T04:22:16.922000+00:00",
   "water_fraction": 0.1935
+ },
+ "mirpur-khas": {
+  "file": "mirpur-khas_20261223.webp",
+  "scene_id": "S2B_42RVP_20261223_0_L2A",
+  "datetime": "2026-12-23T06:12:06.008000+00:00",
+  "water_fraction": 0.0038,
+  "photo_only": true
  },
  "mohenjo-daro": {
   "file": "mohenjo-daro_20261223.webp",
@@ -118,6 +195,13 @@
   "scene_id": "S2C_46RFQ_20261218_0_L2A",
   "datetime": "2026-12-18T04:31:05.259000+00:00",
   "water_fraction": 0.0094
+ },
+ "patan": {
+  "file": "patan_20261222.webp",
+  "scene_id": "S2A_45RUL_20261222_1_L2A",
+  "datetime": "2026-12-22T05:11:02.214000+00:00",
+  "water_fraction": 0.0019,
+  "photo_only": true
  },
  "phon-phisai": {
   "file": "phon-phisai_20261221.webp",
@@ -149,17 +233,32 @@
   "datetime": "2026-11-27T05:06:58.668000+00:00",
   "water_fraction": 0.1927
  },
+ "san-pa-tong": {
+  "file": "san-pa-tong_20261224.webp",
+  "scene_id": "S2B_47QMA_20261224_0_L2A",
+  "datetime": "2026-12-24T04:03:16.940000+00:00",
+  "water_fraction": 0.0296,
+  "photo_only": true
+ },
  "si-songkhram": {
-  "file": "si-songkhram_20261223.webp",
-  "scene_id": "S2C_48QVE_20261223_0_L2A",
-  "datetime": "2026-12-23T03:43:18.878000+00:00",
-  "water_fraction": 0.1145
+  "file": "si-songkhram_20261225.webp",
+  "scene_id": "S2A_48QVE_20261225_0_L2A",
+  "datetime": "2026-12-25T03:43:16.454000+00:00",
+  "water_fraction": 0.1141,
+  "photo_only": false
  },
  "skardu": {
   "file": "skardu_20261214.webp",
   "scene_id": "S2A_43SEV_20261214_0_L2A",
   "datetime": "2026-12-14T05:49:09.851000+00:00",
   "water_fraction": 0.5262
+ },
+ "sohra": {
+  "file": "sohra_20261223.webp",
+  "scene_id": "S2A_46RCN_20261223_1_L2A",
+  "datetime": "2026-12-23T04:41:38.513000+00:00",
+  "water_fraction": 0.0006,
+  "photo_only": true
  },
  "sri-lanka-tanks": {
   "file": "sri-lanka-tanks_20261120.webp",
@@ -190,5 +289,12 @@
   "scene_id": "S2A_46RBN_20261223_0_L2A",
   "datetime": "2026-12-23T04:41:42.065000+00:00",
   "water_fraction": 0.7606
+ },
+ "ziro": {
+  "file": "ziro_20261223.webp",
+  "scene_id": "S2B_46RER_20261223_0_L2A",
+  "datetime": "2026-12-23T04:30:55.419000+00:00",
+  "water_fraction": 0.0024,
+  "photo_only": true
  }
 }

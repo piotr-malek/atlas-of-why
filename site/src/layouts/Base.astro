@@ -276,6 +276,9 @@ const hasHero = Astro.slots.has('hero');
   .cite {
     line-height: 0;
   }
+  .cite-keep {
+    white-space: nowrap;
+  }
   .cite-btn {
     position: relative;
     font: 500 0.625rem/1 Inter, sans-serif;
@@ -302,6 +305,7 @@ const hasHero = Astro.slots.has('hero');
   }
   .cite-pop {
     position: fixed;
+    white-space: normal;
     inset: auto 0.75rem 0.75rem;
     margin: 0 auto;
     width: auto;

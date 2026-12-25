@@ -110,9 +110,10 @@ export function citeLine(text: string, md: string, prefix: string, start: number
   let html = '';
   let last = 0;
   for (const m of text.matchAll(CLUSTER)) {
-    html += escape(text.slice(last, m.index));
+    const [, before, lastWord] = text.slice(last, m.index).match(/^([\s\S]*?)(\S*\s*)$/)!;
     k += 1;
-    html += markerHtml(k, `cite-${prefix}-${k}`, nums(m[0], /\[\^(\d+)\]/g).flatMap((n) => defs.get(n) ?? []), label);
+    const marker = markerHtml(k, `cite-${prefix}-${k}`, nums(m[0], /\[\^(\d+)\]/g).flatMap((n) => defs.get(n) ?? []), label);
+    html += `${escape(before)}<span class="cite-keep">${escape(lastWord)}${marker}</span>`;
     last = m.index + m[0].length;
   }
   return { html: html + escape(text.slice(last)), count: k };

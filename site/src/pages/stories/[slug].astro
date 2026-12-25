@@ -225,7 +225,7 @@ const jsonLd = {
                 When you're there, notice
               </dt>
               <dd>
-                <div class="notice-grid">
+                <div class:list={['notice-grid', { 'has-cards': noticeCards.length }]}>
                   {noticeCards.length > 0 && (
                     <ul class="notice-cards">
                       {noticeCards.map((n) => (
@@ -794,7 +794,9 @@ const jsonLd = {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
-    margin-top: 0.25rem;
+  }
+  .notice-grid.has-cards {
+    margin-top: 1rem;
   }
   .notice-cards {
     display: contents;

@@ -161,7 +161,7 @@ const jsonLd = {
   <div slot="hero" class:list={['hero', { 'has-photo': photo }]}>
     <div>
       <p class="hero-kicker">
-        {where} · <a href={mapsHref}>Open in Maps</a>
+        {where} · <a href={mapsHref} target="_blank" rel="noopener" aria-label="Open in Maps (new tab)">Open in Maps ↗</a>
       </p>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
@@ -562,13 +562,15 @@ const jsonLd = {
 
     {
       next && (
-        <nav class="next" aria-label="Next story">
+        <nav class="next" aria-labelledby="next-heading">
+          <h2 id="next-heading">Read the next story</h2>
           <a class="next-card" href={url(`stories/${next.id}/`)}>
             {nextPhoto && <img src={src(nextPhoto)} alt="" loading="lazy" decoding="async" />}
             <span class="next-text">
-              <span class="kicker">Next story{next.data.place ? ` · ${next.data.place.name}, ${next.data.place.country}` : ''}</span>
+              {next.data.place && <span class="kicker">{next.data.place.name}, {next.data.place.country}</span>}
               <span class="next-title">{next.data.title}</span>
               <span class="next-dek">{next.data.dek}</span>
+              <span class="next-go">Read this story →</span>
             </span>
           </a>
           <a class="next-map" href={url('#map')}>
@@ -1262,6 +1264,11 @@ const jsonLd = {
   .next-dek {
     font-size: 0.9375rem;
     color: var(--muted);
+  }
+  .next-go {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
   }
   .next-map {
     display: inline-block;

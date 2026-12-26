@@ -212,6 +212,13 @@
   "datetime": "2026-12-23T06:11:36.953000+00:00",
   "water_fraction": 0.0457
  },
+ "namashung": {
+  "file": "namashung_20261222.webp",
+  "scene_id": "S2A_44RQT_20261222_0_L2A",
+  "datetime": "2026-12-22T05:10:40.279000+00:00",
+  "water_fraction": 0.001,
+  "photo_only": true
+ },
  "nazirpur": {
   "file": "nazirpur_20261221.webp",
   "scene_id": "S2C_45QYF_20261221_0_L2A",
@@ -243,11 +250,25 @@
   "datetime": "2026-08-03T03:55:41.786000+00:00",
   "water_fraction": 0.1713
  },
+ "pithauli": {
+  "file": "pithauli_20261222.webp",
+  "scene_id": "S2A_45RTL_20261222_0_L2A",
+  "datetime": "2026-12-22T05:11:06.253000+00:00",
+  "water_fraction": 0.011,
+  "photo_only": true
+ },
  "prayagraj": {
   "file": "prayagraj_20261223.webp",
   "scene_id": "S2C_44RNP_20261223_0_L2A",
   "datetime": "2026-12-23T05:21:42.734000+00:00",
   "water_fraction": 0.1393
+ },
+ "rupa-lake": {
+  "file": "rupa-lake_20261225.webp",
+  "scene_id": "S2B_44RQS_20261225_0_L2A",
+  "datetime": "2026-12-25T05:10:57.959000+00:00",
+  "water_fraction": 0.095,
+  "photo_only": false
  },
  "salt-lake": {
   "file": "salt-lake_20261224.webp",

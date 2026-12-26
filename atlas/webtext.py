@@ -10,7 +10,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 from atlas import config
-from atlas.http import Http
+from atlas.http import CachedResponse, Http
 
 with warnings.catch_warnings():
     warnings.simplefilter("ignore")  # urllib3 warns about optional SOCKS support when trafilatura imports it
@@ -81,11 +81,16 @@ def html_text(content: bytes, url: str) -> tuple[str | None, str]:
 
 
 def fetch(http: Http, url: str) -> Page | None:
-    settings = config.settings()["gather"]
     try:
         response = http.get(url, **web_limits())
     except httpx.HTTPError:
         return None
+    return page(response)
+
+
+def page(response: CachedResponse) -> Page | None:
+    settings = config.settings()["gather"]
+    url = response.url
     if response.status_code != 200:
         return None
     if len(response.content) > settings["max_download_mb"] * 1_000_000:
@@ -121,6 +126,15 @@ def wordpress_search(http: Http, site: str, query: str, per_page: int) -> list[t
         excerpt = html.unescape(re.sub(r"<[^>]+>", "", post.get("excerpt", {}).get("rendered", ""))).strip()
         posts.append((post["link"], f"{title}: {excerpt[:300]}".rstrip(": ")))
     return posts
+
+
+HIDDEN = re.compile(r"<(script|style|noscript)\b.*?</\1\s*>|<!--.*?-->", re.I | re.S)
+
+
+def visible_text(content: bytes) -> str:
+    """All text on an HTML page; trafilatura leaves out image captions and some sections."""
+    bare = re.sub(r"<[^>]+>", " ", INLINE_TAGS.sub("", HIDDEN.sub(" ", content.decode("utf-8", errors="replace"))))
+    return re.sub(r"\s+", " ", html.unescape(bare)).strip()
 
 
 INLINE_TAGS = re.compile(r"</?(?:sup|sub|b|i|em|strong|span|small|br)\b[^>]*>", re.I)

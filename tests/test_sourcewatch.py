@@ -2,9 +2,11 @@ import json
 from datetime import UTC, datetime
 
 import duckdb
+import httpx
 
 from atlas import sourcewatch
 from atlas.contracts.claims import ClaimsFile
+from atlas.http import Http
 
 NOW = datetime(2026, 12, 14, 1, 17, tzinfo=UTC)
 PAGE = "Kuttanad lies 1.2 to 3.0 metres below sea level. Farmers built bunds of mud and coconut trunks."
@@ -64,7 +66,7 @@ def test_a_planted_missing_quote_opens_a_reverify_issue(tmp_path):
 
     def fetch(url):
         fetched.append(url)
-        return PAGE if url == "https://a.org/page" else None
+        return sourcewatch.Source(PAGE if url == "https://a.org/page" else None)
 
     checks = sourcewatch.check(files, fetch, NOW)
     assert [c.status for c in checks] == ["present", "gone", "dead"]
@@ -79,11 +81,13 @@ def test_a_planted_missing_quote_opens_a_reverify_issue(tmp_path):
 
 def test_an_open_issue_closes_when_every_quote_is_back():
     checks = sourcewatch.check(
-        [claims_file([("Kuttanad lies 1.2 to 3.0 metres below sea level", "https://a.org/page")])], lambda u: PAGE, NOW
+        [claims_file([("Kuttanad lies 1.2 to 3.0 metres below sea level", "https://a.org/page")])],
+        lambda u: sourcewatch.Source(PAGE),
+        NOW,
     )
     gh = Gh([{"number": 7, "title": "Re-verify: kuttanad"}])
     assert sourcewatch.report(checks, gh) == {"kuttanad": None}
-    assert ["issue", "close", "7", "--comment", "Every cited quote is present again."] in gh.calls
+    assert ["issue", "close", "7", "--comment", "No cited quote is missing any more."] in gh.calls
 
 
 def test_checks_append_and_prune_to_a_year(tmp_path):
@@ -106,3 +110,87 @@ def test_wikipedia_urls_resolve_to_a_page():
         "X y",
     )
     assert sourcewatch.wikipedia_page("https://example.org/wiki/X") is None
+
+
+def http_with(pages: dict[str, tuple[int, str]]) -> Http:
+    def handler(request):
+        url = str(request.url).split("?select=")[0]
+        status, body = pages.get(url, (404, ""))
+        kind = "application/json" if "api." in url else "text/html"
+        return httpx.Response(status, text=body, headers={"content-type": kind})
+
+    return Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)
+
+
+def test_a_refusing_host_is_blocked_and_raises_no_issue():
+    http = http_with({"https://a.org/x": (403, "no")})
+    files = [claims_file([("Farmers dug canals with elephants", "https://a.org/x")])]
+    checks = sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)
+    assert [c.status for c in checks] == ["blocked"]
+    gh = Gh()
+    assert sourcewatch.report(checks, gh) == {"kuttanad": None}
+    assert not [c for c in gh.calls if c[:2] == ["issue", "create"]]
+
+
+def test_a_missing_page_is_dead():
+    checks = sourcewatch.check(
+        [claims_file([("Farmers dug canals with elephants", "https://a.org/x")])],
+        lambda u: sourcewatch.current_text(http_with({}), u),
+        NOW,
+    )
+    assert [c.status for c in checks] == ["dead"]
+
+
+def test_a_doi_quote_is_looked_up_in_the_open_copy(monkeypatch):
+    monkeypatch.delenv("OPENALEX_API_KEY", raising=False)
+    doi, copy = "https://doi.org/10.1/x", "https://j.org/full"
+    article = (
+        "<html><body><article>"
+        + "".join(f"<p>{PAGE} Field number {i} was drained.</p>" for i in range(20))
+        + "</article></body></html>"
+    )
+    work = {"id": "W1", "doi": doi, "locations": [{"pdf_url": copy, "landing_page_url": doi}]}
+    http = http_with({f"https://api.openalex.org/works/{doi}": (200, json.dumps(work)), copy: (200, article)})
+    files = [claims_file([("Farmers built bunds of mud", doi), ("Farmers dug canals with elephants", doi)])]
+    checks = sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)
+    assert [c.status for c in checks] == ["present", "gone"]
+
+
+def test_wikipedia_footnote_numbers_do_not_count_but_other_numbers_do():
+    url = "https://en.wikipedia.org/wiki/X"
+    text = "The mountains rise steeply here.[3] The bund was built in 1975 by the state.[4]"
+    old = r"The mountains rise steeply here.\[1\]: 162 The bund was built in 1975 by the state\[2"
+    assert sourcewatch.find(old, url, text, 92).ok
+    assert not sourcewatch.find(old.replace("1975", "1985"), url, text, 92).ok
+
+
+def test_a_quote_in_a_caption_the_extractor_drops_is_still_present():
+    article = "".join(f"<p>{PAGE} Field number {i} was drained.</p>" for i in range(20))
+    page = (
+        f"<html><body><article>{article}</article><footer>Over-riding plate bulges under strain</footer></body></html>"
+    )
+    http = http_with({"https://a.org/x": (200, page)})
+    files = [claims_file([("Over-riding plate bulges under strain", "https://a.org/x")])]
+    assert [c.status for c in sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)] == ["present"]
+
+
+def test_a_vanished_page_gets_the_newest_archived_copy_that_holds_the_quote():
+    url = "https://gone.org/x"
+    article = "".join(f"<p>{PAGE} Field number {i} was drained.</p>" for i in range(20))
+
+    def handler(request):
+        address = str(request.url)
+        if "/cdx/" in address:
+            return httpx.Response(200, text=f"20150101000000 {url}\n20240101000000 {url}\n")
+        if "20150101000000" in address:
+            return httpx.Response(200, text=f"<article>{article}</article>", headers={"content-type": "text/html"})
+        return httpx.Response(200 if "20240101000000" in address else 404, text="parked domain")
+
+    http = Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    files = [claims_file([("Farmers built bunds of mud", url)])]
+    checks = sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)
+    copies = sourcewatch.archived_copies(http, files, checks)
+    assert copies == {url: f"https://web.archive.org/web/20150101000000/{url}"}
+    gh = Gh()
+    sourcewatch.report(checks, gh, copies)
+    assert copies[url] in next(c for c in gh.calls if c[:2] == ["issue", "create"])[-1]

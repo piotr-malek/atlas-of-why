@@ -43,6 +43,7 @@ The promise: a reader finds every answer on the page and never needs to search e
 - When sources give different numbers, give one rounded range or an "about" and cite every side: a range is just a range, never "sources differ". Only when sources contradict each other on how or why something happens, say what the disagreement is about, once, plainly. Do not pick one date silently.
 - Data facts (rain, wettest month, season to date) use the site's own figures: "About 1,190 mm falls here in an average year." Do not mix them with a source's rainfall figure in one sentence.
 
+- A story is not rewritten because a source went offline. If the page held the quote at the time of writing, the citation stands: point its link at an archived copy or another page with the same quote (`links` in `config/source_titles.yaml`). Rewrite only when a fact turns out to be wrong.
 - Travel warnings: write "many governments advise against all travel to…", never "the UK" or "the FCDO", and tell the reader to check their own government's advice. The site speaks to readers everywhere.
 
 ## Shape

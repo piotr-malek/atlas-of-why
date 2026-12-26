@@ -5,6 +5,7 @@ from atlas.http import Http
 
 API = "https://api.openalex.org/works"
 FIELDS = "id,doi,display_name,publication_year,language,abstract_inverted_index,best_oa_location"
+MAX_COPIES = 4
 
 
 @dataclass(frozen=True)
@@ -64,3 +65,19 @@ def search(http: Http, query: str, per_page: int) -> list[Work]:
     )
     response.raise_for_status()
     return [parse(r) for r in response.json().get("results", [])]
+
+
+def by_doi(http: Http, doi_url: str) -> tuple[Work, list[str]] | None:
+    """The work behind a https://doi.org/ address and the addresses of its open copies."""
+    key = os.environ.get("OPENALEX_API_KEY")
+    response = http.get(
+        f"{API}/{doi_url}", params={"select": f"{FIELDS},locations"}, secret_params={"api_key": key} if key else None
+    )
+    if response.status_code == 404:
+        return None
+    response.raise_for_status()
+    result = response.json()
+    places = [result.get("best_oa_location") or {}, *(result.get("locations") or [])]
+    copies = [place.get(kind) for place in places for kind in ("pdf_url", "landing_page_url")]
+    unique = dict.fromkeys(url for url in copies if url and "doi.org/" not in url)
+    return parse(result), list(unique)[:MAX_COPIES]

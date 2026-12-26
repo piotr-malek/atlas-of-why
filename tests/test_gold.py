@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from atlas import cli, dig, draft, entries, gold
+from atlas import cli, config, dig, draft, entries, gold
 
 ENTRY = """---
 title: Why do farmers in Kuttanad grow rice below sea level?
@@ -91,3 +91,12 @@ def test_a_pipeline_draft_leaves_the_gold_entry_alone(con, imported):
 )
 def test_source_titles_read_as_titles(title, url, shown):
     assert entries.source_title(title, url) == shown
+
+
+def test_a_replaced_link_keeps_the_title_and_points_readers_at_the_new_address(con, imported, monkeypatch):
+    url = con.execute("SELECT url FROM sources WHERE url LIKE '%oldid=1391778436'").fetchone()[0]
+    names = {**config.source_titles(), "titles": {url: "Read here"}, "links": {url: "https://a.org/copy"}}
+    monkeypatch.setattr(config, "source_titles", lambda: names)
+    text, claims = entries.build(con, "kuttanad", date(2026, 12, 17))
+    assert '[^1]: Read here: "' in text and "<https://a.org/copy>" in text and url not in text
+    assert claims["citations"][0]["claims"][0]["source"]["url"] == "https://a.org/copy"

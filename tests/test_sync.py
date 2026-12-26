@@ -105,3 +105,21 @@ def test_sync_without_push_leaves_the_points_file_alone(tmp_path, repo, con):
     result = sync.sync(con, tmp_path / "databranch", repo, push=False)
     assert result.points_pushed is None
     assert git(repo, "status", "--porcelain") == "M config/points.yaml"
+
+
+def test_reverify_is_set_by_missing_quotes_and_cleared_when_none_is_missing(con):
+    con.execute("CREATE TABLE mart_entry_verified (slug VARCHAR, missing INTEGER, all_present BOOLEAN)")
+    con.execute("INSERT INTO mart_entry_verified VALUES ('bad', 2, false), ('blocked', 0, false), ('edited', 0, true)")
+    for slug, status, digest in (
+        ("bad", "published", "a"),
+        ("blocked", "re-verify", "a"),
+        ("edited", "re-verify", "changed"),
+    ):
+        con.execute(
+            "INSERT INTO entries (slug, status, path, content_hash, approved_hash) VALUES (?, ?, 'p', ?, 'a')",
+            [slug, status, digest],
+        )
+    assert sync.mark_reverify(con) == ["bad"]
+    assert sync.clear_reverify(con) == ["blocked"]
+    statuses = dict(con.execute("SELECT slug, status FROM entries").fetchall())
+    assert statuses == {"bad": "re-verify", "blocked": "published", "edited": "re-verify"}

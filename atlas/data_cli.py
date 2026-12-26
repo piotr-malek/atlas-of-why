@@ -330,8 +330,11 @@ def source_watch(
     from atlas import sourcewatch
 
     checks = sourcewatch.run(root, claims, Http())
-    gone = sum(c.status != "present" for c in checks)
-    typer.echo(f"source watch: {len(checks)} quotes checked, {gone} missing")
+    missing = sum(c.status in sourcewatch.MISSING for c in checks)
+    blocked = sorted({c.url for c in checks if c.status == "blocked"})
+    typer.echo(f"source watch: {len(checks)} quotes checked, {missing} missing, {len(blocked)} pages blocked")
+    for url in blocked:
+        typer.echo(f"  blocked: {url}")
 
 
 @app.command("discovery")

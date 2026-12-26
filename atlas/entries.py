@@ -68,6 +68,9 @@ def _move(con: duckdb.DuckDBPyConnection, entry: Entry, to: str, digest: str, re
     )
 
 
+PUBLISHABLE = ("approved", "published", "re-verify")  # re-verify: approved text whose source link changed
+
+
 def open_unsupported(con: duckdb.DuckDBPyConnection, slug: str, digest: str) -> int | None:
     row = con.execute("SELECT path FROM verify_reports WHERE slug = ? AND content_hash = ?", [slug, digest]).fetchone()
     if not row:
@@ -125,6 +128,7 @@ def _claims_for(con: duckdb.DuckDBPyConnection, question_id: str, ref: str) -> l
         """,
         [f"{question_id}:{ref}"],
     ).fetchall()
+    names = config.source_titles()
     return [
         {
             "claim_id": r[0],
@@ -132,8 +136,8 @@ def _claims_for(con: duckdb.DuckDBPyConnection, question_id: str, ref: str) -> l
             "quote": r[2],
             "quote_en": r[3],
             "source": {
-                "title": r[4],
-                "url": r[5],
+                "title": names["titles"].get(r[5], r[4]),
+                "url": names["links"].get(r[5], r[5]),
                 "family": r[6],
                 "oldid": r[7],
                 "lang": r[8],
@@ -291,7 +295,7 @@ def publish(
     """Write the site entry and claims/<slug>.json. Without out, writes into the repo; push commits and pushes."""
     refresh(con, slug)
     entry = get(con, slug)
-    if entry.status not in ("approved", "published") or entry.content_hash != entry.approved_hash:
+    if entry.status not in PUBLISHABLE or entry.content_hash != entry.approved_hash:
         raise StatusError(f"{slug} is {entry.status}; approve its current text first")
     today = today or datetime.now(UTC).date()
     text, claims_file = build(con, slug, today)
@@ -302,7 +306,7 @@ def publish(
     linked = [] if note else re.findall(r"\]\(note:([a-z0-9-]+)\)", entry.path.read_text())
     for name in dict.fromkeys(linked):
         note_entry = get(con, f"note-{name}")
-        if note_entry.status not in ("approved", "published") or note_entry.content_hash != note_entry.approved_hash:
+        if note_entry.status not in PUBLISHABLE or note_entry.content_hash != note_entry.approved_hash:
             raise StatusError(f"{slug} links note-{name}, which is {note_entry.status}; approve the note first")
     claims_path = root / "claims" / f"{slug}.json"
     for path in (site_path, claims_path):

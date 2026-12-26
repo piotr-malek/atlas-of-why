@@ -279,22 +279,22 @@ points:
     aoi_km: 5
     water: true
   - id: batur
-    name: Pura Ulun Danu Batur, Bali
+    name: Batur temple, Bali
     country: ID
     pin: {lat: -8.254, lon: 115.336}
     aoi_km: 5
   - id: simeulue
-    name: Simeulue Island, Aceh
+    name: Simeulue, Aceh
     country: ID
     pin: {lat: 2.612, lon: 96.096}
     aoi_km: 5
   - id: khumbu
-    name: The Khumbu Icefall below Everest
+    name: Khumbu Icefall, below Everest
     country: NP
     pin: {lat: 27.996, lon: 86.873}
     aoi_km: 5
   - id: baglung
-    name: Baglung and the Kali Gandaki gorge
+    name: Baglung, Kali Gandaki gorge
     country: NP
     pin: {lat: 28.267, lon: 83.600}
     aoi_km: 5

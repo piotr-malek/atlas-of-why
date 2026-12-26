@@ -9,13 +9,12 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 import duckdb
 import httpx
 
-from atlas import alerts, config, openalex, quotes, webtext, wiki
+from atlas import alerts, archive, config, openalex, quotes, webtext, wiki
 from atlas.contracts.claims import CHECK_COLUMNS, ClaimsFile
-from atlas.http import Http
+from atlas.http import CachedResponse, Http
 
 REVERIFY_LABEL = "re-verify"
 KEEP_DAYS = 366
-ARCHIVE_YEARS = 12
 BROWSER_CHECK = re.compile(rb"captcha|checking your browser|cf-chl|challenge-platform", re.I)  # PMC, Cloudflare
 TIMEOUT_S = 60  # keralatourism.org answers in about 25 s
 MISSING = ("gone", "dead")
@@ -48,17 +47,21 @@ def wikipedia_page(url: str) -> tuple[str, str] | None:
     return (parts.hostname, title[0].replace("_", " ")) if title else None
 
 
+def page_text(response: CachedResponse) -> str | None:
+    page = webtext.page(response)
+    if page and page.kind == "html":
+        return f"{page.text}\n\n{webtext.visible_text(response.content)}"
+    return page.text if page else None
+
+
 def read_page(http: Http, url: str) -> Source:
     """A page's text; refused when the host blocks us or is down, which says nothing about the quote."""
     try:
         response = http.get(url, retries=1, timeout_s=TIMEOUT_S)
     except httpx.HTTPError as error:
         return Source(None, refused="not known" not in str(error))  # DNS: the host no longer exists
-    page = webtext.page(response)
-    text = page.text if page else None
-    if page and page.kind == "html":
-        text = f"{text}\n\n{webtext.visible_text(response.content)}"
-    turned_away = not page and BROWSER_CHECK.search(response.content)
+    text = page_text(response)
+    turned_away = not text and BROWSER_CHECK.search(response.content)
     return Source(text, refused=bool(turned_away) or response.status_code not in (200, 404, 410))
 
 
@@ -130,28 +133,30 @@ def check(files: list[ClaimsFile], fetch: Callable[[str], Source], now: datetime
     return out
 
 
-def archived_copy(http: Http, url: str, cited: list[str], fuzzy: float, year: int) -> str | None:
-    """The newest Wayback snapshot, one tried per year, that still holds every cited quote."""
-    for back in range(ARCHIVE_YEARS):
-        try:  # the archive redirects a year to its nearest snapshot
-            response = http.get(f"https://web.archive.org/web/{year - back}/{url}", retries=1, timeout_s=TIMEOUT_S)
-        except httpx.HTTPError:
-            return None
-        page = webtext.page(response)
-        if page and all(find(quote_, url, page.text, fuzzy).ok for quote_ in cited):
-            return response.url
-    return None
-
-
-def archived_copies(http: Http, files: list[ClaimsFile], checks: list[Check]) -> dict[str, str]:
+def archived_copies(root: Path, files: list[ClaimsFile], checks: list[Check], now: datetime, wayback: archive.Archive):
     fuzzy = config.settings()["thresholds"]["watch_fuzzy_min"]
-    cited = {(f.slug, c.claim_id): c.quote for f in files for citation in f.citations for c in citation.claims}
-    missing: dict[str, list[str]] = {}
-    for c in checks:
-        if c.status in MISSING and not wikipedia_page(c.url):
-            missing.setdefault(c.url, []).append(cited[c.slug, c.claim_id])
-    found = {url: archived_copy(http, url, texts, fuzzy, checks[0].checked_at.year) for url, texts in missing.items()}
-    return {url: copy for url, copy in found.items() if copy}
+    cited: dict[str, list[str]] = {}
+    for f in files:
+        for claim in (c for citation in f.citations for c in citation.claims):
+            url = claim.source.url
+            if not wikipedia_page(url) and urlsplit(url).hostname != "web.archive.org":
+                cited.setdefault(url, []).append(claim.quote)
+
+    def holds(url: str) -> Callable[[CachedResponse], bool]:
+        def test(response: CachedResponse) -> bool:
+            text = page_text(response)
+            return bool(text) and all(find(q, url, text, fuzzy).ok for q in cited[url])
+
+        return test
+
+    return archive.collect(
+        root / "raw" / "sources" / "archive.json",
+        {url: holds(url) for url in cited},
+        urgent={c.url for c in checks if c.status in MISSING},
+        alive={c.url for c in checks if c.status == "present"},
+        now=now,
+        archive=wayback,
+    )
 
 
 def append(path: Path, checks: list[Check], now: datetime) -> None:
@@ -232,12 +237,18 @@ def report(
 
 
 def run(
-    root: Path, claims_dir: Path, http: Http, now: datetime | None = None, gh: alerts.Gh = alerts.run_gh
+    root: Path,
+    claims_dir: Path,
+    http: Http,
+    now: datetime | None = None,
+    gh: alerts.Gh = alerts.run_gh,
+    wayback: archive.Archive | None = None,
 ) -> list[Check]:
     now = now or datetime.now(UTC)
     files = load_claims(claims_dir)
     checks = check(files, lambda url: current_text(http, url), now)
     append(root / "raw" / "sources" / "checks.parquet", checks, now)
     if files:
-        report(checks, gh, archived_copies(http, files, checks))
+        copies = archived_copies(root, files, checks, now, wayback or archive.Archive())
+        report(checks, gh, copies)
     return checks

@@ -86,6 +86,13 @@ num_ctx = 16384
 duplicate_cosine = 0.92
 blocked_hosts = ["airial.travel"]  # AI trip planner: generated text, no first-hand detail (Salt Lake visitor block, 2026-12-21)
 
+[archive]
+budget_s = 900 # the watch itself takes about 8 of the job's 30 minutes
+timeout_s = 60
+waits_s = [20, 60] # archive.org throttles GitHub runners for short spells
+years = 12
+saves_per_run = 10
+
 [thresholds]
 question_dedupe_cosine = 0.9
 quote_fuzzy_min = 95

@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 import duckdb
 import httpx
 
-from atlas import sourcewatch
+from atlas import archive, sourcewatch
 from atlas.contracts.claims import ClaimsFile
 from atlas.http import Http
 
@@ -174,26 +174,53 @@ def test_a_quote_in_a_caption_the_extractor_drops_is_still_present():
     assert [c.status for c in sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)] == ["present"]
 
 
-def test_a_vanished_page_gets_the_newest_archived_copy_that_holds_the_quote():
+ARTICLE = "<article>" + "".join(f"<p>{PAGE} Field number {i} was drained.</p>" for i in range(20)) + "</article>"
+
+
+def wayback_with(handler, now=0.0) -> archive.Archive:
+    make = lambda: Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)  # noqa: E731
+    return archive.Archive(make, sleep=lambda s: None, clock=lambda: now)
+
+
+def test_a_vanished_page_gets_the_newest_archived_copy_that_holds_the_quote(tmp_path):
     url = "https://gone.org/x"
-    article = "".join(f"<p>{PAGE} Field number {i} was drained.</p>" for i in range(20))
+    copy = f"https://web.archive.org/web/20200101000000/{url}"
+    failures = iter([httpx.ConnectError("refused")])
 
     def handler(request):
+        if error := next(failures, None):
+            raise error
         address = str(request.url)
-        if address == f"https://web.archive.org/web/2020/{url}":
-            return httpx.Response(302, headers={"location": f"https://web.archive.org/web/20200101000000/{url}"})
-        if "20200101000000" in address:
-            return httpx.Response(200, text=f"<article>{article}</article>", headers={"content-type": "text/html"})
-        return httpx.Response(200 if "web.archive.org" in address else 404, text="parked domain")
+        if address.endswith(f"/web/2020/{url}"):
+            return httpx.Response(302, headers={"location": copy})
+        page = ARTICLE if address == copy else "parked domain"
+        return httpx.Response(200, text=page, headers={"content-type": "text/html"})
 
-    http = Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)
     files = [claims_file([("Farmers built bunds of mud", url)])]
-    checks = sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)
-    copies = sourcewatch.archived_copies(http, files, checks)
-    assert copies == {url: f"https://web.archive.org/web/20200101000000/{url}"}
+    checks = sourcewatch.check(files, lambda u: sourcewatch.Source(None), NOW)
+    copies = sourcewatch.archived_copies(tmp_path, files, checks, NOW, wayback_with(handler))
+    assert copies == {url: copy}
     gh = Gh()
     sourcewatch.report(checks, gh, copies)
-    assert copies[url] in next(c for c in gh.calls if c[:2] == ["issue", "create"])[-1]
+    assert copy in next(c for c in gh.calls if c[:2] == ["issue", "create"])[-1]
+
+    def refuse(request):
+        raise httpx.ConnectError("refused")
+
+    assert sourcewatch.archived_copies(tmp_path, files, checks, NOW, wayback_with(refuse)) == {url: copy}
+
+
+def test_a_live_page_without_a_copy_is_saved(tmp_path):
+    asked = []
+
+    def handler(request):
+        asked.append(str(request.url))
+        return httpx.Response(404 if "/web/" in str(request.url) else 200, text="")
+
+    files = [claims_file([("Farmers built bunds of mud", "https://a.org/x")])]
+    checks = sourcewatch.check(files, lambda u: sourcewatch.Source(PAGE), NOW)
+    assert sourcewatch.archived_copies(tmp_path, files, checks, NOW, wayback_with(handler)) == {}
+    assert asked == ["https://web.archive.org/web/2026/https://a.org/x", "https://web.archive.org/save/https://a.org/x"]
 
 
 def test_a_browser_check_page_is_blocked_not_dead():

@@ -1710,5 +1710,160 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:UG-LK_Photowalk_-_2018-03-25_-_Samanala_Dam_(3).jpg"
    }
   }
+ },
+ "batur": {
+  "hero": {
+   "src": "photos/batur.jpg",
+   "alt": "Rice terraces with small field huts at Jatiluwih, elsewhere on Bali, August 2018",
+   "credit": "Jorge Franganillo",
+   "license": "CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bali-_Jatiluwih_rice_terraces_-_50281829296.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/batur-land-and-water.jpg",
+    "alt": "Mount Batur in the middle of its old crater, with Lake Batur on the right, June 2009",
+    "credit": "TropicaLiving",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mount_batur_and_lake.jpg"
+   },
+   "people": {
+    "src": "photos/batur-people.jpg",
+    "alt": "A person beside a water channel that divides at a small shrine between rice fields on Bali, January 2015",
+    "credit": "14hannon",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bali_Causeway.jpg"
+   },
+   "change": {
+    "src": "photos/batur-change.jpg",
+    "alt": "A home-made wind clapper and white flags that keep birds away from ripening rice on Bali, February 2015",
+    "credit": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Badung-Regency_Bali_Indonesia_Acoustic-Scaregrow-in-a-paddy-01.jpg"
+   }
+  },
+  "notice": {
+   "0": {
+    "src": "photos/batur-notice-0.jpg",
+    "alt": "The many-roofed shrines of the Batur temple against the sky, August 1993",
+    "credit": "Ziegler175",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:RIPuraBatur1.jpg"
+   }
+  }
+ },
+ "simeulue": {
+  "hero": {
+   "src": "photos/simeulue.jpg",
+   "alt": "A wooden pier running out into the surf on Simeulue, May 2026",
+   "credit": "Nocomentapapun",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bridge_on_the_beach.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/simeulue-land-and-water.jpg",
+    "alt": "A storm coming in over a small boat on Lasikin Beach, Simeulue, June 2005",
+    "credit": "Abimanyu S. Aji",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Approaching_storm_at_Lasikin_Beach.jpg"
+   }
+  }
+ },
+ "khumbu": {
+  "hero": {
+   "src": "photos/khumbu.jpg",
+   "alt": "Two climbers, tiny between the ice blocks of the Khumbu Icefall, May 2026",
+   "credit": "Megaurab09",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Two_Mountaineers_Navigating_Giant_Dangerous_Khumbu_Icefall.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/khumbu-land-and-water.jpg",
+    "alt": "The Khumbu Icefall pouring down between dark rock walls, seen from Kala Patthar, 2006",
+    "credit": "Goutam1962",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Khumbu_Icefall_from_Kala_Patther.jpg"
+   },
+   "people": {
+    "src": "photos/khumbu-people.jpg",
+    "alt": "A climber crossing a crack in the ice on a ladder while others wait in line, Khumbu Icefall, May 2026",
+    "credit": "AngeliSherpa",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Climbers_crossing_ladders_in_the_Khumbu_Icefall.jpg"
+   },
+   "change": {
+    "src": "photos/khumbu-change.jpg",
+    "alt": "Yellow tents on the stones of Everest Base Camp under heavy cloud, April 2025",
+    "credit": "Sangyam adventurer",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Everest_base_camp_(EBC).jpg"
+   }
+  }
+ },
+ "baglung": {
+  "hero": {
+   "src": "photos/baglung.jpg",
+   "alt": "A narrow steel footbridge leading to houses with blue roofs at Tikhedhunga, east of Baglung, May 2019",
+   "credit": "Bijay Chaurasia",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Suspension_bridge_in_Hile_Tikhedhunga-3459.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/baglung-land-and-water.jpg",
+    "alt": "Baglung above the Kali Gandaki, with the snow of Dhaulagiri behind it, November 2016",
+    "credit": "Princea1peace",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baglung_Bazar_and_Dhaularigi.jpg"
+   },
+   "people": {
+    "src": "photos/baglung-people.jpg",
+    "alt": "A man with a load crossing a thin, sloping footbridge in Langtang, elsewhere in Nepal, August 1976",
+    "credit": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bergtour-08-Haengebruecke-GerdE-1976-gje.jpg"
+   },
+   "change": {
+    "src": "photos/baglung-change.jpg",
+    "alt": "A new road bridge beside the old footbridge at Galeshwar, up the valley from Baglung, March 2012",
+    "credit": "Sundar1",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Galeshwar_(el._900m),_Kali_Gandaki_Valley,_Nepal.JPG"
+   }
+  }
+ },
+ "galgamuwa": {
+  "hero": {
+   "src": "photos/galgamuwa.jpg",
+   "alt": "A family of wild elephants on the grass beside a lake in Sri Lanka, December 2017",
+   "credit": "Nethsara Hettiarachchi",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Elephants_01.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/galgamuwa-land-and-water.jpg",
+    "alt": "Clouds mirrored in a village reservoir in Anuradhapura district, north of Galgamuwa, May 2020",
+    "credit": "Tharaka Amarasinghe",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beauty_of_a_tank_in_North_central_province.jpg"
+   },
+   "people": {
+    "src": "photos/galgamuwa-people.jpg",
+    "alt": "A hut in a tree near Habarana where farmers keep watch for elephants at night, March 2016",
+    "credit": "Kasuna",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tree_house_1.jpg"
+   },
+   "change": {
+    "src": "photos/galgamuwa-change.jpg",
+    "alt": "A wild elephant walking along the side of a main road in Habarana, February 2020",
+    "credit": "Nisakya Nissanka",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:An_elephant_crossing_the_road_in_Habarana.jpg"
+   }
+  }
  }
 }

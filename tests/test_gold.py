@@ -100,3 +100,13 @@ def test_a_replaced_link_keeps_the_title_and_points_readers_at_the_new_address(c
     text, claims = entries.build(con, "kuttanad", date(2026, 12, 17))
     assert '[^1]: Read here: "' in text and "<https://a.org/copy>" in text and url not in text
     assert claims["citations"][0]["claims"][0]["source"]["url"] == "https://a.org/copy"
+
+
+def test_a_republished_entry_keeps_its_first_publish_date(con, imported, tmp_path):
+    con.execute("UPDATE entries SET status = 'published' WHERE slug = 'kuttanad'")
+    digest = entries.content_hash(gold.entry_path("kuttanad").read_text())
+    con.execute("UPDATE entries SET content_hash = ?, approved_hash = ? WHERE slug = 'kuttanad'", [digest, digest])
+    for day in (17, 26):
+        entries.publish(con, "kuttanad", out=tmp_path, wayback=False, push=False, today=date(2026, 12, day))
+    page = (tmp_path / "site/src/content/stories/kuttanad.md").read_text()
+    assert "published: '2026-12-17'" in page and "last_verified: '2026-12-26'" in page

@@ -179,7 +179,9 @@ def collapse_questions(body: str) -> str:
     return f'{before}<section class="questions" id="ask">\n\n{heading}\n\n' + "\n\n".join(folds) + "\n\n</section>"
 
 
-def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, dict]:
+def build(
+    con: duckdb.DuckDBPyConnection, slug: str, today: date, first_published: str | None = None
+) -> tuple[str, dict]:
     """Turn an approved entry into the site file (markers → numbered footnotes) and its public claims file."""
     entry = get(con, slug)
     front, body = lint.split_entry(entry.path.read_text())
@@ -264,7 +266,7 @@ def build(con: duckdb.DuckDBPyConnection, slug: str, today: date) -> tuple[str, 
                     "accessed": today.isoformat(),
                 }
             ],
-            "published": front.get("published") or today.isoformat(),
+            "published": front.get("published") or first_published or today.isoformat(),
             "last_verified": today.isoformat(),
         }
     )
@@ -298,8 +300,10 @@ def publish(
     if entry.status not in PUBLISHABLE or entry.content_hash != entry.approved_hash:
         raise StatusError(f"{slug} is {entry.status}; approve its current text first")
     today = today or datetime.now(UTC).date()
-    text, claims_file = build(con, slug, today)
     root = out or config.ROOT
+    claims_path = root / "claims" / f"{slug}.json"
+    live = json.loads(claims_path.read_text()) if claims_path.exists() else {}
+    text, claims_file = build(con, slug, today, live.get("published"))
     note = slug.startswith("note-")
     folder = "notes" if note else "stories"
     site_path = root / "site" / "src" / "content" / folder / f"{slug.removeprefix('note-')}.md"
@@ -308,7 +312,6 @@ def publish(
         note_entry = get(con, f"note-{name}")
         if note_entry.status not in PUBLISHABLE or note_entry.content_hash != note_entry.approved_hash:
             raise StatusError(f"{slug} links note-{name}, which is {note_entry.status}; approve the note first")
-    claims_path = root / "claims" / f"{slug}.json"
     for path in (site_path, claims_path):
         path.parent.mkdir(parents=True, exist_ok=True)
     site_path.write_text(text)

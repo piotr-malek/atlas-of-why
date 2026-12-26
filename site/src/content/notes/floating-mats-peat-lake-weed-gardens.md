@@ -22,7 +22,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-23'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 A floating garden starts as a floating mat of leaves, sediment and plant debris, held together by its roots. [^1][^2] The mat floats because it is a buoyant mass of roots and plant debris, and as the plant matter rots it gives off gases that help keep it up. [^3][^4] In deeper water, plants whose roots no longer reach the bottom use the oxygen in their roots to stay afloat. [^5]

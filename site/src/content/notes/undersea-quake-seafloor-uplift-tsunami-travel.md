@@ -22,7 +22,7 @@ sources:
   family: other
   accessed: '2026-12-23'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 The biggest tsunamis start where one plate of Earth's crust pushes under another, at what is called a subduction zone. The upper plate bulges under the strain and is lifted. [^1] Then the fault suddenly moves, the seafloor changes shape, and the water above it is shifted up or down. [^2][^3]

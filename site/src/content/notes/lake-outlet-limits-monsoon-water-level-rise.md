@@ -14,7 +14,7 @@ sources:
   family: scholarly
   accessed: '2026-12-21'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 Think of a lake as a bathtub: water comes in, water goes out, and what is left stays in the tub. [^1][^2] Scientists call this the water balance: inflow equals outflow plus the change in the water stored. [^1][^2]

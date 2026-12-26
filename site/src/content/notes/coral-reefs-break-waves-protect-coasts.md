@@ -26,7 +26,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-21'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 A coral reef works like a wall hidden under the water: a submerged breakwater that breaks waves and spends their energy offshore, before they can flood the coast. [^1]

@@ -26,7 +26,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-21'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 Dredging stirs up sediment on the seabed, and the stirred-up sediment hangs in the water as a cloud called a plume. [^1][^2] One kind of dredger even jets water into the seabed at low pressure to stir the sediment up, and the murky water then flows downslope or is carried off by currents. [^3] That is how a plume spreads: some can be seen for tens of kilometres, and cloudy water and dimmer light can reach about 20 km from the dredging, fading with distance. [^4][^5][^6][^7]

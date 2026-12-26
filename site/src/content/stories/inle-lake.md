@@ -90,7 +90,7 @@ sources:
   family: other
   accessed: '2026-12-21'
 - title: Inle Lake designated biosphere reserve
-  url: http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html
+  url: https://web.archive.org/web/20180910204326/http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html
   family: other
   accessed: '2026-12-21'
 - title: အင်းလေးကန် (Burmese Wikipedia)
@@ -120,7 +120,7 @@ sources:
 - title: ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus
   url: https://open-meteo.com/en/docs/historical-weather-api
   family: dataset
-  accessed: '2026-12-23'
+  accessed: '2026-12-26'
 - title: Socio-hydrological DPSIR study of Inle Lake catchment (Environ. Monit. Assess. 2023)
   url: https://link.springer.com/article/10.1007/s10661-022-10730-4
   family: scholarly
@@ -174,7 +174,7 @@ sources:
   family: other
   accessed: '2026-12-21'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 An Intha fisherman stands at the back of his boat on one leg, with his other leg wrapped around the oar, so that he can see over the reeds and floating plants. [^1] Around him, garden beds made of lake weeds lie on the water, held in place by bamboo poles. [^2] Anchored that way, the beds still rise and fall as the water does. [^2][^3] Inle Lake, in the Shan Hills of southern Shan State in Myanmar, is a shallow lake. [^4][^5][^6] So why does this lake get about 1.5 metres deeper every rainy season, and where does all that water go when the dry months come? [^7][^8]
 
@@ -264,7 +264,7 @@ Yes. [^98] Since 1 March 2026 about 1,400 mm of rain has fallen here, 131% of no
 [^5]: ACIAR final report SMCN-2014-050 (Inle catchment): "Inle Lake and its catchments, located in southern Shan State, Myanmar, covers an area of approximately 3,640 km2 of significant environmental, economic, social and cultural value to the Myanmar people" <https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf>
 [^6]: How to get to Inle Lake: "Located in the Shan Hills of Myanmar, Inle Lake attracts visitors from far and wide for its unique and authentic cultural charm" <https://www.weseektravel.com/how-to-get-to-inle-lake/>
 [^7]: Inle Lake (Wikipedia): "During the dry season, the average water depth is 7 feet (2.1 m), with the deepest point being 12 feet (3.7 m). During the rainy season, this can increase by 5 feet (1.5 m)" <https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228>
-[^8]: Inle Lake designated biosphere reserve: "During rainy season, the lake’s depth can increase by up to 1.5 metres" <http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html>
+[^8]: Inle Lake designated biosphere reserve: "During rainy season, the lake’s depth can increase by up to 1.5 metres" <https://web.archive.org/web/20180910204326/http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html>
 [^9]: အင်းလေးကန် (Burmese Wikipedia): "အင်းလေးကန်သည် ရှမ်းတောင်တန်းကြီးများ၏ ရင်ခွင်အလယ်တွင် ခွက်ဝင်နေသော သဘာဝရေလှောင်ကန်ကြီး ဖြစ်သည်။" <https://my.wikipedia.org/w/index.php?title=%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B8%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%94%E1%80%BA&oldid=1059429>
 [^10]: Peoples of the Buddhist World: "High hills rim the lake on both sides; the lakeshore and lake islands bear 17 villages on stilts, mostly inhabited by the Intha people.’2" <https://people-groups.asiaharvest.org/Myanmar/Intha.pdf>
 [^11]: အင်းလေးကန် (Burmese Wikipedia): "အင်းလေးကန်၏ ဖြစ်တည်ပုံမှာ အရှေ့ဘက်နှင့် အနောက်ဘက်တွင် သွယ်တန်းနေသော ပြတ်ရွေ့ကြော (Fault lines) များအကြား မြေနိမ့်ဆင်းသွားရာမှ ဖြစ်ပေါ်လာသော "Graben" ခေါ် ချိုင့်ဝှမ်းတစ်ခု ဖြစ်သည်။" <https://my.wikipedia.org/w/index.php?title=%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B8%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%80%E1%80%94%E1%80%BA&oldid=1059429>
@@ -328,7 +328,7 @@ Yes. [^98] Since 1 March 2026 about 1,400 mm of rain has fallen here, 131% of no
 [^69]: ACIAR final report SMCN-2014-050 (Inle catchment): "Given the naturally shallow nature of this solution lake, climate anomalies, and the dynamics of sediment inputs, it is understandable that the lake margins may fluctuate from year to year" <https://www.aciar.gov.au/sites/default/files/project-page-docs/final_report_smcn-2014-050.pdf>
 [^70]: DAHITI – Inle Lake satellite altimetry water level: "Links Go Not logged in Username Password Sign in Register Password forgotten Inle, Lake (38979) Myanmar (Burma), Asia General Map Water Level Volume Variation General Info Target Name: Inle, Lake Continent: Asia Country: Myanmar (Burma) Target Type: Lake Longitude: 96.9175076757339 °E Latitude: 20.5325 °N DAHITI-ID: 38979 Water Level from Satellite Altimetry Period: 2016-10-14 15:19:18 - 2026-11-03 15:19:46 Data Points: 96 Min./Max./Avg. Height: 882.262 m / 884.201 m / 883.198 m Height Variations: 1.939 m" <https://dahiti.dgfi.tum.de/en/38979/>
 [^71]: Inle Lake (Wikipedia): "During the dry season, the average water depth is 7 feet (2.1 m), with the deepest point being 12 feet (3.7 m)" <https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228>
-[^72]: Inle Lake designated biosphere reserve: "At present, the length of the lake from north to south is 38.6 kilometres; its original length was 60 miles. The average water depth is 2.1 metres, with the deepest point being 3.7 metres deep" <http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html>
+[^72]: Inle Lake designated biosphere reserve: "At present, the length of the lake from north to south is 38.6 kilometres; its original length was 60 miles. The average water depth is 2.1 metres, with the deepest point being 3.7 metres deep" <https://web.archive.org/web/20180910204326/http://www.nationmultimedia.com/aec/Inle-Lake-designated-biosphere-reserve-30262235.html>
 [^73]: Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis: "The volume of Inle Lake is defined by Ballot et al. (2017) with a maximum depth of 3.7 m and a mean depth of 1.52 m" <https://doi.org/10.1007/s10661-022-10730-4>
 [^74]: Long Term Restoration and Conservation Plan for Inle Lake (2014): "Takahisa Furuichi, then a scholar at the Centre for Resource and Environmental Studies, The Australian National University, conducted a study of Inle Lake over a period of 3 years. He submitted his final report to the Forest Department in March 2008, in which he stated that according to his measurements, the north to south axis is about 18km (11.2 miles) and east to west axis about 5 km (3.11 miles). The deepest part of the Lake was 2.8 m (9.2 feet)" <https://data.opendevelopmentmekong.net/lo/dataset/f858d710-39d4-4b0c-a32a-042727f309be/resource/be4714d8-b4ee-467d-93e6-5570094a7825/download/long-term-restoration-conservation-plan-inle-lake.pdf>
 [^75]: Spatial and temporal assessment of human-water interactions at the Inle Lake, Myanmar: a socio-hydrological DPSIR analysis: "A declining water depth was perceived by the participants of the survey, estimating the water depth in rainy season to about 2.37 m and 0.98 m in dry season (Personal Interviews, 2020)" <https://doi.org/10.1007/s10661-022-10730-4>

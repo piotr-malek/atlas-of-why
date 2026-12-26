@@ -18,7 +18,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-23'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 Rain that cannot soak into the ground runs over the top of it, either because the soil is already full or because the rain falls faster than the soil can drink it. [^1] Plants help the soil drink more, so less water runs off, and their roots bind the soil into a firmer mass that resists erosion. [^2][^3] Clear the forest and surface erosion (soil being worn away) speeds up. [^4] Farming can leave the soil bare, and heavy rain wears away more soil where plants do not protect it. [^5][^6]

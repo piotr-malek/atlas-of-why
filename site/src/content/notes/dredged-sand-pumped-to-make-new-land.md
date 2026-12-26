@@ -18,7 +18,7 @@ sources:
   family: other
   accessed: '2026-12-21'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 A trailing suction hopper dredger is a ship that mines the seabed to build new land. [^1] Its pumps and engines can suck up sand, clay, silt and gravel. [^2] A suction pipe runs down from the ship's side and is dragged along the seabed, and at its end is a drag head, which works much like a big vacuum cleaner. [^3][^4][^5] Nozzles in the head, fed by high-pressure water, loosen the material, and lower pressure in the pipe pulls the mix up into a large tank on board called a hopper. [^6][^7][^8]

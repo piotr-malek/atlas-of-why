@@ -180,17 +180,23 @@ def test_a_vanished_page_gets_the_newest_archived_copy_that_holds_the_quote():
 
     def handler(request):
         address = str(request.url)
-        if "/cdx/" in address:
-            return httpx.Response(200, text=f"20150101000000 {url}\n20240101000000 {url}\n")
-        if "20150101000000" in address:
+        if address == f"https://web.archive.org/web/2020/{url}":
+            return httpx.Response(302, headers={"location": f"https://web.archive.org/web/20200101000000/{url}"})
+        if "20200101000000" in address:
             return httpx.Response(200, text=f"<article>{article}</article>", headers={"content-type": "text/html"})
-        return httpx.Response(200 if "20240101000000" in address else 404, text="parked domain")
+        return httpx.Response(200 if "web.archive.org" in address else 404, text="parked domain")
 
     http = Http(transport=httpx.MockTransport(handler), sleep=lambda s: None)
     files = [claims_file([("Farmers built bunds of mud", url)])]
     checks = sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)
     copies = sourcewatch.archived_copies(http, files, checks)
-    assert copies == {url: f"https://web.archive.org/web/20150101000000/{url}"}
+    assert copies == {url: f"https://web.archive.org/web/20200101000000/{url}"}
     gh = Gh()
     sourcewatch.report(checks, gh, copies)
     assert copies[url] in next(c for c in gh.calls if c[:2] == ["issue", "create"])[-1]
+
+
+def test_a_browser_check_page_is_blocked_not_dead():
+    http = http_with({"https://a.org/x": (200, "<title>Checking your browser - reCAPTCHA</title>")})
+    files = [claims_file([("Farmers built bunds of mud", "https://a.org/x")])]
+    assert [c.status for c in sourcewatch.check(files, lambda u: sourcewatch.current_text(http, u), NOW)] == ["blocked"]

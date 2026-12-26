@@ -89,6 +89,7 @@ blocked_hosts = ["airial.travel"]  # AI trip planner: generated text, no first-h
 [thresholds]
 question_dedupe_cosine = 0.9
 quote_fuzzy_min = 95
+watch_fuzzy_min = 88 # source watch: extraction differs by a few words between machines (Frontiers citation links)
 span_widen_sentences = 2  # Sri Lanka precision sample 2026-12-17: 6 of 8 failed claims took a name or cause from the 1-2 sentences before the quote
 lang_gap_min_en_bytes = 1000
 lang_gap_clip = 4

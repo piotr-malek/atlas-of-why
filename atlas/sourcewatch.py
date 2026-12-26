@@ -15,8 +15,8 @@ from atlas.http import Http
 
 REVERIFY_LABEL = "re-verify"
 KEEP_DAYS = 366
-CDX = "https://web.archive.org/cdx/search/cdx"
-MAX_SNAPSHOTS = 8
+ARCHIVE_YEARS = 12
+BROWSER_CHECK = re.compile(rb"captcha|checking your browser|cf-chl|challenge-platform", re.I)  # PMC, Cloudflare
 TIMEOUT_S = 60  # keralatourism.org answers in about 25 s
 MISSING = ("gone", "dead")
 FOOTNOTE = re.compile(r"\\?\[\d+(?:\\?\](?::\s?\d+(?:[-–,]\s?\d+)*)?|\\?$)")  # "[8]", "\[1\]: 162", a cut "\[8"
@@ -58,7 +58,8 @@ def read_page(http: Http, url: str) -> Source:
     text = page.text if page else None
     if page and page.kind == "html":
         text = f"{text}\n\n{webtext.visible_text(response.content)}"
-    return Source(text, refused=response.status_code not in (200, 404, 410))
+    turned_away = not page and BROWSER_CHECK.search(response.content)
+    return Source(text, refused=bool(turned_away) or response.status_code not in (200, 404, 410))
 
 
 def read_paper(http: Http, url: str) -> Source:
@@ -103,7 +104,7 @@ def load_claims(folder: Path) -> list[ClaimsFile]:
 
 
 def check(files: list[ClaimsFile], fetch: Callable[[str], Source], now: datetime) -> list[Check]:
-    fuzzy = config.settings()["thresholds"]["quote_fuzzy_min"]
+    fuzzy = config.settings()["thresholds"]["watch_fuzzy_min"]
     sources: dict[str, Source] = {}
     out = []
     for f in files:
@@ -129,32 +130,27 @@ def check(files: list[ClaimsFile], fetch: Callable[[str], Source], now: datetime
     return out
 
 
-def archived_copy(http: Http, url: str, cited: list[str], fuzzy: float) -> str | None:
+def archived_copy(http: Http, url: str, cited: list[str], fuzzy: float, year: int) -> str | None:
     """The newest Wayback snapshot, one tried per year, that still holds every cited quote."""
-    params = {"url": url, "filter": "statuscode:200", "collapse": "timestamp:4", "fl": "timestamp,original"}
-    try:
-        response = http.get(CDX, params=params, retries=1, timeout_s=60)
-    except httpx.HTTPError:
-        return None
-    if response.status_code != 200:
-        return None
-    rows = [line.split() for line in response.text.splitlines() if line.count(" ") == 1]
-    for timestamp, original in rows[::-1][:MAX_SNAPSHOTS]:
-        snapshot = f"https://web.archive.org/web/{timestamp}/{original}"
-        text = read_page(http, snapshot).text
-        if text and all(find(quote_, url, text, fuzzy).ok for quote_ in cited):
-            return snapshot
+    for back in range(ARCHIVE_YEARS):
+        try:  # the archive redirects a year to its nearest snapshot
+            response = http.get(f"https://web.archive.org/web/{year - back}/{url}", retries=1, timeout_s=TIMEOUT_S)
+        except httpx.HTTPError:
+            return None
+        page = webtext.page(response)
+        if page and all(find(quote_, url, page.text, fuzzy).ok for quote_ in cited):
+            return response.url
     return None
 
 
 def archived_copies(http: Http, files: list[ClaimsFile], checks: list[Check]) -> dict[str, str]:
-    fuzzy = config.settings()["thresholds"]["quote_fuzzy_min"]
+    fuzzy = config.settings()["thresholds"]["watch_fuzzy_min"]
     cited = {(f.slug, c.claim_id): c.quote for f in files for citation in f.citations for c in citation.claims}
     missing: dict[str, list[str]] = {}
     for c in checks:
         if c.status in MISSING and not wikipedia_page(c.url):
             missing.setdefault(c.url, []).append(cited[c.slug, c.claim_id])
-    found = {url: archived_copy(http, url, texts, fuzzy) for url, texts in missing.items()}
+    found = {url: archived_copy(http, url, texts, fuzzy, checks[0].checked_at.year) for url, texts in missing.items()}
     return {url: copy for url, copy in found.items() if copy}
 
 

@@ -303,3 +303,19 @@ points:
     country: LK
     pin: {lat: 8.000, lon: 80.283}
     aoi_km: 5
+  - id: pithauli
+    name: Pithauli, Nawalparasi
+    country: NP
+    pin: {lat: 27.650, lon: 84.160}
+    aoi_km: 5
+  - id: rupa-lake
+    name: Rupa Lake, Kaski
+    country: NP
+    pin: {lat: 28.149, lon: 84.111}
+    aoi_km: 5
+    water: true
+  - id: namashung
+    name: Namashung, near Lo Manthang
+    country: NP
+    pin: {lat: 29.170, lon: 83.970}
+    aoi_km: 5

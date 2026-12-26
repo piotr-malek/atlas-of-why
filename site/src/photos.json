@@ -1865,5 +1865,94 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:An_elephant_crossing_the_road_in_Habarana.jpg"
    }
   }
+ },
+ "pithauli": {
+  "hero": {
+   "src": "photos/pithauli.jpg",
+   "alt": "Two white-rumped vultures spreading their wings over food at the vulture restaurant near Kawasoti, January 2020",
+   "credit": "Prasan Shrestha",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:White_rumped_vulture_fighting_for_carcass.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/pithauli-land-and-water.jpg",
+    "alt": "A vulture on its big nest of sticks at Koshi Tappu, in the east of Nepal, January 2019",
+    "credit": "Amrita Rauniyar",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Koshi_Tappu_Wildlife_Reserve,_Nepal.jpg"
+   },
+   "change": {
+    "src": "photos/pithauli-change.jpg",
+    "alt": "A white-rumped vulture standing in the grass of a community forest near Kawasoti, January 2020",
+    "credit": "Prasan Shrestha",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_wihite_rumoed_vulture.jpg"
+   }
+  }
+ },
+ "rupa-lake": {
+  "hero": {
+   "src": "photos/rupa-lake.jpg",
+   "alt": "Rupa Lake lying narrow and brown between wooded hills, March 2018",
+   "credit": "Qrystal45",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rupa_Lake_from_view_tower.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/rupa-lake-land-and-water.jpg",
+    "alt": "A small river winding through green rice fields into Rupa Lake, July 2018",
+    "credit": "Chandrackd",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rupa_Lake_%26_paddy_fields.jpg"
+   },
+   "people": {
+    "src": "photos/rupa-lake-people.jpg",
+    "alt": "A person carrying a big bundle of cut grass through a rice field near Rupa Lake, September 2015",
+    "credit": "MarijaGrujovska",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Rupa,_Kaski.jpg"
+   },
+   "change": {
+    "src": "photos/rupa-lake-change.jpg",
+    "alt": "Rupa Lake and Begnas Lake on either side of a wooded ridge, December 2016",
+    "credit": "Aash grg",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rupa_and_begnash_lake.jpg"
+   }
+  }
+ },
+ "namashung": {
+  "hero": {
+   "src": "photos/namashung.jpg",
+   "alt": "Yellow and green fields around Lo Manthang in the dry hills of Upper Mustang, August 2022",
+   "credit": "Nirojsedhai",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lomangthang.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/namashung-land-and-water.jpg",
+    "alt": "Bare grey hills at Chhoser, north of Lo Manthang, March 2023",
+    "credit": "Nabin K. Sapkota",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chhoser_Upper_Mustang_(10).jpg"
+   },
+   "people": {
+    "src": "photos/namashung-people.jpg",
+    "alt": "People washing and talking at the water taps in Lo Manthang, October 2014",
+    "credit": "Jean-Marie Hullot",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Daily_life_in_Lo_Manthang_(15804347980).jpg"
+   },
+   "change": {
+    "src": "photos/namashung-change.jpg",
+    "alt": "A few green fields beside a river at Surkhang, elsewhere in Upper Mustang, May 2016",
+    "credit": "Patricia Sauer",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ACAP_Upper_Mustang_Surkhang.jpg"
+   }
+  }
  }
 }

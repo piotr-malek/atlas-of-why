@@ -18,11 +18,25 @@
   "water_fraction": 0.0013,
   "photo_only": true
  },
+ "baglung": {
+  "file": "baglung_20261120.webp",
+  "scene_id": "S2C_44RQS_20261120_0_L2A",
+  "datetime": "2026-11-20T05:10:54.691000+00:00",
+  "water_fraction": 0.013,
+  "photo_only": true
+ },
  "banni": {
   "file": "banni_20261225.webp",
   "scene_id": "S2C_42QWM_20261225_0_L2A",
   "datetime": "2026-12-25T06:02:35.291000+00:00",
   "water_fraction": 0.0,
+  "photo_only": true
+ },
+ "batur": {
+  "file": "batur_20261107.webp",
+  "scene_id": "S2B_50LLR_20261107_0_L2A",
+  "datetime": "2026-11-07T02:40:13.651000+00:00",
+  "water_fraction": 0.0002,
   "photo_only": true
  },
  "beel-dakatia": {
@@ -60,6 +74,13 @@
   "scene_id": "S2A_46RCQ_20261223_0_L2A",
   "datetime": "2026-12-23T04:41:09.666000+00:00",
   "water_fraction": 0.0139,
+  "photo_only": true
+ },
+ "galgamuwa": {
+  "file": "galgamuwa_20261006.webp",
+  "scene_id": "S2B_44NMP_20261006_0_L2A",
+  "datetime": "2026-10-06T05:16:39.244000+00:00",
+  "water_fraction": 0.0593,
   "photo_only": true
  },
  "gandak": {
@@ -119,6 +140,13 @@
   "scene_id": "S2B_42QUM_20261223_0_L2A",
   "datetime": "2026-12-23T06:12:38.308000+00:00",
   "water_fraction": 0.6962
+ },
+ "khumbu": {
+  "file": "khumbu_20261028.webp",
+  "scene_id": "S2C_45RVL_20261028_0_L2A",
+  "datetime": "2026-10-28T05:01:02.684000+00:00",
+  "water_fraction": 0.9526,
+  "photo_only": true
  },
  "kikruma": {
   "file": "kikruma_20261218.webp",
@@ -246,6 +274,13 @@
   "datetime": "2026-12-25T03:43:16.454000+00:00",
   "water_fraction": 0.1141,
   "photo_only": false
+ },
+ "simeulue": {
+  "file": "simeulue_20261204.webp",
+  "scene_id": "S2B_46NHH_20261204_0_L2A",
+  "datetime": "2026-12-04T04:07:47.951000+00:00",
+  "water_fraction": 0.0116,
+  "photo_only": true
  },
  "skardu": {
   "file": "skardu_20261214.webp",

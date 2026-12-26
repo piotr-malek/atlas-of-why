@@ -6,7 +6,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-18'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 Some waterlogged soils are harmless until they are drained: these are acid sulfate soils. [^1] They formed when the sea rose and flooded land, and sulfate (a sulfur compound) from the seawater mixed with sediment holding iron oxides and organic matter. [^2] Tropical, waterlogged places such as mangroves and estuaries may hold more pyrite, a mineral made of iron and sulfur, than places in cooler climates. [^3][^1]

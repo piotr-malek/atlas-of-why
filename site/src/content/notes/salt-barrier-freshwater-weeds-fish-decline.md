@@ -26,7 +26,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-19'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 Where a river meets the sea, in an estuary, fresh and salt water mix. [^1] Seawater is denser than river water, and it creeps inland along the bottom as a wedge. [^2] When the river carries very little water, the wedge can reach about as far as the point where sea level meets the river bed. [^3]

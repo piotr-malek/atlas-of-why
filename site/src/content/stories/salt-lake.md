@@ -98,9 +98,9 @@ sources:
 - title: ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus
   url: https://open-meteo.com/en/docs/historical-weather-api
   family: dataset
-  accessed: '2026-12-23'
+  accessed: '2026-12-26'
 - title: East Kolkata Wetlands
-  url: http://www.new-agri.co.uk/02-4/focuson/focuson5.html
+  url: https://web.archive.org/web/20160304034128/http://www.new-ag.info/02-4/focuson/focuson5.html
   family: other
   accessed: '2026-12-19'
 - title: Ramsar Information Sheet, East Calcutta Wetlands
@@ -168,7 +168,7 @@ sources:
   family: other
   accessed: '2026-12-21'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 East of Kolkata, next to Salt Lake, a planned township of the city, fishery owners draw the city's sewage from the canals into their ponds, and each pond has its own gates to control the flow. [^1][^2][^3][^4][^5] The sewage sits in the sun in shallow ponds that connect to each other, and there bacteria and algae turn the waste into food for fish. [^6] After three or four weeks the water flows on toward the sea, filtered. [^7] Harvesters net the fish, and carriers take them to wholesale markets such as Bantala and Bamanghata. [^8][^9] Yet there is no sewage treatment plant anywhere inside Kolkata's city limits. [^10] So why does a big city send its dirty water to fish ponds instead of cleaning it in machines?
 
@@ -271,7 +271,7 @@ Not quite. [^109] Pumping stations at the city's eastern edge lift wastewater fr
 [^16]: ERA5 daily climate via Open-Meteo (CC BY 4.0), Copernicus, as of 2026-12-23. <https://open-meteo.com/en/docs/historical-weather-api>
 [^17]: UCL Bartlett Kolkata report: "The salt water marshes existed on the eastern part of the city for many years. The marshes were saline as a result of the Bidyadhari River overrunning into the low-lying marshes" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>
 [^18]: UCL Bartlett Kolkata report: "With this diversion in the discharge of the city, the salinity of the salt lakes dwindled from 800–1200 parts per million (ppm) to 500–600 ppm. This turned the once profitable nona bheris (saltwater fisheries) into sewage-fed fisheries. The saltwater marshes that existed 200 years back between the Hooghly and Bidyadhari Rivers gave rise to the present EKW (Gupta, 2005, p.24)" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>
-[^19]: East Kolkata Wetlands: "The area had been a brackish water lagoon swamp but as fresh drainage water came out of Kolkata it became suitable for raising fish" <http://www.new-agri.co.uk/02-4/focuson/focuson5.html>
+[^19]: East Kolkata Wetlands: "The area had been a brackish water lagoon swamp but as fresh drainage water came out of Kolkata it became suitable for raising fish" <https://web.archive.org/web/20160304034128/http://www.new-ag.info/02-4/focuson/focuson5.html>
 [^20]: UCL Bartlett Kolkata report: "when the river decayed in1928, the Kulti Outfall Scheme (further east of the region) was executed and commissioned in 1943. With this diversion in the discharge of the city, the salinity of the salt lakes dwindled from 800–1200 parts per million (ppm) to 500–600 ppm" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>
 [^21]: UCL Bartlett Kolkata report: "When the Kulti Outfall Scheme was implemented, an adequate water-head was raised for supplying sewage to most of these fishponds, which resulted in the extension of wastewater fishponds further east and south-east for about 8,000 hectares (Ghosh, 2005, p.48)" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>
 [^22]: UCL Bartlett Kolkata report: "The Bidyadhari River acted as the outfall channel for the disposal of stormwater and sewage for the city; when the river decayed in1928, the Kulti Outfall Scheme (further east of the region) was executed and commissioned in 1943. With this diversion in the discharge of the city, the salinity of the salt lakes dwindled from 800–1200 parts per million (ppm) to 500–600 ppm. This turned the once profitable nona bheris (saltwater fisheries) into sewage-fed fisheries" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>
@@ -285,7 +285,7 @@ Not quite. [^109] Pumping stations at the city's eastern edge lift wastewater fr
 [^30]: UCL Bartlett Kolkata report: "When fish eggs are transferred to the bheris from the nursery ponds, the fish begin consuming the biodegraded waste as nutrients. Similarly, the fish manage any overgrowth of algae through consumption, another essential condition for fish growth and waste water recycling. From the bheris, the naturally treated waste water is discharged to the Kulti River" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>
 [^31]: Ramsar Information Sheet, East Calcutta Wetlands: "This study led to the identification of the world’s largest wetland area using wastewater to grow fish, vegetables and paddy in successive resource recovery practices developed by the wisdom of local people" <https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf>
 [^32]: East Calcutta Wetlands (Ramsar site record): "World-renowned as a model of a multiple use wetland, the site's resource recovery systems, developed by local people through the ages, have saved the city of Calcutta from the costs of constructing and maintaining waste water treatment plants" <https://rsis.ramsar.org/ris/1208>
-[^33]: East Kolkata Wetlands: "Local farmers stocked some of the ponds and then dug more" <http://www.new-agri.co.uk/02-4/focuson/focuson5.html>
+[^33]: East Kolkata Wetlands: "Local farmers stocked some of the ponds and then dug more" <https://web.archive.org/web/20160304034128/http://www.new-ag.info/02-4/focuson/focuson5.html>
 [^34]: Ramsar Information Sheet, East Calcutta Wetlands: "Subsequently a detailed study instituated by the Department of Environment, of the hydraulic regime covering about 60 km of drainage network (most of which is constructed by the local people and is not in the record of the State Irrigation Department) has also been completed" <https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf>
 [^35]: East Calcutta Wetlands (Wikipedia): "The name East Calcutta Wetlands was coined by the late Dhrubajyoti Ghosh, Special Advisory (Agricultural Ecosystems), Commission on Ecosystem Management, IUCN, who, while working as an engineer for the Government of West Bengal's Water & Sanitation Department, discovered that the wetlands served, in effect, as a natural sewage treatment plant for the city" <https://en.wikipedia.org/w/index.php?title=East_Calcutta_Wetlands&oldid=1391425659>
 [^36]: UCL Bartlett Kolkata report: "The wetlands are known as the East Kolkata Wetlands, and the nomenclature owes to Dhrubajyoti Ghosh, an environmental engineer who first discovered and documented the resource recovery features of the landscape" <https://www.ucl.ac.uk/bartlett/development/sites/bartlett/files/kolkata_report.pdf>

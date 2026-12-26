@@ -6,7 +6,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-18'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 A sewage pond cleans water through a partnership between two kinds of tiny life. [^1][^2] Bacteria eat most of the waste in the sewage, but they use up oxygen as they do it. [^1] Algae help: they make their own food, a process called photosynthesis, and give off oxygen, which helps everything in the pond that breathes oxygen. [^2][^1]

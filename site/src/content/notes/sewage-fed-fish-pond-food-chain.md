@@ -6,7 +6,7 @@ sources:
   family: official
   accessed: '2026-12-18'
 published: '2026-12-23'
-last_verified: '2026-12-23'
+last_verified: '2026-12-26'
 ---
 
 Adding waste to a fish pond has one aim: to grow natural food for the fish. [^1] It works through a chain. Bacteria break down the solid waste, which frees nutrients, and tiny floating algae (called phytoplankton) take those nutrients up. [^2] Plankton are the main natural food in such a pond, so most of the fish should be filter feeders, to make the most of them. [^3] The fish in turn keep the pond in balance: by grazing on the algae, they keep the algae in step with the waste added. [^4]

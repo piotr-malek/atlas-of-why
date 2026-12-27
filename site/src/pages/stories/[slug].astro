@@ -23,6 +23,7 @@ import {
 import Base from '../../layouts/Base.astro';
 import PHOTOS from '../../photos.json';
 import PLACES from '../../places.json';
+import { hasPlay, playScript } from '../../plays';
 import { SEASONS, SITE, url } from '../../site';
 import { layout, markPlaces, type Pin, sentenceWith } from '../../story';
 
@@ -623,7 +624,8 @@ const jsonLd = {
   </div>
 
   <PhotoViewer />
-  <dialog class="note-panel" aria-label="Science note">
+  {notes.some((n) => hasPlay(n.id)) && <script is:inline type="module" src={playScript} />}
+  <dialog class="note-panel" aria-label="Science note" data-story={story.id}>
     <form method="dialog" class="note-panel-head">
       <button class="btn btn-quiet">Close</button>
     </form>
@@ -650,6 +652,7 @@ const jsonLd = {
           const page = new DOMParser().parseFromString(await (await fetch(link.href)).text(), 'text/html');
           const article = page.querySelector('article');
           if (!article) throw new Error('no article');
+          article.querySelector('why-play')?.setAttribute('place', panel.dataset.story ?? '');
           content.replaceChildren(...Array.from(article.children));
           panel.showModal();
         } catch {
@@ -1141,6 +1144,14 @@ const jsonLd = {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+  }
+  .note-panel :global(why-play) {
+    display: block;
+    margin: 1.75rem 0;
+  }
+  .note-panel :global(why-play img) {
+    width: 100%;
+    height: auto;
   }
   .note-panel :global(h1) {
     font-size: 1.6rem;

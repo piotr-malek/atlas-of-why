@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { citeCounts, citeHtml } from '../../cites';
 import SourceList from '../../components/SourceList.astro';
 import Base from '../../layouts/Base.astro';
+import { hasPlay, playScript, withPlay } from '../../plays';
 import { url } from '../../site';
 
 export async function getStaticPaths() {
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { note } = Astro.props;
-const cited = citeHtml(note.rendered?.html ?? '', note.body ?? '', note.id);
+const cited = citeHtml(withPlay(note.rendered?.html ?? '', note.id), note.body ?? '', note.id);
 const usedBy = (await getCollection('stories')).filter((s) => (s.body ?? '').includes(`/notes/${note.id}/`));
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
@@ -41,9 +42,19 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', m
     </section>
     <p class="meta">Last verified {fmt(note.data.last_verified)}.</p>
   </article>
+  {hasPlay(note.id) && <script is:inline type="module" src={playScript} />}
 </Base>
 
 <style>
+  .body :global(why-play) {
+    display: block;
+    margin: 1.75rem 0;
+  }
+  .body :global(why-play img) {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
   .kicker {
     text-transform: uppercase;
     letter-spacing: 0.08em;

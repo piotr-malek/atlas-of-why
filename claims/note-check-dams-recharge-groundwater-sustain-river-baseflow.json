@@ -1,0 +1,324 @@
+{
+ "slug": "note-check-dams-recharge-groundwater-sustain-river-baseflow",
+ "title": "How can small earth dams bring a dry river back?",
+ "question_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow",
+ "content_hash": "d33c04ead0760897",
+ "published": "2026-12-27",
+ "citations": [
+  {
+   "ref": "r012",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r012",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r012",
+     "claim": "Baseflow is the part of streamflow that keeps running between rain events, carried to the stream through slower, delayed pathways.",
+     "quote": "**Baseflow** (also called **drought flow**, **groundwater recession flow**, **low flow**, **low-water flow**, **low-water discharge** and **sustained** or **fair-weather runoff**) is the portion of the streamflow that is sustained between precipitation events, fed to streams by delayed pathways",
+     "quote_en": null,
+     "source": {
+      "title": "Baseflow",
+      "url": "https://en.wikipedia.org/wiki/Baseflow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r017",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r017",
+     "claim": "Baseflow comes from water that soaks into the ground, moves into groundwater, and then drains to a stream or other water body.",
+     "quote": "\\[edit\\]\nBaseflow is derived from bedrock water storage near surface valley soils and riparian zones. Water percolates to groundwater and then flows to a body of water",
+     "quote_en": null,
+     "source": {
+      "title": "Baseflow",
+      "url": "https://en.wikipedia.org/wiki/Baseflow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r016",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r016",
+     "claim": "Because steep slopes make flow fast, several closely spaced check dams in a terraced system are needed to slow the water and reduce erosion.",
+     "quote": "Steep slopes impede access by heavy construction machinery to mountain streams, so check dams have been built in place of larger dams. Because the typical high slope causes high flow velocity, a terraced system of multiple closely spaced check dams is typically necessary to reduce velocity and thereby counteract erosion",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r011",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r011",
+     "claim": "Check dams are usually built as a series of several dams at regular intervals across the area being treated.",
+     "quote": "Check dams are typically, though not always, implemented in a system of several dams situated at regular intervals across the area of interest",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r013",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r013",
+     "claim": "Check dams have traditionally been placed across channel bottoms and on hilly slopes.",
+     "quote": "Check dams have traditionally been implemented in two environments: across channel bottoms and on hilly slopes",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r001",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r001",
+     "claim": "A check dam slows water flow by interrupting it and flattening the channel gradient, and this slowing makes water soak into the ground.",
+     "quote": "A check dam placed in a ditch, swale, or channel interrupts the flow of water and flattens the gradient of the channel, thereby reducing the velocity. In turn, this obstruction induces infiltration and reduces erosion",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r021",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r021",
+     "claim": "Check dams spaced so that each upstream dam's toe meets the crest of the next dam let water pond between them, which substantially slows the flow.",
+     "quote": "Check dams should be spaced such that the toe of the upstream check dam is equal to the elevation of the downstream check dam's crest.\\[28\\] This allows water to pond between dams and substantially slows the flow's velocity",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r027",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r027",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r027",
+     "claim": "Water that soaks into the ground (infiltration) recharges underground storage and increases baseflow.",
+     "quote": "Water percolates to groundwater and then flows to a body of water. Baseflow depletion curve is the declining of baseflow/groundwater and soil reserves.\\[2\\] The volume and rate of water moving as baseflow can be affected by macropores, micropores, and other fractured conditions in the soil and shallow geomorphic features. Infiltration to recharge subsurface storage increases baseflow",
+     "quote_en": null,
+     "source": {
+      "title": "Baseflow",
+      "url": "https://en.wikipedia.org/wiki/Baseflow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r002",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r002",
+     "claim": "Gully check dams in northern Ethiopia contribute to groundwater recharge and increased river base flow.",
+     "quote": "As gully check dams are implemented in a large areas of northern Ethiopia, this contributes to groundwater recharge and increased river base flow",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r037",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r037",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r037",
+     "claim": "Water held in the sand behind the dam spreads sideways through the riverbed, permanently raising the water table and letting trees grow.",
+     "quote": "The water held in the sand behind the dam spreads horizontally creating a permanent increase in the water table, allowing trees to grow naturally and transform the local ecology",
+     "quote_en": null,
+     "source": {
+      "title": "Sand dam",
+      "url": "https://en.wikipedia.org/wiki/Sand_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r009",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r009",
+     "claim": "An Indian study found check dams were highly effective for managed aquifer recharge when maintained, and their stored water supported about 16 percent of local agriculture.",
+     "quote": "Winter runoff thus can be stored in aquifers, from which the water can be withdrawn during the dry season for irrigation, livestock watering, and drinking water. This is particularly useful for small settlements located far from a large urban center as check dams require less reliance on machinery, funding, or advanced knowledge compared to large-scale dam implementation.\\[18\\]\\[2\\] Additionally, local civilians can easily monitor and maintain these check dams to ensure optimal groundwater recharge. In one such study in India, it was found that check dams were highly effective when used and maintained for managed aquifer recharge, and the water collected by the dam was used to support around 16 percent of agricultural activity in the surrounding communities being served by the aquifers",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r008",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r008",
+     "claim": "Coarse and medium sediment settles behind check dams while finer sediment passes through, so the deposited material's grain size shapes how the site behaves.",
+     "quote": "Coarse and medium-grained sediment from runoff tends to be deposited behind check dams, while finer grains flow through",
+     "quote_en": null,
+     "source": {
+      "title": "Check dam",
+      "url": "https://en.wikipedia.org/wiki/Check_dam",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r029",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r029",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r029",
+     "claim": "Pumping groundwater, especially for irrigation, can lower water tables.",
+     "quote": "Use of groundwater, especially for irrigation, may also lower the water tables",
+     "quote_en": null,
+     "source": {
+      "title": "Groundwater recharge",
+      "url": "https://en.wikipedia.org/wiki/Groundwater_recharge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r034",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r034",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r034",
+     "claim": "Sustainable groundwater management requires that long-term withdrawal from an aquifer not exceed the rate at which it is recharged.",
+     "quote": "Groundwater recharge is an important process for sustainable groundwater management, since the volume-rate abstracted from an aquifer in the long term should be less than or equal to the volume-rate that is recharged",
+     "quote_en": null,
+     "source": {
+      "title": "Groundwater recharge",
+      "url": "https://en.wikipedia.org/wiki/Groundwater_recharge",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r024",
+   "group_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r024",
+   "claims": [
+    {
+     "claim_id": "note-check-dams-recharge-groundwater-sustain-river-baseflow:r024",
+     "claim": "Lowering the water table, for example by river incision, reduces baseflow, showing that drawing down the aquifer dries streams.",
+     "quote": "Evapotranspiration reduces baseflow because trees absorb water from the ground. In the fall baseflow can increase before it starts to rain because the trees drop their leaves and stop drinking as much water.\\[3\\] River incision can decrease the baseflow by lowering the water table and aquifer.\\[4\\]",
+     "quote_en": null,
+     "source": {
+      "title": "Baseflow",
+      "url": "https://en.wikipedia.org/wiki/Baseflow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

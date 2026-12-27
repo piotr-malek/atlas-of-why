@@ -1,0 +1,471 @@
+{
+ "slug": "note-synchronized-fallow-breaks-rice-pest-cycles",
+ "title": "Why do neighbours plant and harvest at the same time?",
+ "question_id": "note-synchronized-fallow-breaks-rice-pest-cycles",
+ "content_hash": "beacad3e8635885d",
+ "published": "2026-12-27",
+ "citations": [
+  {
+   "ref": "r002",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r002",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r002",
+     "claim": "Fallowing is meant to disrupt pest life cycles by temporarily removing the hosts that pests depend on.",
+     "quote": "The goal of fallowing is to allow the land to recover and store organic matter while retaining moisture and disrupting pest life cycles and soil-borne pathogens by temporarily removing their hosts",
+     "quote_en": null,
+     "source": {
+      "title": "Fallow",
+      "url": "https://en.wikipedia.org/wiki/Fallow",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r016",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r016",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r016",
+     "claim": "Colonial officers reported rice pests such as mice and rats invading the fields.",
+     "quote": "They go on to quote colonial officers who noted rice pests, such as mice and rats, invading the fields",
+     "quote_en": null,
+     "source": {
+      "title": "Comment on Lansing/de Vet's paper (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3377892",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r021",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r021",
+     "claim": "Vayda stated that the two main insect pests of Balinese rice fields, the green leafhopper and brown planthopper, were much less of a threat before the Green Revolution in the 1960s.",
+     "quote": "Instead, Vayda simply stated that “the two main insect pests \\[green leaf hopper and brown plant hoppers\\] of Balinese rice fields after the Green Revolution in the 1960s, were much less a threat to the fields in earlier times” (2009:40)",
+     "quote_en": null,
+     "source": {
+      "title": "Comment on Lansing/de Vet's paper (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3377892",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r001",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r001",
+     "claim": "Fallow works as pest control only if every field in a large area is fallow at the same time, because otherwise pests can move from field to field.",
+     "quote": "The success of fallow periods as a pest control technique depends on the extent and duration of the fallow period: all of the fields in a large area must be fallow at the same time; if not so, the pests can move from field to field",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r012",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r012",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r012",
+     "claim": "The synchronized cropping creates brief fallow periods over large areas, which removes pest habitat and keeps pest numbers at a sustainable level.",
+     "quote": "This creates brief fallow periods over large areas and deprives pest populations of their habitat, thus considerably reducing their numbers and maintaining these at a sustainable level",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g001",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g001",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g001",
+     "claim": "In Bohol in the Philippines there were three times as many green leafhoppers where fields were planted at different times as where they were planted together.",
+     "quote": "The population density of the green leafhopper (GLH) was three times higher in an asynchronous site than in a synchronous one in Bohol, Philippines",
+     "quote_en": null,
+     "source": {
+      "title": "Influence of synchrony of planting on rice pests, Philippines (AGRIS)",
+      "url": "https://agris.fao.org/search/en/records/6471d3b32a40512c710e7b6b",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g002",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g002",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g002",
+     "claim": "In Bohol the fields planted at different times had more of the tungro virus and lower yields.",
+     "quote": "The population density of the green leafhopper (GLH) was three times higher in an asynchronous site than in a synchronous one in Bohol, Philippines. Rice tungro virus (RTV) infected source plants were abundant in the asynchronous area. Significantly higher RTV incidence and correspondingly lower yield were recorded in the asynchronous site",
+     "quote_en": null,
+     "source": {
+      "title": "Influence of synchrony of planting on rice pests, Philippines (AGRIS)",
+      "url": "https://agris.fao.org/search/en/records/6471d3b32a40512c710e7b6b",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r003",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r003",
+     "claim": "The synchronized area cannot be too large, because a very large area would create unsustainable peaks of water demand.",
+     "quote": "But at the same time, the synchronized area must not be too large so as to not create unsustainable peaks of water demand",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r005",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r005",
+     "claim": "The logistics of the traditional water-sharing system require farmers to synchronize their crops.",
+     "quote": "The logistics of the traditional system of water sharing mean that the farmers must synchronize their crops",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r023",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r023",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r023",
+     "claim": "In large subak groups, the nyorog system divides member subaks into upstream, middle and downstream groups that receive irrigation water in a fixed order, with the upstream group first and the downstream group last.",
+     "quote": "- The *prajuru* of a larger *subak* includes a ***pekaseh*** (chairman); a ***petajuh*** (vice-chairman); a ***penyarikan*** or ***juru tulis***\\[14\\] or ***juru surat***\\[15\\] (secretary); a ***patengen***\\[14\\] / ***petengen***\\[15\\] or ***juru raksa*** (treasurer); a ***kasinoman*** or ***juru arah*** (distributor of information); a ***saya*** (special assistant related to religious activities),;\\[14\\] a ***pangliman*** (supervisor of the division of water in the *subak*).\\[15\\]\n - Very large *subak*, or several *subak*, are called ***subak gede***, headed by a ***pekaseh gede*** and a ***deputy pekaseh gede***.\\[14\\] The *pekaseh gede* organizes the water management between *subak*, according to the ***nyorog*** system: all the *subak* in a *subak gede* are divided into 3 groups,\\[16\\] upstream, middle and downstream; the ***ngulu***, or *subak* group upstream, is first to receive the water; the ***maongin***, or *subak* group in the middle, receives it next; and the ***ngasep***, or *subak* group downstream, receives it last",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r028",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r028",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r028",
+     "claim": "Farmers in each nyorog group time their land preparation to match their turn for water, and the whole process is spread over about two weeks.",
+     "quote": "- The *prajuru* of a larger *subak* includes a ***pekaseh*** (chairman); a ***petajuh*** (vice-chairman); a ***penyarikan*** or ***juru tulis***\\[14\\] or ***juru surat***\\[15\\] (secretary); a ***patengen***\\[14\\] / ***petengen***\\[15\\] or ***juru raksa*** (treasurer); a ***kasinoman*** or ***juru arah*** (distributor of information); a ***saya*** (special assistant related to religious activities),;\\[14\\] a ***pangliman*** (supervisor of the division of water in the *subak*).\\[15\\]\n - Very large *subak*, or several *subak*, are called ***subak gede***, headed by a ***pekaseh gede*** and a ***deputy pekaseh gede***.\\[14\\] The *pekaseh gede* organizes the water management between *subak*, according to the ***nyorog*** system: all the *subak* in a *subak gede* are divided into 3 groups,\\[16\\] upstream, middle and downstream; the ***ngulu***, or *subak* group upstream, is first to receive the water; the ***maongin***, or *subak* group in the middle, receives it next; and the ***ngasep***, or *subak* group downstream, receives it last. The farmers in each group time the preparation of their land accordingly and the whole process is spread over 2 weeks or thereabout",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r018",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r018",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r018",
+     "claim": "The subak system is designed to balance the trade-off between water sharing and pest control.",
+     "quote": "Thus the *subak* system optimizes the tradeoffs between water sharing and pest control",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r013",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r013",
+     "claim": "The best balance between water sharing and pest control varies by region, depending on local conditions.",
+     "quote": "The optimal solution for this trade-off depends on local conditions: it varies from region to region",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r004",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r004",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r004",
+     "claim": "Where water is plentiful all year, a uniform planting pattern gives the highest yields because it minimizes pest damage.",
+     "quote": "If there is plenty of water at all times, a uniform cropping pattern will produce the highest rice yields by minimizing pest damage",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r014",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r014",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r014",
+     "claim": "A computer model showed that over centuries the water temple networks self-organized into a scale of water use, irrigation schedules, and fallow periods that maximized rice yields.",
+     "quote": "He and ecologist James Kremer devised a computer model showing that over hundreds of years, the water temple networks had self-organized, creating a globally optimal scale of water use, irrigation schedules, and fallow periods that had maximized rice yields",
+     "quote_en": null,
+     "source": {
+      "title": "Lansing: complexity in Bali's rice harvest (Santa Fe Institute)",
+      "url": "https://www.santafe.edu/news-center/news/lansing-complexity-balis-rice-harvest",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r009",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r009",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r009",
+     "claim": "In the late 1970s, when Balinese subaks planted rice continuously and cropping patterns were disorganized, pests caused up to 50% crop losses.",
+     "quote": "This led to up to 50% of crop losses due to pests in the late 1970s, when subaks planted rice continuously and cropping patterns were very disorganized",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r011",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r011",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r011",
+     "claim": "Under the Green Revolution program, farmers were encouraged to grow three rice crops a year, and legal penalties forced them to plant seeds that needed year-round irrigation, which kept fields planted nearly all the time.",
+     "quote": "The “Green Revolution”, promising higher yields in rice, was therefore very well received: in 1967 the government launched the *Bimbingan massal* (BIMAS), or “massive guidance” program, which reached Bali in 1971. Farmers were provided with high-yielding rice seeds and easy access to fertilizers and pesticides, and encouraged to grow three crops a year since the new rice varieties grew faster than the native crops.\\[12\\] Legal penalties compelled farmers to plant the new rice seeds that demanded year-round irrigation.\\[19\\] Three years later, in 1974, started the reports of “chaos in water scheduling” and “explosions of rice pests",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r017",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r017",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r017",
+     "claim": "Authorities promoted pesticides instead of synchronizing fallow periods to control pests, a choice that was a mistake.",
+     "quote": "Farmers were provided with high-yielding rice seeds and easy access to fertilizers and pesticides, and encouraged to grow three crops a year since the new rice varieties grew faster than the native crops.\\[12\\] Legal penalties compelled farmers to plant the new rice seeds that demanded year-round irrigation.\\[19\\] Three years later, in 1974, started the reports of “chaos in water scheduling” and “explosions of rice pests.” Still, the “Green Revolution rice” covered 70% of the rice terraces in South Bali by 1977 and the Asian Development Bank began at about the same time a major irrigation development project in Bali, while promoting the use of pesticides rather than synchronizing fallow periods to control pests",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r025",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r025",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:r025",
+     "claim": "In 1988 the Indonesian government stopped following World Bank directives, and the subak system regained its decision-making power, so farmers returned to coordinated planting and crops began to recover.",
+     "quote": "Farmers were provided with high-yielding rice seeds and easy access to fertilizers and pesticides, and encouraged to grow three crops a year since the new rice varieties grew faster than the native crops.\\[12\\] Legal penalties compelled farmers to plant the new rice seeds that demanded year-round irrigation.\\[19\\] Three years later, in 1974, started the reports of “chaos in water scheduling” and “explosions of rice pests.” Still, the “Green Revolution rice” covered 70% of the rice terraces in South Bali by 1977 and the Asian Development Bank began at about the same time a major irrigation development project in Bali, while promoting the use of pesticides rather than synchronizing fallow periods to control pests.\\[12\\] This led to up to 50% of crop losses due to pests in the late 1970s, when subaks planted rice continuously and cropping patterns were very disorganized.\\[20\\] In 1988, a study by World Bank officials reported that the use of pesticides had “pervasively polluted the island's soil and water resources.”\\[12\\] That same year the Indonesian government at last recognized the crisis and refused to follow the World Bank directives any further; Suharto revoked his own government's directives, the *subak* system regained its power of decision over the agriculture, farmers went back to coordinated planting and crops began to recover",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g005",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g005",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g005",
+     "claim": "In Baguineda, Mali, no tomatoes or peppers were grown from June to August.",
+     "quote": "Tomato and pepper free period implemented\nin June-August",
+     "quote_en": null,
+     "source": {
+      "title": "Host-free periods for tomato viruses (R. L. Gilbertson, UC Davis)",
+      "url": "https://u.osu.edu/cardina.2/files/2017/07/Host-Free-Period-IPM-1uglhv1.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g006",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g006",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g006",
+     "claim": "The months without tomatoes and peppers brought tomato growing back to Baguineda, with bumper crops.",
+     "quote": "Has allowed for the return of tomato \nproduction to Baguineda (in fact bumper\ncrops have created a need for storage technologies)",
+     "quote_en": null,
+     "source": {
+      "title": "Host-free periods for tomato viruses (R. L. Gilbertson, UC Davis)",
+      "url": "https://u.osu.edu/cardina.2/files/2017/07/Host-Free-Period-IPM-1uglhv1.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g004",
+   "group_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g004",
+   "claims": [
+    {
+     "claim_id": "note-synchronized-fallow-breaks-rice-pest-cycles:g004",
+     "claim": "In Baguineda, Mali, a virus carried by whiteflies was so bad that people had given up growing tomatoes.",
+     "quote": "Implementation of the host free period in the Bagiuneda \nirrigated rice-vegetable perimeter\n• The Baguineda irrigated rice-vegetable\nperimeter was selected as a test site\n• This location was so severely impacted by\nWFGs that tomato production had been \nabandoned",
+     "quote_en": null,
+     "source": {
+      "title": "Host-free periods for tomato viruses (R. L. Gilbertson, UC Davis)",
+      "url": "https://u.osu.edu/cardina.2/files/2017/07/Host-Free-Period-IPM-1uglhv1.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

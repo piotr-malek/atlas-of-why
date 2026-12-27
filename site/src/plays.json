@@ -1,0 +1,45 @@
+{
+  "version": "e0b7a7198f",
+  "notes": {
+    "check-dams-recharge-groundwater-sustain-river-baseflow": {
+      "play": "dams",
+      "after": "When the store under the ground is full enough",
+      "alt": "A dry river bed. It has not rained for months. Water in the ground. It lies too deep to reach the river. Rain rushes down the bare slope. Hardly any has time to sink in. The river is dry again. soon after the rain stops. People build small dams. one below the other. Each dam holds water back. so it has time to sink in. The ground fills up. a little more with every rainy season. The water in the ground is now higher. than the river bed, so it seeps in. Dry months, and the river runs. on water from the ground.",
+      "caption": "In northern Ethiopia, people built terraces, trenches and small dams on about half of one valley's land. About ten years later its river carried two thirds more water in the dry months. In the valley next door, where much less was built, the river carried a quarter less than before.",
+      "width": 1089,
+      "height": 737
+    },
+    "echolocation-finds-prey-in-muddy-water": {
+      "play": "dolphin",
+      "after": "The gap between the animal's own sound and the echo",
+      "alt": "A fish. hidden by the muddy water. A dolphin, seen from above. The two circles are its ears. The dolphin clicks. and listens for the echo. Some of the sound. bounces off the fish. Quite far, to its left. The echo took a while, and the left ear heard it first. Another click. Closer now, straight ahead. The echo came back sooner, to both ears at once. The fish darts away. so the dolphin clicks again. Still close, but to its right. This time the right ear heard it first. Click, click, click. The closer the fish, the sooner each echo is back. Eaten, without seeing it. The wait for the echo told it how far. The ear that heard it first told it which side..",
+      "caption": "Irrawaddy and Ganges river dolphins click about 30 times a second while they search. Just before the catch, bottlenose dolphins reach 250 to 500 clicks a second. To our ears that is a buzz.",
+      "width": 1089,
+      "height": 638
+    },
+    "rain-shadow-mountains-dry-lee-side": {
+      "play": "mountain",
+      "after": null,
+      "alt": "Sri Lanka: air crosses the mountains from left to right.",
+      "caption": "From June to September, 2,160 mm of rain falls at the wettest spot and 120 mm at the driest spot behind the mountains. The wet spot gets about 18 times as much.",
+      "width": 1089,
+      "height": 770
+    },
+    "river-avulsion-perched-channel-jumps": {
+      "play": "river",
+      "after": "On average, an avulsion, the move to a new course",
+      "alt": "A muddy river floods. Water spreads wide and leaves a little silt everywhere. People build banks. to keep the floods in. Each flood drops its silt. Now it stays between the banks, layer on layer. The bed is now higher. than the land outside. The river shifts sideways. and eats into a bank until only a thin strip is left. The bank breaks. The whole river runs down to lower land. The water spreads out. It has no bed here yet. The river digs a new bed. where the most water runs. The bed it left is dry. Water can't climb back up. Now this bed rises. flood by flood, until the next jump.",
+      "caption": "How long this takes differs a lot from river to river. The Kosi, in Nepal and India, has jumped about once every 28 years. The Mississippi, in the United States, has jumped about four times in 5,000 years.",
+      "width": 1089,
+      "height": 612
+    },
+    "synchronized-fallow-breaks-rice-pest-cycles": {
+      "play": "fields",
+      "after": "That is why farmers plant in groups",
+      "alt": "Fields from above. Insects eat crops. Planting apart. Insects move next door. Planting apart. 12 insects, water for all. Planting together. All cut: insects starve. Planting together. All need water at once. Planting together. 4 insects, 8 dry fields. Planting in groups. Half now, half later. Planting in groups. 8 insects, water for all.",
+      "caption": "Groups give farmers both things they need. When neighbours cut their rice together, many insects starve. And because the groups take turns, there is water for every field. Planting apart feeds the insects. Planting all at once uses up the water.",
+      "width": 1089,
+      "height": 488
+    }
+  }
+}

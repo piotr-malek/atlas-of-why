@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -11,12 +12,13 @@ import yaml
 
 from atlas import db, lint
 from atlas.draft import content_hash
-from atlas.verify import sentence_key
+from atlas.verify import quotes_for, sentence_key
 from atlas.workbench import workbench
 
 FLAGGED = ("unsupported", "partly")
 MARK = {"unsupported": "❌", "partly": "🟡", "supported": "✅", "no_claim": "·"}
 ACCEPTED = "✋"
+QUOTED = re.compile(r"[\"“][^\"”]{8,}[\"”]")
 LEGEND = (
     "Marks: ✅ backed by its cited sources; 🟡 partly backed; ❌ not backed; "
     "✋ flagged by the checker, accepted by Claude (reason under Accepted by Claude); "
@@ -48,6 +50,26 @@ def items(results: list[dict], approved: set[str] | None, written: dict) -> list
 def accepted(results: list[dict], written: dict) -> list[dict]:
     """Sentences kept as they are on an override, with the reason."""
     return [r | {"reason": written[r["key"]]} for r in results if r["key"] in written]
+
+
+def _quote_lines(r: dict) -> list[str]:
+    """What the cited sources say, word for word, so a reader can judge without opening them."""
+    if "quotes" not in r:
+        return []
+    if not r["quotes"]:
+        return ["   - Source text: none, the sentence cites nothing."]
+    lines = ["   - Source text:"]
+    for q in r["quotes"]:
+        if not q["quote"]:
+            lines.append(f"     - `{q['ref']}`: not found")
+            continue
+        name = f"[{q['title']}]({q['url']})" if q.get("url") else q["title"]
+        lines.append(f"     - `{q['ref']}` {name}: “{q['quote']}”")
+        if q.get("translation"):
+            lines.append(f"       - In English: “{q['translation']}”")
+        elif q.get("summary"):
+            lines.append(f"       - In English (a summary, not a word-for-word translation): {q['summary']}")
+    return lines
 
 
 def _reviewed() -> dict:
@@ -106,6 +128,7 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], 
                 lines.append(f"   - Problem: {r['problem']}")
                 if r["fix"]:
                     lines.append(f"   - Suggested fix: {r['fix']}")
+                lines += _quote_lines(r)
             lines.append("")
     if kept:
         lines += [
@@ -121,7 +144,10 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], 
                 lines.append(f"   - Checker: {r['problem']}")
             elif r["verdict"] not in FLAGGED:
                 lines.append("   - Checker: backs it on the latest pass.")
-            lines.append(f"   - Claude's reason: {r['reason']}")
+            unquoted = r.get("quotes") and not QUOTED.search(r["reason"])
+            note = " (quotes no source: judge by the source text below)" if unquoted else ""
+            lines.append(f"   - Claude's reason{note}: {r['reason']}")
+            lines += _quote_lines(r)
             lines.append("")
     if pins:
         lines += ["## Map pins to check", ""]
@@ -153,8 +179,8 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
     published = json.loads(places_file.read_text()) if places_file.exists() else {}
     rows = []
     reviewed = _reviewed()
-    for slug, rel, approved_hash in con.execute(
-        "SELECT slug, path, approved_hash FROM entries ORDER BY slug"
+    for slug, rel, approved_hash, question_id in con.execute(
+        "SELECT slug, path, approved_hash, question_id FROM entries ORDER BY slug"
     ).fetchall():
         text = (db.data_dir() / rel).read_text()
         digest = content_hash(text)
@@ -170,6 +196,8 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
         else:
             written = _overrides(slug)
             todo, kept = items(results, approved, written), accepted(results, written)
+            for r in todo + kept:
+                r["quotes"] = quotes_for(con, question_id, lint.markers(r["sentence"]))
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
             if approved is None:
                 line = f"New, never approved. {flagged} flagged sentences to decide; read the whole story below."

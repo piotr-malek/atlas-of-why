@@ -27,6 +27,7 @@ class Verdicts(BaseModel):
     sentences: list[KeyedVerdict]
 
 
+NON_LATIN = re.compile(r"[\u0370-\u1cff\u3040-\ud7af]{3}")
 NOTE_TARGET = re.compile(r"\]\(note:[a-z0-9-]+\)")
 
 
@@ -74,6 +75,46 @@ def evidence_for(con: duckdb.DuckDBPyConnection, question_id: str, refs: list[st
         ).fetchall():
             lines.append(f'    - {title} ({family}): "{" ".join(span.split())}"')
     return "\n".join(lines) or "(no evidence cited)"
+
+
+def quotes_for(con: duckdb.DuckDBPyConnection, question_id: str, refs: list[str]) -> list[dict]:
+    """The stored source text behind each citation, with an English version when the page is in another language."""
+    out = []
+    for ref in refs:
+        if ref.startswith("d."):
+            row = con.execute(
+                "SELECT text, dataset FROM data_facts WHERE id = ?", [ref[2:].replace(".", ":", 1)]
+            ).fetchone()
+            out.append({"ref": ref, "title": f"dataset {row[1]}" if row else None, "quote": row[0] if row else None})
+            continue
+        rows = con.execute(
+            """
+            SELECT cl.source_span, cl.quote_en, g.summary, s.title, s.url, s.lang
+            FROM claim_groups AS g
+            JOIN claims AS cl ON cl.group_id = g.id
+            JOIN chunks AS ch ON ch.id = cl.chunk_id
+            JOIN sources AS s ON s.id = ch.source_id
+            WHERE g.id = ?
+            ORDER BY cl.relevance DESC
+            LIMIT 4
+            """,
+            [f"{question_id}:{ref}"],
+        ).fetchall()
+        for span, quote_en, summary, title, url, lang in rows:
+            foreign = lang not in (None, "en", "www") or bool(NON_LATIN.search(span))
+            out.append(
+                {
+                    "ref": ref,
+                    "title": title,
+                    "url": url,
+                    "quote": " ".join(span.split()),
+                    "translation": quote_en if foreign else None,
+                    "summary": summary if foreign and not quote_en else None,
+                }
+            )
+        if not rows:
+            out.append({"ref": ref, "title": None, "quote": None})
+    return out
 
 
 def overrides(slug: str) -> dict[str, str]:

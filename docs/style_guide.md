@@ -62,6 +62,7 @@ The promise: a reader finds every answer on the page and never needs to search e
 
 - A note must make sense attached to a story anywhere in the world: explain the mechanism without a place, then name two or three examples from different regions, each with its country, so most readers know at least one.
 - One note per mechanism: two notes in one story must not repeat each other's facts. Merge them instead.
+- Whenever the checker or Claude says what a source says, it quotes the source's words (in English translation if needed). An override answers the objection with that quote; stock reasons are not accepted. If the quote does not carry the sentence, fix the sentence.
 - Build the note from what the sources state. If most sentences need an override, find better sources or change the angle.
 
 ## Local words and names

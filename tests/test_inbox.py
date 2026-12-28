@@ -42,3 +42,18 @@ def test_mark_reviewed_keeps_others(tmp_path, monkeypatch):
     inbox.mark_reviewed("a", "h1")
     inbox.mark_reviewed("b", "h2")
     assert inbox._reviewed() == {"a": "h1", "b": "h2"}
+
+
+def test_page_quotes_the_source_and_marks_a_reason_without_a_quote():
+    text = "---\ntitle: T\n---\n## Opening\n\nRice grows here. [c:r1]\n"
+    key = sentence_key("Rice grows here. [c:r1]")
+    quotes = [
+        {"ref": "r1", "title": "Page", "url": "https://x.org", "quote": "ধান এখানে হয়", "translation": "Rice grows here"}
+    ]
+    results = [r(key, "partly") | {"problem": "too strong", "quotes": quotes}]
+    state = {"line": "x", "approved": None, "results": results}
+    out = inbox.page("t", text, state, [], [], inbox.accepted(results, {key: "fair"}))
+    assert "`r1` [Page](https://x.org): “ধান এখানে হয়”" in out and "In English: “Rice grows here”" in out
+    assert "Claude's reason (quotes no source: judge by the source text below): fair" in out
+    out = inbox.page("t", text, state, [], [], inbox.accepted(results, {key: 'r1: "Rice grows here"'}))
+    assert "Claude's reason: r1" in out

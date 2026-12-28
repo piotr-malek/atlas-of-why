@@ -16,6 +16,13 @@ def test_items_live_story_adds_new_sentences():
     assert [x["key"] for x in inbox.items(results, {"a", "c"}, {})] == ["b", "c"]
 
 
+def test_rewrite_needs_more_new_sentences_than_old():
+    results = [r("a", "supported"), r("b", "supported"), r("c", "partly")]
+    assert inbox.rewrite(results, {"a"})
+    assert not inbox.rewrite(results, {"a", "b"})
+    assert not inbox.rewrite(results, None)
+
+
 def test_tagged_strips_markers_and_numbers_items():
     text = "Rice grows here. [c:r1] Salt comes in. [c:r2]\n\nNew para."
     key = sentence_key("Salt comes in. [c:r2]")

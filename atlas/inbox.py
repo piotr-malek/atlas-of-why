@@ -47,6 +47,11 @@ def items(results: list[dict], approved: set[str] | None, written: dict) -> list
     return out
 
 
+def rewrite(results: list[dict], approved: set[str] | None) -> bool:
+    """A live story with more new sentences than old ones: read whole, not sentence by sentence."""
+    return approved is not None and sum(r["key"] not in approved for r in results) > len(results) / 2
+
+
 def accepted(results: list[dict], written: dict) -> list[dict]:
     """Sentences kept as they are on an override, with the reason."""
     return [r | {"reason": written[r["key"]]} for r in results if r["key"] in written]
@@ -219,7 +224,8 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
             todo, line = [], "Not verified for its current text yet: run `atlas verify` first."
         else:
             written = _overrides(slug)
-            todo, kept = items(results, approved, written), accepted(results, written)
+            rewritten = rewrite(results, approved)
+            todo, kept = items(results, None if rewritten else approved, written), accepted(results, written)
             for r in todo + kept:
                 r["quotes"] = quotes_for(con, question_id, lint.markers(r["sentence"]))
             checked = bool(verify.context_verdicts(slug))
@@ -228,13 +234,16 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
                 line = f"New, never approved. {flagged} to decide; read the story below for style."
             elif digest == approved_hash:
                 line = f"Live on the site, approved before the review loop: read it whole. {flagged} flagged."
+            elif rewritten:
+                line = f"Rewritten since the live version: read it whole. {flagged} to decide."
             else:
                 new = len(todo) - flagged
                 line = f"Live version on the site. {flagged} flagged, {new} new or changed sentences to read."
             line += "" if checked else " Not settled yet: run `atlas settle` first."
         state = {"line": line, "approved": approved, "results": results}
         (folder / f"{slug}.md").write_text(page(slug, text, state, todo, pins, kept, settle.settled(slug)))
-        rows.append((slug, approved is not None, results is not None, todo, pins, kept))
+        whole = approved is None or (results is not None and rewrite(results, approved))
+        rows.append((slug, approved is not None, whole, results is not None, todo, pins, kept))
     index = [
         "# To review",
         "",
@@ -249,9 +258,9 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
             index += ["Nothing to review.", ""]
             continue
         index += ["| Entry | Live | Flagged | New to read | Kept by Claude | Pins |", "|---|---|---|---|---|---|"]
-        for slug, live, verified, todo, pins, kept in picked:
+        for slug, live, whole, verified, todo, pins, kept in picked:
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
-            new = len(todo) - flagged if live else "whole story"
+            new = "whole story" if whole else len(todo) - flagged
             cells = (flagged, new) if verified else ("not verified", "")
             index.append(
                 f"| [{slug}]({slug}.md) | {'yes' if live else 'no'} | {cells[0]} | {cells[1]} "

@@ -33,8 +33,9 @@ def test_page_marks_every_line_and_lists_accepted():
     results = [r(a, "partly") | {"problem": "too strong"}, r(b, "no_claim")]
     kept = inbox.accepted(results, {a: "fair"})
     out = inbox.page("t", text, {"line": "x", "approved": None, "results": results}, [], [], kept)
-    assert "A1. ✋ S" in out and "Checker: too strong" in out and "Claude's reason: fair" in out
-    assert "✋ Rice grows here. **[A1]**" in out and "· It is odd." in out
+    assert "Settled by Claude: 0 changed, 1 kept" in out and "Objection: too strong" in out
+    assert "Claude's reason: fair" in out and "\nRice grows here.\nIt is odd.\n" in out
+    assert "To decide" not in out
 
 
 def test_mark_reviewed_keeps_others(tmp_path, monkeypatch):
@@ -57,3 +58,48 @@ def test_page_quotes_the_source_and_marks_a_reason_without_a_quote():
     assert "Claude's reason (quotes no source: judge by the source text below): fair" in out
     out = inbox.page("t", text, state, [], [], inbox.accepted(results, {key: 'r1: "Rice grows here"'}))
     assert "Claude's reason: r1" in out
+
+
+def test_page_puts_the_question_first_and_folds_what_claude_changed():
+    text = "---\ntitle: T\n---\n## Opening\n\nSeven people died. [c:r1]\n"
+    key = sentence_key("Seven people died. [c:r1]")
+    results = [r(key, "partly") | {"problem": "one source says six", "sentence": "Seven people died. [c:r1]"}]
+    log = {
+        key: {"action": "ask", "ask": "sensitive", "reason": "r1 says six", "text": "Six or seven died. [c:r1]"},
+        "old": {
+            "action": "rewrite",
+            "sentence": "All fled. [c:r1]",
+            "problem": "all",
+            "reason": "",
+            "text": "Most fled.",
+        },
+    }
+    out = inbox.page("t", text, {"line": "x", "approved": None, "results": results}, results, [], [], log)
+    assert "1. 🟡 S · deaths, safety or blame" in out and "The choice: r1 says six" in out
+    assert "Claude suggests: Six or seven died." in out and "Seven people died. **[1]**" in out
+    assert (
+        out.index("To decide")
+        < out.index("Full story")
+        < out.index("Before: All fled.")
+        < out.index("After: Most fled.")
+    )
+
+
+def test_new_prs_open_only_for_named_entries(tmp_path, monkeypatch):
+    folder = tmp_path / "to-review"
+    folder.mkdir()
+    for name in ("a", "b", "c"):
+        (folder / f"{name}.md").write_text(name)
+    calls = []
+
+    def gh(*args):
+        calls.append(args)
+        return '[{"number": 7, "headRefName": "review/c"}, {"number": 8, "headRefName": "review/gone"}]'
+
+    monkeypatch.setattr(inbox, "workbench", lambda: tmp_path)
+    monkeypatch.setattr(inbox, "_git", lambda *args, env=None: "")
+    monkeypatch.setattr(inbox, "_commit_page", lambda slug, path, parent: "commit")
+    monkeypatch.setattr(inbox, "_gh", gh)
+    assert [line.split()[0] for line in inbox.sync_prs(["a"])] == ["opened"]
+    assert not any("close" in c for c in calls)
+    assert inbox.sync_prs() == ["updated #7 (c)", "closed #8 (gone)"]

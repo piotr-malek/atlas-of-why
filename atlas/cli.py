@@ -388,7 +388,7 @@ def story_cmd(
                 typer.echo(f"note: {note}")
                 if note.get("new"):
                     gaps.close(con, f"note-{note['slug']}", http=None)
-                    entries.refresh(con, f"note-{note['slug']}")
+                    _settle(con, f"note-{note['slug']}")
             entry = entries.get(con, entry.slug)
             problems = lint.lint(
                 entry.path.read_text(),
@@ -398,6 +398,7 @@ def story_cmd(
             errors = sum(p.level == "error" for p in problems)
             typer.echo(f"lint: {errors} errors, {len(problems) - errors} warnings")
             _close(con, entry.slug)
+            _settle(con, entry.slug)
             typer.echo(f"status: {entries.refresh(con, entry.slug)}")
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
@@ -469,6 +470,29 @@ def verify_cmd(
         status = entries.refresh(con, slug)
         _inbox(con)
     typer.echo(f"verify report: {path}\nstatus: {status}")
+
+
+def _settle(con, slug: str) -> None:
+    from atlas import settle
+
+    done = settle.settle(con, slug)
+    typer.echo(f"settled {slug}: " + ", ".join(f"{n} {what}" for what, n in done.items()).replace("_", " "))
+
+
+@app.command("settle")
+def settle_cmd(slugs: Annotated[list[str], typer.Argument(help="Entry slugs.")]) -> None:
+    """Check with both checkers and settle every dispute; only real decisions are left for the review page."""
+    from atlas import llm
+
+    db.init()
+    try:
+        with db.connect() as con:
+            for slug in slugs:
+                _settle(con, slug)
+            _inbox(con)
+    except llm.ClaudeLimit as e:
+        typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
+        raise typer.Exit(2) from e
 
 
 @app.command("eval")
@@ -558,8 +582,11 @@ def _inbox(con) -> None:
 @app.command("inbox")
 def inbox_cmd(
     prs: Annotated[
-        bool, typer.Option(help="Also open, update or close one review PR per page in the workbench repo.")
+        bool, typer.Option(help="Also update and close the open review PRs; new ones open only for --only.")
     ] = False,
+    only: Annotated[
+        list[str] | None, typer.Option(help="With --prs: open or update only this entry's PR; repeat for more.")
+    ] = None,
 ) -> None:
     """Rewrite to-review/: one page per entry with what is left to decide, and an index."""
     from atlas import entries, inbox
@@ -569,7 +596,7 @@ def inbox_cmd(
             entries.refresh(con, slug)
         _inbox(con)
     if prs:
-        for line in inbox.sync_prs():
+        for line in inbox.sync_prs(only):
             typer.echo(line)
 
 

@@ -12,6 +12,8 @@ from atlas import db, lint, llm
 from atlas.draft import content_hash
 from atlas.workbench import workbench
 
+FLAGGED = ("unsupported", "partly")
+
 
 class Verdict(BaseModel):
     verdict: Literal["supported", "partly", "unsupported", "no_claim"]
@@ -117,6 +119,16 @@ def quotes_for(con: duckdb.DuckDBPyConnection, question_id: str, refs: list[str]
     return out
 
 
+def context_path(slug: str) -> Path:
+    return workbench() / "verify" / "context" / f"{slug}.json"
+
+
+def context_verdicts(slug: str) -> dict[str, dict]:
+    """What the second checker (atlas/settle.py) said, by sentence key; empty until it has run."""
+    path = context_path(slug)
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def overrides(slug: str) -> dict[str, str]:
     path = workbench() / "overrides" / f"{slug}.yaml"
     return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
@@ -150,7 +162,12 @@ def verify(
     client = client or llm.default_client()
     if reuse is None and not refresh:
         reuse = latest(slug)
-    kept = {r["key"]: Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")}) for r in reuse or []}
+    kept = {
+        r["key"]: Verdict(verdict=r["first"])
+        if r.get("first")
+        else Verdict(**{k: r[k] for k in ("verdict", "problem", "fix")})
+        for r in reuse or []
+    }
     changed = [i for i, c in enumerate(checked) if c[2] not in kept]
     for i in changed:
         for j in (i - 1, i + 1):
@@ -163,8 +180,13 @@ def verify(
         {"section": section, "sentence": sentence, "key": key, **verdicts.get(key, missing).model_dump()}
         for section, sentence, key, _ in checked
     ]
+    second = context_verdicts(slug)
+    for r in results:
+        found = second.get(r["key"], {})
+        if found.get("verdict") == "fact" and r["verdict"] not in FLAGGED:
+            r |= {"first": r["verdict"], "verdict": "partly", "problem": found["problem"]}
     written = overrides(slug)
-    open_items = [r for r in results if r["verdict"] in ("unsupported", "partly") and r["key"] not in written]
+    open_items = [r for r in results if r["verdict"] in FLAGGED and r["key"] not in written]
     folder = workbench() / "verify"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{slug}-{digest}.md"

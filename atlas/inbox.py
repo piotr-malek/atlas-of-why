@@ -10,20 +10,20 @@ from pathlib import Path
 import duckdb
 import yaml
 
-from atlas import db, lint
+from atlas import db, lint, settle, verify
 from atlas.draft import content_hash
-from atlas.verify import quotes_for, sentence_key
+from atlas.verify import FLAGGED, quotes_for, sentence_key
 from atlas.workbench import workbench
 
-FLAGGED = ("unsupported", "partly")
-MARK = {"unsupported": "❌", "partly": "🟡", "supported": "✅", "no_claim": "·"}
-ACCEPTED = "✋"
+MARK = {"unsupported": "❌", "partly": "🟡", "supported": "🆕", "no_claim": "🆕"}
 QUOTED = re.compile(r"[\"“][^\"”]{8,}[\"”]")
-LEGEND = (
-    "Marks: ✅ backed by its cited sources; 🟡 partly backed; ❌ not backed; "
-    "✋ flagged by the checker, accepted by Claude (reason under Accepted by Claude); "
-    "· no factual claim (the writer's framing)."
-)
+LEGEND = "Only sentences with a number in **[brackets]** need a decision; the number is their place in the list above."
+ASKS = {
+    "contradiction": "the sources contradict each other",
+    "evidence": "the sources can't settle it",
+    "hook": "the true version changes the title, opening or ending",
+    "sensitive": "deaths, safety or blame",
+}
 
 
 def _report(slug: str, digest: str | None) -> list[dict] | None:
@@ -108,11 +108,48 @@ def _tagged(text: str, tags: dict[str, str], marks: dict[str, str] | None = None
     return "\n\n".join(paras)
 
 
-def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], kept: list[dict] | None = None) -> str:
+def _settled(kept: list[dict], changed: list[dict]) -> list[str]:
+    """Everything decided without Piotr, folded, each with the source words it rests on."""
+    lines = [
+        "<details>",
+        f"<summary>Settled by Claude: {len(changed)} changed, {len(kept)} kept (nothing to do here)</summary>",
+        "",
+    ]
+    if changed:
+        lines += ["### The checker was right: changed", ""]
+        for r in changed:
+            lines.append(f"- Before: {lint.MARKER.sub('', r['sentence']).strip()}")
+            lines.append(f"  - After: {lint.MARKER.sub('', r['text']).strip() if r.get('text') else '(cut)'}")
+            lines.append(f"  - Objection: {r['problem']}")
+            lines += [f"  - Why: {r['reason']}"] if r.get("reason") else []
+        lines.append("")
+    if kept:
+        lines += ["### The checker was wrong: kept", ""]
+        for r in kept:
+            lines.append(f"- {lint.MARKER.sub('', r['sentence']).strip()} · `{r['key']}`")
+            lines += [f"  - Objection: {r['problem']}"] if r.get("problem") else []
+            unquoted = r.get("quotes") and not QUOTED.search(r["reason"]) and not r["reason"].startswith(settle.OWN)
+            note = " (quotes no source: judge by the source text below)" if unquoted else ""
+            lines.append(f"  - Claude's reason{note}: {r['reason']}")
+            lines += _quote_lines(r) if unquoted else []
+        lines.append("")
+    return [*lines, "</details>", ""]
+
+
+def page(
+    slug: str,
+    text: str,
+    state: dict,
+    todo: list[dict],
+    pins: list[dict],
+    kept: list[dict] | None = None,
+    log: dict[str, dict] | None = None,
+) -> str:
     front, body = lint.split_entry(text)
-    kept = kept or []
-    tags = {r["key"]: str(i) for i, r in enumerate(todo, 1)} | {r["key"]: f"A{i}" for i, r in enumerate(kept, 1)}
-    marks = {r["key"]: MARK[r["verdict"]] for r in state.get("results") or []} | {r["key"]: ACCEPTED for r in kept}
+    kept, log = kept or [], log or {}
+    tags = {r["key"]: str(i) for i, r in enumerate(todo, 1)}
+    marks = {r["key"]: MARK[r["verdict"]] for r in todo}
+    changed = [v for v in log.values() if v["action"] in ("rewrite", "delete")]
     lines = [f"# {front.get('title', slug)}", "", f"**{state['line']}**", ""]
     if todo:
         lines += ["## To decide", ""]
@@ -122,32 +159,17 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], 
                 if state["approved"] is not None and r["key"] not in state["approved"]
                 else ""
             )
-            lines.append(f"{i}. {MARK[r['verdict']]} {r['section']}{new} · `{r['key']}`")
+            asked = log.get(r["key"], {})
+            why = f" · {ASKS[asked['ask']]}" if asked.get("ask") else ""
+            lines.append(f"{i}. {MARK[r['verdict']]} {r['section']}{why}{new} · `{r['key']}`")
             lines.append(f"   > {lint.MARKER.sub('', r['sentence']).strip()}")
             if r["verdict"] in FLAGGED:
                 lines.append(f"   - Problem: {r['problem']}")
-                if r["fix"]:
-                    lines.append(f"   - Suggested fix: {r['fix']}")
+                if asked.get("reason"):
+                    lines.append(f"   - The choice: {asked['reason']}")
+                if fix := asked.get("text") or r["fix"]:
+                    lines.append(f"   - Claude suggests: {lint.MARKER.sub('', fix).strip()}")
                 lines += _quote_lines(r)
-            lines.append("")
-    if kept:
-        lines += [
-            "## Accepted by Claude",
-            "",
-            "The checker flagged these; Claude kept them as they are. Comment on any you disagree with.",
-            "",
-        ]
-        for i, r in enumerate(kept, 1):
-            lines.append(f"A{i}. {ACCEPTED} {r['section']} · `{r['key']}`")
-            lines.append(f"   > {lint.MARKER.sub('', r['sentence']).strip()}")
-            if r["verdict"] in FLAGGED and r.get("problem"):
-                lines.append(f"   - Checker: {r['problem']}")
-            elif r["verdict"] not in FLAGGED:
-                lines.append("   - Checker: backs it on the latest pass.")
-            unquoted = r.get("quotes") and not QUOTED.search(r["reason"])
-            note = " (quotes no source: judge by the source text below)" if unquoted else ""
-            lines.append(f"   - Claude's reason{note}: {r['reason']}")
-            lines += _quote_lines(r)
             lines.append("")
     if pins:
         lines += ["## Map pins to check", ""]
@@ -157,7 +179,7 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], 
                 f"[{p['lat']:.4f}, {p['lon']:.4f}](https://www.openstreetmap.org/?mlat={p['lat']}&mlon={p['lon']}#map=13/{p['lat']}/{p['lon']})"
             )
         lines.append("")
-    lines += ["## Full story", "", LEGEND if marks else "", "", f"*{front.get('dek', '')}*", ""]
+    lines += ["## Full story", "", *([LEGEND, ""] if todo else []), f"*{front.get('dek', '')}*", ""]
     for name, part in lint.sections(body) or [("", body)]:
         lines += ([f"### {name}", ""] if name else []) + [_tagged(part, tags, marks), ""]
     visit = front.get("visit") or {}
@@ -166,6 +188,8 @@ def page(slug: str, text: str, state: dict, todo: list[dict], pins: list[dict], 
         lines += ["### Visitor block", ""]
         for label, value in shown:
             lines += [f"**{label}.** {_tagged(value, tags, marks)}", ""]
+    if kept or changed:
+        lines += _settled(kept, changed)
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -198,23 +222,24 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
             todo, kept = items(results, approved, written), accepted(results, written)
             for r in todo + kept:
                 r["quotes"] = quotes_for(con, question_id, lint.markers(r["sentence"]))
+            checked = bool(verify.context_verdicts(slug))
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
             if approved is None:
-                line = f"New, never approved. {flagged} flagged sentences to decide; read the whole story below."
+                line = f"New, never approved. {flagged} to decide; read the story below for style."
             elif digest == approved_hash:
                 line = f"Live on the site, approved before the review loop: read it whole. {flagged} flagged."
             else:
                 new = len(todo) - flagged
                 line = f"Live version on the site. {flagged} flagged, {new} new or changed sentences to read."
-            line += f" {len(kept)} accepted by Claude." if kept else ""
+            line += "" if checked else " Not settled yet: run `atlas settle` first."
         state = {"line": line, "approved": approved, "results": results}
-        (folder / f"{slug}.md").write_text(page(slug, text, state, todo, pins, kept))
+        (folder / f"{slug}.md").write_text(page(slug, text, state, todo, pins, kept, settle.settled(slug)))
         rows.append((slug, approved is not None, results is not None, todo, pins, kept))
     index = [
         "# To review",
         "",
         "Rebuilt by `atlas inbox` (and after every verify, approve and publish). Every page lists the open sentences,"
-        " the ones Claude accepted, and the full text with a mark on each line.",
+        " the full text, and what Claude settled (folded).",
         "",
     ]
     for heading, notes in (("Stories", False), ("Notes", True)):
@@ -223,7 +248,7 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
         if not picked:
             index += ["Nothing to review.", ""]
             continue
-        index += ["| Entry | Live | Flagged | New to read | Accepted by Claude | Pins |", "|---|---|---|---|---|---|"]
+        index += ["| Entry | Live | Flagged | New to read | Kept by Claude | Pins |", "|---|---|---|---|---|---|"]
         for slug, live, verified, todo, pins, kept in picked:
             flagged = sum(r["verdict"] in FLAGGED for r in todo)
             new = len(todo) - flagged if live else "whole story"
@@ -237,13 +262,14 @@ def build(con: duckdb.DuckDBPyConnection) -> Path:
     return folder
 
 
-PR_BODY = """Review page for `{slug}`, rebuilt by `atlas inbox`. The full story has one sentence per line, each marked:
-✅ backed by its sources, 🟡/❌ open, ✋ accepted by Claude (reason listed on the page),
-· the writer's framing (no factual claim).
+PR_BODY = """Review page for `{slug}`, rebuilt by `atlas inbox`.
 
-- Comment on any line that needs a change.
+- Read the story for style and comment on any line that needs a change. One sentence per line.
+- **To decide**, at the top, lists only what Claude could not settle: sources that contradict each other or can't settle
+  a point, a fix that changes the title, opening or ending, and anything about deaths, safety or blame.
+- What Claude settled is folded at the bottom, with the source's words. Nothing to do there.
 - Then set the label **approved** or **needs changes** (GitHub does not let a PR's author approve it).
-- **approved** also accepts the suggested fix for every sentence still flagged on the page.
+- **approved** also accepts Claude's suggestion for every sentence still listed under To decide.
 - Tell Claude when you are done: approved entries get published, the rest updated and pushed here again.
 
 This PR is never merged; it is closed once the entry is approved for its current text."""
@@ -271,8 +297,10 @@ def _commit_page(slug: str, page_path: Path, parent: str) -> str | None:
     return _git("commit-tree", tree, "-p", parent, "-m", f"Review page for {slug}")
 
 
-def sync_prs() -> list[str]:
-    """One open PR per page in to-review/ (branch review/<slug>); close the PRs of entries with no page left."""
+def sync_prs(only: list[str] | None = None) -> list[str]:
+    """One open PR per page in to-review/ (branch review/<slug>); close the PRs of entries with no page left.
+
+    A page gets a new PR only when it is named in only; without it, open PRs are updated and closed, none opened."""
     _git("fetch", "-q", "origin")
     pages = {p.stem: p for p in (workbench() / "to-review").glob("*.md") if p.stem != "README"}
     open_prs = {
@@ -281,7 +309,11 @@ def sync_prs() -> list[str]:
         if pr["headRefName"].startswith("review/")
     }
     log = []
+    if unknown := set(only or []) - set(pages):
+        raise ValueError(f"no review page for {', '.join(sorted(unknown))}")
     for slug, path in sorted(pages.items()):
+        if slug not in (only or open_prs):
+            continue
         branch = f"review/{slug}"
         has_branch = bool(_git("ls-remote", "--heads", "origin", branch))
         parent = f"origin/{branch}" if has_branch and slug in open_prs else "origin/main"
@@ -311,7 +343,7 @@ def sync_prs() -> list[str]:
         elif commit:
             log.append(f"updated #{open_prs[slug]} ({slug})")
     for slug, number in open_prs.items():
-        if slug not in pages:
+        if slug not in pages and (only is None or slug in only):
             _gh("pr", "close", str(number), "--delete-branch", "--comment", "Approved for its current text.")
             log.append(f"closed #{number} ({slug})")
     return log

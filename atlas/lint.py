@@ -37,6 +37,12 @@ def sections(body: str) -> list[tuple[str, str]]:
     return [(parts[i].strip(), parts[i + 1].strip()) for i in range(1, len(parts), 2)]
 
 
+def story_sections(body: str) -> list[str]:
+    """The names of the sections that tell the story: not the reader questions, not a science note's text."""
+    other = {yaml.safe_load((config.ROOT / "config" / "lint.yaml").read_text())["questions_section"], "Note"}
+    return [name for name, _ in sections(body) if name not in other]
+
+
 def visit_sentences(front: dict) -> list[tuple[str, str]]:
     """(section, sentence) for every sentence of the visitor block in the front matter."""
     return [
@@ -93,14 +99,24 @@ def lint(text: str, place_names: list[str], known_refs: set[str]) -> list[Proble
 
     found = sections(body)
     names = [name for name, _ in found]
-    if names not in (style["sections"], [*style["sections"], style["questions_section"]]):
-        err("sections", f"found {names}, want {style['sections']} (+ {style['questions_section']})")
-    limits = {
-        "Opening": rules["opening_words"],
-        "Land and water": rules["land_and_water_words"],
-        "People": rules["people_words"],
-        "Change": rules["change_words"],
-    }
+    story = story_sections(body)
+    fixed = story == style["fixed_sections"]
+    if fixed:
+        body_words = rules["fixed_body_words"]
+        limits = dict(zip(story, rules["fixed_words"], strict=True))
+    else:
+        body_words = rules["body_words"]
+        limits = {}
+        if story[:1] == ["Opening"]:
+            limits = {name: rules["section_words"] for name in story[1:]} | {"Opening": rules["opening_words"]}
+        lo, hi = rules["sections"]
+        if story[:1] != ["Opening"] or not lo <= len(story) - 1 <= hi or len(set(story)) < len(story):
+            err("sections", f"found {names}, want Opening and {lo}–{hi} sections with headings of their own")
+        for name in story[1:]:
+            if name in style["fixed_sections"]:
+                err("sections", f"heading “{name}” names a category, not this story")
+    if style["questions_section"] in names[:-1]:
+        err("sections", f"{style['questions_section']} must come last")
     total = 0
     for name, text_ in found:
         if name == style["questions_section"]:
@@ -116,7 +132,7 @@ def lint(text: str, place_names: list[str], known_refs: set[str]) -> list[Proble
         for sentence in sentences(text_):
             if not MARKER.search(sentence) and not sentence.rstrip("*").endswith("?"):
                 warn(name, f"no citation: “{sentence[:90]}”")
-    lo, hi = rules["body_words"]
+    lo, hi = body_words
     if not lo <= total <= hi:
         warn("body", f"{total} words (want {lo}–{hi})")
 

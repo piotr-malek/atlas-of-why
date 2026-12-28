@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from atlas import config, db, dig, lint, llm
 from atlas.workbench import facts_for, point_for, workbench
 
-SECTIONS = {"opening": "Opening", "land_and_water": "Land and water", "people": "People", "change": "Change"}
+OPENING = "Opening"
 QUESTIONS = "Questions readers ask"
 
 
@@ -18,13 +18,16 @@ class ReaderQuestion(BaseModel):
     a: str
 
 
+class StorySection(BaseModel):
+    heading: str = Field(description="2 to 7 words, particular to this story", max_length=80)
+    text: str
+
+
 class Draft(BaseModel):
     title: str = Field(max_length=140)
     dek: str
     opening: str
-    land_and_water: str
-    people: str
-    change: str
+    sections: list[StorySection]
     questions: list[ReaderQuestion] = Field(default_factory=list, max_length=8)
     notice: list[str] = Field(min_length=1, max_length=8)
     open_questions: list[str] = Field(default_factory=list, max_length=8)
@@ -66,12 +69,18 @@ def style_guide() -> str:
     return path.read_text() if path.exists() else "(none yet)"
 
 
+def example_story() -> str:
+    path = workbench() / "example_story.md"
+    return path.read_text() if path.exists() else "(none yet)"
+
+
 def entry_path(slug: str) -> Path:
     return workbench() / "drafts" / f"{slug}.md"
 
 
 def render(frontmatter: dict, draft: Draft) -> str:
-    body = "\n\n".join(f"## {name}\n\n{getattr(draft, key).strip()}" for key, name in SECTIONS.items())
+    parts = [(OPENING, draft.opening), *((s.heading.strip(" #"), s.text) for s in draft.sections)]
+    body = "\n\n".join(f"## {heading}\n\n{text.strip()}" for heading, text in parts)
     if draft.questions:
         body += f"\n\n## {QUESTIONS}\n\n" + "\n\n".join(f"**{x.q.strip()}** {x.a.strip()}" for x in draft.questions)
     front = yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True, width=1000)
@@ -123,17 +132,65 @@ class Figure(BaseModel):
 
 
 class Narrative(BaseModel):
-    spine: str = Field(description="2-3 sentences: the puzzle, the turn, the payoff the story builds to")
+    route: list[str] = Field(
+        description="the reader's questions in the order they arise, one per section, each with the fact that raises it"
+    )
+    spine: str = Field(
+        description="2-3 sentences: the puzzle, its answer, and what the reader sees differently at the end"
+    )
     title: str = Field(max_length=140)
     dek: str
     opening: str
-    land_and_water: str
-    people: str
-    change: str
+    sections: list[StorySection] = Field(min_length=3, max_length=6)
     questions: list[ReaderQuestion]
     figures: list[Figure]
     notice: list[str]
     open_questions: list[str]
+
+
+class Told(BaseModel):
+    title: str = Field(max_length=140)
+    dek: str
+    opening: str
+    sections: list[StorySection] = Field(min_length=3, max_length=6)
+
+
+def story_text(title: str, dek: str, opening: str, sections: list[StorySection]) -> str:
+    return "\n\n".join([f"# {title}", dek, opening, *(f"## {s.heading}\n\n{s.text}" for s in sections)])
+
+
+def tell(
+    con: duckdb.DuckDBPyConnection,
+    question: dig.Question,
+    story: Narrative,
+    country: str,
+    *,
+    refresh: bool = False,
+    client=None,
+) -> Told:
+    """The editor's pass: the same story, shorter and told aloud, from the claims the draft already uses."""
+    from atlas import verify
+
+    text = normalise_markers(story_text(story.title, story.dek, story.opening, story.sections))
+    answers = normalise_markers(" ".join(x.a for x in story.questions))
+    refs = list(dict.fromkeys(lint.markers(text) + lint.markers(answers)))
+    told, _ = llm.chat_json(
+        con,
+        llm.prompt("tell"),
+        {
+            "place": question.place,
+            "country": country,
+            "draft": text,
+            "evidence": verify.evidence_for(con, question.id, refs),
+            "example": example_story(),
+        },
+        Told,
+        step="tell",
+        entity=question.id,
+        refresh=refresh,
+        client=client,
+    )
+    return told
 
 
 def fact_sheet(
@@ -185,19 +242,21 @@ def write_story(
     countries = {c.iso2: c.name for c in config.scope().countries}
     ids = plans.question_ids(story_plan)
     sheet, not_found = fact_sheet(con, question.id, ids)
+    country = countries.get(question.country, question.country)
+    facts = facts_for(con, point_id)
     story, run = llm.chat_json(
         con,
         llm.prompt("narrative"),
         {
             "question": question.text,
             "place": question.place,
-            "country": countries.get(question.country, question.country),
+            "country": country,
             "plan": plans.text(story_plan),
             "sheet": sheet,
-            "facts": "\n".join(f"- [c:{fact_marker(fid)}] {text}" for fid, text in facts_for(con, point_id))
-            or "- (none)",
+            "facts": "\n".join(f"- [c:{fact_marker(fid)}] {text}" for fid, text in facts) or "- (none)",
             "not_found": "\n".join(f"- {i}: {ids[i]}" for i in not_found) or "- (none)",
             "style": style_guide(),
+            "example": example_story(),
         },
         Narrative,
         step="draft",
@@ -205,12 +264,17 @@ def write_story(
         refresh=refresh,
         client=client,
     )
-    cited = {k: carry_markers(normalise_markers(getattr(story, k))) for k in SECTIONS}
+    told = tell(con, question, story, country, refresh=refresh, client=client)
+
+    def cited(text: str) -> str:
+        return carry_markers(normalise_markers(text))
+
     entry = Draft(
-        title=story.title,
-        dek=story.dek,
-        **cited,
-        questions=[ReaderQuestion(q=x.q, a=carry_markers(normalise_markers(x.a))) for x in story.questions[:8]],
+        title=told.title,
+        dek=told.dek,
+        opening=cited(told.opening),
+        sections=[StorySection(heading=s.heading, text=cited(s.text)) for s in told.sections],
+        questions=[ReaderQuestion(q=x.q, a=cited(x.a)) for x in story.questions[:8]],
         notice=[normalise_markers(n) for n in story.notice[:8]],
         open_questions=story.open_questions[:8],
     )
@@ -229,6 +293,7 @@ def write_story(
         "open_questions": entry.open_questions,
         "threads": {"deeper": [], "wider": [], "upstream": [], "downstream": []},
         "spine": story.spine,
+        "route": story.route,
         "draft_run": run.run_id,
     }
     return _save(con, question, slug, point_id, render(frontmatter, entry), run.run_id)

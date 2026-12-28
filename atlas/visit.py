@@ -151,7 +151,7 @@ def write_visit(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = Fa
     question = dig.load(con, entry.question_id)
     text = entry.path.read_text()
     front, body = lint.split_entry(text)
-    opening = next((t for name, t in lint.sections(body) if name == draft.SECTIONS["opening"]), "")
+    opening = next((t for name, t in lint.sections(body) if name == draft.OPENING), "")
     sheet, _ = draft.fact_sheet(con, question.id, QUESTIONS, prefix="v")
     countries = {c.iso2: c.name for c in config.scope().countries}
     block, run = llm.chat_json(
@@ -236,9 +236,7 @@ def write_now(con: duckdb.DuckDBPyConnection, slug: str, *, refresh: bool = Fals
             "title": front.get("title", ""),
             "spine": front.get("spine", ""),
             "story": "\n\n".join(
-                f"{name}:\n{part}"
-                for name, part in lint.sections(body)
-                if name in ("Land and water", "People", "Change")
+                f"{name}:\n{part}" for name, part in lint.sections(body) if name in lint.story_sections(body)[1:]
             )
             or "(none)",
             "claims": now_claims(con, question.id, slug, config.settings()["entry"]["now_claims"]),

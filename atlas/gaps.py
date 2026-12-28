@@ -12,7 +12,6 @@ from atlas.workbench import workbench
 NOTE_LINK = re.compile(r"\]\(note:[^)]+\)")
 WORDS = re.compile(r"^(\d+) words \(want (\d+)–(\d+)\)")
 VISIT_ASKS = {"see": "v1", "getting_there": "v3", "best_time": "v4"}
-SECTION_LIMITS = ("Opening", "Land and water", "People", "Change")
 
 
 @dataclass
@@ -99,11 +98,12 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
             problem += "the line is missing" if not keys else "make it concrete: name what a visitor sees"
             gaps[f"visit:{name}"] = Gap(f"visit:{name}", "visit", where, problem, keys, visit_question(ask_id))
 
+    story = lint.story_sections(lint.split_entry(text)[1])
     for p in lint.lint(text, [], set()):
         m = WORDS.match(p.message)
         if not m or int(m.group(1)) <= int(m.group(3)):
             continue
-        if p.where in SECTION_LIMITS or p.where.startswith("Visit: "):
+        if p.where in story or p.where.startswith("Visit: "):
             keys = [key for where, _, key in rows if where == p.where and not by_key[key][1].startswith("**")]
             gaps[f"length:{p.where}"] = Gap(f"length:{p.where}", "length", p.where, p.message, keys)
 
@@ -111,7 +111,7 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
         order = {key: n for n, (*_, key) in enumerate(rows)}
         for told in latest.repeats:
             pair = [k for k in (locate(rows, q) for q in (told.first, told.second)) if k]
-            if len(set(pair)) < 2 or any(by_key[k][0] not in SECTION_LIMITS for k in pair):
+            if len(set(pair)) < 2 or any(by_key[k][0] not in story for k in pair):
                 continue
             first, second = sorted(pair, key=order.get)
             problem = f"tells again what “{plain(by_key[first][1])[:80]}” already told"
@@ -123,11 +123,12 @@ def find(con: duckdb.DuckDBPyConnection, slug: str, results: list[dict] | None =
 
 
 def list_like(text: str, failures: list[str]) -> list[Gap]:
-    """Paragraphs of the four sections that the first reader quoted as reading like a list of facts."""
+    """Paragraphs of the story that the first reader quoted as reading like a list of facts."""
     _, body = lint.split_entry(text)
+    story = lint.story_sections(body)
     found: dict[str, Gap] = {}
     for name, part in lint.sections(body):
-        if name not in SECTION_LIMITS:
+        if name not in story:
             continue
         for para in part.split("\n\n"):
             sentences = lint.sentences(para)

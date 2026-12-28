@@ -85,13 +85,16 @@ def test_the_fact_sheet_groups_claims_by_the_question_they_answer(con):
 def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(con):
     question = load_question(con)
     story = {
+        "route": ["Why so low?", "Who pumps?", "What if it stops?"],
         "spine": "Low land, pumps, rice.",
         "title": "Why do farmers in Kuttanad grow rice below sea level?",
         "dek": "Fields below the lake.",
         "opening": "Farmers pump the fields dry. Then they sow. [c:r002]",
-        "land_and_water": "The fields lie below sea level. [c:r001]",
-        "people": "Farmers pump. [c:r002]",
-        "change": "Pumps run. [c:r002]",
+        "sections": [
+            {"heading": "Lower than the sea", "text": "The fields lie below sea level. [c:r001]"},
+            {"heading": "## Who pumps?", "text": "Farmers pump. They sow. [c:r002]"},
+            {"heading": "If the pumps stop", "text": "Pumps run. [c:r002]"},
+        ],
         "questions": [{"q": "Who pays for the pumps?", "a": "Nobody says. Farmers pump. [c:r002]"}],
         "figures": [
             {"value": "2 m", "label": "below sea level", "claims": ["r001"]},
@@ -100,12 +103,19 @@ def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(
         "notice": ["Pumps on the dykes. [c:r002]"],
         "open_questions": ["Is the rice safe?"],
     }
-    client, calls = claude(lambda _: story)
+    told = {k: story[k] for k in ("title", "dek", "opening", "sections")} | {"dek": "Told shorter."}
+    client, calls = claude(lambda prompt: told if "The draft (each" in prompt else story)
     path = draft.write_story(con, question, PLAN, client=client)
     text = path.read_text()
     assert "q3: Why is the land so low?" in calls[0] and "- q1: Is the rice safe?" in calls[0]
     assert "Farmers pump the fields dry. [c:r002] Then they sow. [c:r002]" in text
+    assert len(calls) == 2 and "Farmers pump the fields dry before sowing." in calls[1]
+    assert "dek: Told shorter." in text
     assert "spine: Low land, pumps, rice." in text
+    assert (
+        "\n## Lower than the sea\n" in text and "\n## Who pumps?\n\nFarmers pump. [c:r002] They sow. [c:r002]" in text
+    )
+    assert "Land and water" not in text
     assert "value: 2 m" in text and "far too long" not in text
     assert entries.get(con, path.stem).status == "draft"
 

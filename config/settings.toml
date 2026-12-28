@@ -144,16 +144,17 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600
-models = { default = "sonnet", draft = "opus", repair = "opus", visit = "opus", read = "haiku" }
+models = { default = "sonnet", draft = "opus", tell = "opus", repair = "opus", visit = "opus", read = "haiku" }
 
 [entry]
 title_max_chars = 90
 dek_max_words = 30  # site/src/content.config.ts rejects a longer dek and the site build fails
-body_words = [700, 1100]
-opening_words = [80, 130]
-land_and_water_words = [200, 320]
-people_words = [200, 320]
-change_words = [120, 220]
+body_words = [500, 850]
+sections = [3, 6]
+opening_words = [60, 120]
+section_words = [70, 200]
+fixed_body_words = [700, 1100]  # drafts in the four fixed sections (config/lint.yaml), in their order
+fixed_words = [[80, 130], [200, 320], [200, 320], [120, 220]]
 notice_bullets = [3, 5]
 visit_words = { see = [20, 45], getting_there = [15, 40], best_time = [15, 40], good_to_know = [10, 30], now_low = [8, 30], now_usual = [8, 30], now_high = [8, 30] }
 now_claims = 40

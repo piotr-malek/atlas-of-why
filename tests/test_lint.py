@@ -30,3 +30,29 @@ def test_a_dek_longer_than_the_site_allows_is_an_error():
     dek = " ".join(["word"] * 31)
     text = f"---\ntitle: Why is Kuttanad low?\ndek: {dek}\nnotice: [a, b, c]\n---\n\n## Opening\n\nLow. [c:r1]\n"
     assert any(p.where == "dek" for p in lint.lint(text, ["Kuttanad"], {"r1"}))
+
+
+def shape(*headings: str) -> list[str]:
+    body = "\n\n".join(f"## {h}\n\nLow land. [c:r1]" for h in headings)
+    text = f"---\ntitle: Why is Kuttanad low?\ndek: Low.\nnotice: [a, b, c]\n---\n\n{body}\n"
+    return [p.message for p in lint.lint(text, ["Kuttanad"], {"r1"}) if p.where == "sections"]
+
+
+def test_a_story_has_an_opening_and_headings_of_its_own():
+    assert shape("Opening", "A field in a lake", "Who empties it?", "The other water", "Questions readers ask") == []
+    assert "names a category" in shape("Opening", "A field in a lake", "People", "The other water")[0]
+    assert shape("Opening", "A field in a lake", "The other water")
+    assert shape("Opening", "Same", "Same", "The other water")
+    assert "must come last" in shape("Opening", "One", "Two", "Questions readers ask", "Three")[0]
+
+
+def test_older_drafts_keep_the_four_fixed_sections():
+    assert shape("Opening", "Land and water", "People", "Change", "Questions readers ask") == []
+
+
+def test_the_story_sections_leave_out_reader_questions_and_note_text():
+    assert lint.story_sections("## Opening\n\nA.\n\n## Why?\n\nB.\n\n## Questions readers ask\n\nC.") == [
+        "Opening",
+        "Why?",
+    ]
+    assert lint.story_sections("## Note\n\nA.") == []

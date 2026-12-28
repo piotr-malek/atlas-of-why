@@ -33,4 +33,5 @@ banned:
   - poverty-stricken
   - third world
 questions_section: Questions readers ask
-sections: [Opening, Land and water, People, Change]
+# drafts written before 2026-12-28 have these four sections; new ones have an opening and headings of their own
+fixed_sections: [Opening, Land and water, People, Change]

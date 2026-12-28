@@ -43,7 +43,21 @@ const parts = layout(cited.html);
 let markers = cited.count;
 type Photo = { src: string; alt: string; credit: string; license: string; source_url: string };
 type PhotoSet = { hero?: Photo; sections?: Record<string, Photo>; notice?: Record<string, Photo> };
-const photoSet: PhotoSet = (PHOTOS as Record<string, PhotoSet>)[story.id] ?? {};
+const FIXED = ['land-and-water', 'people', 'change'];
+const fixedShape = parts.sections.some((s) => FIXED.includes(s.id));
+const savedPhotos: PhotoSet = (PHOTOS as Record<string, PhotoSet>)[story.id] ?? {};
+const photoSet: PhotoSet = fixedShape
+  ? savedPhotos
+  : {
+      ...savedPhotos,
+      sections: Object.fromEntries(
+        FIXED.flatMap((key, i) => {
+          const at = parts.sections.at(i === 2 ? -1 : i);
+          const shown = savedPhotos.sections?.[key];
+          return at && shown ? [[at.id, shown]] : [];
+        }),
+      ),
+    };
 const src = (p: Photo) => (/^https?:/.test(p.src) ? p.src : url(p.src));
 const credit = (p: Photo) =>
   `${p.license === 'PD' ? 'public domain' : p.license}, via ${new URL(p.source_url).hostname.endsWith('flickr.com') ? 'Flickr' : 'Wikimedia Commons'}`;
@@ -142,7 +156,7 @@ for (const para of [...parts.opening, ...parts.sections.flatMap((s) => s.paras)]
   for (const n of noteAt(para)) if (!firstLink.has(n.id)) firstLink.set(n.id, para);
 const inlineNotes = (para: string) => notes.filter((n) => firstLink.get(n.id) === para);
 const sectionIds = parts.sections.map((s) => s.id);
-const yearAfter = sectionIds.includes('land-and-water') ? 'land-and-water' : sectionIds[0];
+const yearAfter = sectionIds.includes('land-and-water') ? 'land-and-water' : fixedShape ? sectionIds[0] : sectionIds.at(-1);
 const spaceAfter = sectionIds.includes('people') ? 'people' : sectionIds.at(-1);
 const others = (await getCollection('stories'))
   .filter((s) => !s.data.placeholder)

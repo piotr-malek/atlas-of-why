@@ -237,7 +237,7 @@ def build(
     def replace(match: re.Match) -> str:
         return "".join(footnote(r.strip()) for r in match.group(1).split(",") if r.strip())
 
-    body = re.sub(rf"\A\s*## {draft.SECTIONS['opening']}\s*\n", "", body)
+    body = re.sub(rf"\A\s*## {draft.OPENING}\s*\n", "", body)
     marked = lint.MARKER.sub(replace, body).rstrip()
     if front.get("notice"):
         front["notice"] = [lint.MARKER.sub(replace, n) for n in front["notice"]]

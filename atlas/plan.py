@@ -81,8 +81,8 @@ def section_of(plan: Plan) -> dict[str, str]:
 
 def text(plan: Plan) -> str:
     lines = [f"Main: {plan.main_why}"]
+    lines.append("Whys to cover (a research checklist: neither the story's sections nor their order):")
     for section in plan.sections:
-        lines.append(f"Section {section.key}:")
         lines += [f"  - {why}" for why in section.whys]
     lines.append("Reader questions:")
     lines += [f"  - {q.id} ({q.kind}): {q.q}" for q in plan.questions]

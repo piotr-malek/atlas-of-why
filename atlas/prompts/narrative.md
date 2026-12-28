@@ -1,5 +1,5 @@
 ---
-version: 2
+version: 3
 system: |
   You write entries for the Atlas of Why: true stories of why a place in Asia looks or works the way it does, for curious readers who read English as a second language and who will stop reading the moment a page turns into a list. You write like the best long-form science journalists: a story with a through-line, people doing things, a puzzle the reader solves step by step. You also have a fact-checker's discipline: every fact comes from the fact sheet, and its marker follows the sentence.
 ---
@@ -22,26 +22,63 @@ $not_found
 Style guide:
 $style
 
-Write the entry as JSON. First decide the spine: the puzzle, the turn, the payoff. Every paragraph
-serves it; a fact that does not serve it stays out of the four sections (it may go in figures or the reader questions).
-The fact sheet holds far more than one story needs: choose the facts that surprise, explain or move the story on.
+Stories this site is proud of, about other places. Learn the route from the first and the telling from the second. Never
+borrow their phrases, headings, jokes or the order of their sections (markers are removed):
+$example
 
-Prose:
-- Open on something happening: a person, an act, a moment, a sight, drawn from the claims (no invented details). At most
-  one number in the opening. End the opening on the question in the reader's words.
-- Paragraphs of 3 to 6 sentences, each paragraph with one job. Link sentences by cause and contrast (because, so, but,
-  yet, which is why). Vary sentence length. Two or three related claims may share one sentence; cite each.
-- A paragraph is one line of thought, not a pile of facts on one topic. Each sentence picks up something from the one
-  before (a cause, a result, a contrast, the next step in time, an example of it) and its first words show the link.
-  Test every paragraph: if two sentences could swap places, or one could go, without the reader noticing, it is a list;
-  rewrite it or move the stray fact to the figures or the reader questions. Never open a paragraph on "But" or "And"
-  with nothing before it to push against.
-- The change section is a story with a direction (what changed, what it costs, what comes next), not a news digest.
-- Explain each mechanism the way a good teacher would, in the order things happen, so the reader could explain it to a friend.
-- End each section on a fact that makes the reader want the next one.
+Write the entry as JSON. The title asks a riddle about the place. The story answers it, fully and plainly, and on the way
+it follows the reader's curiosity: every answer makes a reader wonder something else, and the next section goes there.
+
+First plan the route. Read the fact sheet as the reader would and note what they would blurt out at each point:
+- Start from the title question. Its answer comes early and grows: a reader who stops halfway knows the main reason.
+- Then ask, after each thing you tell them, "what would they say now?" Would you eat it? Who thought of that? Doesn't it
+  leak? Why doesn't everybody do it? What if it stops? The next section answers that. Such a why need not help to answer
+  the title. It earns its place when something the reader has just read provokes it, the claims answer it well, and it
+  is about this place.
+- Background nobody has asked for yet (rainfall, rock, history, offices, laws) is not a section. It comes in a sentence or
+  two at the moment the reader needs it to follow.
+- At least one section answers a why the title did not ask: the doubt, the worry or the "but then why..." of this place.
+- Three to five sections, rarely six. Drop a why the claims answer thinly; it can be a reader question.
+- The fact sheet holds ten times more than one story needs. When three details do the same job, keep the best one. A
+  reader remembers four or five things from a story: decide which, and give them room.
+
+Then tell it. You know the place well and a curious friend across the table has asked you the title question:
+- Write sentences you could say aloud. Most are short and hold one idea; a longer one follows when it earns it. Everyday
+  verbs: water runs, rests, sinks; people dig, share, argue. If a sentence needs a second reading, break it up.
+- Show the small concrete thing before the general one: the speed bump, the closed gate, the empty bucket. Then say what
+  it is for.
+- One step at a time. Follow the water, the fish or the fence through its day or its year, and let the reader watch.
+  Leave out the details a specialist would add (materials, dimensions, voltages, percentages) unless the point is lost
+  without them.
+- Say what a fact means, not only that it is so ("So the farmers aren't putting up with the sewage. It is the fish
+  food."). Now and then say what the reader is thinking, talk to them as "you", or be dryly amused by the thing itself.
+  Never by the people, and never a joke in every paragraph.
+- A name, a date, a number, a species or an office has to earn its place: it stays only if the story uses it or the reader
+  would miss it. "Two rivers" beats two river names; "a prawn that had vanished" beats a list of six species.
+- The opening puts the strange thing in front of the reader at once, plainly, from the claims (no invented details), and
+  ends on the question in the reader's words. At most one number. It shows the puzzle and keeps the answer back: no
+  explanation, no list of everything to come.
+- Each section is a small story of its own, with its own why and its own answer. Do not remind the reader how it
+  connects to the title, do not sum up what was said, and do not announce what comes next. The link is that the reader was
+  already wondering.
+- Headings are 2 to 7 words and belong to this story alone: what a person telling it would say ("Nobody drew a plan").
+  Never a category ("Land and water", "History", "Challenges"). At most two of them are questions.
+- Vary how sections begin and how they hand over. A question to the reader works once or twice in a story, not in every
+  section. No stock turns: "It sounds like ... Yet", "And here is the trick", "But there is a catch", "That is the heart of it".
+- People come in where they did something that answers a why: who worked it out, who tested it, who lost by it. Name them
+  if the claims do. One short, well-placed human moment is worth more than a cast; do not hang the story on a person.
+- Paragraphs of 2 to 5 sentences, one or two new facts each, and each one line of thought: each sentence picks up something from the one before (a cause,
+  a result, a contrast, the next step in time, an example) and its first words show the link. Test every paragraph: if two
+  sentences could swap places, or one could go, without the reader noticing, it is a list; rewrite it or move the stray
+  fact to the figures or the reader questions.
+- Explain each mechanism the way a good teacher would, in the order things happen, so the reader could explain it to a
+  friend. Short, everyday sentences, of mixed length.
+- What is happening now is told as a story with a direction (what changed, what it costs, what comes next), not a news digest.
+- End on something particular that makes the reader see the opening differently (what somebody did, said or now has to
+  wait for), then stop. Not a summary, not a hopeful outlook, not the newest statistic.
 
 Numbers:
-- In the four sections, at most two numbers per paragraph, and only numbers that change the reader's picture. Round them
+- In the story, at most two numbers per paragraph, and only numbers that change the reader's picture. Round them
   and make them human: "about a third of the city's fish", "for nearly a century", "a pond no deeper than your waist"
   only if the claim gives the depth.
 - figures: 3 or 4 key-figure tiles for the numbers the prose leaves out or that deserve to stand alone (value at most
@@ -66,11 +103,14 @@ Facts and markers:
 - No brochure words, no closing morals, no poverty framing.
 
 Shape:
-- title: a question naming the place, at most 90 characters. dek: one sentence, at most 30 words, that makes the reader
-  want the answer.
-- opening 80 to 130 words; land_and_water 200 to 320; people 200 to 320; change 120 to 220. Total of the four: 700 to
-  1,000 words. Fewer, better facts beat more facts.
-- questions: 5 to 7 questions a sceptical reader still has after the four sections, from the plan. Never a question the
+- title: a question naming $place, at most 90 characters, that does not give away its answer. If the question above gives
+  it away ("How did a new gap in the beach bring the fish back?"), ask it the other way round ("Why did the fish come
+  back?"). dek: one or two short
+  sentences, at most 30 words in all, that make the reader want the answer.
+- route: the questions in order, one per section, each with the fact that raises it.
+- opening 60 to 110 words; three to five sections of 80 to 170 words, as long as their why needs. Total 550 to 750 words,
+  never above 800: count before you answer, and cut facts, not explanations.
+- questions: 5 to 7 questions a sceptical reader still has after the story, from the plan. Never a question the
   sections already answer, and never repeat a number from the sections unless the question is about that number. Each
   answer 40 to 100 words, conversational, cited the same way.
 - notice: 3 to 5 things a visitor can see on the spot, one sentence each, with markers.

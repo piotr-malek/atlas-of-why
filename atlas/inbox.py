@@ -48,8 +48,9 @@ def items(results: list[dict], approved: set[str] | None, written: dict) -> list
 
 
 def rewrite(results: list[dict], approved: set[str] | None) -> bool:
-    """A live story with more new sentences than old ones: read whole, not sentence by sentence."""
-    return approved is not None and sum(r["key"] not in approved for r in results) > len(results) / 2
+    """A live story whose sections hold more new sentences than old ones: read whole, not sentence by sentence."""
+    told = [r for r in results if not r["section"].startswith("Visit") and r["section"] != "Questions readers ask"]
+    return approved is not None and sum(r["key"] not in approved for r in told) > len(told) / 2
 
 
 def accepted(results: list[dict], written: dict) -> list[dict]:

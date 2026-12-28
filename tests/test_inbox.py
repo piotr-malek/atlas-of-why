@@ -19,6 +19,8 @@ def test_items_live_story_adds_new_sentences():
 def test_rewrite_needs_more_new_sentences_than_old():
     results = [r("a", "supported"), r("b", "supported"), r("c", "partly")]
     assert inbox.rewrite(results, {"a"})
+    carried = [r(k, "supported") | {"section": "Questions readers ask"} for k in "defg"]
+    assert inbox.rewrite(results + carried, {"a", "d", "e", "f", "g"})
     assert not inbox.rewrite(results, {"a", "b"})
     assert not inbox.rewrite(results, None)
 

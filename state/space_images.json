@@ -5,6 +5,13 @@
   "datetime": "2026-12-23T05:26:22.089000+00:00",
   "water_fraction": 0.4095
  },
+ "alburquerque": {
+  "file": "alburquerque_20261226.webp",
+  "scene_id": "S2C_51PXL_20261226_0_L2A",
+  "datetime": "2026-12-26T02:15:01.960000+00:00",
+  "water_fraction": 0.3756,
+  "photo_only": false
+ },
  "araihazar": {
   "file": "araihazar_20261226.webp",
   "scene_id": "S2B_45QZG_20261226_0_L2A",
@@ -31,6 +38,13 @@
   "scene_id": "S2C_42QWM_20261225_0_L2A",
   "datetime": "2026-12-25T06:02:35.291000+00:00",
   "water_fraction": 0.0,
+  "photo_only": true
+ },
+ "batad": {
+  "file": "batad_20260925.webp",
+  "scene_id": "S2A_51QTU_20260925_0_L2A",
+  "datetime": "2026-09-25T02:33:21.913000+00:00",
+  "water_fraction": 0.0002,
   "photo_only": true
  },
  "batur": {
@@ -80,6 +94,13 @@
   "water_fraction": 0.016,
   "photo_only": true
  },
+ "dong-van": {
+  "file": "dong-van_20261128.webp",
+  "scene_id": "S2B_48QWL_20261128_0_L2A",
+  "datetime": "2026-11-28T03:41:50.125000+00:00",
+  "water_fraction": 0.0004,
+  "photo_only": true
+ },
  "galgamuwa": {
   "file": "galgamuwa_20261006.webp",
   "scene_id": "S2B_44NMP_20261006_0_L2A",
@@ -94,10 +115,10 @@
   "water_fraction": 0.1313
  },
  "hulhumale": {
-  "file": "hulhumale_20261116.webp",
-  "scene_id": "S2C_43NCE_20261116_0_L2A",
-  "datetime": "2026-11-16T05:37:51.566000+00:00",
-  "water_fraction": 0.7601,
+  "file": "hulhumale_20261226.webp",
+  "scene_id": "S2C_43NCE_20261226_0_L2A",
+  "datetime": "2026-12-26T05:37:54.522000+00:00",
+  "water_fraction": 0.7812,
   "photo_only": true
  },
  "ihavandhoo": {
@@ -114,16 +135,17 @@
   "photo_only": true
  },
  "inle-lake": {
-  "file": "inle-lake_20261217.webp",
-  "scene_id": "S2B_46QHH_20261217_0_L2A",
-  "datetime": "2026-12-17T04:12:50.629000+00:00",
-  "water_fraction": 0.7682
+  "file": "inle-lake_20261227.webp",
+  "scene_id": "S2B_46QHH_20261227_0_L2A",
+  "datetime": "2026-12-27T04:12:51.533000+00:00",
+  "water_fraction": 0.77,
+  "photo_only": false
  },
  "jaisalmer": {
-  "file": "jaisalmer_20261225.webp",
-  "scene_id": "S2C_42RXQ_20261225_0_L2A",
-  "datetime": "2026-12-25T06:01:48.460000+00:00",
-  "water_fraction": 0.0016,
+  "file": "jaisalmer_20261227.webp",
+  "scene_id": "S2A_42RXQ_20261227_0_L2A",
+  "datetime": "2026-12-27T06:01:45.470000+00:00",
+  "water_fraction": 0.0015,
   "photo_only": true
  },
  "kalapara": {
@@ -160,10 +182,11 @@
   "photo_only": true
  },
  "kumbalangi": {
-  "file": "kumbalangi_20261223.webp",
-  "scene_id": "S2C_43PFL_20261223_0_L2A",
-  "datetime": "2026-12-23T05:26:22.089000+00:00",
-  "water_fraction": 0.6023
+  "file": "kumbalangi_20261226.webp",
+  "scene_id": "S2C_43PFL_20261226_0_L2A",
+  "datetime": "2026-12-26T05:36:16.963000+00:00",
+  "water_fraction": 0.5915,
+  "photo_only": false
  },
  "kuttanad": {
   "file": "kuttanad_20261223.webp",
@@ -172,10 +195,10 @@
   "water_fraction": 0.066
  },
  "mae-ngao": {
-  "file": "mae-ngao_20261224.webp",
-  "scene_id": "S2A_47QLV_20261224_2_L2A",
-  "datetime": "2026-12-24T04:13:26.788000+00:00",
-  "water_fraction": 0.0013,
+  "file": "mae-ngao_20261227.webp",
+  "scene_id": "S2B_47QLV_20261227_0_L2A",
+  "datetime": "2026-12-27T04:13:30.276000+00:00",
+  "water_fraction": 0.0021,
   "photo_only": true
  },
  "majuli": {
@@ -191,10 +214,10 @@
   "water_fraction": 0.0965
  },
  "meedhoo": {
-  "file": "meedhoo_20261221.webp",
-  "scene_id": "S2B_43NBG_20261221_0_L2A",
-  "datetime": "2026-12-21T05:37:28.683000+00:00",
-  "water_fraction": 0.9804,
+  "file": "meedhoo_20261226.webp",
+  "scene_id": "S2C_43NBG_20261226_0_L2A",
+  "datetime": "2026-12-26T05:37:28.367000+00:00",
+  "water_fraction": 0.9748,
   "photo_only": true
  },
  "mingun": {
@@ -276,6 +299,13 @@
   "water_fraction": 0.095,
   "photo_only": false
  },
+ "sabtang": {
+  "file": "sabtang_20261112.webp",
+  "scene_id": "S2C_51QUC_20261112_0_L2A",
+  "datetime": "2026-11-12T02:32:04.240000+00:00",
+  "water_fraction": 0.4646,
+  "photo_only": false
+ },
  "salt-lake": {
   "file": "salt-lake_20261224.webp",
   "scene_id": "S2C_45QXE_20261224_0_L2A",
@@ -352,6 +382,13 @@
   "datetime": "2026-12-26T04:41:45.392000+00:00",
   "water_fraction": 0.722,
   "photo_only": false
+ },
+ "tmatboey": {
+  "file": "tmatboey_20261225.webp",
+  "scene_id": "S2A_48PVA_20261225_1_L2A",
+  "datetime": "2026-12-25T03:44:13.913000+00:00",
+  "water_fraction": 0.0,
+  "photo_only": true
  },
  "ziro": {
   "file": "ziro_20261223.webp",

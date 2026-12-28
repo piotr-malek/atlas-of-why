@@ -33,6 +33,13 @@
   "water_fraction": 0.013,
   "photo_only": true
  },
+ "banda": {
+  "file": "banda_20261222.webp",
+  "scene_id": "S2B_52MEV_20261222_0_L2A",
+  "datetime": "2026-12-22T01:48:51.157000+00:00",
+  "water_fraction": 0.721,
+  "photo_only": false
+ },
  "banni": {
   "file": "banni_20261225.webp",
   "scene_id": "S2C_42QWM_20261225_0_L2A",
@@ -403,6 +410,13 @@
   "datetime": "2026-12-25T03:44:13.913000+00:00",
   "water_fraction": 0.0,
   "photo_only": true
+ },
+ "tri-ton": {
+  "file": "tri-ton_20261225.webp",
+  "scene_id": "S2B_48PVS_20261225_0_L2A",
+  "datetime": "2026-12-25T03:35:20.519000+00:00",
+  "water_fraction": 0.0326,
+  "photo_only": false
  },
  "ziro": {
   "file": "ziro_20261223.webp",

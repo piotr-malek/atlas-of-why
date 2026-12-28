@@ -1478,19 +1478,12 @@
     "license": "CC BY 2.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:This_shot_was_taken_at_Zazhe,_Lekromi_Village,_4km_from_Pfutsero._(6328143307).jpg"
    },
-   "people": {
+   "change": {
     "src": "photos/kikruma-people.jpg",
     "alt": "Two people in the woven festival clothes of the Chakhesang, the people of this district, December 2024",
     "credit": "JyotiPN",
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:A_Chakhesang_Naga_couple.jpg"
-   },
-   "change": {
-    "src": "photos/kikruma-change.jpg",
-    "alt": "The still water of Shilloi lake between hills, elsewhere in Phek district, April 2007",
-    "credit": "Murari521",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Shilloi_lake_Phek_Nagaland.jpg"
    }
   }
  },

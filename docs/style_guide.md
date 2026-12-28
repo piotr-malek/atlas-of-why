@@ -1,6 +1,6 @@
 # Style guide (v6)
 
-Learned from the three gold entries (Salt Lake, Kuttanad, Sri Lanka tanks), the first pipeline drafts and Piotr's reviews of the Salt Lake story (2026-12-17: it left a reader with more questions than answers; 2026-12-18: the sentence-by-sentence copies read as lists of facts and lost the reader; the narrative copy was "excellent"; 2026-12-23: paragraphs in the Hulhumalé Change section still read like bullet points: fluent paragraphs throughout).
+Learned from the three gold entries (Salt Lake, Kuttanad, Sri Lanka tanks), the first pipeline drafts and Piotr's reviews of the Salt Lake story (2026-12-17: it left a reader with more questions than answers; 2026-12-18: the sentence-by-sentence copies read as lists of facts and lost the reader; the narrative copy read better, but is no quality bar (2026-12-28); 2026-12-23: paragraphs in the Hulhumalé Change section still read like bullet points: fluent paragraphs throughout).
 
 The promise: a reader finds every answer on the page and never needs to search elsewhere. Where no source answers, the page says so.
 

@@ -319,3 +319,60 @@ points:
     country: NP
     pin: {lat: 29.170, lon: 83.970}
     aoi_km: 5
+  - id: alburquerque
+    name: Alburquerque, Bohol
+    country: PH
+    pin: {lat: 9.610, lon: 123.955}
+    aoi_km: 5
+    water: true
+  - id: batad
+    name: Batad, Ifugao
+    country: PH
+    pin: {lat: 16.934, lon: 121.136}
+    aoi_km: 5
+  - id: sabtang
+    name: Sabtang, Batanes
+    country: PH
+    pin: {lat: 20.285, lon: 121.872}
+    aoi_km: 5
+    water: true
+  - id: kapatcol
+    name: Kapatcol, Raja Ampat
+    country: ID
+    pin: {lat: -2.052, lon: 130.173}
+    aoi_km: 5
+    water: true
+  - id: dong-van
+    name: Dong Van, Ha Giang
+    country: VN
+    pin: {lat: 23.278, lon: 105.362}
+    aoi_km: 5
+  - id: ca-mau
+    name: Ngoc Hien, Ca Mau
+    country: VN
+    pin: {lat: 8.667, lon: 105.000}
+    aoi_km: 5
+    water: true
+  - id: tri-ton
+    name: Tri Ton, An Giang
+    country: VN
+    pin: {lat: 10.428, lon: 104.858}
+    aoi_km: 5
+    water: true
+  - id: tmatboey
+    name: Tmatboey, Preah Vihear
+    country: KH
+    pin: {lat: 13.970, lon: 104.883}
+    aoi_km: 5
+  - id: banda
+    name: Lonthoir, Banda Islands
+    country: ID
+    pin: {lat: -4.549, lon: 129.880}
+    aoi_km: 5
+    water: true
+  - id: agusan
+    name: Lake Panlabuhan, Agusan Marsh
+    country: PH
+    pin: {lat: 8.222, lon: 125.888}
+    aoi_km: 5
+    water: true

@@ -1954,5 +1954,290 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:ACAP_Upper_Mustang_Surkhang.jpg"
    }
   }
+ },
+ "alburquerque": {
+  "hero": {
+   "src": "photos/alburquerque.jpg",
+   "alt": "A hand holding a white dome of salt in its broken brown clay pot, from Alburquerque, June 2021",
+   "credit": "Lokalpedia",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Asin_Tibuok,_an_artisanal_salt_from_Alburquerque,_Bohol.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/alburquerque-land-and-water.jpg",
+    "alt": "A heap of dry coconut husks, photographed in Tamil Nadu, India, February 2015",
+    "credit": "Yercaud-elango",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Coconut_husks-1-veerapandy-coimbatore-India.jpg"
+   },
+   "change": {
+    "src": "photos/alburquerque-change.jpg",
+    "alt": "Small shops along the main road in Alburquerque, April 2009",
+    "credit": "P199",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alburquerque_Bohol.jpg"
+   }
+  }
+ },
+ "batad": {
+  "hero": {
+   "src": "photos/batad.jpg",
+   "alt": "Green rice terraces curving around the village of Batad after rain, June 2012",
+   "credit": "Cid Jacobo",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Batad_Rice_Terraces_after_the_rain.JPG"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/batad-land-and-water.jpg",
+    "alt": "Flooded fields behind stone walls in Batad, November 2022",
+    "credit": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Batad_Rice_Terraces_paddies_02_(Banaue,_Ifugao;_11-26-2022).jpg"
+   },
+   "people": {
+    "src": "photos/batad-people.jpg",
+    "alt": "A woman planting rice in a flooded terrace in Batad, March 2017",
+    "credit": "Lawrence Ruiz",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ifugao_Woman_Planting_Rice.jpg"
+   },
+   "change": {
+    "src": "photos/batad-change.jpg",
+    "alt": "Wet, empty fields on the slope at Batad, November 2022, three years before the landslide",
+    "credit": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Batad_Rice_Terraces_left_wet_paddies_(Banaue,_Ifugao;_11-26-2022).jpg"
+   }
+  }
+ },
+ "sabtang": {
+  "hero": {
+   "src": "photos/sabtang.jpg",
+   "alt": "A person in a vakul headdress between stone houses with grass roofs in Chavayan, March 2020",
+   "credit": "EMMAN A. FORONDA",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Batanes_Chavayan_Village.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/sabtang-land-and-water.jpg",
+    "alt": "Stone houses with nets over their grass roofs in Savidug on Sabtang, April 2018",
+    "credit": "Greenthumb331",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ivatan_House.jpg"
+   },
+   "people": {
+    "src": "photos/sabtang-people.jpg",
+    "alt": "A person in a vakul headdress with a basket at the window of a stone house in Savidug, March 2023",
+    "credit": "CharMel Creations",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Savidug_Stone_Houses.jpg"
+   },
+   "change": {
+    "src": "photos/sabtang-change.jpg",
+    "alt": "Tall stone walls in Chavayan, June 2025",
+    "credit": "Jsinglador",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:THE_CHAVAYAN_STONE_HOUSE_VILLAGE_OF_BATANES.jpg"
+   }
+  }
+ },
+ "dong-van": {
+  "hero": {
+   "src": "photos/dong-van.jpg",
+   "alt": "Young maize between dark limestone rocks on the plateau in Ha Giang, April 2011",
+   "credit": "Hoangvantoanajc",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tr%E1%BB%93ng_ng%C3%B4_%E1%BB%9F_H%C3%A0_Giang.JPG"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/dong-van-land-and-water.jpg",
+    "alt": "Sharp grey limestone rocks in front of green mountains at Dong Van, December 2022",
+    "credit": "NKSTTSSHNVN",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A3i_%C4%91%C3%A1_m%E1%BA%B7t_tr%C4%83ng_%C4%90%E1%BB%93ng_V%C4%83n_-_NKS.jpg"
+   },
+   "people": {
+    "src": "photos/dong-van-people.jpg",
+    "alt": "A person working on a steep, stony slope above a valley in Dong Van, April 2023",
+    "credit": "Benjamin Smith",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%93ng_V%C4%83n,_Vietnam_-_6.jpg"
+   },
+   "change": {
+    "src": "photos/dong-van-change.jpg",
+    "alt": "A person in a red skirt filling a sack on a field in Dong Van, April 2023",
+    "credit": "Benjamin Smith",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%93ng_V%C4%83n,_Vietnam_-_8.jpg"
+   }
+  }
+ },
+ "kapatcol": {
+  "hero": {
+   "src": "photos/kapatcol.jpg",
+   "alt": "Wooden houses on stilts over the sea at Fafanlap, another village on Misool, November 2017",
+   "credit": "Lefaan",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fafanlap_Village.jpg"
+  },
+  "sections": {
+   "people": {
+    "src": "photos/kapatcol-people.jpg",
+    "alt": "People in bark and cloth dress on a beach at the opening of a sasi in Malaumkarta, elsewhere in Southwest Papua, September 2016",
+    "credit": "Loka Pengelolaan Sumberdaya Pesisir dan laut (PSPL) Sorong -",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Buka_Sasi_Sorong.jpg"
+   },
+   "change": {
+    "src": "photos/kapatcol-change.jpg",
+    "alt": "A child doing a handstand in shallow water at sunset in Limalas on Misool, September 2015",
+    "credit": "Nugroho Arif Prabowo",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Misool-Raja_Ampat.jpg"
+   }
+  }
+ },
+ "ca-mau": {
+  "hero": {
+   "src": "photos/ca-mau.jpg",
+   "alt": "A footbridge of logs across shallow water with young mangroves at Dat Mui, Ca Mau, July 2024",
+   "credit": "Alphama",
+   "license": "CC BY 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mudflats_in_Dat_Mui.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/ca-mau-land-and-water.jpg",
+    "alt": "Dense mangrove forest beside brown sea water at Cape Ca Mau, seen from the air, April 2020",
+    "credit": "Colalumbu",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Muicamau.jpg"
+   },
+   "people": {
+    "src": "photos/ca-mau-people.jpg",
+    "alt": "A fence of poles beside newly planted mangroves at Dat Mui, July 2024",
+    "credit": "Alphama",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_wooden_fence_in_mudflats_in_Dat_Mui.jpg"
+   },
+   "change": {
+    "src": "photos/ca-mau-change.jpg",
+    "alt": "Arched roots of mangrove trees in the mud of a forest in Ca Mau, March 2026",
+    "credit": "Nevillenguyen310",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Intricate_prop_root_system_of_mangrove_tree_in_Ca_Mau_Vietnam.jpg"
+   }
+  }
+ },
+ "tri-ton": {
+  "hero": {
+   "src": "photos/tri-ton.jpg",
+   "alt": "Brown floodwater over the fields of An Giang in the high-water season",
+   "credit": "Đông Sơn (thảo luận)",
+   "license": "CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:M%C3%B9a_n%C6%B0%E1%BB%9Bc_n%E1%BB%95i_%E1%BB%9F_An_Giang.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/tri-ton-land-and-water.jpg",
+    "alt": "Floodwater around a village near Chau Doc in An Giang, seen from a hill, August 2007",
+    "credit": "Water Alternatives Photos",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flood_at_the_Vietnam-Cambodia_border_(27542251506).jpg"
+   },
+   "people": {
+    "src": "photos/tri-ton-people.jpg",
+    "alt": "A person holding up very long stems of floating rice in the Chao Phraya delta, Thailand, February 2023",
+    "credit": "Water Alternatives Photos",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Floating_rice,_Chao_Phraya_Delta,_Thailand_(52684642681).jpg"
+   },
+   "change": {
+    "src": "photos/tri-ton-change.jpg",
+    "alt": "A harvested rice field at Co To in Tri Ton, March 2022",
+    "credit": "Khả Vân Đại Hãn",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_rice_field,_C%C3%B4_T%C3%B4_town,_Tri_T%C3%B4n_district,_An_Giang,_Vietnam,_at_March-2022.jpg"
+   }
+  }
+ },
+ "tmatboey": {
+  "hero": {
+   "src": "photos/tmatboey.jpg",
+   "alt": "Two giant ibises on a bare branch in Preah Vihear province, March 2022",
+   "credit": "Forest Botial-Jarvis",
+   "license": "CC BY 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Pseudibis_gigantea_-_Forest_Botial-Jarvis_-_187662423.jpeg"
+  },
+  "sections": {
+   "people": {
+    "src": "photos/tmatboey-people.jpg",
+    "alt": "A smiling person holding a giant ibis in a dry forest in Cambodia, 2011",
+    "credit": "USAID U.S. Agency for International Development",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FrontLines-EGAT_2011_Environment_Photo_Contest_Top_Entry_(5842272875).jpg"
+   },
+   "change": {
+    "src": "photos/tmatboey-change.jpg",
+    "alt": "A white-shouldered ibis on a sandy river bank at Sambour, elsewhere in Cambodia, March 2023",
+    "credit": "Forest Botial-Jarvis",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pseudibis_davisoni_-_Forest_Botial-Jarvis_-_283747054.jpeg"
+   }
+  }
+ },
+ "banda": {
+  "hero": {
+   "src": "photos/banda.jpg",
+   "alt": "Two huge kenari trunks standing over smaller trees in the nutmeg garden at Lonthoir, June 2026",
+   "credit": "Zhilal Darma",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Agrowisata_Kebun_Pala_Lonthoir_04.jpg"
+  },
+  "sections": {
+   "land-and-water": {
+    "src": "photos/banda-land-and-water.jpg",
+    "alt": "The Banda Islands seen from the volcano Gunung Api, 1998",
+    "credit": "Anton Leddin",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Banda-0039.jpg"
+   },
+   "people": {
+    "src": "photos/banda-people.jpg",
+    "alt": "Open nutmeg fruits with bright red mace on a painted tray in Lonthoir, June 2026",
+    "credit": "Zhilal Darma",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Agrowisata_Kebun_Pala_Lonthoir_06.jpg"
+   },
+   "change": {
+    "src": "photos/banda-change.jpg",
+    "alt": "An old kenari tree in the nutmeg garden at Lonthoir, June 2026",
+    "credit": "Zhilal Darma",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Agrowisata_Kebun_Pala_Lonthoir_03.jpg"
+   }
+  }
+ },
+ "agusan": {
+  "hero": {
+   "src": "photos/agusan.jpg",
+   "alt": "People on a long bamboo raft and a person in a boat on the Agusan river, November 2018",
+   "credit": "Herbertkikoy",
+   "license": "CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Agusan_River_Chronicles.jpg"
+  },
+  "sections": {
+   "people": {
+    "src": "photos/agusan-people.jpg",
+    "alt": "A small wooden house on the Wawa river in Agusan del Sur, mirrored in the water, May 2013",
+    "credit": "ebany",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dwelling_beside_Wawa_R._(Agusan)_-_Flickr.jpg"
+   }
+  }
  }
 }

@@ -75,6 +75,13 @@
   "water_fraction": 0.4807,
   "photo_only": false
  },
+ "ca-mau": {
+  "file": "ca-mau_20261225.webp",
+  "scene_id": "S2B_48PVQ_20261225_0_L2A",
+  "datetime": "2026-12-25T03:35:49.773000+00:00",
+  "water_fraction": 0.2835,
+  "photo_only": false
+ },
  "chalan-beel": {
   "file": "chalan-beel_20261219.webp",
   "scene_id": "S2B_45RXH_20261219_0_L2A",
@@ -153,6 +160,13 @@
   "scene_id": "S2C_45QZE_20261221_0_L2A",
   "datetime": "2026-12-21T04:42:28.386000+00:00",
   "water_fraction": 0.0943
+ },
+ "kapatcol": {
+  "file": "kapatcol_20261217.webp",
+  "scene_id": "S2C_52MFC_20261217_0_L2A",
+  "datetime": "2026-12-17T01:48:02.709000+00:00",
+  "water_fraction": 0.4494,
+  "photo_only": false
  },
  "kasaragod": {
   "file": "kasaragod_20261221.webp",

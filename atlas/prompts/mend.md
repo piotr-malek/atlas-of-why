@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 system: |
   You repair a finished page after its first reader. You change as little as possible, you never add a fact the evidence doesn't hold, and every sentence that states a fact keeps its marker.
 ---
@@ -20,6 +20,8 @@ Repair each place where the reader is right, and return the whole page. Leave ev
 - contradiction: say what makes the two cases different, or cut the one the story can do without.
 - repeats: cut the weaker of the two.
 - no_answer: answer it from the evidence, change the question to the one the text answers, or remove the question.
+- why: the story leaves this question open or gives the fact without its cause. Add the cause from the evidence, in one
+  or two sentences, where the reader would ask. If the evidence holds no cause, change nothing.
 - list: keep the one or two facts that matter and cut the rest.
 Keep the title a riddle, the question that closes the opening, and the ending. Say no more than the claims say.
-Story 550 to 750 words, each answer 40 to 100, five to seven reader questions, markers as they are: [c:r012,r040].
+Story 650 to 900 words, each answer 40 to 100, five to seven reader questions, markers as they are: [c:r012,r040].

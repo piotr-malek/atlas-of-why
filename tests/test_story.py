@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from atlas import dig, draft, entries, llm, repair, research, verify
+from atlas import dig, draft, entries, lint, llm, repair, research, verify
 from atlas import plan as plans
 
 PLAN = plans.Plan(
@@ -84,6 +84,11 @@ def test_the_fact_sheet_groups_claims_by_the_question_they_answer(con):
 
 CHOICE = {
     "title": "Why do farmers in Kuttanad grow rice below sea level?",
+    "whys": [
+        {"why": "Why so low?", "ids": ["r001"]},
+        {"why": "Who pumps?", "ids": ["r002"]},
+        {"why": "What if it stops?", "ids": ["r002"]},
+    ],
     "route": ["Why so low?", "Who pumps?", "What if it stops?"],
     "spine": "Low land, pumps, rice.",
     "scale": "2 m below the sea (r001)",
@@ -94,8 +99,18 @@ CHOICE = {
 }
 
 
-def story_client(story: dict, told: dict, stops: list[dict] = (), mended: dict | None = None, winner=lambda p: 1):
+def story_client(
+    story: dict,
+    told: dict,
+    stops: list[dict] = (),
+    mended: dict | None = None,
+    winner=lambda p: 1,
+    grade=lambda why, prompt: "full",
+):
     def reply(prompt: str) -> dict:
+        if "from the story alone" in prompt:
+            whys = [w["why"] for w in CHOICE["whys"]]
+            return {"answers": [{"why": w, "answer": "Because.", "grade": grade(w, prompt)} for w in whys]}
         if "Decide the story, then choose." in prompt:
             return CHOICE
         if "You have already decided the story" in prompt:
@@ -147,7 +162,7 @@ def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(
     text = path.read_text()
     assert "q3: Why is the land so low?" in calls[0] and "- q1: Is the rice safe?" in calls[1]
     assert "Farmers pump the fields dry. [c:r002] Then they sow. [c:r002]" in text
-    assert len(calls) == 4 and all("Farmers pump the fields dry before sowing." in c for c in calls[:3])
+    assert len(calls) == 5 and all("Farmers pump the fields dry before sowing." in c for c in calls[:3])
     assert "dek: Told shorter." in text
     assert "spine: Low land, pumps, rice." in text
     assert (
@@ -163,17 +178,20 @@ def test_the_writer_and_the_editor_see_only_the_chosen_facts(con):
     story = kuttanad_story()
     client, calls = story_client(story, edited(story))
     draft.write_story(con, question, PLAN, client=client)
-    pick, write, tell, cold = calls
+    pick, write, tell, cold, whys = calls
     assert "Kayal means a backwater lake." in pick
     assert "Kayal means a backwater lake." not in write + tell
     assert "r999" not in write.split("The facts you chose")[1]
     assert "The ending: The pumps run (r002)" in tell and "Who pays for the pumps?" in tell
     assert "[c:" not in cold and "Who pumps at night?" in cold
+    assert "1. Why so low?" in whys and "[c:" not in whys and "Who pumps at night?" not in whys
+    assert "- Why so low? (r001)" in tell
 
 
 def test_a_choice_without_one_known_claim_stops_the_run(con):
     question = load_question(con)
-    client, _ = claude(lambda prompt: CHOICE | {"ids": ["r999"]})
+    whys = [w | {"ids": ["r999"]} for w in CHOICE["whys"]]
+    client, _ = claude(lambda prompt: CHOICE | {"ids": ["r999"], "whys": whys})
     with pytest.raises(ValueError, match="none of the chosen claim ids"):
         draft.write_story(con, question, PLAN, client=client)
 
@@ -184,8 +202,23 @@ def test_places_that_stop_the_first_reader_are_mended(con):
     stop = {"quote": "Told shorter.", "kind": "no_scale", "missing": "Shorter than what?"}
     client, calls = story_client(story, edited(story), [stop], edited(story, dek="Two metres below the sea."))
     text = draft.write_story(con, question, PLAN, client=client).read_text()
-    assert len(calls) == 5 and '- no_scale: "Told shorter." Shorter than what?' in calls[4]
+    assert len(calls) == 6 and '- no_scale: "Told shorter." Shorter than what?' in calls[5]
     assert "dek: Two metres below the sea." in text
+
+
+@pytest.mark.parametrize("repaired", [True, False])
+def test_a_why_without_its_cause_is_mended_and_what_stays_open_is_recorded(con, repaired):
+    question = load_question(con)
+    story = kuttanad_story()
+
+    def grade(why: str, prompt: str) -> str:
+        return "half" if why == "Why so low?" and not (repaired and "The mended text." in prompt) else "full"
+
+    client, calls = story_client(story, edited(story), mended=edited(story, dek="The mended text."), grade=grade)
+    text = draft.write_story(con, question, PLAN, client=client).read_text()
+    assert '- why: "Why so low?" The story gives only: Because.' in calls[5]
+    assert len(calls) == 7 and "The mended text." in text
+    assert lint.split_entry(text)[0]["whys_left"] == ([] if repaired else ["Why so low?"])
 
 
 @pytest.mark.parametrize(("new_wins", "name"), [(True, "q1.md"), (False, "q1.regenerated.md")])

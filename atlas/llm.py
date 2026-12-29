@@ -95,6 +95,9 @@ class ClaudeCode:
     def model_for(self, step: str) -> str:
         return self.claude["models"].get(step, self.claude["models"]["default"])
 
+    def effort_for(self, step: str) -> str | None:
+        return self.claude.get("effort", {}).get(step)
+
     def chat(
         self,
         model: str,
@@ -105,10 +108,13 @@ class ClaudeCode:
         temperature: float = 0,
         tools: list[str] | None = None,
         allowed: list[str] | None = None,
+        effort: str | None = None,
     ) -> dict:
         cmd = [self.claude["bin"], "-p", "--model", model, "--tools", ",".join(tools or [])]
         cmd += ["--strict-mcp-config", "--setting-sources", "", "--no-session-persistence"]
         cmd += ["--system-prompt", system, "--output-format", "json", "--json-schema", json.dumps(schema)]
+        if effort:
+            cmd += ["--effort", effort]
         if tools:
             cmd += ["--allowedTools", " ".join(allowed or tools)]
         workdir = config.ROOT / "data" / "claude"
@@ -175,6 +181,8 @@ def chat_json[T: BaseModel](
         message = user
         for attempt in range(2):
             extra = {"tools": tools, "allowed": allowed} if tools else {}
+            if isinstance(client, ClaudeCode) and (effort := client.effort_for(step)):
+                extra["effort"] = effort
             reply = client.chat(model, p.system, message, json_schema, num_ctx, client.settings["temperature"], **extra)
             prompt_tokens += reply.get("prompt_eval_count", 0)
             output_tokens += reply.get("eval_count", 0)

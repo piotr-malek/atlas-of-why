@@ -144,12 +144,13 @@ embed_batch = 16
 bin = "claude"
 env = { ASDF_NODEJS_VERSION = "22.21.1" }  # the asdf shim for claude refuses to run without a pinned Node version
 timeout_s = 3600
-models = { default = "sonnet", pick = "opus", draft = "opus", tell = "opus", cold = "opus", mend = "opus", compare_second = "opus", repair = "opus", settle = "opus", visit = "opus", read = "haiku" }
+models = { default = "sonnet", pick = "claude-opus-5-6", draft = "claude-opus-5-6", tell = "claude-opus-5-6", cold = "opus", mend = "claude-opus-5-6", compare_second = "opus", repair = "opus", settle = "opus", visit = "opus", read = "haiku" }
+effort = { pick = "xhigh", draft = "xhigh", tell = "xhigh", mend = "xhigh" }  # 5.6 at xhigh beat "opus" (5.5, no effort set) in 13 of 16 blind votes, 2026-12-29
 
 [entry]
 title_max_chars = 90
 dek_max_words = 30  # site/src/content.config.ts rejects a longer dek and the site build fails
-body_words = [500, 850]
+body_words = [500, 1000]
 sections = [3, 6]
 opening_words = [60, 120]
 section_words = [70, 200]

@@ -129,3 +129,18 @@ def test_claude_code_passes_tools_and_reports_a_full_usage_window(con):
     cmd = seen[0]["cmd"]
     assert cmd[cmd.index("--tools") + 1] == "WebSearch,Bash"
     assert cmd[cmd.index("--allowedTools") + 1] == "WebSearch Bash(fetch:*)"
+
+
+def test_the_writing_steps_ask_for_their_effort_and_the_others_do_not(con):
+    commands = []
+
+    def run(cmd, input, **kwargs):
+        commands.append(cmd)
+        out = {"is_error": False, "structured_output": {"ok": True, "word": "hi"}, "usage": {}}
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(out), stderr="")
+
+    client = llm.ClaudeCode(runner=run)
+    assert client.effort_for("draft") == "xhigh" and client.effort_for("verify") is None
+    client.chat("m", "s", "u", {}, effort=client.effort_for("draft"))
+    client.chat("m", "s", "u", {}, effort=client.effort_for("verify"))
+    assert commands[0][commands[0].index("--effort") + 1] == "xhigh" and "--effort" not in commands[1]

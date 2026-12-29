@@ -163,8 +163,14 @@ class Told(BaseModel):
     questions: list[ReaderQuestion] = Field(min_length=3, max_length=8)
 
 
+class Why(BaseModel):
+    why: str
+    ids: list[str]
+
+
 class Choice(BaseModel):
     title: str = Field(max_length=140)
+    whys: list[Why] = Field(min_length=3, max_length=10)
     route: list[str] = Field(min_length=3, max_length=6)
     spine: str
     scale: str
@@ -184,6 +190,16 @@ class ColdRead(BaseModel):
     stops: list[Stop] = Field(max_length=8)
 
 
+class Answer(BaseModel):
+    why: str
+    answer: str
+    grade: Literal["full", "half", "missing"]
+
+
+class Answers(BaseModel):
+    answers: list[Answer]
+
+
 class Verdict(BaseModel):
     winner: Literal[1, 2]
     reason: str
@@ -195,6 +211,11 @@ def page_text(page: Narrative | Told) -> str:
     return normalise_markers(
         "\n\n".join([f"# {page.title}", page.dek, page.opening, *sections, f"## {QUESTIONS}", *questions])
     )
+
+
+def story_text(page: Narrative | Told) -> str:
+    """The story alone, as a reader sees it."""
+    return plain(page_text(page)).split(f"## {QUESTIONS}")[0].strip()
 
 
 NOTE_LINK = re.compile(r"\[([^\]]+)\]\(note:[^)]*\)")
@@ -232,6 +253,26 @@ def cold_read(con, entity: str, page: str, *, refresh: bool = False, client=None
         con, llm.prompt("cold"), {"page": page}, ColdRead, step="cold", entity=entity, refresh=refresh, client=client
     )
     return read.stops
+
+
+def unanswered(
+    con, entity: str, page: str, whys: list[str], *, refresh: bool = False, client=None
+) -> list[tuple[str, Answer]]:
+    """The whys a reader who has only the story can't answer with a cause."""
+    listed = "\n".join(f"{n}. {why}" for n, why in enumerate(whys, 1))
+    read, _ = llm.chat_json(
+        con,
+        llm.prompt("whys"),
+        {"page": page, "whys": listed},
+        Answers,
+        step="whys",
+        entity=entity,
+        refresh=refresh,
+        client=client,
+    )
+    if len(read.answers) != len(whys):
+        raise ValueError(f"{entity}: {len(read.answers)} answers for {len(whys)} whys")
+    return [(why, a) for why, a in zip(whys, read.answers, strict=True) if a.grade != "full"]
 
 
 def mend(con, question: dig.Question, variables: dict, *, refresh: bool = False, client=None) -> Told:
@@ -325,7 +366,8 @@ def write_story(
     choice = pick(con, question, shared | {"sheet": sheet}, refresh=refresh, client=client)
     rows = con.execute("SELECT id FROM claim_groups WHERE question_id = ?", [question.id]).fetchall()
     known = {row[0] for row in rows}
-    chosen = [i for i in dict.fromkeys(choice.ids) if f"{question.id}:{i}" in known]
+    wanted = [*choice.ids, *(i for w in choice.whys for i in w.ids)]
+    chosen = [i for i in dict.fromkeys(wanted) if f"{question.id}:{i}" in known]
     if not chosen:
         raise ValueError(f"{question.id}: none of the chosen claim ids exist")
     evidence = verify.evidence_for(con, question.id, chosen)
@@ -352,6 +394,7 @@ def write_story(
         where
         | {
             "draft": page_text(story),
+            "whys": "\n".join(f"- {w.why} ({', '.join(w.ids)})" for w in choice.whys),
             "spine": f"{story.spine}\nThe opening's comparison: {choice.scale}\nThe ending: {choice.ending}",
             "evidence": evidence,
             "example": shared["example"],
@@ -359,15 +402,20 @@ def write_story(
         refresh=refresh,
         client=client,
     )
-    if stops := cold_read(con, question.id, plain(page_text(told)), refresh=refresh, client=client):
-        problems = "\n".join(f'- {s.kind}: "{s.quote}" {s.missing}' for s in stops)
+    whys = [w.why for w in choice.whys]
+    stops = cold_read(con, question.id, plain(page_text(told)), refresh=refresh, client=client)
+    problems = [f'- {s.kind}: "{s.quote}" {s.missing}' for s in stops]
+    left = unanswered(con, question.id, story_text(told), whys, refresh=refresh, client=client)
+    problems += [f'- why: "{why}" The story gives only: {a.answer}' for why, a in left]
+    if problems:
         told = mend(
             con,
             question,
-            where | {"draft": page_text(told), "problems": problems, "evidence": evidence},
+            where | {"draft": page_text(told), "problems": "\n".join(problems), "evidence": evidence},
             refresh=refresh,
             client=client,
         )
+        left = unanswered(con, question.id, story_text(told), whys, refresh=refresh, client=client) if left else []
 
     def cited(text: str) -> str:
         return carry_markers(normalise_markers(text))
@@ -397,6 +445,8 @@ def write_story(
         "threads": {"deeper": [], "wider": [], "upstream": [], "downstream": []},
         "spine": story.spine,
         "route": story.route,
+        "whys": whys,
+        "whys_left": [why for why, _ in left],
         "draft_run": run.run_id,
     }
     return _save(con, question, slug, point_id, render(frontmatter, entry), run.run_id, client=client)

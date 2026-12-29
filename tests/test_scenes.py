@@ -40,7 +40,8 @@ def test_scenes_are_searched_read_checked_and_kept_when_the_claims_reload(con, m
     research.load(con, "q1", [claim("The fields lie low.", [])], [])
     assert not con.execute("SELECT 1 FROM claim_groups WHERE id = 'q1:s001'").fetchone()
     gaps.reload(con, "q1")
-    assert con.execute("SELECT source_span FROM claims WHERE group_id = 'q1:s001'").fetchone()[0].startswith("A croc")
+    span = con.execute("SELECT source_span FROM claims WHERE group_id = 'q1:s001'").fetchone()[0]
+    assert span.endswith("A crocodile fell into the well at night.") and "printer" in span and len(span) < 700
     assert con.execute("SELECT 1 FROM claim_groups WHERE id = 'q1:r001'").fetchone()
 
 
@@ -66,7 +67,7 @@ def test_hand_found_scenes_keep_their_ids_and_a_wrong_quote_is_refused(con, monk
 
 def test_a_scene_keeps_the_lines_around_its_quote():
     page = "One two three. He drank it. Four five six."
-    assert quotes.around(page, "He drank it.", 6) == "three. He drank it. Four"
+    assert quotes.around(page, "He drank it.", 8) == "three. He drank it. Four"
     assert quotes.around(page, "He drank it.", 99) == page
 
 

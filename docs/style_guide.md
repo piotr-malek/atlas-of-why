@@ -1,4 +1,4 @@
-# Style guide (v7)
+# Style guide (v8)
 
 Learned from the three gold entries (Salt Lake, Kuttanad, Sri Lanka tanks), the first pipeline drafts and Piotr's reviews of the Salt Lake story (2026-12-17: it left a reader with more questions than answers; 2026-12-18: the sentence-by-sentence copies read as lists of facts and lost the reader; the narrative copy read better, but is no quality bar (2026-12-28); 2026-12-23: paragraphs in the Hulhumalé Change section still read like bullet points: fluent paragraphs throughout; 2026-12-28: he chose the riddle that wanders. The title question gets its answer, and the story also goes where the answer makes a reader curious. Texts where every section served the title felt artificial, and texts built on one person's life cannot be repeated for every place).
 
@@ -14,6 +14,9 @@ The promise: a reader finds every answer on the page and never needs to search e
 - A reader stops the moment a page turns into a list. Fewer, better facts beat more facts; the rest goes to the key figures or the reader questions, or stays out.
 - Open on the strange thing itself, plainly, in the order it happens, drawn from the claims. At most one number in the opening; keep the answer back and end on the question in the reader's words.
 - Write as someone who knows the place well and is telling a curious friend. Sentences you could say aloud, most of them short, one idea each. Show the small concrete thing first (the speed bump, the closed gate), then say what it is for, one step at a time; leave out what only a specialist would miss. Say what a fact means, not only that it is so. Now and then speak to the reader or be dryly amused by the thing itself, never by the people.
+- **Give the scale at once.** A number that means nothing alone ("seven people died") comes with the one that shows how strange it is (of 78,000 on the island, while 170,000 died in the province), in the opening if the riddle rests on it.
+- **Keep look-alikes apart.** When a page holds two events, places or tolls a reader could mix up, plain words say which one it is each time, or the lesser one goes.
+- Choose the 40 to 60 facts and the ending before writing, read the passages behind them, and write from those alone.
 - A name, a date, a number or a species stays only if the story uses it. When three details do the same job, keep the best one.
 - People come in where they did something that answers a why. One short human moment is enough; the story does not hang on a person.
 - Paragraphs of 2 to 5 sentences, each with one job. Link sentences by cause and contrast (because, so, but, yet, which is why) and vary their length. Two or three related facts may share a sentence.
@@ -59,7 +62,7 @@ The promise: a reader finds every answer on the page and never needs to search e
 - **Opening (60–120 words):** the strange thing, from cited facts, then the question in the reader's words.
 - **Three to five sections, rarely six (80–170 words each, 550–750 for the whole story):** one why each. Headings of 2 to 7 words that belong to this story alone, never a category ("Land and water", "People", "Change"); at most two are questions. Stories published before 2026-12-28 still have the old fixed sections.
 - **Key figures (3–4):** short value (at most 12 characters) and label (at most 60), with the claims behind it. Shown as tiles.
-- **Questions readers ask (5–7):** the gut questions and mechanisms the story leaves open, each answered in 40–100 cited, conversational words. Never a question the sections already answer. Shown folded on the site.
+- **Questions readers ask (5–7):** the gut questions and mechanisms the story leaves open, each answered in 40–100 cited, conversational words. They are read as closely as the story: the first words answer the question, then two or three facts, at most two numbers, and a few words on who or what is named (which kingdom, which tsunami). Never a question the sections already answer, nor one the evidence doesn't. Shown folded on the site.
 - **Open questions (up to 6):** what a reader would ask that no source answers, phrased for the reader. Shown in a box that asks readers for a source.
 - **Notice (3–5 bullets):** things a visitor can see on the spot, each one sentence with a marker.
 - **Threads:** one question each for deeper, wider, upstream, downstream.

@@ -82,9 +82,38 @@ def test_the_fact_sheet_groups_claims_by_the_question_they_answer(con):
     assert "r003" in sheet.split("context and glosses:")[1]
 
 
-def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(con):
-    question = load_question(con)
-    story = {
+CHOICE = {
+    "title": "Why do farmers in Kuttanad grow rice below sea level?",
+    "route": ["Why so low?", "Who pumps?", "What if it stops?"],
+    "spine": "Low land, pumps, rice.",
+    "scale": "2 m below the sea (r001)",
+    "people": ["Farmers pump before sowing (r002)"],
+    "ending": "The pumps run (r002)",
+    "ids": ["r001", "r002", "r999"],
+    "confusable": [],
+}
+
+
+def story_client(story: dict, told: dict, stops: list[dict] = (), mended: dict | None = None, winner=lambda p: 1):
+    def reply(prompt: str) -> dict:
+        if "Decide the story, then choose." in prompt:
+            return CHOICE
+        if "You have already decided the story" in prompt:
+            return story
+        if "The draft with its reader questions" in prompt:
+            return told
+        if "Where the first reader was stopped" in prompt:
+            return mended
+        if "VERSION 1" in prompt:
+            return {"winner": winner(prompt), "reason": "It starts better."}
+        assert "You have read the whole page once" in prompt
+        return {"stops": list(stops)}
+
+    return claude(reply)
+
+
+def kuttanad_story() -> dict:
+    return {
         "route": ["Why so low?", "Who pumps?", "What if it stops?"],
         "spine": "Low land, pumps, rice.",
         "title": "Why do farmers in Kuttanad grow rice below sea level?",
@@ -103,13 +132,22 @@ def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(
         "notice": ["Pumps on the dykes. [c:r002]"],
         "open_questions": ["Is the rice safe?"],
     }
-    told = {k: story[k] for k in ("title", "dek", "opening", "sections")} | {"dek": "Told shorter."}
-    client, calls = claude(lambda prompt: told if "The draft (each" in prompt else story)
+
+
+def edited(story: dict, **changes) -> dict:
+    questions = [{"q": q, "a": "Farmers do. [c:r002]"} for q in ("Who pays?", "Who sows?", "Who pumps at night?")]
+    return {k: story[k] for k in ("title", "dek", "opening", "sections")} | {"questions": questions} | changes
+
+
+def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(con):
+    question = load_question(con)
+    story = kuttanad_story()
+    client, calls = story_client(story, edited(story, dek="Told shorter."))
     path = draft.write_story(con, question, PLAN, client=client)
     text = path.read_text()
-    assert "q3: Why is the land so low?" in calls[0] and "- q1: Is the rice safe?" in calls[0]
+    assert "q3: Why is the land so low?" in calls[0] and "- q1: Is the rice safe?" in calls[1]
     assert "Farmers pump the fields dry. [c:r002] Then they sow. [c:r002]" in text
-    assert len(calls) == 2 and "Farmers pump the fields dry before sowing." in calls[1]
+    assert len(calls) == 4 and all("Farmers pump the fields dry before sowing." in c for c in calls[:3])
     assert "dek: Told shorter." in text
     assert "spine: Low land, pumps, rice." in text
     assert (
@@ -118,6 +156,64 @@ def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(
     assert "Land and water" not in text
     assert "value: 2 m" in text and "far too long" not in text
     assert entries.get(con, path.stem).status == "draft"
+
+
+def test_the_writer_and_the_editor_see_only_the_chosen_facts(con):
+    question = load_question(con)
+    story = kuttanad_story()
+    client, calls = story_client(story, edited(story))
+    draft.write_story(con, question, PLAN, client=client)
+    pick, write, tell, cold = calls
+    assert "Kayal means a backwater lake." in pick
+    assert "Kayal means a backwater lake." not in write + tell
+    assert "r999" not in write.split("The facts you chose")[1]
+    assert "The ending: The pumps run (r002)" in tell and "Who pays for the pumps?" in tell
+    assert "[c:" not in cold and "Who pumps at night?" in cold
+
+
+def test_a_choice_without_one_known_claim_stops_the_run(con):
+    question = load_question(con)
+    client, _ = claude(lambda prompt: CHOICE | {"ids": ["r999"]})
+    with pytest.raises(ValueError, match="none of the chosen claim ids"):
+        draft.write_story(con, question, PLAN, client=client)
+
+
+def test_places_that_stop_the_first_reader_are_mended(con):
+    question = load_question(con)
+    story = kuttanad_story()
+    stop = {"quote": "Told shorter.", "kind": "no_scale", "missing": "Shorter than what?"}
+    client, calls = story_client(story, edited(story), [stop], edited(story, dek="Two metres below the sea."))
+    text = draft.write_story(con, question, PLAN, client=client).read_text()
+    assert len(calls) == 5 and '- no_scale: "Told shorter." Shorter than what?' in calls[4]
+    assert "dek: Two metres below the sea." in text
+
+
+@pytest.mark.parametrize(("new_wins", "name"), [(True, "q1.md"), (False, "q1.regenerated.md")])
+def test_a_redraft_replaces_the_old_text_only_if_it_wins_the_comparison(con, new_wins, name):
+    question = load_question(con)
+    story = kuttanad_story()
+    client, _ = story_client(story, edited(story, dek="The old text."))
+    old = draft.write_story(con, question, PLAN, client=client)
+    prefer = "The new text." if new_wins else "The old text."
+    client, calls = story_client(
+        story,
+        edited(story, dek="The new text."),
+        winner=lambda p: 1 if prefer in p.split("VERSION 2")[0] else 2,
+    )
+    path = draft.write_story(con, question, PLAN, refresh=True, client=client)
+    assert path.name == name.replace("q1", old.stem) and "The new text." in path.read_text()
+    assert ("The old text." in old.read_text()) is not new_wins
+    assert sum("VERSION 1" in c for c in calls) == 4
+
+
+def test_a_tie_keeps_the_old_text():
+    assert not draft.wins([(True, ""), (True, ""), (False, ""), (False, "")])
+    assert draft.wins([(True, ""), (True, ""), (True, ""), (False, "")])
+
+
+def test_the_reader_sees_no_markers_and_no_note_links():
+    text = "Water [runs down](note:tank-cascades). [c:r001,r002] It rests. [c:d.x.y]\n"
+    assert draft.plain(text) == "Water runs down. It rests.\n"
 
 
 def test_repair_changes_only_the_flagged_body_sentences():

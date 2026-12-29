@@ -1,6 +1,7 @@
 import hashlib
 import re
 from pathlib import Path
+from typing import Literal
 
 import duckdb
 import yaml
@@ -96,7 +97,9 @@ def _slug_for(con: duckdb.DuckDBPyConnection, question: dig.Question, point_id, 
     return slug or next(s for s in (point_id, question.id) if s and owners.get(s, question.id) == question.id)
 
 
-def _save(con: duckdb.DuckDBPyConnection, question: dig.Question, slug: str, point_id, text: str, run_id) -> Path:
+def _save(
+    con: duckdb.DuckDBPyConnection, question: dig.Question, slug: str, point_id, text: str, run_id, client=None
+) -> Path:
     path = entry_path(slug)
     path.parent.mkdir(parents=True, exist_ok=True)
     recorded = con.execute("SELECT content_hash, path FROM entries WHERE slug = ?", [slug]).fetchone()
@@ -104,6 +107,10 @@ def _save(con: duckdb.DuckDBPyConnection, question: dig.Question, slug: str, poi
         path.rename(path.with_name(f"{slug}.previous.md"))
     elif path.exists() and content_hash(path.read_text()) != (recorded[0] if recorded else None):
         path = path.with_name(f"{slug}.regenerated.md")
+    elif path.exists() and path.read_text() != text:
+        votes = compare(con, slug, question.place, plain_entry(path.read_text()), plain_entry(text), client=client)
+        if not wins(votes):
+            path = path.with_name(f"{slug}.regenerated.md")
     path.write_text(text)
     if path.name == f"{slug}.md":
         previous = con.execute("SELECT question_id, status FROM entries WHERE slug = ?", [slug]).fetchone()
@@ -153,44 +160,108 @@ class Told(BaseModel):
     dek: str
     opening: str
     sections: list[StorySection] = Field(min_length=3, max_length=6)
+    questions: list[ReaderQuestion] = Field(min_length=3, max_length=8)
 
 
-def story_text(title: str, dek: str, opening: str, sections: list[StorySection]) -> str:
-    return "\n\n".join([f"# {title}", dek, opening, *(f"## {s.heading}\n\n{s.text}" for s in sections)])
+class Choice(BaseModel):
+    title: str = Field(max_length=140)
+    route: list[str] = Field(min_length=3, max_length=6)
+    spine: str
+    scale: str
+    people: list[str]
+    ending: str
+    ids: list[str] = Field(min_length=1, max_length=80)
+    confusable: list[str]
 
 
-def tell(
-    con: duckdb.DuckDBPyConnection,
-    question: dig.Question,
-    story: Narrative,
-    country: str,
-    *,
-    refresh: bool = False,
-    client=None,
-) -> Told:
-    """The editor's pass: the same story, shorter and told aloud, from the claims the draft already uses."""
-    from atlas import verify
+class Stop(BaseModel):
+    quote: str
+    kind: Literal["lost", "no_scale", "contradiction", "repeats", "no_answer", "list"]
+    missing: str
 
-    text = normalise_markers(story_text(story.title, story.dek, story.opening, story.sections))
-    answers = normalise_markers(" ".join(x.a for x in story.questions))
-    refs = list(dict.fromkeys(lint.markers(text) + lint.markers(answers)))
+
+class ColdRead(BaseModel):
+    stops: list[Stop] = Field(max_length=8)
+
+
+class Verdict(BaseModel):
+    winner: Literal[1, 2]
+    reason: str
+
+
+def page_text(page: Narrative | Told) -> str:
+    sections = [f"## {s.heading}\n\n{s.text}" for s in page.sections]
+    questions = [f"**{x.q.strip()}** {x.a.strip()}" for x in page.questions]
+    return normalise_markers(
+        "\n\n".join([f"# {page.title}", page.dek, page.opening, *sections, f"## {QUESTIONS}", *questions])
+    )
+
+
+NOTE_LINK = re.compile(r"\[([^\]]+)\]\(note:[^)]*\)")
+
+
+def plain(text: str) -> str:
+    """The page as a reader sees it: no claim markers, no note links."""
+    return NOTE_LINK.sub(r"\1", re.sub(r"[ \t]*" + lint.MARKER.pattern, "", text))
+
+
+def plain_entry(text: str) -> str:
+    front, body = lint.split_entry(text)
+    return plain(f"# {front['title']}\n\n{front.get('dek') or ''}\n\n{body.strip()}")
+
+
+def pick(con, question: dig.Question, variables: dict, *, refresh: bool = False, client=None) -> Choice:
+    """The story is decided and its facts are chosen before a word is written."""
+    choice, _ = llm.chat_json(
+        con, llm.prompt("pick"), variables, Choice, step="pick", entity=question.id, refresh=refresh, client=client
+    )
+    return choice
+
+
+def tell(con, question: dig.Question, variables: dict, *, refresh: bool = False, client=None) -> Told:
+    """The editor's pass over the whole page, reader questions included."""
     told, _ = llm.chat_json(
-        con,
-        llm.prompt("tell"),
-        {
-            "place": question.place,
-            "country": country,
-            "draft": text,
-            "evidence": verify.evidence_for(con, question.id, refs),
-            "example": example_story(),
-        },
-        Told,
-        step="tell",
-        entity=question.id,
-        refresh=refresh,
-        client=client,
+        con, llm.prompt("tell"), variables, Told, step="tell", entity=question.id, refresh=refresh, client=client
     )
     return told
+
+
+def cold_read(con, entity: str, page: str, *, refresh: bool = False, client=None) -> list[Stop]:
+    """Where a first-time reader is stopped. The page comes without markers, as the site shows it."""
+    read, _ = llm.chat_json(
+        con, llm.prompt("cold"), {"page": page}, ColdRead, step="cold", entity=entity, refresh=refresh, client=client
+    )
+    return read.stops
+
+
+def mend(con, question: dig.Question, variables: dict, *, refresh: bool = False, client=None) -> Told:
+    mended, _ = llm.chat_json(
+        con, llm.prompt("mend"), variables, Told, step="mend", entity=question.id, refresh=refresh, client=client
+    )
+    return mended
+
+
+def compare(con, entity: str, place: str, old: str, new: str, *, client=None) -> list[tuple[bool, str]]:
+    """Two models read both pages in both orders; each vote says whether the new page won, and why."""
+    votes = []
+    for step in ("compare", "compare_second"):
+        for new_first in (False, True):
+            one, two = (new, old) if new_first else (old, new)
+            verdict, _ = llm.chat_json(
+                con,
+                llm.prompt("compare"),
+                {"place": place, "one": one, "two": two},
+                Verdict,
+                step=step,
+                entity=entity,
+                client=client,
+            )
+            votes.append(((verdict.winner == 1) == new_first, verdict.reason))
+    return votes
+
+
+def wins(votes: list[tuple[bool, str]]) -> bool:
+    return sum(won for won, _ in votes) * 2 > len(votes)
 
 
 def fact_sheet(
@@ -236,27 +307,37 @@ def write_story(
     client=None,
 ) -> Path:
     from atlas import plan as plans
+    from atlas import verify
 
     point_id = point_for(question)
     slug = _slug_for(con, question, point_id, slug, take_over_draft)
     countries = {c.iso2: c.name for c in config.scope().countries}
     ids = plans.question_ids(story_plan)
     sheet, not_found = fact_sheet(con, question.id, ids)
-    country = countries.get(question.country, question.country)
-    facts = facts_for(con, point_id)
+    where = {"place": question.place, "country": countries.get(question.country, question.country)}
+    facts = {fact_marker(fid): text for fid, text in facts_for(con, point_id)}
+    shared = where | {
+        "question": question.text,
+        "plan": plans.text(story_plan),
+        "facts": "\n".join(f"- [c:{marker}] {text}" for marker, text in facts.items()) or "- (none)",
+        "example": example_story(),
+    }
+    choice = pick(con, question, shared | {"sheet": sheet}, refresh=refresh, client=client)
+    rows = con.execute("SELECT id FROM claim_groups WHERE question_id = ?", [question.id]).fetchall()
+    known = {row[0] for row in rows}
+    chosen = [i for i in dict.fromkeys(choice.ids) if f"{question.id}:{i}" in known]
+    if not chosen:
+        raise ValueError(f"{question.id}: none of the chosen claim ids exist")
+    evidence = verify.evidence_for(con, question.id, chosen)
     story, run = llm.chat_json(
         con,
         llm.prompt("narrative"),
-        {
-            "question": question.text,
-            "place": question.place,
-            "country": country,
-            "plan": plans.text(story_plan),
-            "sheet": sheet,
-            "facts": "\n".join(f"- [c:{fact_marker(fid)}] {text}" for fid, text in facts) or "- (none)",
+        shared
+        | {
+            "choice": yaml.safe_dump(choice.model_dump(exclude={"ids"}), sort_keys=False, allow_unicode=True),
+            "evidence": evidence,
             "not_found": "\n".join(f"- {i}: {ids[i]}" for i in not_found) or "- (none)",
             "style": style_guide(),
-            "example": example_story(),
         },
         Narrative,
         step="draft",
@@ -264,7 +345,29 @@ def write_story(
         refresh=refresh,
         client=client,
     )
-    told = tell(con, question, story, country, refresh=refresh, client=client)
+    evidence += "".join(f"\n[{marker}] dataset: {text}" for marker, text in facts.items())
+    told = tell(
+        con,
+        question,
+        where
+        | {
+            "draft": page_text(story),
+            "spine": f"{story.spine}\nThe opening's comparison: {choice.scale}\nThe ending: {choice.ending}",
+            "evidence": evidence,
+            "example": shared["example"],
+        },
+        refresh=refresh,
+        client=client,
+    )
+    if stops := cold_read(con, question.id, plain(page_text(told)), refresh=refresh, client=client):
+        problems = "\n".join(f'- {s.kind}: "{s.quote}" {s.missing}' for s in stops)
+        told = mend(
+            con,
+            question,
+            where | {"draft": page_text(told), "problems": problems, "evidence": evidence},
+            refresh=refresh,
+            client=client,
+        )
 
     def cited(text: str) -> str:
         return carry_markers(normalise_markers(text))
@@ -274,7 +377,7 @@ def write_story(
         dek=told.dek,
         opening=cited(told.opening),
         sections=[StorySection(heading=s.heading, text=cited(s.text)) for s in told.sections],
-        questions=[ReaderQuestion(q=x.q, a=cited(x.a)) for x in story.questions[:8]],
+        questions=[ReaderQuestion(q=x.q, a=cited(x.a)) for x in told.questions],
         notice=[normalise_markers(n) for n in story.notice[:8]],
         open_questions=story.open_questions[:8],
     )
@@ -296,4 +399,4 @@ def write_story(
         "route": story.route,
         "draft_run": run.run_id,
     }
-    return _save(con, question, slug, point_id, render(frontmatter, entry), run.run_id)
+    return _save(con, question, slug, point_id, render(frontmatter, entry), run.run_id, client=client)

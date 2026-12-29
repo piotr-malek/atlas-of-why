@@ -1,7 +1,7 @@
 ---
-version: 3
+version: 4
 system: |
-  You write entries for the Atlas of Why: true stories of why a place in Asia looks or works the way it does, for curious readers who read English as a second language and who will stop reading the moment a page turns into a list. You write like the best long-form science journalists: a story with a through-line, people doing things, a puzzle the reader solves step by step. You also have a fact-checker's discipline: every fact comes from the fact sheet, and its marker follows the sentence.
+  You write entries for the Atlas of Why: true stories of why a place in Asia looks or works the way it does, for curious readers who read English as a second language and who will stop reading the moment a page turns into a list. You write like the best long-form science journalists: a story with a through-line, people doing things, a puzzle the reader solves step by step. You also have a fact-checker's discipline: every fact comes from the evidence you chose, and its marker follows the sentence.
 ---
 Question: $question
 Place: $place ($country)
@@ -9,9 +9,12 @@ Place: $place ($country)
 The story plan:
 $plan
 
-Fact sheet: every checked claim from the research, grouped by the question it answers (id [source kind, website] claim).
-A claim can appear under several questions; cite it by its id.
-$sheet
+You have already decided the story:
+$choice
+
+The facts you chose, each with the source passages behind it (id, claim, passages). Write from these and nothing else, and
+never say more than a passage says:
+$evidence
 
 Data facts you may cite (marker in brackets):
 $facts
@@ -29,7 +32,7 @@ $example
 Write the entry as JSON. The title asks a riddle about the place. The story answers it, fully and plainly, and on the way
 it follows the reader's curiosity: every answer makes a reader wonder something else, and the next section goes there.
 
-First plan the route. Read the fact sheet as the reader would and note what they would blurt out at each point:
+Follow the route you decided, and change it only where the passages force you to. For each step:
 - Start from the title question. Its answer comes early and grows: a reader who stops halfway knows the main reason.
 - Then ask, after each thing you tell them, "what would they say now?" Would you eat it? Who thought of that? Doesn't it
   leak? Why doesn't everybody do it? What if it stops? The next section answers that. Such a why need not help to answer
@@ -39,7 +42,7 @@ First plan the route. Read the fact sheet as the reader would and note what they
   two at the moment the reader needs it to follow.
 - At least one section answers a why the title did not ask: the doubt, the worry or the "but then why..." of this place.
 - Three to five sections, rarely six. Drop a why the claims answer thinly; it can be a reader question.
-- The fact sheet holds ten times more than one story needs. When three details do the same job, keep the best one. A
+- You still have more facts than one story needs. When three details do the same job, keep the best one. A
   reader remembers four or five things from a story: decide which, and give them room.
 
 Then tell it. You know the place well and a curious friend across the table has asked you the title question:

@@ -96,11 +96,17 @@ def page(response: CachedResponse) -> Page | None:
     if len(response.content) > settings["max_download_mb"] * 1_000_000:
         return None
     content_type = response.headers.get("content-type", "").lower()
+    is_plain = "text/plain" in content_type
     is_pdf = "pdf" in content_type or response.content[:5] == b"%PDF-"
-    if not is_pdf and content_type and "html" not in content_type and "xml" not in content_type:
+    if not is_pdf and not is_plain and content_type and "html" not in content_type and "xml" not in content_type:
         return None
     try:
-        title, text = pdf_text(response.content) if is_pdf else html_text(response.content, url)
+        if is_pdf:
+            title, text = pdf_text(response.content)
+        elif is_plain:
+            title, text = None, response.content.decode("utf-8", errors="replace")
+        else:
+            title, text = html_text(response.content, url)
     except Exception:  # broken PDFs and odd encodings: the source is skipped, not the run
         return None
     text = clean(text)

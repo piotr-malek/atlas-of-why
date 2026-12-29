@@ -84,6 +84,7 @@ chunk_chars = 7000  # Salt Lake test 2026-12-18: gemma4:26b answers ≤ 1,751 to
 max_chars = 80000
 num_ctx = 16384
 duplicate_cosine = 0.92
+scene_context_chars = 600  # a scene runs on past its quote; the fact checker needs the lines around it
 blocked_hosts = ["airial.travel"]  # AI trip planner: generated text, no first-hand detail (Salt Lake visitor block, 2026-12-21)
 
 [archive]
@@ -152,8 +153,8 @@ title_max_chars = 90
 dek_max_words = 30  # site/src/content.config.ts rejects a longer dek and the site build fails
 body_words = [500, 1000]
 sections = [3, 6]
-opening_words = [60, 120]
-section_words = [70, 200]
+opening_words = [60, 150]
+section_words = [70, 220]
 fixed_body_words = [700, 1100]  # drafts in the four fixed sections (config/lint.yaml), in their order
 fixed_words = [[80, 130], [200, 320], [200, 320], [120, 220]]
 notice_bullets = [3, 5]

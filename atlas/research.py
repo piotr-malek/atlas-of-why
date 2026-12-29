@@ -35,7 +35,7 @@ def _lang(url: str) -> str | None:
     return host.split(".")[0] if host.endswith(".wikipedia.org") else None
 
 
-def check(found: list[Found], http: Http) -> tuple[list[dict], list[dict]]:
+def check(found: list[Found], http: Http, around: int = 0) -> tuple[list[dict], list[dict]]:
     """Keep a claim only if its quote is on the page it names; widen the span to the sentences around it."""
     thresholds = config.settings()["thresholds"]
     pages: dict[str, object] = {}
@@ -52,6 +52,7 @@ def check(found: list[Found], http: Http) -> tuple[list[dict], list[dict]]:
             rejected.append({**f.model_dump(), "reason": match.reason, "score": match.score})
             continue
         span = quotes.widen(page.text, match.span, f.claim, thresholds["span_widen_sentences"])
+        span = quotes.around(page.text, span, around) if around else span
         kept.append({**f.model_dump(), "span": span, "score": match.score})
     return kept, rejected
 

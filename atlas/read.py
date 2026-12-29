@@ -2,7 +2,7 @@ import json
 import os
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
 import duckdb
@@ -24,6 +24,7 @@ class Page:
     title: str | None = None
     text: str | None = None
     family: str | None = None
+    look_for: list[str] = field(default_factory=list)
 
 
 class Read(BaseModel):
@@ -75,6 +76,18 @@ def chunks(text: str, size: int) -> list[str]:
     return out
 
 
+def passages(text: str, look_for: list[str]) -> list[str]:
+    """The page in reader-sized pieces; of a book too long to read whole, the pieces that hold most of the words."""
+    settings = config.settings()["read"]
+    if len(text) <= settings["max_chars"] or not look_for:
+        return chunks(text[: settings["max_chars"]], settings["chunk_chars"])
+    pieces = chunks(text, settings["chunk_chars"])
+    words = [w.lower() for w in look_for]
+    hits = {i: sum(min(piece.lower().count(w), 3) for w in words) for i, piece in enumerate(pieces)}
+    best = sorted((i for i in hits if hits[i]), key=lambda i: -hits[i])
+    return [pieces[i] for i in sorted(best[: settings["max_chars"] // settings["chunk_chars"]])]
+
+
 def find(con: duckdb.DuckDBPyConnection, question: dig.Question, story_plan, *, client=None) -> list[Page]:
     """Claude with web search only: the URLs most likely to answer the plan; it reads nothing."""
     countries = {c.iso2: c.name for c in config.scope().countries}
@@ -108,6 +121,8 @@ def read(
     progress=None,
     asks: dict[str, str] | None = None,
     topic: str = "reader_question",
+    prompt: str = "read",
+    around: int = 0,
 ) -> tuple[list[dict], list[dict]]:
     """The reader (gemma or Haiku) goes through every page; code keeps a claim only if its quote is there."""
     settings = config.settings()["read"]
@@ -125,7 +140,7 @@ def read(
     def ask(entity: str, passage: str) -> Reads:
         reads, _ = llm.chat_json(
             con.cursor(),
-            llm.prompt("read"),
+            llm.prompt(prompt),
             {"question": question.text, "questions": questions, "passage": passage},
             Reads,
             step="read",
@@ -153,6 +168,7 @@ def read(
                 answers = [a for a in r.question_ids if a in sections or a in ids or a.startswith("q")]
                 found_topic = next((sections[a] for a in answers if a in sections), topic)
                 span = quotes.widen(text, match.span, r.claim, widen)
+                span = quotes.around(text, span, around) if around else span
                 kept.append(
                     {
                         **row,
@@ -183,8 +199,8 @@ def read(
                 reason = "page not fetchable"
                 rejected.append({"url": page.url, "claim": "", "quote": "", "reason": reason, "score": 0})
                 continue
-            passages = chunks(text[: settings["max_chars"]], settings["chunk_chars"])
-            jobs = [pool.submit(ask, f"{question.id}:{page.url}#{i}", passage) for i, passage in enumerate(passages)]
+            parts = passages(text, page.look_for)
+            jobs = [pool.submit(ask, f"{question.id}:{page.url}#{i}", part) for i, part in enumerate(parts)]
             waiting.append((n, page, title, text, jobs))
             while waiting and all(job.done() for job in waiting[0][-1]):
                 take(*waiting.popleft())

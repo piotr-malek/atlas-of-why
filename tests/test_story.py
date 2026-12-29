@@ -89,6 +89,8 @@ CHOICE = {
         {"why": "Who pumps?", "ids": ["r002"]},
         {"why": "What if it stops?", "ids": ["r002"]},
     ],
+    "open_scene": "Farmers pump at dawn (r002)",
+    "return_to_scene": "The pumps again (r002)",
     "route": ["Why so low?", "Who pumps?", "What if it stops?"],
     "spine": "Low land, pumps, rice.",
     "scale": "2 m below the sea (r001)",

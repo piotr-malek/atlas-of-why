@@ -378,6 +378,7 @@ def story_cmd(
                     progress=progress,
                 )
                 typer.echo(f"sources: {result['claims']} claims from {result['pages']} pages")
+            _scenes(con, question, refresh=refresh)
             path = draft.write_story(
                 con, question, story_plan, slug=slug, refresh=refresh, take_over_draft=take_over_draft
             )
@@ -403,6 +404,112 @@ def story_cmd(
     except llm.ClaudeLimit as e:
         typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
         raise typer.Exit(2) from e
+
+
+def _question_id(con, name: str) -> str:
+    """A question id, or the question behind an entry's slug."""
+    row = con.execute("SELECT question_id FROM entries WHERE slug = ?", [name]).fetchone()
+    return row[0] if row else name
+
+
+def _scenes(con, question, *, pages=None, refresh: bool = False) -> None:
+    import time
+
+    from atlas import scenes
+    from atlas.http import Http
+
+    started = time.monotonic()
+
+    def progress(n: int, total: int, kept: int) -> None:
+        typer.echo(f"  scenes: read {n}/{total} pages: {kept} scenes, {time.monotonic() - started:.0f} s")
+
+    http = Http(cache_dir=db.data_dir() / "cache" / "http")
+    done = scenes.collect(con, question, http=http, pages=pages, refresh=refresh, progress=progress)
+    typer.echo(f"scenes: {done['scenes']} ({done['new']} new, {len(done['rejected'])} rejected)")
+
+
+@app.command("scenes")
+def scenes_cmd(
+    name: Annotated[str, typer.Argument(help="Question id or entry slug.")],
+    url: Annotated[list[str] | None, typer.Option(help="Read this page instead of searching; repeat for more.")] = None,
+    look_for: Annotated[str, typer.Option(help="With --url and a long book: words that lead to the scene.")] = "",
+    add: Annotated[
+        str | None, typer.Option(help="JSON file of hand-found scenes: claim, quote, title, url, source_kind.")
+    ] = None,
+    refresh: Annotated[bool, typer.Option(help="Search again even if scenes are stored.")] = False,
+    reader: Reader = None,
+) -> None:
+    """Collect eyewitness scenes (s001...): Claude searches, gemma reads, code checks every quote on its page."""
+    import json
+    from pathlib import Path
+
+    from atlas import dig, llm, read, scenes
+    from atlas.http import Http
+
+    db.init()
+    try:
+        with db.connect() as con:
+            question = dig.load(con, _question_id(con, name))
+            if add:
+                found = [scenes.Added(**row) for row in json.loads(Path(add).read_text())]
+                done = scenes.add(con, question.id, found, Http(cache_dir=db.data_dir() / "cache" / "http"))
+                for r in done["rejected"]:
+                    typer.echo(f"  rejected ({r['reason']}, {r['score']:.0f}): {r['quote'][:90]}")
+                typer.echo(f"scenes: {done['scenes']} ({done['new']} new)")
+                return
+            words = [w.strip() for w in look_for.split(",") if w.strip()]
+            pages = [read.Page(url=u, look_for=words) for u in url] if url else None
+            _scenes(con, question, pages=pages, refresh=refresh)
+    except llm.ClaudeLimit as e:
+        typer.echo(f"Claude usage window is full ({e}). Run the same command later: finished steps are cached.")
+        raise typer.Exit(2) from e
+
+
+@app.command("facts")
+def facts_cmd(
+    name: Annotated[str, typer.Argument(help="Question id or entry slug.")],
+    ids: Annotated[str, typer.Option(help="Show these claims with their passages, e.g. r012,s003.")] = "",
+) -> None:
+    """Print what a story may be written from: scenes, checked claims and data facts, or the passages behind some."""
+    from atlas import dig, draft, verify, workbench
+
+    with db.connect() as con:
+        question_id = _question_id(con, name)
+        if ids:
+            typer.echo(verify.evidence_for(con, question_id, [i.strip() for i in ids.split(",")]))
+            return
+        question = dig.load(con, question_id)
+        for prefix, title in (("s", "Scenes"), ("r", "Claims"), ("g", "Claims found later"), ("v", "For visitors")):
+            sheet, _ = draft.fact_sheet(con, question_id, {}, prefix=prefix)
+            typer.echo(f"## {title}\n" + sheet.removeprefix("context and glosses:\n"))
+        for fact_id, text in workbench.facts_for(con, workbench.point_for(question)):
+            typer.echo(f"[c:{draft.fact_marker(fact_id)}] {text}")
+
+
+@app.command("whys")
+def whys_cmd(slug: Annotated[str, typer.Argument(help="Entry slug; its front matter lists the whys.")]) -> None:
+    """Can a reader who has only the story answer each of its whys with the cause? Records what stays open."""
+    import yaml
+
+    from atlas import draft, entries, lint
+
+    db.init()
+    with db.connect() as con:
+        entry = entries.get(con, slug)
+        text = entry.path.read_text()
+        front, body = lint.split_entry(text)
+        whys = front.get("whys") or []
+        if not whys:
+            raise typer.BadParameter(f"{slug} has no whys in its front matter")
+        story = draft.plain_entry(text).split(f"## {draft.QUESTIONS}")[0].strip()
+        left = draft.unanswered(con, slug, story, whys)
+        front["whys_left"] = [why for why, _ in left]
+        entry.path.write_text(
+            "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=1000) + "---\n" + body
+        )
+    for why, answer in left:
+        typer.echo(f"  {answer.grade}: {why} -> {answer.answer}")
+    typer.echo(f"whys: {len(whys) - len(left)} of {len(whys)} answered in full")
 
 
 @app.command("gaps")

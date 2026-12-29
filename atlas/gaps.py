@@ -163,9 +163,13 @@ def saved(question_id: str) -> dict:
 
 
 def reload(con: duckdb.DuckDBPyConnection, question_id: str) -> None:
-    """Load the gap claims (g001…) again: `atlas story` reloading the story's claims drops them."""
+    """Load the gap claims (g001…) and the scenes (s001…) again: reloading the story's claims drops them."""
+    from atlas import scenes
+
     if kept := saved(question_id)["kept"]:
         research.load(con, question_id, kept, [], prefix="g")
+    if kept := scenes.saved(question_id)["kept"]:
+        research.load(con, question_id, kept, [], prefix="s")
 
 
 def research_gaps(

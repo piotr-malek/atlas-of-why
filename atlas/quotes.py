@@ -76,6 +76,17 @@ def present(quote: str, source: str, fuzzy_min: float) -> bool:
     return find(quote, source, fuzzy_min).ok
 
 
+def around(source: str, span: str, chars: int) -> str:
+    """The span with up to chars of the page on each side, cut at spaces."""
+    start = source.find(span)
+    end = start + len(span)
+    left = max(0, start - chars)
+    right = min(len(source), end + chars)
+    left = source.find(" ", left, start) + 1 or start if left else 0
+    right = source.rfind(" ", end, right) if right < len(source) else right
+    return source[left : right if right > 0 else end].strip()
+
+
 def widen(source: str, span: str, claim: str, max_sentences: int) -> str:
     """Start the span at the furthest of max_sentences earlier sentences that holds a claim word it lacks."""
     start = source.find(span)

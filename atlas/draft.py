@@ -34,7 +34,7 @@ class Draft(BaseModel):
     open_questions: list[str] = Field(default_factory=list, max_length=8)
 
 
-BARE_MARKER = re.compile(r"\[\s*((?:[grvx]\d+|d\.[\w.:-]+)(?:\s*,\s*(?:[grvx]\d+|d\.[\w.:-]+))*)\s*\]")
+BARE_MARKER = re.compile(r"\[\s*((?:[grsvx]\d+|d\.[\w.:-]+)(?:\s*,\s*(?:[grsvx]\d+|d\.[\w.:-]+))*)\s*\]")
 
 
 def normalise_markers(text: str) -> str:
@@ -72,6 +72,12 @@ def style_guide() -> str:
 
 def example_story() -> str:
     path = workbench() / "example_story.md"
+    return path.read_text() if path.exists() else "(none yet)"
+
+
+def role_moves() -> str:
+    """Extracts from magazine stories, one move each; copyrighted, so they live only in the private workbench."""
+    path = workbench() / "role_moves.md"
     return path.read_text() if path.exists() else "(none yet)"
 
 
@@ -170,6 +176,8 @@ class Why(BaseModel):
 
 class Choice(BaseModel):
     title: str = Field(max_length=140)
+    open_scene: str
+    return_to_scene: str
     whys: list[Why] = Field(min_length=3, max_length=10)
     route: list[str] = Field(min_length=3, max_length=6)
     spine: str
@@ -355,6 +363,11 @@ def write_story(
     countries = {c.iso2: c.name for c in config.scope().countries}
     ids = plans.question_ids(story_plan)
     sheet, not_found = fact_sheet(con, question.id, ids)
+    rows = con.execute("SELECT id FROM claim_groups WHERE question_id = ?", [question.id]).fetchall()
+    seen = {row[0] for row in rows}
+    witnessed = verify.evidence_for(
+        con, question.id, sorted(i.removeprefix(f"{question.id}:") for i in seen if i.startswith(f"{question.id}:s"))
+    )
     where = {"place": question.place, "country": countries.get(question.country, question.country)}
     facts = {fact_marker(fid): text for fid, text in facts_for(con, point_id)}
     shared = where | {
@@ -362,12 +375,11 @@ def write_story(
         "plan": plans.text(story_plan),
         "facts": "\n".join(f"- [c:{marker}] {text}" for marker, text in facts.items()) or "- (none)",
         "example": example_story(),
+        "moves": role_moves(),
     }
-    choice = pick(con, question, shared | {"sheet": sheet}, refresh=refresh, client=client)
-    rows = con.execute("SELECT id FROM claim_groups WHERE question_id = ?", [question.id]).fetchall()
-    known = {row[0] for row in rows}
+    choice = pick(con, question, shared | {"sheet": sheet, "scenes": witnessed}, refresh=refresh, client=client)
     wanted = [*choice.ids, *(i for w in choice.whys for i in w.ids)]
-    chosen = [i for i in dict.fromkeys(wanted) if f"{question.id}:{i}" in known]
+    chosen = [i for i in dict.fromkeys(wanted) if f"{question.id}:{i}" in seen]
     if not chosen:
         raise ValueError(f"{question.id}: none of the chosen claim ids exist")
     evidence = verify.evidence_for(con, question.id, chosen)
@@ -395,9 +407,11 @@ def write_story(
         | {
             "draft": page_text(story),
             "whys": "\n".join(f"- {w.why} ({', '.join(w.ids)})" for w in choice.whys),
-            "spine": f"{story.spine}\nThe opening's comparison: {choice.scale}\nThe ending: {choice.ending}",
+            "spine": f"{story.spine}\nThe scene it opens in: {choice.open_scene}\nHow it comes back: "
+            f"{choice.return_to_scene}\nThe comparison: {choice.scale}\nThe ending: {choice.ending}",
             "evidence": evidence,
             "example": shared["example"],
+            "moves": shared["moves"],
         },
         refresh=refresh,
         client=client,

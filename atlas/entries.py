@@ -261,7 +261,7 @@ def build(
             or [
                 {
                     "title": "Atlas of Why",
-                    "url": "https://piotr-malek.github.io/atlas-of-why/",
+                    "url": "https://atlasofwhy.org/",
                     "family": "other",
                     "accessed": today.isoformat(),
                 }

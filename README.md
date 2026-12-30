@@ -51,8 +51,8 @@ flowchart LR
     beat --> data
 ```
 
-- **Live site:** https://piotr-malek.github.io/atlas-of-why/
-- **dbt docs:** https://piotr-malek.github.io/atlas-of-why/dbt/
+- **Live site:** https://atlasofwhy.org/
+- **dbt docs:** https://atlasofwhy.org/dbt/
 - **Data freshness:** [STATUS.md on the data branch](https://github.com/piotr-malek/atlas-of-why/blob/data/STATUS.md), refreshed every Monday by `heartbeat.yml`.
 
 | Workflow | When (UTC) | Does |

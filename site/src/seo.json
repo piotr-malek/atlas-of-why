@@ -1,1 +1,126 @@
-{ "home": {}, "stories": {}, "notes": {} }
+{
+  "home": {
+    "title": "Atlas of Why: the geography behind the places you visit",
+    "description": "Why does a place look the way it does? Surprising stories about land, water and people, with a source behind every sentence and honest gaps where nobody knows."
+  },
+  "stories": {
+    "kuttanad": {
+      "title": "Kuttanad, Kerala: why rice grows below sea level",
+      "description": "The canal is higher than the field beside it. Only a wall of mud keeps the two apart, and somebody has to stay awake."
+    },
+    "simeulue": {
+      "title": "Simeulue tsunami 2004: where was everybody?",
+      "description": "The wave took whole villages on this Indonesian island. There was almost nobody in them."
+    },
+    "sri-lanka-tanks": {
+      "title": "Sri Lanka's ancient tanks: why the lakes let water out",
+      "description": "On this dry plain people built thousands of lakes to catch the rain. Then they let some of it run off."
+    },
+    "salt-lake": {
+      "title": "East Kolkata Wetlands: why a city feeds its sewage to fish",
+      "description": "The city has shallow ponds, plenty of sunshine, and fish farmers who complain when the sewage doesn't arrive."
+    }
+  },
+  "notes": {
+    "acid-sulfate-soils-drained-wetlands": {
+      "title": "Acid sulfate soils: why drained wetlands turn acidic",
+      "description": "Under water these soils are harmless. Drain them, and air turns their iron sulfides into acid. In parts of Australia it still leaks out 100 years later."
+    },
+    "check-dams-recharge-groundwater-sustain-river-baseflow": {
+      "title": "How do check dams recharge groundwater and revive rivers?",
+      "description": "On a bare slope rain has no time to sink in. Small dams give it time, the ground fills up, and the river can run in the dry months too. With an animation."
+    },
+    "cooperative-hunting-between-dolphins-and-fishers": {
+      "title": "Why do dolphins and other wild animals hunt with people?",
+      "description": "Dolphins help fishers and honeyguides lead people to honey. Hunting together lasts only if each side gains more than it would alone."
+    },
+    "coral-reefs-break-waves-protect-coasts": {
+      "title": "How do coral reefs protect coastlines from waves?",
+      "description": "Waves trip over a reef and break before they reach the shore. A whole reef can take away as much as 97 percent of their energy."
+    },
+    "deforestation-runoff-silt-fills-lakes": {
+      "title": "How does deforestation fill lakes and reservoirs with silt?",
+      "description": "Without plants, rain runs off the slope and takes the soil with it. Where the stream slows down in a reservoir, the silt settles and slowly fills it."
+    },
+    "disaster-memory-stories-songs-stones-fade-three-generations": {
+      "title": "Tsunami stones and songs: how people remember disasters",
+      "description": "The memory of a disaster is thought to last about three generations. To keep it longer, people put it into a lullaby in Indonesia and on stones in Japan."
+    },
+    "dredged-sand-pumped-to-make-new-land": {
+      "title": "How is land reclaimed from the sea with dredged sand?",
+      "description": "A ship sucks sand off the sea floor like a vacuum cleaner, carries it to the site and pumps it out. Pipelines and bulldozers then shape the new land."
+    },
+    "dredging-sediment-plumes-smother-coral-reefs": {
+      "title": "How does dredging affect coral reefs?",
+      "description": "Dredging clouds the water as far as about 20 km away. Corals get less light, spend energy cleaning off the sand, and can be smothered where it piles up."
+    },
+    "echolocation-finds-prey-in-muddy-water": {
+      "title": "How do dolphins find fish in muddy water? Echolocation",
+      "description": "A dolphin clicks and listens. The wait for the echo tells it how far away the fish is, and its two ears tell it left from right. With an animation."
+    },
+    "floating-mats-peat-lake-weed-gardens": {
+      "title": "How do floating gardens work, and why don't they sink?",
+      "description": "Roots, plant debris and the gases of rotting plants keep the mat afloat. On Inle Lake farmers cut it into strips, tow them home and plant on top."
+    },
+    "flood-recession-farming-river-silt": {
+      "title": "Flood recession farming: growing crops as the water retreats",
+      "description": "The flood drowns the weeds and leaves soft, fertile silt. Farmers sow as the water pulls back, around the Tonle Sap in Cambodia and along the Indus."
+    },
+    "hard-rock-aquifers-weathered-layer-groundwater": {
+      "title": "Crystalline rock aquifers: why hard rock holds little water",
+      "description": "Fresh hard rock stores almost no water. The groundwater sits in the weathered, cracked layers on top, mainly in the first 100 metres."
+    },
+    "lake-outlet-limits-monsoon-water-level-rise": {
+      "title": "Why do lake levels rise and fall with the seasons?",
+      "description": "A lake works like a bathtub: its level depends on what flows in and what flows out. An outlet drains the excess and keeps the average steady."
+    },
+    "rain-shadow-mountains-dry-lee-side": {
+      "title": "Rain shadow: why is one side of a mountain wet, one dry?",
+      "description": "Air climbs the mountain, cools and drops its rain. On the way down it warms up and dries out. An animation shows it with real rainfall from Sri Lanka."
+    },
+    "river-avulsion-perched-channel-jumps": {
+      "title": "Why do rivers change course? River avulsion explained",
+      "description": "A river can build its own bed higher than the land around it. Then one flood breaks the bank and the water takes a new way down. With an animation."
+    },
+    "salt-barrier-freshwater-weeds-fish-decline": {
+      "title": "Why saltwater barriers fill with water hyacinth",
+      "description": "Water hyacinth can't grow where the water is too salty. Keep the sea out with a barrier, and the weed can cover the fresh water behind it."
+    },
+    "salt-weathering-rising-damp-destroys-brick": {
+      "title": "Rising damp and salt: how groundwater crumbles brick walls",
+      "description": "A wall soaks up groundwater like a paper towel. The water evaporates, the salt stays behind, and its growing crystals can break up the wall."
+    },
+    "sewage-fed-fish-pond-food-chain": {
+      "title": "Sewage-fed fisheries: how can wastewater feed fish?",
+      "description": "Bacteria free the nutrients, algae take them up, and fish eat the algae. Too much waste, though, and the pond can run out of oxygen at night."
+    },
+    "sewage-pond-algae-bacteria": {
+      "title": "How do sewage ponds work? Waste stabilization ponds",
+      "description": "Bacteria eat the waste and algae give them the oxygen to do it. Sunlight, warmth and alkaline water then help to kill the germs."
+    },
+    "storm-surge-funnel-coast-high-tide": {
+      "title": "What causes a storm surge, and why are some coasts worse?",
+      "description": "Low pressure lifts the sea and wind pushes it ashore. On a shallow coast the water has nowhere to spread, and in a narrowing bay it is worse."
+    },
+    "synchronized-fallow-breaks-rice-pest-cycles": {
+      "title": "Why do rice farmers plant and harvest at the same time?",
+      "description": "Cut all the rice at once and the pests have nowhere to go. But if a whole valley plants together, there isn't enough water for all. With an animation."
+    },
+    "tank-cascades-reuse-water-down-valley": {
+      "title": "How does a tank cascade system reuse the same water?",
+      "description": "Small reservoirs are built in a chain down a valley. What spills over from one, and what drains off its fields, is used again by the next."
+    },
+    "undersea-quake-seafloor-uplift-tsunami-travel": {
+      "title": "How does an undersea earthquake cause a tsunami?",
+      "description": "The seafloor jumps and shifts all the water above it. The wave crosses the ocean at over 800 km an hour, about a metre high and hardly noticed."
+    },
+    "warm-sea-feeds-tropical-cyclone-growth": {
+      "title": "Why do cyclones and hurricanes need warm water to form?",
+      "description": "A cyclone runs on water evaporating from a sea of at least about 26 to 27 °C. Rising moist air feeds it, and Earth's rotation makes it spin."
+    },
+    "why-drained-polders-sink-and-need-pumping": {
+      "title": "Why do polders sink, and why must they be pumped?",
+      "description": "Drain a marsh and air gets into the soil. The peat decays, the ground drops by up to 5 cm a year, and the water has to be pumped out."
+    }
+  }
+}

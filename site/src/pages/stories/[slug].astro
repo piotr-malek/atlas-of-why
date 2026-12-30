@@ -155,9 +155,6 @@ const firstLink = new Map<string, string>();
 for (const para of [...parts.opening, ...parts.sections.flatMap((s) => s.paras)])
   for (const n of noteAt(para)) if (!firstLink.has(n.id)) firstLink.set(n.id, para);
 const inlineNotes = (para: string) => notes.filter((n) => firstLink.get(n.id) === para);
-const sectionIds = parts.sections.map((s) => s.id);
-const yearAfter = sectionIds.includes('land-and-water') ? 'land-and-water' : fixedShape ? sectionIds[0] : sectionIds.at(-1);
-const spaceAfter = sectionIds.includes('people') ? 'people' : sectionIds.at(-1);
 const others = (await getCollection('stories'))
   .filter((s) => !s.data.placeholder)
   .sort((a, b) => a.data.published.valueOf() - b.data.published.valueOf() || a.id.localeCompare(b.id));
@@ -201,6 +198,96 @@ const jsonLd = {
     }
   </div>
 
+
+  <nav class="tabs" aria-label="On this page">
+    <a href="#story">Story</a>
+    {hasQuestions && <a href="#ask">Readers ask</a>}
+    {(climate || pulse) && <a href="#year">The year here</a>}
+    {(space || months) && <a href="#space">Seen from space</a>}
+    {d.open_questions.length > 0 && <a href="#open">Open questions</a>}
+    <a href="#sources">Sources</a>
+  </nav>
+
+  {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
+
+  {
+    d.figures.length > 0 && (
+      <div class="figures">
+        {d.figures.map((f) => (
+          <div class="figure">
+            <b>{f.value}</b>
+            <span>{f.label}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="two" id="story">
+    <article class="body">
+      {
+        parts.opening.map((para) => (
+          <>
+            <Fragment set:html={para} />
+            {inlineNotes(para).map((n) => (
+              <aside class="note-inline">
+                <p class="kicker">Science note</p>
+                <p class="note-title">{n.data.title}</p>
+                <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+                <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                  Read the note
+                </a>
+              </aside>
+            ))}
+          </>
+        ))
+      }
+      {
+        parts.sections.map((s) => (
+          <>
+            <Fragment set:html={s.head} />
+            {s.paras.map((para, i) => (
+              <>
+                <Fragment set:html={para} />
+                {inlineNotes(para).map((n) => (
+                  <aside class="note-inline">
+                    <p class="kicker">Science note</p>
+                    <p class="note-title">{n.data.title}</p>
+                    <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+                    <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                      Read the note
+                    </a>
+                  </aside>
+                ))}
+                {i === 0 && photoSet.sections?.[s.id] && (
+                  <figure class="inline-photo">
+                    <a href={src(photoSet.sections[s.id])} {...viewerData(photoSet.sections[s.id])}>
+                      <img src={src(photoSet.sections[s.id])} alt={photoSet.sections[s.id].alt} loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>
+                      Photo: <a href={photoSet.sections[s.id].source_url}>{photoSet.sections[s.id].credit}</a>, {credit(photoSet.sections[s.id])}
+                    </figcaption>
+                  </figure>
+                )}
+              </>
+            ))}
+          </>
+        ))
+      }
+      {
+        notes
+          .filter((n) => !firstLink.has(n.id))
+          .map((n) => (
+            <aside class="note-inline">
+              <p class="kicker">Science note</p>
+              <p class="note-title">{n.data.title}</p>
+              <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
+              <a class="btn note-open" href={url(`notes/${n.id}/`)}>
+                Read the note
+              </a>
+            </aside>
+          ))
+      }
   {
     (visitItems.length > 0 || pulse) && (
       <details class="visit" id="visit">
@@ -271,50 +358,33 @@ const jsonLd = {
   <script is:inline>
     if (window.matchMedia('(min-width: 701px)').matches) document.getElementById('visit')?.setAttribute('open', '');
   </script>
+            {(climate || pulse) && (
+              <section id="year" class="inline-fig">
+                <h3 class="inline-title">The year here</h3>
+                {rainy && <p class="panel-line">{rainy}</p>}
+                {climate && <ClimatePanel climate={climate} />}
+                {pulse && <RiverPanel pulse={pulse} />}
+                {riverPeak && <p class="panel-line">{riverPeak}</p>}
+              </section>
+            )}
+            {(space || months) && (
+              <section id="space" class="inline-fig">
+                <h3 class="inline-title">Seen from space</h3>
+                {space && <SpacePanel space={space} />}
+                {months && (
+                  <>
+                    <h4 class="water-title">Water through the year</h4>
+                    <p class="panel-line">How much of the ground around the pin is under water, month by month. Pick a month.</p>
+                    <LazyMap id="water-map" points={[{ lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour, n: 0 }]} label="Show the water map" months={months} />
+                  </>
+                )}
+                {waterText && <p class="panel-line">{waterText}</p>}
+              </section>
+            )}
+      <Fragment set:html={parts.rest} />
+    </article>
 
-  <nav class="tabs" aria-label="On this page">
-    <a href="#story">Story</a>
-    {hasQuestions && <a href="#ask">Readers ask</a>}
-    {(climate || pulse) && <a href="#year">The year here</a>}
-    {(space || months) && <a href="#space">Seen from space</a>}
-    {d.open_questions.length > 0 && <a href="#open">Open questions</a>}
-    <a href="#sources">Sources</a>
-  </nav>
-
-  {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
-
-  {
-    d.figures.length > 0 && (
-      <div class="figures">
-        {d.figures.map((f) => (
-          <div class="figure">
-            <b>{f.value}</b>
-            <span>{f.label}</span>
-          </div>
-        ))}
-      </div>
-    )
-  }
-
-  <div class="two" id="story">
-    <article class="body">
-      {
-        parts.opening.map((para) => (
-          <>
-            <Fragment set:html={para} />
-            {inlineNotes(para).map((n) => (
-              <aside class="note-inline">
-                <p class="kicker">Science note</p>
-                <p class="note-title">{n.data.title}</p>
-                <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
-                <a class="btn note-open" href={url(`notes/${n.id}/`)}>
-                  Read the note
-                </a>
-              </aside>
-            ))}
-          </>
-        ))
-      }
+    <aside class="rail">
       <figure class="inline-fig" id="where">
         <figcaption class="inline-head">
           <span class="kicker">Where it is</span>
@@ -336,79 +406,6 @@ const jsonLd = {
           )
         }
       </figure>
-      {
-        parts.sections.map((s) => (
-          <>
-            <Fragment set:html={s.head} />
-            {s.paras.map((para, i) => (
-              <>
-                <Fragment set:html={para} />
-                {inlineNotes(para).map((n) => (
-                  <aside class="note-inline">
-                    <p class="kicker">Science note</p>
-                    <p class="note-title">{n.data.title}</p>
-                    <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
-                    <a class="btn note-open" href={url(`notes/${n.id}/`)}>
-                      Read the note
-                    </a>
-                  </aside>
-                ))}
-                {i === 0 && photoSet.sections?.[s.id] && (
-                  <figure class="inline-photo">
-                    <a href={src(photoSet.sections[s.id])} {...viewerData(photoSet.sections[s.id])}>
-                      <img src={src(photoSet.sections[s.id])} alt={photoSet.sections[s.id].alt} loading="lazy" decoding="async" />
-                    </a>
-                    <figcaption>
-                      Photo: <a href={photoSet.sections[s.id].source_url}>{photoSet.sections[s.id].credit}</a>, {credit(photoSet.sections[s.id])}
-                    </figcaption>
-                  </figure>
-                )}
-              </>
-            ))}
-            {s.id === yearAfter && (climate || pulse) && (
-              <section id="year" class="inline-fig">
-                <h3 class="inline-title">The year here</h3>
-                {rainy && <p class="panel-line">{rainy}</p>}
-                {climate && <ClimatePanel climate={climate} />}
-                {pulse && <RiverPanel pulse={pulse} />}
-                {riverPeak && <p class="panel-line">{riverPeak}</p>}
-              </section>
-            )}
-            {s.id === spaceAfter && (space || months) && (
-              <section id="space" class="inline-fig">
-                <h3 class="inline-title">Seen from space</h3>
-                {space && <SpacePanel space={space} />}
-                {months && (
-                  <>
-                    <h4 class="water-title">Water through the year</h4>
-                    <p class="panel-line">How much of the ground around the pin is under water, month by month. Pick a month.</p>
-                    <LazyMap id="water-map" points={[{ lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour, n: 0 }]} label="Show the water map" months={months} />
-                  </>
-                )}
-                {waterText && <p class="panel-line">{waterText}</p>}
-              </section>
-            )}
-          </>
-        ))
-      }
-      {
-        notes
-          .filter((n) => !firstLink.has(n.id))
-          .map((n) => (
-            <aside class="note-inline">
-              <p class="kicker">Science note</p>
-              <p class="note-title">{n.data.title}</p>
-              <p class="note-summary">{firstParagraph(n.body ?? '')}</p>
-              <a class="btn note-open" href={url(`notes/${n.id}/`)}>
-                Read the note
-              </a>
-            </aside>
-          ))
-      }
-      <Fragment set:html={parts.rest} />
-    </article>
-
-    <aside class="rail">
       {
         notes.map((n) => (
           <figure class="card note-card rail-note">
@@ -479,6 +476,9 @@ const jsonLd = {
     </aside>
   </div>
 
+  <script is:inline>
+    if (window.matchMedia('(max-width: 980px)').matches) document.getElementById('visit')?.after(document.getElementById('where'));
+  </script>
   <div class="after">
     {
       d.when_to_see && (
@@ -876,7 +876,7 @@ const jsonLd = {
     scrollbar-width: none;
     font-size: 0.875rem;
     font-weight: 600;
-    margin: 0 0 2rem;
+    margin: 2rem 0;
     padding: 0.25rem 0;
   }
   .tabs::-webkit-scrollbar {
@@ -1172,6 +1172,9 @@ const jsonLd = {
   }
   .two {
     align-items: stretch;
+  }
+  .rail .inline-fig {
+    margin: 0;
   }
   .rail .sourced {
     position: sticky;

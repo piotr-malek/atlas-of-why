@@ -1,0 +1,1993 @@
+{
+ "slug": "simeulue",
+ "title": "Where was everybody when the tsunami reached Simeulue?",
+ "question_id": "Q3809449-f6497458",
+ "content_hash": "51e39feed9b93126",
+ "published": "2026-12-30",
+ "citations": [
+  {
+   "ref": "r458",
+   "group_id": "Q3809449-f6497458:r458",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r458",
+     "claim": "On Sunday morning, 26 December 2004, a 9.2 Mw earthquake with an epicentre less than 50 km off the coast triggered a tsunami that reached Simeulue shortly after.",
+     "quote": "Nearly 100 years later, this time on a Sunday morning, on 26 December 2004, another earthquake struck Simeulue \\[17\\]. The 9.2 Mw earthquake epicenter was less than 50km off the coast and triggered a tsunami that struck Simeulue shortly after",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g013",
+   "group_id": "Q3809449-f6497458:g013",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g013",
+     "claim": "On Simeulue's western coast, survivors stood helplessly on hillsides watching the wave sweep entire villages out to sea.",
+     "quote": "Tsunamis are rare in the Indian Ocean and many people in the 11 countries hit by the waves did not know about their potential to swallow tens of thousands of lives in seconds. When the inrushing waves sucked shallow coastal waters out to sea, many people stood on beaches watching or collecting fish flopping on the sand instead of fleeing. On Simeulue's western coast, survivors stood helplessly on hillsides looking down on the wall of water sweeping entire villages out to sea",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r001",
+   "group_id": "Q3809449-f6497458:r001",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r001",
+     "claim": "Simeulue is an Indonesian island about 150 km off the west coast of Sumatra.",
+     "quote": "Simeulue  is an island of Indonesia, 150 kilometres (93 mi) off the west coast of Sumatra",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g002",
+   "group_id": "Q3809449-f6497458:g002",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g002",
+     "claim": "Simeulue is a remote island and the closest inhabited land to the earthquake's epicenter.",
+     "quote": "The ground shook so hard, people couldn't stand up when the massive earthquake rattled this remote Indonesian island -- the closest inhabited land to the epicenter of the devastating temblor",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r600",
+   "group_id": "Q3809449-f6497458:r600",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r600",
+     "claim": "Simeulue is the closest inhabited island to the epicentre of the December 2004 earthquake, and only six of its roughly 100,000 inhabitants died, a lower rate than any other affected area.",
+     "quote": "Despite being the closest inhabited island to the epicentre of the earthquake, in December 2004, that caused the largest tsunami so far in this century, only six inhabitants died on this island of 100,000, a lower rate than in any other affected area",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r072",
+   "group_id": "Q3809449-f6497458:r072",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r072",
+     "claim": "There was no tsunami warning system in place in 2004.",
+     "quote": "There was no tsunami warning system in 2004",
+     "quote_en": null,
+     "source": {
+      "title": "Aceh",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aceh&oldid=1393002494",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r065",
+   "group_id": "Q3809449-f6497458:r065",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r065",
+     "claim": "The 2004 tsunami killed over 170,000 people in Aceh, and about 500,000 were left homeless, though estimates vary.",
+     "quote": "The western coastal areas of Aceh, including the cities of Banda Aceh, Calang, and Meulaboh, were among the areas hardest hit by the tsunami resulting from the magnitude 9.2 Indian Ocean earthquake on 26 December 2004. While estimates vary, over 170,000 people were killed by the tsunami in Aceh, and about 500,000 were left homeless",
+     "quote_en": null,
+     "source": {
+      "title": "Aceh",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aceh&oldid=1393002494",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r455",
+   "group_id": "Q3809449-f6497458:r455",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r455",
+     "claim": "Simeulue was once part of the Dutch East Indies, joined Indonesia in 1945, and is part of Aceh Province.",
+     "quote": "Simeulue is an island about 100km long and the most northerly in the chain of islands along the west coast of Sumatra (see Figure 1). Originally a part of the Dutch East Indies, it was incorporated into the new nation of Indonesia in 1945 and is part of Aceh Province",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r375",
+   "group_id": "Q3809449-f6497458:r375",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r375",
+     "claim": "Simeulue is an island off the west coast of Aceh that lies close to the earthquake's epicentre, and an official report at one point wrongly described it as sunk.",
+     "quote": "Pulau di lepas pantai barat Aceh ini letaknya dekat dengan pusat gempa. Laporan resmi pun sempat menyebut Simeulue “tenggelam",
+     "quote_en": null,
+     "source": {
+      "title": "Mengulik Jejak \"Smong\", Syair Tsunami dari Simeulue yang Berhasil Selamatkan Ribuan Nyawa",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/smong-syair-tsunami-simeulue",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r154",
+   "group_id": "Q3809449-f6497458:r154",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r154",
+     "claim": "On Simeulue, only 7 people died out of a total population of about 78,000 (the 2000 census figure).",
+     "quote": "With no early warning system, poor disaster management, not enough knowledge about tsunami disaster and the huge scale of disaster impacts, it caused a high number of victims. Death toll reached 200,000 people; while in Simeulue Island, the victims were only 7 people from 78,000 of the total population (2000)",
+     "quote_en": null,
+     "source": {
+      "title": "Recognizing Indigenous Knowledge for Disaster Management: Smong, Early Warning System from Simeulue Island, Aceh",
+      "url": "https://doi.org/10.1016/j.proenv.2014.03.070",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r537",
+   "group_id": "Q3809449-f6497458:r537",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r537",
+     "claim": "The sound and violence of the earthquake threw people to the ground, leaving them bruised, cut and nauseous.",
+     "quote": "On an island that experiences a high number of earthquakes, the Great Earthquake of 2004 was unprecedented; it being 1000 times stronger than the relatively common 6.0 Mw quakes and even 100 times stronger than a 7.2 Mw quake which occurred in 2002. Birds and animals were behaving strangely just prior to the quake. The sound and violence threw people to the ground, leaving them bruised, lacerated and nauseous",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r538",
+   "group_id": "Q3809449-f6497458:r538",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r538",
+     "claim": "Many people thought the shaking meant doomsday and the end of the world, and they felt panicked and believed they were about to die.",
+     "quote": "The sound and violence threw people to the ground, leaving them bruised, lacerated and nauseous. Many thought it was “doomsday”; the day of judgement and the end of the world. They felt “panicked” and thought they were about to die",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g010",
+   "group_id": "Q3809449-f6497458:g010",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g010",
+     "claim": "Suhardin did not initially think of his grandmother's stories and only fled after a man from another village shouted that a semong was coming.",
+     "quote": "Suhardin, 33, said that when the quake struck he didn't think about his grandmother's stories about the 1907 disaster because nothing happened when another big temblor shook the island three years ago. It was only when a man from another village ran past shouting \"*Semong*! *Semong*!\" that Suhardin and others from Laayon village fled",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r514",
+   "group_id": "Q3809449-f6497458:r514",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r514",
+     "claim": "Some young men were sent to check the nearby ocean, and they found that the sea had pulled back.",
+     "quote": "Some, usually young men, were allocated to check the nearby ocean to see if it had receded. It had",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r515",
+   "group_id": "Q3809449-f6497458:r515",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r515",
+     "claim": "One witness said the sea did not just fall as it does at low tide but was entirely gone, with no water out to the nearby island.",
+     "quote": "Some, usually young men, were allocated to check the nearby ocean to see if it had receded. It had. One informant described his shock that the sea had not merely receded as it does on the low tide but was “gone”!",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "s001",
+   "group_id": "Q3809449-f6497458:s001",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:s001",
+     "claim": "A wave has a ridge and a trough, and either can reach the shore first. If the trough of a tsunami comes first, the sea draws back dramatically and uncovers ground that is normally under water; people who don't know the danger sometimes stay to look or to collect fish.",
+     "quote": "vulnerable than others. For example, the Pacific coasts of the United States and Mexico lie adjacent to each other, but the United States has recorded ten tsunamis in the region since 1788, while Mexico has recorded twenty-five since 1732.\\[64\\]\\[65\\] Similarly, Japan has had more than a hundred tsunamis in recorded history, while the neighbouring island of Taiwan has registered only two, in 1781 and 1867.\\[66\\]\\[67\\]\n\n## Drawback\n\nAll waves have a positive and negative peak; that is, a ridge and a trough. In the case of a propagating wave like a tsunami, either may be the first to arrive. If the first part to arrive at the shore is the ridge, a massive breaking wave or sudden flooding will be the first effect noticed on land. However, if the first part to arrive is a trough, a drawback will occur as the shoreline recedes dramatically, exposing normally submerged areas. The drawback can exceed hundreds of metres, and people unaware of the danger sometimes remain near the shore to satisfy their curiosity or to collect fish from the exposed seabed.\n\nA typical wave period for a damaging tsunami is about twelve minutes. Thus, the sea recedes in the drawback phase, with areas well below sea level exposed after three minutes. For the next six minutes, the wave trough builds into a ridge which may flood the coast, and destruction ensues. During the next six minutes, the wave changes from a ridge to a trough, and the flood waters recede in a second drawback.",
+     "quote_en": null,
+     "source": {
+      "title": "Tsunami",
+      "url": "https://en.wikipedia.org/wiki/Tsunami",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-29",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r516",
+   "group_id": "Q3809449-f6497458:r516",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r516",
+     "claim": "Within a minute or two, the sea-checkers returned shouting smong and lari (run) to warn everyone to flee.",
+     "quote": "Within a minute or two those checking the sea levels were back exhorting everyone “*Smong! Smong! Lari! Lari*! (Run! Run!)",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r513",
+   "group_id": "Q3809449-f6497458:r513",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r513",
+     "claim": "After the shaking stopped, nearly everyone on the island ran for the nearby hills within minutes.",
+     "quote": "Within minutes of the violence of the earthquake ending, the entire population of Simeulue was running for the nearby hills",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g011",
+   "group_id": "Q3809449-f6497458:g011",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g011",
+     "claim": "After the quake, people across Simeulue ran to the hills, taking bicycles, motorbikes, and wheelbarrows and piling children onto them.",
+     "quote": "Waves as high as 10m smacked ashore here, but most people had fled because of the stories about the *semong* that killed thousands in 1907.\n\"Everyone ran to the hills,\" said Randa Wilkinson of the aid agency Save the Children. \"They took bicycles and motorbikes and wheelbarrows and piled the kids in whatever they could get them in",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g012",
+   "group_id": "Q3809449-f6497458:g012",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g012",
+     "claim": "Simeulue's lush hills lie close to the coast, so people could reach safety quickly, unlike places with broad coastal plains where few places to run existed.",
+     "quote": "He agreed the island's oral history saved countless lives, but noted its lush hills are close to the coast, allowing people to get to safety. In many other places with broader coastal plains, people had few places to run",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r328",
+   "group_id": "Q3809449-f6497458:r328",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r328",
+     "claim": "The island's hills lie near the coast, which makes running to higher ground both understandable and feasible for residents.",
+     "quote": "ditionally, the island’s topography characterized\n by hills located near the coast makes the prescribed action of seeking higher ground\n both understandable and feasible (Badan Nasional Penanggulangan Bencana \\[BNPB\\], 2017; Yogaswara & Yulianto, 2005)",
+     "quote_en": null,
+     "source": {
+      "title": "1. INTRODUCTION",
+      "url": "https://www.accesson.kr/jistap/v.14/1/20/58804?view=pubreader",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r639",
+   "group_id": "Q3809449-f6497458:r639",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r639",
+     "claim": "The sea drew back, and the waves arrived about 5 to 10 minutes later; the second wave, reported by witnesses as the highest, hit the northeast coast and other parts of the island roughly 20 minutes to 1 hour after the quake.",
+     "quote": "The\nearthquake made this island uplifted at the northern part approximately in the order of\n1,2 m and at south end of the Island approximately 0.5 m of subsidence’s. The tsunami\nwave height varies between 2 – 15 meters and consists of 5-7 waves. It only takes 5-10\nminutes after the receding of the sea levels, and the ﬁrst tsunami waves coming follow by the second wave, which is the highest according to the witnesses that destroy\nthe northeast coastal areas, and some other part of the island approximately between\n20 minutes to 1 hours",
+     "quote_en": null,
+     "source": {
+      "title": "EGU 2005 abstract on Simeulue casualties",
+      "url": "https://meetings.copernicus.org/www.cosis.net/abstracts/EGU05/10683/EGU05-J-10683-2.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r263",
+   "group_id": "Q3809449-f6497458:r263",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r263",
+     "claim": "The word smong comes from the Devayan language and means 'tidal wave' or 'tsunami'.",
+     "quote": "Derived from the Devayan language, *smong* means “tidal wave” or “tsunami",
+     "quote_en": null,
+     "source": {
+      "title": "1. INTRODUCTION",
+      "url": "https://www.accesson.kr/jistap/v.14/1/20/58804?view=pubreader",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r457",
+   "group_id": "Q3809449-f6497458:r457",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r457",
+     "claim": "The people of Simeulue called the 1907 tsunami a 'smong', and the word already existed in their languages but was not tied to any disaster-preparedness knowledge before 1907.",
+     "quote": "The Orang Simeulue (the people of Simeulue) called it a “*smong*”–in fact, for most of the 20th century it was “*The smong*”. (“Orang Simeulue” express a preference for the use of “smong” rather than tsunami and the term will be used throughout the rest of the paper). The word *smong* means “tsunami” and existed in the local languages of Simeulue before 1907 but does not appear to have been connected to any DRR wisdom at that time",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r018",
+   "group_id": "Q3809449-f6497458:r018",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r018",
+     "claim": "The 1907 tsunami killed more than half of Simeulue's population, with some reports saying up to 70 percent.",
+     "quote": "=== 1907 Tsunami ===\nOn the 4th of January 1907 the 1907 Sumatra earthquake with a 7.5-8 magnitude earthquake shook the seabed off the West coast of Simeulue and caused a tsunami with waves reported to be 10–15 meters (30 to 50 feet) high. This tsunami led to the death of more than 50% (some report as high as 70%) of the Simeulue population",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r019",
+   "group_id": "Q3809449-f6497458:r019",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r019",
+     "claim": "The 1907 tsunami struck on a Friday while most people were at Friday prayers in mosques.",
+     "quote": "=== 1907 Tsunami ===\nOn the 4th of January 1907 the 1907 Sumatra earthquake with a 7.5-8 magnitude earthquake shook the seabed off the West coast of Simeulue and caused a tsunami with waves reported to be 10–15 meters (30 to 50 feet) high. This tsunami led to the death of more than 50% (some report as high as 70%) of the Simeulue population. The tsunami hit on a Friday while most people were gathering in mosques for their Friday Prayer",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r456",
+   "group_id": "Q3809449-f6497458:r456",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r456",
+     "claim": "A magnitude 7.6 earthquake struck off Simeulue on the Friday afternoon of 4 January 1907, and its tsunami devastated the island and extended about 950 km along the mainland Sumatra coast.",
+     "quote": "on the afternoon of Friday, 4 January 1907 a M7.6 earthquake struck off the coast of Simeulue with a subsequent tsunami that “devastated Simeulue and extended over 950km along the coast…” of mainland Sumatra",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "Q3809449-f6497458:r021",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r021",
+     "claim": "Many 1907 victims were found in coconut trees about 10 meters high or on hilltops miles inland, and people had an estimated 20 minutes between the quake and the wave.",
+     "quote": "It was reported that many of the people who died were found at the tops of coconut trees that were around 10 meters high (30 feet), or they were found on the tops of hills that were many kilometers (miles) inland. They had an estimated 20 minutes after the earthquake before the tsunami hit",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r498",
+   "group_id": "Q3809449-f6497458:r498",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r498",
+     "claim": "Survivors of the 1907 event lived in the hills for many months, afraid of aftershocks that might bring another smong, and 57% of local interviewees mentioned the year 1907.",
+     "quote": "The leadership of grandmothers telling and singing the *smong* story in Simeulue for the rest of the 20th century was central to that transformation. Interview informants consistently refer to the date of the event (57% of locals interviewed specifically mention the year 1907) and describe how their surviving ancestors lived in the hills for a long time, many months, fearing aftershocks which might trigger further *smong*",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r499",
+   "group_id": "Q3809449-f6497458:r499",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r499",
+     "claim": "When survivors returned to their former village sites, they thought they were the only ones left and were glad to find that others had also survived.",
+     "quote": "The leadership of grandmothers telling and singing the *smong* story in Simeulue for the rest of the 20th century was central to that transformation. Interview informants consistently refer to the date of the event (57% of locals interviewed specifically mention the year 1907) and describe how their surviving ancestors lived in the hills for a long time, many months, fearing aftershocks which might trigger further *smong*. When they returned to the places their villages had been, they believed they were the only survivors and were pleased to find some others had also been lucky",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r303",
+   "group_id": "Q3809449-f6497458:r303",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r303",
+     "claim": "After the 1907 tsunami, the people of Simeulue turned their shared trauma into a structured oral story that became a behavioral guide for later generations.",
+     "quote": "After the catastrophic\n tsunami of 1907, the people of Simeulue transformed their collective trauma into a\n structured oral narrative that evolved into a behavioral guide for subsequent generations",
+     "quote_en": null,
+     "source": {
+      "title": "1. INTRODUCTION",
+      "url": "https://www.accesson.kr/jistap/v.14/1/20/58804?view=pubreader",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r510",
+   "group_id": "Q3809449-f6497458:r510",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r510",
+     "claim": "Every version of the story, short or long, carried the same core instruction: after a very big earthquake or when the sea recedes, run to the mountain without waiting.",
+     "quote": "While the core elements of the stories are consistent, specific details about family members killed or saved may be included from time to time. Shorter versions were more perfunctory, but all contained the same message: “If there is a very big earthquake, and the sea recedes, run to the mountain; don’t wait – just run!",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r299",
+   "group_id": "Q3809449-f6497458:r299",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r299",
+     "claim": "The warning tells people that when the sea recedes they should go up the hill rather than down to collect fish, because a wave will follow.",
+     "quote": "The cultural modality of storytelling also bears mentioning. The use of imperatives (“don’t go down to collect fish,” “run to the hills”) and vivid, sometimes poetic language (“don’t be deceived”) suggests the presence of oral-formulaic elements that support memorability and compliance",
+     "quote_en": null,
+     "source": {
+      "title": "1. INTRODUCTION",
+      "url": "https://www.accesson.kr/jistap/v.14/1/20/58804?view=pubreader",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r606",
+   "group_id": "Q3809449-f6497458:r606",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r606",
+     "claim": "On other Indonesian coasts people ran down onto the exposed seabed to collect fish and were killed when waves of up to 30 metres arrived.",
+     "quote": "In many other coastal areas of the country, people rushed into the seabed to pick up fish and were crushed by the gushing sea water as waves of up to 30 metres wreaked havoc and brought devastation,",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r690",
+   "group_id": "Q3809449-f6497458:r690",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r690",
+     "claim": "Memory of a disaster is thought to fade within about three generations, as survivors' firsthand accounts stop being passed on.",
+     "quote": "It takes about three generations for people to forget. Those that experience the disaster themselves pass it to their children and their grandchildren, but then the memory fades,\" Fumihiko Imamura, a professor in disaster planning at Tohoku University, told the AP",
+     "quote_en": null,
+     "source": {
+      "title": "Smithsonian: Japan's century-old tsunami stones",
+      "url": "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r555",
+   "group_id": "Q3809449-f6497458:r555",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r555",
+     "claim": "The practice of passing on the warning started after the 1907 disaster and continued for the next 97 years.",
+     "quote": "This practice started after the disaster of 1907 \\[16\\] and continued for the next 97 years",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r464",
+   "group_id": "Q3809449-f6497458:r464",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r464",
+     "claim": "Grandmothers were the main transmitters of disaster-risk information on Simeulue.",
+     "quote": "We set out the example of Simeulue in some detail and look at the results of an ethnographic research study of narrative interviews with survivors of the 2004 Indian Ocean tsunami. Key factors identified in the research are then examined to understand the socio-cognitive reasons those factors were effective. The primary role of grandmothers in transmitting DRR information is considered in the context of an emerging understanding of their role in human development and cognition",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r509",
+   "group_id": "Q3809449-f6497458:r509",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r509",
+     "claim": "Family and village elders, especially grandmothers, passed the smong message on to children.",
+     "quote": "While we can only speculate on the trauma those survivors suffered and how this trauma transformed into the *smong* awareness practices they initiated, one hundred years later the practices were quite standardized across the island’s 80,000 people. Prior to 2004, most of the inhabitants of Simeulue had received information about *smong* in three ways; stories, lullabies and traditional songs called “*nandong*”. In each case the information was transmitted by family and village elders, most notably grandmothers",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r492",
+   "group_id": "Q3809449-f6497458:r492",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r492",
+     "claim": "The story was first told to infants and sung as lullabies before bedtime.",
+     "quote": "The story was told first to infants and sung in lullabies at bed-ime",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r511",
+   "group_id": "Q3809449-f6497458:r511",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r511",
+     "claim": "Longer forms of the story included accounts of relatives who died or narrowly escaped, along with vivid images such as sharks caught in trees.",
+     "quote": "The nandong contains the same message, albeit with some poetic accompaniment \\[16\\]. Longer forms of the story detailed the deaths and lucky escapes of close relatives as well as natural phenomena like “sharks caught in trees",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r488",
+   "group_id": "Q3809449-f6497458:r488",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r488",
+     "claim": "The grandmother retold the smong story every Thursday evening while the family gathered for Koran reading before Friday prayers.",
+     "quote": "Participant A went on to emphasize his grandmother’s passion and consistency in reprising the *smong* the story every Thursday evening as the family gathered for the semi-formal reading of the Koran in preparation for Friday prayers at the mosque",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r553",
+   "group_id": "Q3809449-f6497458:r553",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r553",
+     "claim": "Grandmothers add gesture and urgent tone to the message, for example saying RUN FAR while shaking a finger.",
+     "quote": "RUN FAR” she said – shaking her finger",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r501",
+   "group_id": "Q3809449-f6497458:r501",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r501",
+     "claim": "One young listener grew bored with the nightly retelling, thinking it was always the same story, which shows how repetition can lead people to stop paying attention.",
+     "quote": "I was small I thought “it’s a story which people take for granted.” So, on Thursday night I just think “oh there’s the story of earthquake again, it’s always the same story!",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r609",
+   "group_id": "Q3809449-f6497458:r609",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r609",
+     "claim": "Ahmadi says people in an earthquake and tsunami panic and cannot think, so evacuation drills must become second nature and start in early childhood.",
+     "quote": "When there is an earthquake and a tsunami, you are in panic, you cannot be expected to think. This is why the emergency drill must be ingrained and be second nature. This has to start from an early age,” Ahmadi said",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r500",
+   "group_id": "Q3809449-f6497458:r500",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r500",
+     "claim": "During the 2004 earthquake, one interviewee was thrown to the ground by the shaking and then prayed for forgiveness from his grandmother, who had died in 2002.",
+     "quote": "Participant A recalled that after being thrown to the ground by the massive earthquake in 2004 he prayed for forgiveness from his grandmother who had died in 2002",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r603",
+   "group_id": "Q3809449-f6497458:r603",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r603",
+     "claim": "Storyteller Ahmadi sings a lullaby to his grandson about tsunami precautions rather than fairy tales or angels.",
+     "quote": "When Ahmadi, a local storyteller on the Indonesian island of Simeulue, sings a lullaby to his one-year-old grandson, the song is not one about fairies and angels but rather about the precautions to take in a potential tsunami",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r608",
+   "group_id": "Q3809449-f6497458:r608",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r608",
+     "claim": "Ahmadi fled to high ground in Banda Aceh in 2004 and tried to persuade neighbours to follow, but most refused to listen.",
+     "quote": "Ahmadi himself was living in the provincial capital of Banda Aceh when the 2004 tsunami struck and immediately fled to higher ground. He tried to convince many of his neighbours to do the same, but most would not listen",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r006",
+   "group_id": "Q3809449-f6497458:r006",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r006",
+     "claim": "Simeulue was about 60 km from the 2004 epicenter, and only seven residents died there, while about 70,000 survived; Banda Aceh, about 250 km away, was hit hardest.",
+     "quote": "Although Simeulue Island was only 60 kilometers (40 miles) from the epicenter of the 2004 earthquake, whereas Banda Aceh – the city that was hit hardest by the tsunami – was about 250 kilometers (150 miles) away, only seven residents on Simeulue died, while the remaining 70,000 survived",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r371",
+   "group_id": "Q3809449-f6497458:r371",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r371",
+     "claim": "On 26 December 2004, Almahdi, a man from Simeulue, was on a bridge in Banda Aceh when the ground shook hard, and soon after the sea pulled back well beyond its usual level.",
+     "quote": "Pagi itu, 26 Desember 2004, Almahdi lagi berada di atas sebuah jembatan di Banda Aceh ketika bumi berguncang hebat. Tak lama kemudian, air laut surut lumayan jauh dari biasanya",
+     "quote_en": null,
+     "source": {
+      "title": "Mengulik Jejak \"Smong\", Syair Tsunami dari Simeulue yang Berhasil Selamatkan Ribuan Nyawa",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/smong-syair-tsunami-simeulue",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r372",
+   "group_id": "Q3809449-f6497458:r372",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r372",
+     "claim": "Almahdi immediately shouted the word 'smong' and told people to run.",
+     "quote": "Pagi itu, 26 Desember 2004, Almahdi lagi berada di atas sebuah jembatan di Banda Aceh ketika bumi berguncang hebat. Tak lama kemudian, air laut surut lumayan jauh dari biasanya. Pria asal pulau Simeulue itu langsung berteriak, “Smong! Smong! Lari! Lari!",
+     "quote_en": null,
+     "source": {
+      "title": "Mengulik Jejak \"Smong\", Syair Tsunami dari Simeulue yang Berhasil Selamatkan Ribuan Nyawa",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/smong-syair-tsunami-simeulue",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r373",
+   "group_id": "Q3809449-f6497458:r373",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r373",
+     "claim": "The people around Almahdi did not understand the word smong, which sounded unfamiliar to them, so many stayed where they were until a large wave arrived.",
+     "quote": "Sayangnya, orang-orang di sekitarnya tidak paham. Kata itu terdengar asing. Banyak yang tetap diam di tempat, lalu tak lama kemudian gelombang besar datang, sebagaimana dicatat Rahman dan Sutton (2018) dalam artikel di *The Conversation* yang dimuat ulang PreventionWeb",
+     "quote_en": null,
+     "source": {
+      "title": "Mengulik Jejak \"Smong\", Syair Tsunami dari Simeulue yang Berhasil Selamatkan Ribuan Nyawa",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/smong-syair-tsunami-simeulue",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r097",
+   "group_id": "Q3809449-f6497458:r097",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r097",
+     "claim": "The passage gives about 60,000 deaths in Banda Aceh city from the 2004 earthquake and tsunami.",
+     "quote": "Banda Aceh was the closest major city to the earthquake's epicenter, which lay 249 kilometers (155 miles) off the coast. It suffered great damage in the earthquake and further damage when a tsunami struck shortly afterwards. Around 60,000 people in the city died as a result and many more were injured",
+     "quote_en": null,
+     "source": {
+      "title": "Banda Aceh",
+      "url": "https://en.wikipedia.org/w/index.php?title=Banda_Aceh&oldid=1393002692",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r604",
+   "group_id": "Q3809449-f6497458:r604",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r604",
+     "claim": "The lullaby's lyrics mention an earthquake, a massive wave, land under water, and moving to higher ground.",
+     "quote": "The lyrics include references to an earthquake, a massive wave, land submerged under water and locating to higher ground",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r646",
+   "group_id": "Q3809449-f6497458:r646",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r646",
+     "claim": "On Simeulue, surveys counted only 7 deaths and 1 missing, whereas the earthquake and tsunami killed about 115,000 people in Banda Aceh Province.",
+     "quote": "Jl.Medan Merdeka Timur,\nJakarta Pusat-Indonesia, Email: gegar@lycos.com, (2) Tsunami Research Center, Coastal\nEngineering Laboratory, BPPT, Jl.MH.Thamrin no.8 Jakarta Pusat- Indonesia\nSimeulue Island is small island located between 2o 15”-3o00” Latitude and 95o40”\n– 96o35” Longitude, approximately 130 km southwest of Sumatera island in Indian\nOcean and about 50 km southeast of the earthquake Epicentre. The size of the island\nis approximately 96 km long and 24 km width with 78.000 people lived along the\ncoastline on this island. Earthquake with magnitude on 9 Richter scale produced devastating effects with strong quake and tsunamis around Indian Ocean that cause death\ntoll approximately 115.000 in Banda Aceh Province. However, in Semeulue Island\nbased on surveyed that had been conducted, only 7 people death and 1 missing",
+     "quote_en": null,
+     "source": {
+      "title": "EGU 2005 abstract on Simeulue casualties",
+      "url": "https://meetings.copernicus.org/www.cosis.net/abstracts/EGU05/10683/EGU05-J-10683-2.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r647",
+   "group_id": "Q3809449-f6497458:r647",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r647",
+     "claim": "The casualty figures come from a 2005 conference abstract by Indonesian researchers from the Ministry of Marine Affairs and Fisheries and the BPPT Tsunami Research Center.",
+     "quote": "(1) Ministry of Marine Affairs and Fisheries, Republic of Indonesia. Jl.Medan Merdeka Timur,\nJakarta Pusat-Indonesia, Email: gegar@lycos.com, (2) Tsunami Research Center, Coastal\nEngineering Laboratory, BPPT",
+     "quote_en": null,
+     "source": {
+      "title": "EGU 2005 abstract on Simeulue casualties",
+      "url": "https://meetings.copernicus.org/www.cosis.net/abstracts/EGU05/10683/EGU05-J-10683-2.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r640",
+   "group_id": "Q3809449-f6497458:r640",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r640",
+     "claim": "The northeast Alafan villages, facing the earthquake source, were wiped out by second waves up to 15 m high, while at the south-end village of Labuhan Bakti waves of up to 4 m destroyed the whole village.",
+     "quote": "It only takes 5-10\nminutes after the receding of the sea levels, and the ﬁrst tsunami waves coming follow by the second wave, which is the highest according to the witnesses that destroy\nthe northeast coastal areas, and some other part of the island approximately between\n20 minutes to 1 hours. All villages at Alafan district at the Northeast that facing to\nthe source of the earthquake and tsunamis had been destroy by the second waves that\nreach maximum height 15 m and at Labuhan bakti villages at the south end of island,\nthe maximum wave height had been measured is 4 m and destroy the whole villages",
+     "quote_en": null,
+     "source": {
+      "title": "EGU 2005 abstract on Simeulue casualties",
+      "url": "https://meetings.copernicus.org/www.cosis.net/abstracts/EGU05/10683/EGU05-J-10683-2.pdf",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r466",
+   "group_id": "Q3809449-f6497458:r466",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r466",
+     "claim": "Researchers commonly assumed the story itself was the critical factor in Simeulue's disaster success, though this is an assumption.",
+     "quote": "it is assumed that it is the story *per se* that was the critical component of Simeulue’s DRR success",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r484",
+   "group_id": "Q3809449-f6497458:r484",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r484",
+     "claim": "Over half of the research participants credited their knowledge, and their survival, to their grandmothers.",
+     "quote": "The raw numbers derived from counts of references in interviews indicate that more than half of those who participated in the research attribute their knowledge (and consequent survival) to their grandmother",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r469",
+   "group_id": "Q3809449-f6497458:r469",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r469",
+     "claim": "Banda Aceh had its own word for tsunami, 'ie beuna', but the knowledge was not widely shared for disaster preparedness.",
+     "quote": "For example, like Simeulue, Banda Aceh had a unique linguistic term for tsunami, but there was no widespread sharing of the wisdom of “*Ie beuna”* in a DRR context",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r470",
+   "group_id": "Q3809449-f6497458:r470",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r470",
+     "claim": "A Banda Aceh resident said he had never heard stories from his parents or grandparents about tsunamis before 2004.",
+     "quote": "Ayi, a local from Banda Aceh stated that he had “never heard stories from my parents or grandparents related to tsunami before 2004",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g004",
+   "group_id": "Q3809449-f6497458:g004",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g004",
+     "claim": "The earthquake lifted one side of Simeulue about 1.2 m, exposing coral reef, while the southern end sank about 30 cm.",
+     "quote": "The earthquake tipped the island up 1.2m on one side, exposing rugged blocks of coral reef along parts of the northern coast, said Taufik, an Indonesian official who surveyed the island for the government's meteorological and geophysical agency",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g005",
+   "group_id": "Q3809449-f6497458:g005",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g005",
+     "claim": "Palm trees on the southern end of Simeulue, which sank 30 cm, are now partly underwater.",
+     "quote": "Palm trees that once shaded white-sand beaches are now partially submerged on the southern end of the island, which sank 30cm",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r660",
+   "group_id": "Q3809449-f6497458:r660",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r660",
+     "claim": "During the 2004 quake, the nearby ocean floor and islands were either lifted up (shown red) or pushed down (shown blue), with contour lines showing how much.",
+     "quote": "Animation of the giant 2004 earthquake rupture propagation. The yellow circle indicates the epicenter and the contour lines show by how much the nearby ocean floor and islands were either uplifted (red) or submerged (blue)",
+     "quote_en": null,
+     "source": {
+      "title": "Caltech Tectonics Observatory: the 2004 Sumatra earthquake",
+      "url": "https://www.tectonics.caltech.edu/outreach/highlights/sumatra/what.html",
+      "family": "scholarly",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r663",
+   "group_id": "Q3809449-f6497458:r663",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r663",
+     "claim": "The 26 December 2004 rupture of the Sunda megathrust produced large areas of land that rose and areas that sank.",
+     "quote": "Rupture of the Sunda megathrust on 26 December 2004 produced broad regions of uplift and subsidence",
+     "quote_en": null,
+     "source": {
+      "title": "USGS: Uplift and subsidence of the 2004 Aceh-Andaman earthquake",
+      "url": "https://pubs.usgs.gov/publication/70031108",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "g003",
+   "group_id": "Q3809449-f6497458:g003",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:g003",
+     "claim": "The magnitude-9.0 earthquake shifted the ocean floor along a fault line west of Sumatra, with enough force to send waves across the Indian Ocean.",
+     "quote": "Simeulue's northern coast is about 60km from the spot where the magnitude-9.0 earthquake shifted the ocean floor along a fault line west of Sumatra Island with enough force to send waves racing across the Indian Ocean",
+     "quote_en": null,
+     "source": {
+      "title": "Taipei Times 2005 on Simeulue tsunami survival",
+      "url": "https://www.taipeitimes.com/News/world/archives/2005/03/02/2003225170",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r493",
+   "group_id": "Q3809449-f6497458:r493",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r493",
+     "claim": "The smong lullaby had no fixed lyrics and was a loosely improvised musical telling of the story.",
+     "quote": "Yogaswara & Yulianto \\[48\\] have noted that the *smong* lullaby does not have a set lyrical format, but is a loose and extemporized musical telling of the story",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r512",
+   "group_id": "Q3809449-f6497458:r512",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r512",
+     "claim": "The core elements of the stories stay the same, but details about specific family members who were killed or saved may vary from telling to telling.",
+     "quote": "While the core elements of the stories are consistent, specific details about family members killed or saved may be included from time to time",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r396",
+   "group_id": "Q3809449-f6497458:r396",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r396",
+     "claim": "Before it was compiled, the smong tale existed in many versions, and the cultural expert Mohammad Riswan, known as Moris, compiled several of them.",
+     "quote": "There were many versions of this Smong tale, however, until one of the Simeulue cultural experts, Mohammad Riswan, famously known as \"Moris\" compiled several versions of the tale",
+     "quote_en": null,
+     "source": {
+      "title": "Smong (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Smong",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r397",
+   "group_id": "Q3809449-f6497458:r397",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r397",
+     "claim": "Riswan then turned the tale into a structured poem, written mainly in the Devayan dialect of Simeulue.",
+     "quote": "There were many versions of this Smong tale, however, until one of the Simeulue cultural experts, Mohammad Riswan, famously known as \"Moris\" compiled several versions of the tale. He then narrated and wrote the tale downs into a structure poem which was written down mainly in Devayan dialect of Simeulue language",
+     "quote_en": null,
+     "source": {
+      "title": "Smong (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Smong",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r684",
+   "group_id": "Q3809449-f6497458:r684",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r684",
+     "claim": "Japan's tsunami stones are carved warnings meant to pass the lesson of past disasters down to descendants.",
+     "quote": "The tsunami stones are warnings across generations, telling descendants to avoid the same suffering of their ancestors,” Itoko Kitahara, a historian of natural disasters at Ritsumeikan University in Kyoto, told Fackler in 2011 after an earthquake killed nearly 29,000 people",
+     "quote_en": null,
+     "source": {
+      "title": "Smithsonian: Japan's century-old tsunami stones",
+      "url": "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r685",
+   "group_id": "Q3809449-f6497458:r685",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r685",
+     "claim": "The Aneyoshi village stone is a 10-foot tablet that tells people to build their homes high above the shore.",
+     "quote": "High dwellings are the peace and harmony of our descendants,\" the rock slab says. \"Remember the calamity of the great tsunamis. Do not build any homes below this point",
+     "quote_en": null,
+     "source": {
+      "title": "Smithsonian: Japan's century-old tsunami stones",
+      "url": "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r691",
+   "group_id": "Q3809449-f6497458:r691",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r691",
+     "claim": "In Aneyoshi, children learn about the tsunami markers in school, and the community still knows them.",
+     "quote": "Everybody here knows about the markers. We studied them in school,\" 12-year-old Yuto Kimura told the Associated Press in 2011",
+     "quote_en": null,
+     "source": {
+      "title": "Smithsonian: Japan's century-old tsunami stones",
+      "url": "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r692",
+   "group_id": "Q3809449-f6497458:r692",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r692",
+     "claim": "When the 2011 tsunami came, a child was collected from school and the whole Aneyoshi village climbed to higher ground, showing the warning being acted on.",
+     "quote": "We studied them in school,\" 12-year-old Yuto Kimura told the Associated Press in 2011. \"When the tsunami came, my mom got me from school and then the whole village climbed to higher ground",
+     "quote_en": null,
+     "source": {
+      "title": "Smithsonian: Japan's century-old tsunami stones",
+      "url": "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r689",
+   "group_id": "Q3809449-f6497458:r689",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r689",
+     "claim": "The stones' warnings were ignored or forgotten by many as coastal towns grew and people trusted government seawalls.",
+     "quote": "Over the decades, the stones’ warnings were disregarded or forgotten by many as coastal towns boomed and people placed their faith in massive seawalls built by the Japanese government",
+     "quote_en": null,
+     "source": {
+      "title": "Smithsonian: Japan's century-old tsunami stones",
+      "url": "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+      "family": "press",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r611",
+   "group_id": "Q3809449-f6497458:r611",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r611",
+     "claim": "The smong is now part of the curriculum of every primary and junior high school on Simeulue and in some other regencies.",
+     "quote": "The smong is now part of the curriculum of every primary and junior high school on Simeulue as well as in some other regencies,",
+     "quote_en": null,
+     "source": {
+      "title": "UN News 2024: smong story",
+      "url": "https://news.un.org/en/story/2024/10/1155616",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r365",
+   "group_id": "Q3809449-f6497458:r365",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r365",
+     "claim": "Efforts to reach young people include modernized pop versions of the songs by native musician Yoppi Andri and animated children's videos in multiple languages.",
+     "quote": "There have been efforts to appeal to young people by adapting and modernizing these stories. Musician Yoppi Andri, a native of Simeulue, has produced pop versions of these songs, and others have created animated videos for children using multiple languages",
+     "quote_en": null,
+     "source": {
+      "title": "Some people on Indonesia’s Simeulue island relied on folklore to escape the 2004 tsunami",
+      "url": "https://theworld.org/stories/2024/12/27/some-people-on-indonesias-simeulue-island-relied-on-folklore-to-escape-the-2004-tsunami",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r369",
+   "group_id": "Q3809449-f6497458:r369",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r369",
+     "claim": "Sixteen-year-old Naya says most peers are more interested in foreign cultures, and she worries cell networks and other warning systems may fail in a future disaster.",
+     "quote": "Naya Hidayatul Alyiah Alna, 16, said most of her peers are more interested in foreign cultures than their own.\n\nShe hopes more young people like her will want to learn these traditions so that they will know right away what to do if the island experiences another tsunami. During a future natural disaster, she worries that cell networks and other warning systems may not work",
+     "quote_en": null,
+     "source": {
+      "title": "Some people on Indonesia’s Simeulue island relied on folklore to escape the 2004 tsunami",
+      "url": "https://theworld.org/stories/2024/12/27/some-people-on-indonesias-simeulue-island-relied-on-folklore-to-escape-the-2004-tsunami",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r370",
+   "group_id": "Q3809449-f6497458:r370",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r370",
+     "claim": "Naya plans to pass the knowledge on to her children and grandchildren so they know what past generations experienced and stay safe.",
+     "quote": "We will tell our children and grandchildren in the future so that they are safe from danger and know what people in the past have experienced,” she said",
+     "quote_en": null,
+     "source": {
+      "title": "Some people on Indonesia’s Simeulue island relied on folklore to escape the 2004 tsunami",
+      "url": "https://theworld.org/stories/2024/12/27/some-people-on-indonesias-simeulue-island-relied-on-folklore-to-escape-the-2004-tsunami",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r379",
+   "group_id": "Q3809449-f6497458:r379",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r379",
+     "claim": "In 1907 a magnitude 7.6 earthquake followed by a large wave struck Simeulue in the Teupah Barat district, killing thousands, and graves of the victims are visible in the courtyard of the mosque in Salur village.",
+     "quote": "Dulu, pada 1907, gempa bermagnitudo 7,6 disusul gelombang besar menghantam Simeulue, Kecamatan Teupah Barat. Ribuan orang meninggal, dan makam para korban terlihat di halaman masjid Desa Salur",
+     "quote_en": null,
+     "source": {
+      "title": "Mengulik Jejak \"Smong\", Syair Tsunami dari Simeulue yang Berhasil Selamatkan Ribuan Nyawa",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/smong-syair-tsunami-simeulue",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r494",
+   "group_id": "Q3809449-f6497458:r494",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r494",
+     "claim": "The nandong is a mournful lament often sung by a grandmother with only a gedung drum, and is performed at weddings and in everyday village settings.",
+     "quote": "A third component of the DRR communication was musical; the traditional lament of Simeulue known as “*nandong”*. Again, this medium has strong emotional overtones with the music characteristically mournfully sad. Often sung by a grandmother with only a “*gedung*” drum as an accompaniment, the *nandong* is a regular feature at formal occasions such as weddings but is also performed in more impromptu settings in the round of village life",
+     "quote_en": null,
+     "source": {
+      "title": "PMC article on smong and oral tradition (PMC7660313)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660313",
+      "family": "official",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r383",
+   "group_id": "Q3809449-f6497458:r383",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r383",
+     "claim": "Nandong is sung not only at weddings but also while fishing or picking cloves, so safety messages blend into everyday life without sounding preachy.",
+     "quote": "Uniknya, nandong tidak cuma dilantunkan di pesta pernikahan, tapi juga saat melaut atau memetik cengkih. Pesan keselamatan pun terselip dalam keseharian tanpa terasa menggurui",
+     "quote_en": null,
+     "source": {
+      "title": "Mengulik Jejak \"Smong\", Syair Tsunami dari Simeulue yang Berhasil Selamatkan Ribuan Nyawa",
+      "url": "https://www.goodnewsfromindonesia.id/indonesiana/sosial-budaya/smong-syair-tsunami-simeulue",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r336",
+   "group_id": "Q3809449-f6497458:r336",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:r336",
+     "claim": "Community murals, digital posters and YouTube videos of nandong smong performances are used to preserve the heritage publicly.",
+     "quote": "Moreover, community murals, digital posters, and YouTube videos of *nandong smong* performances visually and publicly preserve the heritage and demonstrate the continued\n effectiveness of *smong* as a living tradition",
+     "quote_en": null,
+     "source": {
+      "title": "1. INTRODUCTION",
+      "url": "https://www.accesson.kr/jistap/v.14/1/20/58804?view=pubreader",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v004",
+   "group_id": "Q3809449-f6497458:v004",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v004",
+     "claim": "Visitors could hear the 'nandong' song, an emotional song sung at weddings and social gatherings on the island.",
+     "quote": "These oral traditions include Nandong (humming with kedang and or violin), nanga-nanga (sung storytelling) and mananga-nanga (lullabies). These traditions have allowed for stories such as the 'smong' to be passed down generationally. They also have a song called 'nandong' that is an emotional song that the sing at weddings and social gatherings that says to run if the earth shakes and the water recedes",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v005",
+   "group_id": "Q3809449-f6497458:v005",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v005",
+     "claim": "Local oral traditions include nandong (humming with kedang and or violin), nanga-nanga (sung storytelling), and mananga-nanga (lullabies).",
+     "quote": "These oral traditions include Nandong (humming with kedang and or violin), nanga-nanga (sung storytelling) and mananga-nanga (lullabies)",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v008",
+   "group_id": "Q3809449-f6497458:v008",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v008",
+     "claim": "Surf resorts are located on the southwest-facing side of the island.",
+     "quote": "The southwest-facing portion of the island is home to surf resorts",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v069",
+   "group_id": "Q3809449-f6497458:v069",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v069",
+     "claim": "The Peak is a reliable A-frame reef break with punchy lefts and playful rights, just steps from two surf resorts.",
+     "quote": "Simeulue’s standout waves include The Peak, a reliable A-frame reef break known for its punchy lefts and playful rights, just steps from Mahi Mahi Surf Resort and Aura Surf Resort",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue Surf Guide (World Surfaris)",
+      "url": "https://worldsurfaris.com/stoked/simeulue-indo-surf-guide/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v001",
+   "group_id": "Q3809449-f6497458:v001",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v001",
+     "claim": "Simeulue is an island of Indonesia located about 150 kilometres off the west coast of Sumatra.",
+     "quote": "Simeulue  is an island of Indonesia, 150 kilometres (93 mi) off the west coast of Sumatra",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simeulue&oldid=1380347621",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v063",
+   "group_id": "Q3809449-f6497458:v063",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v063",
+     "claim": "Simeulue lies about 150 km off the west coast of North Sumatra and is reached by domestic flights from Medan to an airport near Sinabang, the main town.",
+     "quote": "Simeulue Island lies roughly 150 kilometers off the west coast of North Sumatra, Indonesia, and is accessible via domestic flights from Medan to the island’s airport near Sinabang, the main town",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue Surf Guide (World Surfaris)",
+      "url": "https://worldsurfaris.com/stoked/simeulue-indo-surf-guide/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v099",
+   "group_id": "Q3809449-f6497458:v099",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v099",
+     "claim": "One ferry route runs between Sinabang Port on Simeulue and Calang Port in Aceh Jaya, in both directions.",
+     "quote": "Sedangkan rute pelayanan melayani mudik lebaran, kata dia, yakni dari Pelabuhan Sinabang di Kabupaten Simeulue menuju Pelabuhan Calang di Kabupaten Aceh Jaya, sebaliknya",
+     "quote_en": null,
+     "source": {
+      "title": "Dishub: kapal feri ke Pulau Simeulue tambah jadwal pelayaran (Antara Aceh)",
+      "url": "https://aceh.antaranews.com/berita/381605/dishub-kapal-feri-ke-pulau-simeulue-tambah-jadwal-pelayaran",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v100",
+   "group_id": "Q3809449-f6497458:v100",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v100",
+     "claim": "Other ferry routes link Sinabang Port to Singkil Port in Aceh Singkil and to Labuhan Haji Port in South Aceh, in both directions.",
+     "quote": "Kemudian Pelabuhan Sinabang menuju Pelabuhan Singkil di Kabupaten Aceh Singkil, sebaliknya. Serta dari Pelabuhan Sinabang menuju Pelabuhan Labuhan Haji di Kabupaten Aceh Selatan, dan sebaliknya",
+     "quote_en": null,
+     "source": {
+      "title": "Dishub: kapal feri ke Pulau Simeulue tambah jadwal pelayaran (Antara Aceh)",
+      "url": "https://aceh.antaranews.com/berita/381605/dishub-kapal-feri-ke-pulau-simeulue-tambah-jadwal-pelayaran",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v041",
+   "group_id": "Q3809449-f6497458:v041",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v041",
+     "claim": "The dry season, roughly April to October, brings calmer seas and more reliable local boat connections.",
+     "quote": "Plan travel for the dry season (roughly April-October) when sea conditions are calmer and local boat connections are more reliable",
+     "quote_en": null,
+     "source": {
+      "title": "Pulau Simeulue (Traveldojo)",
+      "url": "https://www.traveldojo.com/pulau-simeulue/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "d.simeulue.climate_rainy_months",
+   "data_fact": "simeulue:climate_rainy_months",
+   "text": "Every month averages 150 mm of rain or more; the driest is June."
+  },
+  {
+   "ref": "d.simeulue.climate_wettest_month",
+   "data_fact": "simeulue:climate_wettest_month",
+   "text": "November is the wettest month."
+  },
+  {
+   "ref": "v026",
+   "group_id": "Q3809449-f6497458:v026",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v026",
+     "claim": "Aceh follows Sharia law, so visitors should dress modestly, covering shoulders and knees.",
+     "quote": "Aceh follows Sharia law, so dress modestly by covering your shoulders and knees to show respect for the local culture",
+     "quote_en": null,
+     "source": {
+      "title": "10 things to enjoy while exploring Simeulue, Aceh (Indonesia.travel)",
+      "url": "https://www.indonesia.travel/nl-nl/travel-ideas/10-thing-s-to-enjoy-while-exploring-simeulue-aceh",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v059",
+   "group_id": "Q3809449-f6497458:v059",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v059",
+     "claim": "Modest dress is appreciated; men should wear t-shirts when riding scooters outside the resort, and bikinis are reserved for boat trips to outer islands.",
+     "quote": "In respect of the local customs, dressing modestly is appreciated. Men should wear t-shirts when riding scooters outside of the resort, and surfing or sunbaking in Bikins is reserved for boat trips to outer islands",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue Surf Travel Guide",
+      "url": "https://www.perfectwavetravel.com/simeulue-surf-guide/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "v060",
+   "group_id": "Q3809449-f6497458:v060",
+   "claims": [
+    {
+     "claim_id": "Q3809449-f6497458:v060",
+     "claim": "The island is Sharia Muslim, with mosques in every village.",
+     "quote": "The local religion is Sharia Muslim and you will see Mosques in every village you pass through",
+     "quote_en": null,
+     "source": {
+      "title": "Simeulue Surf Travel Guide",
+      "url": "https://www.perfectwavetravel.com/simeulue-surf-guide/",
+      "family": "other",
+      "oldid": null,
+      "lang": null,
+      "accessed": "2026-12-26",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

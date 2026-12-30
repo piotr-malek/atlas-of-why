@@ -46,7 +46,7 @@ const stories = defineCollection({
       })
       .optional(),
     figures: z
-      .array(z.object({ value: z.string().max(12), label: z.string().max(60) }))
+      .array(z.object({ value: z.string().max(12), label: z.string().max(80) }))
       .max(4)
       .default([]),
     notice: z.array(z.string()).min(3).max(5),

@@ -1,21 +1,6 @@
 {
  "kuttanad": [
   {
-   "name": "Vembanad Lake",
-   "lat": 9.594922,
-   "lon": 76.3942113
-  },
-  {
-   "name": "Thottappally Spillway",
-   "lat": 9.3174,
-   "lon": 76.3864
-  },
-  {
-   "name": "Kumarakom",
-   "lat": 9.595,
-   "lon": 76.43027777777777
-  },
-  {
    "name": "Vechur",
    "lat": 9.66667,
    "lon": 76.4167
@@ -34,26 +19,24 @@
    "name": "Alappuzha",
    "lat": 9.492321664768435,
    "lon": 76.32913482928083
-  }
- ],
- "mingun": [
-  {
-   "name": "Mandalay",
-   "lat": 21.983055555555556,
-   "lon": 96.08444444444444
   },
   {
-   "name": "Kyauk Myaung",
-   "lat": 22.583333,
-   "lon": 95.95
-  },
-  {
-   "name": "Mingun Pahtodawgyi",
-   "lat": 22.051,
-   "lon": 96.0173
+   "name": "Vembanad Lake",
+   "lat": 9.594922,
+   "lon": 76.3942113
   }
  ],
  "salt-lake": [
+  {
+   "name": "Kolkata",
+   "lat": 22.5675,
+   "lon": 88.37
+  },
+  {
+   "name": "Dhapa",
+   "lat": 22.561333,
+   "lon": 88.442254
+  },
   {
    "name": "Bantala",
    "lat": 22.507343,
@@ -65,24 +48,9 @@
    "lon": 88.46527778
   },
   {
-   "name": "Kolkata",
-   "lat": 22.5675,
-   "lon": 88.37
-  },
-  {
    "name": "Kulti",
    "lat": 22.52595,
    "lon": 88.68472
-  },
-  {
-   "name": "Nalban",
-   "lat": 22.5713346,
-   "lon": 88.4200852
-  },
-  {
-   "name": "Dhapa",
-   "lat": 22.561333,
-   "lon": 88.442254
   },
   {
    "name": "Eastern Metropolitan Bypass",
@@ -90,16 +58,28 @@
    "lon": 88.402505
   }
  ],
+ "simeulue": [
+  {
+   "name": "Alafan",
+   "lat": 2.8191483,
+   "lon": 95.7485787
+  },
+  {
+   "name": "Salur",
+   "lat": 2.4429,
+   "lon": 96.2422
+  }
+ ],
  "sri-lanka-tanks": [
+  {
+   "name": "Anuradhapura",
+   "lat": 8.335,
+   "lon": 80.410833333333
+  },
   {
    "name": "Kala Wewa",
    "lat": 8.0106742,
    "lon": 80.5606417
-  },
-  {
-   "name": "Yoda Ela",
-   "lat": 8.035,
-   "lon": 80.435555555556
   },
   {
    "name": "Abhaya Wewa",
@@ -107,72 +87,9 @@
    "lon": 80.38816667
   },
   {
-   "name": "Anuradhapura",
-   "lat": 8.335,
-   "lon": 80.410833333333
-  }
- ],
- "surin-islands": [
-  {
-   "name": "Surin Tai",
-   "lat": 9.401572,
-   "lon": 97.8653235
-  },
-  {
-   "name": "Surin Nuea",
-   "lat": 9.4489,
-   "lon": 97.8767
-  },
-  {
-   "name": "Richelieu Rock",
-   "lat": 9.3628,
-   "lon": 98.0219
-  }
- ],
- "hulhumale": [
-  {
-   "name": "Malé",
-   "lat": 4.175,
-   "lon": 73.5089
-  },
-  {
-   "name": "Hulhulé",
-   "lat": 4.1875,
-   "lon": 73.5292
-  },
-  {
-   "name": "Sinamalé Bridge",
-   "lat": 4.1733,
-   "lon": 73.5245
-  },
-  {
-   "name": "Banana Reef",
-   "lat": 4.2342,
-   "lon": 73.534
-  }
- ],
- "inle-lake": [
-  {
-   "name": "Nyaungshwe",
-   "lat": 20.6583,
-   "lon": 96.9355
-  },
-  {
-   "name": "Indein",
-   "lat": 20.4611,
-   "lon": 96.8414
-  }
- ],
- "mohenjo-daro": [
-  {
-   "name": "Great Bath",
-   "lat": 27.3292,
-   "lon": 68.1389
-  },
-  {
-   "name": "Larkana",
-   "lat": 27.56,
-   "lon": 68.2264
+   "name": "Yoda Ela",
+   "lat": 8.035,
+   "lon": 80.435555555556
   }
  ]
 }

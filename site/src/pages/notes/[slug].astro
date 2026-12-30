@@ -4,7 +4,8 @@ import { citeCounts, citeHtml } from '../../cites';
 import SourceList from '../../components/SourceList.astro';
 import Base from '../../layouts/Base.astro';
 import { hasPlay, playScript, withPlay } from '../../plays';
-import { url } from '../../site';
+import { breadcrumbs, jsonLdHtml, noteSeo, opening, organization, sharePath } from '../../seo';
+import { SITE, url } from '../../site';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
@@ -15,9 +16,44 @@ const { note } = Astro.props;
 const cited = citeHtml(withPlay(note.rendered?.html ?? '', note.id), note.body ?? '', note.id);
 const usedBy = (await getCollection('stories')).filter((s) => (s.body ?? '').includes(`/notes/${note.id}/`));
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const seo = noteSeo(note.id);
+const description = seo.description ?? opening(note.body ?? '');
+const page = new URL(Astro.url.pathname, Astro.site).href;
+const day = (date: Date) => date.toISOString().slice(0, 10);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      mainEntityOfPage: page,
+      inLanguage: 'en',
+      headline: note.data.title,
+      description,
+      image: new URL(url(sharePath('notes', note.id)), Astro.site).href,
+      author: organization(Astro.site!),
+      publisher: organization(Astro.site!),
+      datePublished: day(note.data.published),
+      dateModified: day(note.data.last_verified),
+      license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    },
+    breadcrumbs([
+      { name: SITE.name, url: Astro.site!.href },
+      { name: 'Science notes', url: new URL(url('notes/'), Astro.site).href },
+      { name: note.data.title, url: page },
+    ]),
+  ],
+};
 ---
 
-<Base title={note.data.title} description={`Science note: ${note.data.title}`} noindex={note.id.startsWith('layout-sample')}>
+<Base
+  title={note.data.title}
+  searchTitle={seo.title}
+  description={description}
+  image={sharePath('notes', note.id)}
+  type="article"
+  noindex={note.id.startsWith('layout-sample')}
+>
+  <script type="application/ld+json" slot="head" set:html={jsonLdHtml(jsonLd)} />
   <article class="note">
     <p class="kicker">Science note</p>
     <h1>{note.data.title}</h1>

@@ -24,6 +24,7 @@ import Base from '../../layouts/Base.astro';
 import PHOTOS from '../../photos.json';
 import PLACES from '../../places.json';
 import { hasPlay, playScript } from '../../plays';
+import { breadcrumbs, jsonLdHtml, organization, sharePath, storySeo } from '../../seo';
 import { SEASONS, SITE, url } from '../../site';
 import { layout, markPlaces, type Pin, sentenceWith } from '../../story';
 
@@ -161,20 +162,38 @@ const others = (await getCollection('stories'))
 const next = others.length > 1 ? others[(others.findIndex((s) => s.id === story.id) + 1) % others.length] : undefined;
 const nextPhoto = next && (next.data.hero ?? (PHOTOS as Record<string, PhotoSet>)[next.id]?.hero);
 const threads = Object.entries(d.threads).filter(([, slugs]) => slugs.length);
-const jsonLd = {
-  '@context': 'https://schema.org',
+const seo = storySeo(story.id);
+const page = new URL(Astro.url.pathname, Astro.site).href;
+const article = {
   '@type': 'Article',
+  mainEntityOfPage: page,
+  inLanguage: 'en',
+  image: new URL(url(sharePath('stories', story.id)), Astro.site).href,
+  author: organization(Astro.site!),
+  publisher: organization(Astro.site!),
   headline: d.title,
   description: d.dek,
   datePublished: d.published.toISOString().slice(0, 10),
   dateModified: lastVerified(story.id, d.last_verified).toISOString().slice(0, 10),
   license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-  contentLocation: { '@type': 'Place', geo: { '@type': 'GeoCoordinates', latitude: d.pin.lat, longitude: d.pin.lon } },
+  contentLocation: { '@type': 'Place', name: d.place && [d.place.name, d.place.region, d.place.country].join(', '), geo: { '@type': 'GeoCoordinates', latitude: d.pin.lat, longitude: d.pin.lon } },
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [article, breadcrumbs([{ name: SITE.name, url: Astro.site!.href }, { name: d.title, url: page }])],
 };
 ---
 
-<Base title={d.title} description={d.dek} noindex={d.placeholder} wide>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+<Base
+  title={d.title}
+  searchTitle={seo.title}
+  description={seo.description ?? d.dek}
+  image={sharePath('stories', story.id)}
+  type="article"
+  noindex={d.placeholder}
+  wide
+>
+  <script type="application/ld+json" slot="head" set:html={jsonLdHtml(jsonLd)} />
   <div slot="hero" class:list={['hero', { 'has-photo': photo }]}>
     <div>
       <p class="hero-kicker">

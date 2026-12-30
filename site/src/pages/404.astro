@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../site';
+---
+
+<Base title="Page not found" description="There is no page at this address." noindex>
+  <h1>Page not found</h1>
+  <p>
+    There is no page at this address. Try the <a href={url('')}>stories</a> or the
+    <a href={url('notes/')}>science notes</a>.
+  </p>
+</Base>

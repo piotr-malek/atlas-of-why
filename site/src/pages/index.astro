@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import LazyMap from '../components/LazyMap.astro';
 import Base from '../layouts/Base.astro';
 import PHOTOS from '../photos.json';
+import { homeSeo, jsonLdHtml, organization } from '../seo';
 import { SEASONS, SITE, url } from '../site';
 
 type Photo = { src: string; alt: string };
@@ -22,9 +23,19 @@ const points = real.map((s) => ({
   tag: s.data.place?.name ?? s.data.title,
   text: s.data.title,
 }));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [{ '@type': 'WebSite', name: SITE.name, url: Astro.site!.href }, organization(Astro.site!)],
+};
 ---
 
-<Base title={SITE.name} description={`${SITE.tagline} Short, sourced stories about what you can see in Asia, and why.`} wide>
+<Base
+  title={SITE.name}
+  searchTitle={homeSeo.title}
+  description={homeSeo.description ?? `${SITE.tagline} Short, sourced stories about what you can see in Asia, and why.`}
+  wide
+>
+  <script type="application/ld+json" slot="head" set:html={jsonLdHtml(jsonLd)} />
   <div slot="hero" class="home-hero">
     <h1>{SITE.tagline}</h1>
     <p>

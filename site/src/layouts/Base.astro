@@ -43,6 +43,7 @@ const hasHero = Astro.slots.has('hero');
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <slot name="head" />
+    <script is:inline data-goatcounter="https://atlasofwhy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <div class:list={['band', { 'band-hero': hasHero }]}>

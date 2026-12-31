@@ -1,132 +1,149 @@
 ---
-import { getCollection } from 'astro:content';
-import { host, parseDefs } from '../cites';
 import { SITE, url } from '../site';
 
-const SHOWN = { story: 'sri-lanka-tanks', words: 'brought in elephants', question: 'survey the Yoda Ela' };
-
-const stories = (await getCollection('stories')).filter((s) => !s.data.placeholder);
-const story = stories.find((s) => s.id === SHOWN.story);
-const hit = story?.body?.match(new RegExp(`(?:^|[.\\]\\n])\\s*([^.\\]\\n]*${SHOWN.words}[^.\\n]*\\.)\\s*\\[\\^(\\d+)\\]`));
-const cite = hit && parseDefs(story!.body!).get(hit[2])?.find((c) => c.quote);
-const question = story?.data.open_questions.find((q) => q.includes(SHOWN.question)) ?? story?.data.open_questions[0];
+const steps = [
+  { text: 'You read a sentence', href: url('stories/sri-lanka-tanks/') },
+  { text: 'Tap its number to see the source', href: url('stories/sri-lanka-tanks/#sources') },
+  { text: 'If nobody knows, we ask', href: url('open-questions/') },
+];
 ---
 
-{
-  story && hit && cite && question && (
-    <section class="proof" aria-labelledby="proof-heading">
-      <h2 id="proof-heading">{SITE.promise}</h2>
-      <ol>
-        <li>
-          <p class="proof-step">You read a sentence</p>
-          <p class="proof-sentence">
-            {hit[1]}
-            <sup aria-hidden="true">1</sup>
-          </p>
-          <a href={url(`stories/${story.id}/`)}>{story.data.title}</a>
-        </li>
-        <li>
-          <p class="proof-step">Tap its number to see the source</p>
-          <q>{cite.quote}</q>
-          <p class="proof-source">
-            <a href={cite.url}>{cite.title}</a> <span>{host(cite.url)}</span>
-          </p>
-        </li>
-        <li>
-          <p class="proof-step">If nobody knows, we ask</p>
-          <p class="proof-question">{question}</p>
-          <a href={url('open-questions/')}>Help us answer</a>
-        </li>
-      </ol>
-    </section>
-  )
-}
+<section class="proof" aria-labelledby="proof-heading">
+  <h2 id="proof-heading">{SITE.promise}</h2>
+  <svg width="0" height="0" aria-hidden="true" class="proof-defs">
+    <defs>
+      <linearGradient id="proof-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b9d3d9"></stop>
+        <stop offset="1" stop-color="#eaf3f1"></stop>
+      </linearGradient>
+      <g id="proof-elephant">
+        <path fill="#384b54" d="M50 74 L53 119 L71 119 L70 74Z M100 72 L117 90 L112 107 L130 107 L136 87 L122 64Z"></path>
+        <path fill="none" stroke="#384b54" stroke-width="3" stroke-linecap="round" d="M24 52 C15 62 15 76 17 88"></path>
+        <path fill="#4a616c" d="M22 62 C19 32 48 13 84 18 C102 20 116 28 120 42 L117 119 L95 119 L92 88 C78 92 64 91 52 87 L49 119 L27 119 L26 84 C23 78 22 70 22 62Z"></path>
+        <path fill="#4a616c" d="M106 34 C108 13 128 8 138 15 C151 16 158 28 157 42 C158 58 167 72 163 90 C161 101 168 105 174 100 L178 107 C168 119 150 113 151 95 C152 82 147 73 139 70 C122 74 106 58 106 34Z"></path>
+        <path fill="#384b54" d="M107 26 C93 31 91 54 104 68 C114 66 122 48 118 30Z"></path>
+        <path fill="#eaf2ef" d="M147 64 C152 73 162 76 171 72 C164 81 150 79 143 69Z"></path>
+        <circle cx="136" cy="36" r="2.4" fill="#16221f"></circle>
+      </g>
+    </defs>
+  </svg>
+  <ol>
+    <li>
+      <a href={steps[0].href}>
+        <svg viewBox="0 0 360 250" role="img" aria-label="An elephant tramples the clay in a trench beside the wall of a lake. A label with the number 1 says: elephants trampled the clay.">
+          <rect width="360" height="250" fill="url(#proof-sky)"></rect>
+          <path fill="#166096" d="M0 150 H100 V250 H0Z"></path>
+          <path fill="#12302b" d="M0 206 C40 206 60 203 90 203 H360 V250 H0Z"></path>
+          <path fill="#8a6a45" d="M62 206 L100 132 H122 L160 206Z"></path>
+          <path fill="#c9a463" d="M168 202 H338 L326 228 H180Z"></path>
+          <g fill="#dcbd80"><circle cx="200" cy="213" r="2"></circle><circle cx="236" cy="219" r="2"></circle><circle cx="272" cy="212" r="2"></circle><circle cx="306" cy="217" r="2"></circle></g>
+          <use href="#proof-elephant" x="158" y="84"></use>
+          <path stroke="#16221f" stroke-width="1.2" d="M232 56 V106"></path>
+          <circle cx="232" cy="107" r="3" fill="#16221f"></circle>
+          <rect x="46" y="22" width="268" height="34" rx="6" fill="#ffffff"></rect>
+          <text x="60" y="44">Elephants trampled the clay</text>
+          <rect x="284" y="28" width="22" height="22" rx="5" fill="#f2b84b"></rect>
+          <text x="295" y="44" text-anchor="middle">1</text>
+        </svg>
+        <span>{steps[0].text}</span>
+      </a>
+    </li>
+    <li>
+      <a href={steps[1].href}>
+        <svg viewBox="0 0 360 250" role="img" aria-label="An open book with a picture of the same elephant. The line got elephants to trample the clay is marked with the number 1.">
+          <rect width="360" height="250" fill="url(#proof-sky)"></rect>
+          <path fill="#12302b" d="M0 206 H360 V250 H0Z"></path>
+          <path fill="#8a6a45" d="M22 58 H338 V216 H22Z"></path>
+          <path fill="#dfe6e2" d="M28 52 C80 42 140 44 180 58 C220 44 280 42 332 52 V208 C280 198 220 200 180 212 C140 200 80 198 28 208Z"></path>
+          <path fill="#ffffff" d="M32 46 C82 37 140 40 180 54 C220 40 278 37 328 46 V202 C278 193 220 195 180 208 C140 195 82 193 32 202Z"></path>
+          <path stroke="#c5cfca" stroke-width="1.5" d="M180 54 V208"></path>
+          <use href="#proof-elephant" transform="translate(42 76) scale(0.66)"></use>
+          <path stroke="#8a6a45" stroke-width="2" d="M48 155 H164"></path>
+          <g stroke="#c5cfca" stroke-width="4" stroke-linecap="round"><path d="M54 170 H156 M54 182 H128"></path><path d="M198 68 H308 M198 81 H296 M198 94 H310"></path><path d="M198 158 H308 M198 171 H290 M198 184 H304"></path></g>
+          <rect x="192" y="104" width="128" height="44" rx="4" fill="#f2b84b"></rect>
+          <text x="199" y="122" class="proof-quote">got elephants to</text>
+          <text x="199" y="139" class="proof-quote">trample the clay</text>
+          <rect x="309" y="90" width="22" height="22" rx="5" fill="#16221f"></rect>
+          <text x="320" y="106" text-anchor="middle" fill="#ffffff">1</text>
+        </svg>
+        <span>{steps[1].text}</span>
+      </a>
+    </li>
+    <li>
+      <a href={steps[2].href}>
+        <svg viewBox="0 0 360 250" role="img" aria-label="A long canal that slopes very gently from one lake to another, and the dashed outlines of two people with measuring poles. A label with a question mark asks: how did they measure the slope?">
+          <rect width="360" height="250" fill="url(#proof-sky)"></rect>
+          <path fill="#12302b" d="M0 188 H70 L290 200 H360 V250 H0Z"></path>
+          <path fill="#166096" d="M0 188 H70 L290 200 H360 V218 C330 220 310 216 290 210 L70 198 C50 206 25 210 0 208Z"></path>
+          <g transform="translate(0 13)" fill="none" stroke="#16221f" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="104" cy="118" r="10"></circle>
+            <path d="M104 129 C92 130 90 142 92 158 L97 159 L96 189 H112 L111 159 L116 158 C118 142 116 130 104 129Z"></path>
+            <path d="M126 98 V190"></path>
+            <circle cx="262" cy="125" r="10"></circle>
+            <path d="M262 136 C250 137 248 149 250 165 L255 166 L254 197 H270 L269 166 L274 165 C276 149 274 137 262 136Z"></path>
+            <path d="M240 104 V196"></path>
+          </g>
+          <path stroke="#e0892b" stroke-width="2" d="M126 125 H240"></path>
+          <rect x="30" y="22" width="300" height="34" rx="6" fill="#ffffff"></rect>
+          <text x="43" y="44">How did they measure the slope?</text>
+          <rect x="301" y="28" width="22" height="22" rx="5" fill="#b23a0a"></rect>
+          <text x="312" y="44" text-anchor="middle" fill="#ffffff">?</text>
+        </svg>
+        <span>{steps[2].text}</span>
+      </a>
+    </li>
+  </ol>
+</section>
 
 <style>
   .proof {
     margin-top: 3.5rem;
-    padding: 2rem 2.25rem 2.25rem;
-    background: var(--panel);
-    border-radius: 16px;
   }
   .proof h2 {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-size: 1.5rem;
+  }
+  .proof-defs {
+    position: absolute;
   }
   .proof ol {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.75rem;
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .proof li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.25rem 1.35rem 1.35rem;
-    background: #ffffff;
-    border: 1px solid var(--line);
+  .proof a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .proof a svg {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 12px;
-    font-size: 0.9375rem;
   }
-  .proof li + li::before {
-    content: '→';
-    position: absolute;
-    left: -2.05rem;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.4rem;
+  .proof text {
+    font: 600 15px Inter, sans-serif;
+  }
+  .proof .proof-quote {
+    font-size: 14px;
+  }
+  .proof a span {
+    display: block;
+    margin-top: 0.7rem;
+    font: 700 1.0625rem/1.3 var(--display);
+  }
+  .proof a:hover span {
     color: var(--accent);
+    text-decoration: underline;
   }
-  .proof p {
-    margin: 0;
-  }
-  .proof-step {
-    font: 700 1rem/1.3 var(--display);
-    color: var(--accent);
-  }
-  .proof-sentence,
-  .proof-question {
-    font-size: 1.0625rem;
-  }
-  .proof-sentence sup {
-    display: inline-block;
-    min-width: 1.1rem;
-    padding: 0.2rem 0.15rem;
-    border-radius: 4px;
-    background: var(--pill);
-    color: var(--pill-ink);
-    font: 600 0.75rem/1 Inter, sans-serif;
-    text-align: center;
-  }
-  .proof q {
-    font-style: italic;
-  }
-  .proof li > a:last-child,
-  .proof-source {
-    margin-top: auto;
-    font-size: 0.875rem;
-  }
-  .proof-source span {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-  @media (max-width: 980px) {
-    .proof {
-      padding: 1.5rem 1.1rem;
-    }
+  @media (max-width: 800px) {
     .proof ol {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
-    }
-    .proof li + li::before {
-      content: '↓';
-      left: 50%;
-      top: -2.35rem;
-      transform: translateX(-50%);
+      gap: 1.75rem;
     }
   }
 </style>

@@ -142,10 +142,6 @@ def kuttanad_story() -> dict:
             {"heading": "If the pumps stop", "text": "Pumps run. [c:r002]"},
         ],
         "questions": [{"q": "Who pays for the pumps?", "a": "Nobody says. Farmers pump. [c:r002]"}],
-        "figures": [
-            {"value": "2 m", "label": "below sea level", "claims": ["r001"]},
-            {"value": "a value far too long", "label": "dropped", "claims": ["r001"]},
-        ],
         "notice": ["Pumps on the dykes. [c:r002]"],
         "open_questions": ["Is the rice safe?"],
     }
@@ -156,7 +152,7 @@ def edited(story: dict, **changes) -> dict:
     return {k: story[k] for k in ("title", "dek", "opening", "sections")} | {"questions": questions} | changes
 
 
-def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(con):
+def test_write_story_saves_the_spine_and_a_marker_on_every_factual_sentence(con):
     question = load_question(con)
     story = kuttanad_story()
     client, calls = story_client(story, edited(story, dek="Told shorter."))
@@ -171,7 +167,6 @@ def test_write_story_saves_figures_spine_and_a_marker_on_every_factual_sentence(
         "\n## Lower than the sea\n" in text and "\n## Who pumps?\n\nFarmers pump. [c:r002] They sow. [c:r002]" in text
     )
     assert "Land and water" not in text
-    assert "value: 2 m" in text and "far too long" not in text
     assert entries.get(con, path.stem).status == "draft"
 
 

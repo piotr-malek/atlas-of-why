@@ -1,27 +1,26 @@
 ---
 import { getCollection } from 'astro:content';
-import LazyMap from '../components/LazyMap.astro';
+import Proof from '../components/Proof.astro';
+import StoryMap from '../components/StoryMap.astro';
 import Base from '../layouts/Base.astro';
-import PHOTOS from '../photos.json';
-import { homeSeo, jsonLdHtml, organization } from '../seo';
-import { SEASONS, SITE, url } from '../site';
+import { homeSeo, jsonLdHtml, organization, shareSource } from '../seo';
+import { SITE, url } from '../site';
+import { firstParagraph } from '../story';
 
-type Photo = { src: string; alt: string };
-const photos = PHOTOS as Record<string, { hero?: Photo }>;
+const PAGE = 6;
 const stories = (await getCollection('stories')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const real = stories.filter((s) => !s.data.placeholder);
-const photoOf = (id: string, hero?: Photo) => {
-  const p = hero ?? photos[id]?.hero;
-  return p && { ...p, src: /^https?:/.test(p.src) ? p.src : url(p.src) };
-};
+const image = (id: string, size: 'card' | 'pin') => (shareSource('stories', id) ? url(`img/${id}-${size}.webp`) : undefined);
 const points = real.map((s) => ({
+  id: s.id,
   lat: s.data.pin.lat,
   lon: s.data.pin.lon,
-  label: s.data.place?.name ?? s.data.title,
+  place: s.data.place ? `${s.data.place.name} · ${s.data.place.country}` : '',
+  title: s.data.title,
+  teaser: firstParagraph(s.body ?? ''),
   href: url(`stories/${s.id}/`),
-  colour: SEASONS[s.data.season]?.colour ?? '#1d6b8f',
-  tag: s.data.place?.name ?? s.data.title,
-  text: s.data.title,
+  image: image(s.id, 'card'),
+  pin: image(s.id, 'pin'),
 }));
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -42,19 +41,17 @@ const jsonLd = {
       Atlas of Why explains the ordinary view in front of you, a lake, a canal, houses on stilts, a street grid, through
       the land, the water and the people who adapted to them.
     </p>
-    <p class="pill">{SITE.promise}</p>
   </div>
 
   <h2 class="home-h2">Stories</h2>
-  {real.length === 0 && <p>The first stories are being researched. Season 1 is "Living with Water".</p>}
-  <ul class="cards">
+  <ul class="cards" id="story-cards" data-page={PAGE}>
     {
       real.map((s) => {
-        const p = photoOf(s.id, s.data.hero);
+        const src = image(s.id, 'card');
         return (
           <li>
             <a class="card story-card" href={url(`stories/${s.id}/`)}>
-              {p && <img src={p.src} alt="" width="480" height="320" loading="lazy" decoding="async" />}
+              {src && <img src={src} alt="" width="720" height="480" loading="lazy" decoding="async" />}
               <span class="story-text">
                 {s.data.place && (
                   <span class="kicker">
@@ -71,24 +68,39 @@ const jsonLd = {
     }
   </ul>
 
-  <h2 class="home-h2" id="map">Map</h2>
-  <LazyMap points={points} label="Show the map of stories" />
+  {
+    real.length > PAGE && (
+      <button type="button" class="btn more" id="more-stories" hidden>
+        Show more stories
+      </button>
+    )
+  }
+  <script is:inline>
+    (() => {
+      const list = document.getElementById('story-cards');
+      const more = document.getElementById('more-stories');
+      if (!more) return;
+      const cards = Array.from(list.children);
+      const page = Number(list.dataset.page);
+      let shown = page;
+      const update = () => {
+        cards.forEach((card, i) => (card.hidden = i >= shown));
+        more.hidden = shown >= cards.length;
+      };
+      more.addEventListener('click', () => {
+        const next = cards[shown];
+        shown += page;
+        update();
+        next.querySelector('a').focus({ preventScroll: true });
+      });
+      update();
+    })();
+  </script>
 
-  <p class="home-help">
-    Is there a question no source covers yet? <a href={url('open-questions/')}>Help us answer it</a>.
-  </p>
+  <Proof />
 
-  <h2 class="home-h2">Seasons</h2>
-  <ul>
-    {
-      Object.entries(SEASONS).map(([id, season]) => (
-        <li>
-          Season {id.slice(1).replace(/^0/, '')}: {season.name}, the Indian Ocean side of Asia, from Pakistan to the
-          Andaman coast.
-        </li>
-      ))
-    }
-  </ul>
+  <h2 class="home-h2" id="map">Stories on the map</h2>
+  <StoryMap points={points} />
 </Base>
 
 <style>
@@ -105,18 +117,8 @@ const jsonLd = {
     font-size: 1.125rem;
     color: var(--hero-muted);
   }
-  .pill {
-    display: inline-block;
-    margin: 0.25rem 0 0;
-    font-size: 0.8125rem !important;
-    font-weight: 600;
-    color: var(--pill-ink) !important;
-    background: var(--pill);
-    border-radius: 999px;
-    padding: 0.45rem 0.9rem;
-  }
   .home-h2 {
-    margin: 2.5rem 0 1rem;
+    margin: 3rem 0 1rem;
     font-size: 1.5rem;
   }
   .cards {
@@ -158,7 +160,12 @@ const jsonLd = {
     font-size: 0.9375rem;
     color: var(--muted);
   }
-  .home-help {
-    margin-top: 1.5rem;
+  .more {
+    display: flex;
+    margin: 1.75rem auto 0;
+    padding: 0 1.5rem;
+  }
+  .more[hidden] {
+    display: none;
   }
 </style>

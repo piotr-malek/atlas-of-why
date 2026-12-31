@@ -87,3 +87,12 @@ export function sentenceWith(md: string, name: string): string | undefined {
   const sentences = body.split(/(?<=[.!?])\s+/).map((s) => s.replace(/\s+/g, ' ').trim());
   return sentences.find((s) => new RegExp(`(^|[^\\w])${escapeRe(name)}(?![\\w])`).test(s));
 }
+
+const plain = (md: string) =>
+  md
+    .replace(/\s*\[\^\d+\]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .trim();
+
+export const firstParagraph = (md: string) => plain(md.split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith('#')) ?? '');

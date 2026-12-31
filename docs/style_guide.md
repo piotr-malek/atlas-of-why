@@ -1,4 +1,4 @@
-# Style guide (v9)
+# Style guide (v10)
 
 Learned from the gold stories and Piotr's reviews of them. In December 2026 he chose the story of Sri Lanka's tanks as the bar for everything after it: one question, scenes from people who were there, and every why answered inside them. The procedure behind it is in the private workbench; this page holds the rules.
 
@@ -20,7 +20,7 @@ The promise: a reader finds every answer on the page and never needs to search e
 - **Give the scale at once.** A number that means nothing alone ("seven people died") comes with the one that shows how strange it is (of 78,000 on the island, while 170,000 died in the province), in the opening if the riddle rests on it.
 - **Keep look-alikes apart.** When a page holds two events, places or tolls a reader could mix up, plain words say which one it is each time, or the lesser one goes.
 - Choose the 40 to 60 facts, the scenes and the ending before writing, read the passages behind them, and write from those alone.
-- A name, a date, a number or a species stays only if the story uses it. When three details do the same job, keep the best one. Fewer, better facts beat more facts; the rest goes to the key figures or the reader questions, or stays out.
+- A name, a date, a number or a species stays only if the story uses it. When three details do the same job, keep the best one. Fewer, better facts beat more facts; the rest goes to the reader questions, or stays out.
 - A paragraph is one line of thought, not a set of facts on one topic: each sentence picks up something from the one before. Test: if two sentences could swap places, or one could go, without the reader noticing, it is a list; rewrite it, or move the stray fact out. A string of short flat statements is a list too, however true each line is.
 - Each section ends on something that happens. Don't sum up, don't announce what comes next, don't remind the reader of the title.
 - What is happening now is told as a story with a direction (what changed, what it costs, what comes next), not a news digest.
@@ -50,7 +50,7 @@ The promise: a reader finds every answer on the page and never needs to search e
 - A sentence that combines facts cites every claim it uses, not only the last one.
 - Never talk about "sources", "studies", "reports" or "researchers" as such: tell the reader what is known. Name a source only when it is an actor in the story (the engineer who mapped the ponds, the court that froze the land) and say what they did. A general-science fact reads as the general case ("In such ponds, …") and the mechanism may get a science note.
 - Say no more than the source says. "Many" is not "most"; "about 1,400 mm" is not "1,400 mm"; a cause needs a source that states the cause.
-- At most two numbers per paragraph in the story, and only numbers that change the reader's picture. Round them and make them human ("about a third of the city's fish", "for nearly a century"). The 3 or 4 numbers that deserve to stand alone go into the key figures.
+- At most two numbers per paragraph in the story, and only numbers that change the reader's picture. Round them and make them human ("about a third of the city's fish", "for nearly a century").
 - Numbers in metric, with the unit; local money with euros or dollars beside it. Give a comparison where size matters ("about the area of …").
 - When sources give different numbers, give one rounded range or an "about" and cite every side: a range is just a range, never "sources differ". Only when sources contradict each other on how or why something happens, say what the disagreement is about, once, plainly. Do not pick one date silently.
 - Data facts (rain, wettest month, season to date) use the site's own figures: "About 1,190 mm falls here in an average year." Do not mix them with a source's rainfall figure in one sentence.
@@ -62,7 +62,6 @@ The promise: a reader finds every answer on the page and never needs to search e
 
 - **Opening (70–150 words):** the scene, the scale, then the question in the reader's words.
 - **Three to six sections (80–200 words each, 800–950 for the whole story, never above 1,000):** as long as their why needs. Longer is fine only when the writing is better for it. Headings of 2 to 7 words that belong to this story alone, never a category ("Land and water", "People", "Change"); at most two are questions.
-- **Key figures (3–4):** short value (at most 12 characters) and label (at most 60), with the claims behind it. Shown as tiles.
 - **Questions readers ask (5–7):** the gut questions and mechanisms the story leaves open, each answered in 40–100 cited, conversational words. They are read as closely as the story: the first words answer the question, then two or three facts, at most two numbers, and a few words on who or what is named (which kingdom, which tsunami). Never a question the sections already answer, nor one the evidence doesn't. Shown folded on the site.
 - **Open questions (up to 6):** what a reader would ask that no source answers, phrased for the reader. Shown in a box that asks readers for a source.
 - **Notice (3–5 bullets):** things a visitor can see on the spot, each one sentence with a marker.

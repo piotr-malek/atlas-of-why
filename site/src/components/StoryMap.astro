@@ -1,0 +1,268 @@
+---
+import { SITE } from '../site';
+
+export interface StoryPoint {
+  id: string;
+  lat: number;
+  lon: number;
+  place: string;
+  title: string;
+  teaser: string;
+  href: string;
+  image?: string;
+  pin?: string;
+}
+
+interface Props {
+  points: StoryPoint[];
+}
+
+const { points } = Astro.props;
+---
+
+<div class="story-map" data-points={JSON.stringify(points)} data-style={SITE.mapStyle}>
+  <div class="story-map-canvas"></div>
+  <article class="story-map-card" hidden>
+    <button type="button" class="story-map-close" aria-label="Close">×</button>
+    <img alt="" width="720" height="480" />
+    <div class="story-map-text">
+      <p class="kicker"></p>
+      <h3></h3>
+      <p class="story-map-teaser"></p>
+    </div>
+    <a class="btn story-map-go" href="">Read the story</a>
+  </article>
+</div>
+
+<script>
+  import type { GeoJSONSource, Marker } from 'maplibre-gl';
+  import { foldAttribution, loadMaplibre, tint } from '../basemap';
+  import type { StoryPoint } from './StoryMap.astro';
+
+  async function show(root: HTMLElement) {
+    const maplibregl = await loadMaplibre();
+    const points = JSON.parse(root.dataset.points!) as StoryPoint[];
+    const canvas = root.querySelector<HTMLElement>('.story-map-canvas')!;
+    const card = root.querySelector<HTMLElement>('.story-map-card')!;
+    const bounds = new maplibregl.LngLatBounds();
+    points.forEach((p) => bounds.extend([p.lon, p.lat]));
+    const map = new maplibregl.Map({
+      container: canvas,
+      style: root.dataset.style!,
+      bounds,
+      fitBoundsOptions: { padding: 70, maxZoom: 6 },
+      attributionControl: { compact: true },
+      cooperativeGestures: true,
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    let open: string | null = null;
+    const markers = new Map<string, Marker>();
+
+    const mark = () => markers.forEach((m, key) => m.getElement().classList.toggle('is-open', key === open));
+    const close = () => {
+      const from = open;
+      open = null;
+      card.hidden = true;
+      mark();
+      if (from) markers.get(from)?.getElement().focus();
+    };
+    const pick = (p: StoryPoint) => {
+      open = p.id;
+      const img = card.querySelector('img')!;
+      img.hidden = !p.image;
+      if (p.image) img.src = p.image;
+      card.querySelector('.kicker')!.textContent = p.place;
+      card.querySelector('h3')!.textContent = p.title;
+      card.querySelector('.story-map-teaser')!.textContent = p.teaser;
+      card.querySelector('a')!.href = p.href;
+      card.hidden = false;
+      mark();
+      const beside = getComputedStyle(card).position === 'absolute';
+      map.easeTo({ center: [p.lon, p.lat], offset: [beside ? card.offsetWidth / 2 : 0, 0] });
+      if (!beside) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    card.querySelector('.story-map-close')!.addEventListener('click', close);
+    root.addEventListener('keydown', (event) => event.key === 'Escape' && open && close());
+
+    const storyPin = (p: StoryPoint) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'story-pin';
+      el.title = p.title;
+      el.setAttribute('aria-label', `${p.place}: ${p.title}`);
+      if (p.pin) el.style.backgroundImage = `url("${p.pin}")`;
+      el.addEventListener('click', () => pick(p));
+      return el;
+    };
+    const clusterPin = (id: number, count: number, at: [number, number]) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'story-pin story-pin-many';
+      el.textContent = String(count);
+      el.setAttribute('aria-label', `${count} stories here, zoom in`);
+      el.addEventListener('click', async () => {
+        const zoom = await map.getSource<GeoJSONSource>('stories')!.getClusterExpansionZoom(id);
+        map.easeTo({ center: at, zoom: zoom + 0.3 });
+      });
+      return el;
+    };
+
+    const draw = () => {
+      if (!map.isSourceLoaded('stories')) return;
+      const seen = new Set<string>();
+      for (const f of map.querySourceFeatures('stories')) {
+        const at = (f.geometry as unknown as { coordinates: [number, number] }).coordinates;
+        const many = Boolean(f.properties.cluster);
+        const key = many ? `cluster-${f.properties.cluster_id}-${f.properties.point_count}` : points[f.properties.i].id;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (markers.has(key)) continue;
+        const el = many ? clusterPin(f.properties.cluster_id, f.properties.point_count, at) : storyPin(points[f.properties.i]);
+        markers.set(key, new maplibregl.Marker({ element: el }).setLngLat(at).addTo(map));
+      }
+      for (const [key, marker] of markers) {
+        if (seen.has(key)) continue;
+        marker.remove();
+        markers.delete(key);
+      }
+      mark();
+    };
+    map.on('load', () => {
+      tint(map);
+      foldAttribution(canvas);
+      map.addSource('stories', {
+        type: 'geojson',
+        cluster: true,
+        clusterRadius: 40,
+        clusterMaxZoom: 12,
+        data: {
+          type: 'FeatureCollection',
+          features: points.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })),
+        },
+      });
+      // A source with no layer is never tiled, and querySourceFeatures then finds nothing.
+      map.addLayer({ id: 'stories', type: 'circle', source: 'stories', paint: { 'circle-radius': 0 } });
+      map.on('render', draw);
+    });
+  }
+
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        near.unobserve(entry.target);
+        show(entry.target as HTMLElement);
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
+  document.querySelectorAll('.story-map').forEach((root) => near.observe(root));
+</script>
+
+<style>
+  .story-map {
+    position: relative;
+  }
+  .story-map-canvas {
+    height: clamp(380px, 62vh, 600px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f6f1;
+  }
+  .story-map-card {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 2rem);
+    width: 330px;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(10, 20, 18, 0.22);
+  }
+  .story-map-card[hidden] {
+    display: none;
+  }
+  .story-map-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: none;
+    aspect-ratio: 5 / 2;
+    object-fit: cover;
+  }
+  .story-map-card img[hidden] {
+    display: none;
+  }
+  .story-map-text {
+    min-height: 0;
+    overflow: auto;
+    padding: 1rem 1.15rem 0;
+  }
+  .story-map-go {
+    flex: none;
+    align-self: flex-start;
+    margin: 0.9rem 1.15rem 1.15rem;
+  }
+  .story-map-text h3 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.2rem;
+  }
+  .story-map-teaser {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .story-map-close {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.6rem;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+  :global(.story-pin) {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: var(--accent) center / cover;
+    box-shadow: 0 2px 8px rgba(10, 20, 18, 0.4);
+    cursor: pointer;
+  }
+  :global(.story-pin:hover),
+  :global(.story-pin.is-open) {
+    border-color: var(--pin);
+    z-index: 2;
+  }
+  :global(.story-pin-many) {
+    color: #ffffff;
+    font: 700 1.05rem var(--display);
+  }
+  @media (max-width: 700px) {
+    .story-map-canvas {
+      height: 380px;
+    }
+    .story-map-card {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      max-height: none;
+      margin-top: 0.75rem;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+  }
+</style>

@@ -9,7 +9,6 @@ export interface MapPoint {
   href?: string;
   colour: string;
   n?: number;
-  tag?: string;
   text?: string;
 }
 
@@ -23,6 +22,8 @@ interface Props {
 
 const { points, label, zoom, months, id } = Astro.props;
 const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const clear = months?.months.filter((m) => m.hidden_share < 0.1) ?? [];
+const wettest = clear.length ? clear.reduce((a, b) => (b.water_share > a.water_share ? b : a)).month - 1 : 0;
 const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + m.hidden_share)) : 1;
 ---
 
@@ -33,7 +34,7 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
     data-points={JSON.stringify(points)}
     data-style={SITE.mapStyle}
     data-zoom={zoom ?? ''}
-    data-months={months ? JSON.stringify({ frames: months.frames, bounds: months.bounds }) : ''}
+    data-months={months ? JSON.stringify({ frames: months.frames, bounds: months.bounds, start: wettest }) : ''}
   >
     <button type="button" class="lazy-map-button">{label}</button>
   </div>
@@ -83,20 +84,13 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
 </div>
 
 <script>
-  import maplibreCss from 'maplibre-gl/dist/maplibre-gl.css?url';
-  import maplibreWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+  import { foldAttribution, loadMaplibre, tint } from '../basemap';
 
-  type Point = { lat: number; lon: number; label: string; href?: string; colour: string; n?: number; tag?: string; text?: string };
+  type Point = { lat: number; lon: number; label: string; href?: string; colour: string; n?: number; text?: string };
   type Live = { map: import('maplibre-gl').Map; markers: Map<number, import('maplibre-gl').Marker> };
   const live = new WeakMap<HTMLElement, Promise<Live>>();
 
   function pin(p: Point): HTMLElement | undefined {
-    if (p.tag) {
-      const tag = document.createElement('span');
-      tag.className = 'map-tag';
-      tag.textContent = p.tag;
-      return tag;
-    }
     if (p.n === undefined) return undefined;
     const el = document.createElement('span');
     el.className = p.n === 0 ? 'map-ring' : 'map-num';
@@ -107,12 +101,7 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
   async function show(container: HTMLElement): Promise<Live> {
     const button = container.querySelector('button');
     if (button) button.textContent = 'Loading map…';
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = maplibreCss;
-    document.head.append(css);
-    const maplibregl = await import('maplibre-gl');
-    maplibregl.setWorkerUrl(maplibreWorker); // maplibre 6 loads its worker from a file beside its bundle, which Vite does not copy
+    const maplibregl = await loadMaplibre();
     const points = JSON.parse(container.dataset.points ?? '[]') as Point[];
     const canvas = document.createElement('div');
     canvas.className = 'lazy-map-canvas';
@@ -128,9 +117,8 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
     map.on('load', () => {
-      const attrib = canvas.querySelector('.maplibregl-ctrl-attrib');
-      attrib?.classList.remove('maplibregl-compact-show');
-      attrib?.removeAttribute('open');
+      tint(map);
+      foldAttribution(canvas);
     });
     const markers = new Map<number, import('maplibre-gl').Marker>();
     const bounds = new maplibregl.LngLatBounds();
@@ -160,7 +148,7 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
     }
     const maxZoom = Number(container.dataset.zoom) || 12;
     if (container.dataset.months) {
-      const months = JSON.parse(container.dataset.months) as { frames: string[]; bounds: [number, number, number, number] };
+      const months = JSON.parse(container.dataset.months) as { frames: string[]; bounds: [number, number, number, number]; start: number };
       const [w, s, e, n] = months.bounds;
       const corners: [[number, number], [number, number], [number, number], [number, number]] = [
         [w, n],
@@ -187,7 +175,7 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
         const source = map.getSource('water-month') as import('maplibre-gl').ImageSource | undefined;
         source?.updateImage({ url: months.frames[i], coordinates: corners });
       };
-      const start = new Date().getMonth();
+      const start = months.start;
       map.on('load', () => {
         map.addSource('water-month', { type: 'image', url: months.frames[start], coordinates: corners });
         map.addLayer({ id: 'water-month', type: 'raster', source: 'water-month', paint: { 'raster-resampling': 'nearest', 'raster-fade-duration': 0 } });
@@ -293,16 +281,6 @@ const top = months ? Math.max(0.05, ...months.months.map((m) => m.water_share + 
     color: #ffffff;
     font: 700 0.75rem Inter, sans-serif;
     border: 2px solid #ffffff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-    cursor: pointer;
-  }
-  :global(.map-tag) {
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #ffffff;
-    font: 600 0.75rem Inter, sans-serif;
-    white-space: nowrap;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     cursor: pointer;
   }

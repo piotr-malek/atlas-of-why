@@ -1,0 +1,86 @@
+{
+  "simeulue": [
+    {
+      "kind": "view",
+      "after": ["the-man-who-stayed-put", 4],
+      "file": "simeulue.webp",
+      "scene": "S2B_46NHH_20250602_0_L2A",
+      "lat": 2.463,
+      "lon": 96.207,
+      "km": [9.6, 6.4],
+      "title": "The hills start at the beach",
+      "text": "The west coast around the village of Salur. Behind it the ground climbs about 80 metres in the first kilometre.",
+      "alt": "Satellite photo of a coast: surf and a thin line of beach, and dark green forest behind it",
+      "also": "Heights: Copernicus DEM.",
+      "labels": [{ "name": "Salur", "lat": 2.4429, "lon": 96.2422 }]
+    }
+  ],
+  "salt-lake": [
+    {
+      "kind": "view",
+      "after": ["bidu-sarkars-mistake", 1],
+      "file": "salt-lake.webp",
+      "scene": "S2B_45QXE_20251214_0_L2A",
+      "lat": 22.53,
+      "lon": 88.4,
+      "km": [21, 14],
+      "title": "The river on one side, the ponds on the other",
+      "text": "The city lies between them, and the ground leans to the right, away from the river. The green and dark patches are the fish ponds.",
+      "alt": "Satellite photo of Kolkata: the river at the top left, the grey city in the middle, and a patchwork of green ponds on the right",
+      "labels": [
+        { "name": "Hooghly River", "lat": 22.558, "lon": 88.327 },
+        { "name": "Kolkata", "lat": 22.535, "lon": 88.365 },
+        { "name": "Fish ponds", "lat": 22.553, "lon": 88.44 }
+      ]
+    }
+  ],
+  "kuttanad": [
+    {
+      "kind": "view",
+      "after": ["opening", 1],
+      "file": "kuttanad.webp",
+      "scene": "S2A_43PFL_20260310_0_L2A",
+      "lat": 9.52,
+      "lon": 76.4,
+      "km": [18, 12],
+      "title": "Fields cut out of a lake",
+      "text": "The big blocks are rice fields, around harvest time. The dark straight lines between them are canals, and the water in them stands higher than the fields.",
+      "alt": "Satellite photo of a dark lake whose southern part is divided into large, straight-edged brown and green fields with canals between them",
+      "labels": [
+        { "name": "Vembanad Lake", "lat": 9.551, "lon": 76.365 },
+        { "name": "Alappuzha", "lat": 9.4985, "lon": 76.337 }
+      ]
+    },
+    {
+      "kind": "water",
+      "after": ["a-boat-with-rice-in-it", 3],
+      "title": "Fields in January, water in May",
+      "text": "The same 5 km square in Kuttanad through a typical year. After the harvest in March or April nearly half of it turns to water. Pick a month."
+    }
+  ],
+  "sri-lanka-tanks": [
+    {
+      "kind": "view",
+      "after": ["opening", 2],
+      "file": "sri-lanka-tanks.webp",
+      "scene": "S2A_44PMQ_20250730_1_L2A",
+      "lat": 8.38,
+      "lon": 80.41,
+      "km": [18, 12],
+      "title": "A dry plain full of lakes",
+      "text": "The country around Anuradhapura in the dry season. The dark patches are tanks, big ones beside the town and small ones all around.",
+      "alt": "Satellite photo of brown and green farmland dotted with dark lakes, with two large lakes at the bottom",
+      "labels": [
+        { "name": "Tissa Wewa", "lat": 8.3353, "lon": 80.3789 },
+        { "name": "Nuwara Wewa", "lat": 8.342, "lon": 80.436 },
+        { "name": "Anuradhapura", "lat": 8.347, "lon": 80.4075 }
+      ]
+    },
+    {
+      "kind": "rain",
+      "after": ["until-a-cock-crowed", 1],
+      "title": "Half of the year's rain falls in three months",
+      "text": "Rain at Tissa Wewa in a normal year, month by month. The tanks have to make it last."
+    }
+  ]
+}

@@ -1,32 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
-import ClimatePanel from '../../components/ClimatePanel.astro';
+import IfYouGo from '../../components/IfYouGo.astro';
 import LazyMap from '../../components/LazyMap.astro';
 import PhotoViewer from '../../components/PhotoViewer.astro';
-import RiverPanel from '../../components/RiverPanel.astro';
 import SourceList from '../../components/SourceList.astro';
-import SpacePanel from '../../components/SpacePanel.astro';
+import StoryPanel from '../../components/StoryPanel.astro';
 import { citeCounts, citeHtml, citeLine } from '../../cites';
-import {
-  climateFor,
-  factFor,
-  hasSeasons,
-  lastVerified,
-  monthsFor,
-  placeLine,
-  pulseFor,
-  rainyMonthsLine,
-  riverPeakLine,
-  spaceFor,
-  waterLine,
-} from '../../data';
+import { climateFor, lastVerified, latelyLine, monthsFor, pulseFor } from '../../data';
 import Base from '../../layouts/Base.astro';
 import PHOTOS from '../../photos.json';
 import PLACES from '../../places.json';
+import { panelsFor } from '../../panels';
 import { hasPlay, playScript } from '../../plays';
 import { breadcrumbs, jsonLdHtml, organization, sharePath, storySeo } from '../../seo';
-import { SEASONS, SITE, url } from '../../site';
-import { layout, markPlaces, type Pin, sentenceWith } from '../../story';
+import { SITE, url } from '../../site';
+import { firstParagraph, layout, markPlaces, type Pin, sentenceWith } from '../../story';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
@@ -66,51 +54,29 @@ const viewerData = (p: Photo) => ({ 'data-photo': '', 'data-credit': p.credit, '
 const notice = d.notice.map((n, i) => {
   const line = citeLine(n, body, story.id, markers, 'i');
   markers = line.count;
-  return { html: line.html, photo: photoSet.notice?.[String(i)] };
+  const shown = photoSet.notice?.[String(i)];
+  return { html: line.html, photo: shown && { src: src(shown), alt: shown.alt, data: viewerData(shown) } };
 });
-const noticeCards = notice.filter((n) => n.photo);
-const noticeRest = notice.filter((n) => !n.photo);
-const noticeSpan = 3 - (noticeCards.length % 3);
 const allSources = [...d.sources, ...notes.flatMap((n) => n.data.sources)];
 const counts = citeCounts(body, ...notes.map((n) => n.body ?? ''));
-const plain = (md: string) =>
-  md
-    .replace(/\[\^\d+\]/g, '')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]/g, '')
-    .trim();
-const firstParagraph = (md: string) => plain(md.split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith('#')) ?? '');
-const FAMILY_LABEL: Record<string, string> = {
-  press: 'news reports',
-  scholarly: 'research papers',
-  wikipedia: 'Wikipedia articles',
-  official: 'official documents',
-  dataset: 'datasets',
-};
-const storySources = [...new Map(d.sources.map((s) => [s.url, s])).values()];
-const noteOnly = new Set(notes.flatMap((n) => n.data.sources.map((s) => s.url)).filter((u) => !storySources.some((s) => s.url === u))).size;
-const families = Object.entries(
-  storySources.reduce<Record<string, number>>((acc, s) => {
-    const key = FAMILY_LABEL[s.family] ? s.family : 'other';
-    acc[key] = (acc[key] ?? 0) + 1;
-    return acc;
-  }, {}),
-).sort((a, b) => (a[0] === 'other' ? 1 : b[0] === 'other' ? -1 : b[1] - a[1]));
-const familyLine = families.map(([f, n]) => `${n} ${n === 1 ? (FAMILY_LABEL[f] ?? 'other').replace(/s$/, '') : (FAMILY_LABEL[f] ?? 'others')}`).join(', ');
-const BAR = ['var(--accent)', 'var(--accent2)', 'var(--accent3)', 'var(--soft)', 'var(--line)'];
+const FAMILIES = [
+  { key: 'scholarly', one: 'research paper', many: 'research papers', colour: '#00806a' },
+  { key: 'press', one: 'news report', many: 'news reports', colour: '#e0892b' },
+  { key: 'official', one: 'official document', many: 'official documents', colour: '#3a78c9' },
+  { key: 'wikipedia', one: 'Wikipedia article', many: 'Wikipedia articles', colour: '#b0508f' },
+  { key: 'dataset', one: 'dataset', many: 'datasets', colour: '#8a9a1a' },
+  { key: 'other', one: 'book or other website', many: 'books and other websites', colour: '#6a5acd' },
+];
+const sourced = [...new Map(allSources.map((s) => [s.url, s])).values()];
+const noteOnly = sourced.length - new Set(d.sources.map((s) => s.url)).size;
+const families = FAMILIES.map((f) => ({
+  ...f,
+  n: sourced.filter((s) => (FAMILIES.some((k) => k.key === s.family) ? s.family : 'other') === f.key).length,
+})).filter((f) => f.n > 0);
 const coords = `${Math.abs(d.pin.lat).toFixed(2)}° ${d.pin.lat >= 0 ? 'N' : 'S'}, ${Math.abs(d.pin.lon).toFixed(2)}° ${d.pin.lon >= 0 ? 'E' : 'W'}`;
 const where = d.place ? `${d.place.name} · ${d.place.region}, ${d.place.country}` : coords;
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${d.pin.lat}%2C${d.pin.lon}`;
 const VISIT_LABELS = { see: "What you'll see", getting_there: 'Getting there', best_time: 'Best time', good_to_know: 'Good to know' } as const;
-const svg = (paths: string) =>
-  `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
-const VISIT_ICONS: Record<string, string> = {
-  see: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
-  getting_there: svg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
-  best_time: svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-  good_to_know: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
-  notice: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
-};
 const pulse = pulseFor(d.point_id);
 const nowText = pulse ? d.visit?.[`now_${pulse.band}` as const] : undefined;
 let nowLine: string | null = null;
@@ -127,7 +93,7 @@ const visitItems = Object.entries(VISIT_LABELS).flatMap(([key, label]) => {
   return [{ key, label, html: line.html }];
 });
 const hasQuestions = body.includes('class="questions"') || body.includes('## Questions readers ask');
-const colour = SEASONS[d.season]?.colour ?? '#1d6b8f';
+const colour = '#0f6b5c';
 const points = [
   { lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour },
   ...d.viewpoints.map((v) => ({ lat: v.lat, lon: v.lon, label: `${v.name}: ${v.note}`, colour: '#c2702a' })),
@@ -142,13 +108,16 @@ const correctionHref = SITE.correctionsEmail
   ? `mailto:${SITE.correctionsEmail}?subject=${encodeURIComponent(`Correction: ${d.title}`)}`
   : `${SITE.repo}/issues/new?title=${encodeURIComponent(`Correction: ${d.title}`)}`;
 const climate = climateFor(d.point_id);
-const rainy = factFor(d.point_id, 'climate_rainy_months') ?? (climate ? rainyMonthsLine(climate) : null);
-const riverPeak = pulse ? riverPeakLine(pulse) : null;
-const space = spaceFor(d.point_id);
-const drains = placeLine(d.point_id);
-const waterMonths = monthsFor(d.point_id, import.meta.env.BASE_URL);
-const months = waterMonths && hasSeasons(waterMonths) ? waterMonths : null;
-const waterText = months && waterLine(months);
+const water = monthsFor(d.point_id, import.meta.env.BASE_URL);
+const river = pulse && nowLine ? `${pulse.this_week.replace(/^This week,? the /, 'The ')} ${nowLine}` : null;
+const goes = visitItems.length > 0 || climate !== null;
+const panels = panelsFor(story.id);
+const panelsAt = (section: string, para: number) => panels.filter((p) => p.after[0] === section && p.after[1] === para);
+const unplaced = panels.filter(({ after: [section, para] }) => {
+  const paras = section === 'opening' ? parts.opening : parts.sections.find((s) => s.id === section)?.paras;
+  return para >= (paras?.length ?? 0);
+});
+const panelData = { climate, pulse, water, pin: { lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour } };
 const photo: Photo | undefined = d.hero ?? photoSet.hero;
 const photoSrc = photo && src(photo);
 const noteAt = (html: string) => notes.filter((n) => html.includes(`/notes/${n.id}/`));
@@ -221,31 +190,17 @@ const jsonLd = {
   <nav class="tabs" aria-label="On this page">
     <a href="#story">Story</a>
     {hasQuestions && <a href="#ask">Readers ask</a>}
-    {(climate || pulse) && <a href="#year">The year here</a>}
-    {(space || months) && <a href="#space">Seen from space</a>}
+    {goes && <a href="#visit">If you go</a>}
     {d.open_questions.length > 0 && <a href="#open">Open questions</a>}
     <a href="#sources">Sources</a>
   </nav>
 
   {d.placeholder && <p class="box">Layout sample: this page shows the entry layout. It is not a story.</p>}
 
-  {
-    d.figures.length > 0 && (
-      <div class="figures">
-        {d.figures.map((f) => (
-          <div class="figure">
-            <b>{f.value}</b>
-            <span>{f.label}</span>
-          </div>
-        ))}
-      </div>
-    )
-  }
-
   <div class="two" id="story">
     <article class="body">
       {
-        parts.opening.map((para) => (
+        parts.opening.map((para, i) => (
           <>
             <Fragment set:html={para} />
             {inlineNotes(para).map((n) => (
@@ -257,6 +212,9 @@ const jsonLd = {
                   Read the note
                 </a>
               </aside>
+            ))}
+            {panelsAt('opening', i).map((panel) => (
+              <StoryPanel panel={panel} {...panelData} />
             ))}
           </>
         ))
@@ -288,6 +246,9 @@ const jsonLd = {
                     </figcaption>
                   </figure>
                 )}
+                {panelsAt(s.id, i).map((panel) => (
+                  <StoryPanel panel={panel} {...panelData} />
+                ))}
               </>
             ))}
           </>
@@ -307,99 +268,7 @@ const jsonLd = {
             </aside>
           ))
       }
-  {
-    (visitItems.length > 0 || pulse) && (
-      <details class="visit" id="visit">
-        <summary>
-          <span class="visit-title">Visiting</span>
-          <span class="visit-hint">{visitItems.map((v) => v.label.toLowerCase()).join(' · ')}</span>
-        </summary>
-        <div class="visit-body">
-          {pulse && (
-            <div class="visit-now">
-              <span class="visit-now-tag">This week</span>
-              <p>
-                {pulse.this_week.replace(/^This week,? the /, 'The ')}
-                {nowLine && (
-                  <>
-                    {' '}
-                    <span set:html={nowLine} />
-                  </>
-                )}{' '}
-                <a href="#year">The year here</a>
-              </p>
-            </div>
-          )}
-          <dl class="visit-grid">
-            {visitItems.map((v) => (
-              <div class:list={['visit-item', `visit-${v.key}`]}>
-                <dt>
-                  <span class="visit-icon" aria-hidden="true" set:html={VISIT_ICONS[v.key]} />
-                  {v.label}
-                </dt>
-                <dd set:html={v.html} />
-              </div>
-            ))}
-            <div class="visit-item visit-notice">
-              <dt>
-                <span class="visit-icon" aria-hidden="true" set:html={VISIT_ICONS.notice} />
-                When you're there, notice
-              </dt>
-              <dd>
-                <div class:list={['notice-grid', { 'has-cards': noticeCards.length }]}>
-                  {noticeCards.length > 0 && (
-                    <ul class="notice-cards">
-                      {noticeCards.map((n) => (
-                        <li>
-                          <a href={src(n.photo!)} {...viewerData(n.photo!)}>
-                            <img src={src(n.photo!)} alt={n.photo!.alt} loading="lazy" decoding="async" />
-                          </a>
-                          <p set:html={n.html} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {noticeRest.length > 0 && (
-                    <ul class:list={['notice-rest', { wide: noticeSpan === 3 }]} style={`grid-column: span ${noticeSpan}`}>
-                      {noticeRest.map((n) => (
-                        <li set:html={n.html} />
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </details>
-    )
-  }
-  <script is:inline>
-    if (window.matchMedia('(min-width: 701px)').matches) document.getElementById('visit')?.setAttribute('open', '');
-  </script>
-            {(climate || pulse) && (
-              <section id="year" class="inline-fig">
-                <h3 class="inline-title">The year here</h3>
-                {rainy && <p class="panel-line">{rainy}</p>}
-                {climate && <ClimatePanel climate={climate} />}
-                {pulse && <RiverPanel pulse={pulse} />}
-                {riverPeak && <p class="panel-line">{riverPeak}</p>}
-              </section>
-            )}
-            {(space || months) && (
-              <section id="space" class="inline-fig">
-                <h3 class="inline-title">Seen from space</h3>
-                {space && <SpacePanel space={space} />}
-                {months && (
-                  <>
-                    <h4 class="water-title">Water through the year</h4>
-                    <p class="panel-line">How much of the ground around the pin is under water, month by month. Pick a month.</p>
-                    <LazyMap id="water-map" points={[{ lat: d.pin.lat, lon: d.pin.lon, label: d.place?.name ?? d.title, colour, n: 0 }]} label="Show the water map" months={months} />
-                  </>
-                )}
-                {waterText && <p class="panel-line">{waterText}</p>}
-              </section>
-            )}
+      {unplaced.map((panel) => <StoryPanel panel={panel} {...panelData} />)}
       <Fragment set:html={parts.rest} />
     </article>
 
@@ -407,7 +276,6 @@ const jsonLd = {
       <figure class="inline-fig" id="where">
         <figcaption class="inline-head">
           <span class="kicker">Where it is</span>
-          {drains && <span class="inline-meta">{drains} (HydroSHEDS basins)</span>}
         </figcaption>
         <LazyMap id="where-map" points={points} label="Show the map" zoom={11} />
         {
@@ -458,13 +326,22 @@ const jsonLd = {
       }
       <div class="card sourced" id="sourced">
         <p class="sourced-title">How this story is sourced</p>
-        <div class="bar" aria-hidden="true">
-          {families.map(([, n], i) => <div style={`flex: ${n}; background: ${BAR[Math.min(i, BAR.length - 1)]}`} />)}
-        </div>
         <p class="sourced-line">
-          {storySources.length} {storySources.length === 1 ? 'source' : 'sources'} for the story: {familyLine}
-          {noteOnly > 0 && `, and ${noteOnly} more for its science notes`}. Every sentence links to the passage it comes from.
+          {sourced.length} {sourced.length === 1 ? 'source' : 'sources'}{noteOnly > 0 && `, ${noteOnly} of them for the science notes`}. Every sentence links to the passage it comes from.
         </p>
+        <div class="bar" aria-hidden="true">
+          {families.map((f) => <div style={`flex: ${f.n}; background: ${f.colour}`} />)}
+        </div>
+        <ul class="families">
+          {
+            families.map((f) => (
+              <li>
+                <i style={`background: ${f.colour}`} aria-hidden="true" />
+                <b>{f.n}</b> {f.n === 1 ? f.one : f.many}
+              </li>
+            ))
+          }
+        </ul>
         <dl>
           {
             d.disputed && (
@@ -495,9 +372,19 @@ const jsonLd = {
     </aside>
   </div>
 
-  <script is:inline>
-    if (window.matchMedia('(max-width: 980px)').matches) document.getElementById('visit')?.after(document.getElementById('where'));
-  </script>
+  {
+    goes && (
+      <IfYouGo
+        place={d.place && `${d.place.name}, ${d.place.country}`}
+        items={visitItems}
+        notice={notice}
+        climate={climate}
+        lately={climate && latelyLine(climate)}
+        river={river}
+      />
+    )
+  }
+
   <div class="after">
     {
       d.when_to_see && (
@@ -509,7 +396,7 @@ const jsonLd = {
     }
 
     {
-      visitItems.length === 0 && !pulse && (
+      !goes && (
         <section>
           <h2>When you're there, notice</h2>
           <ul class="notice">
@@ -651,7 +538,7 @@ const jsonLd = {
     }
 
     <p class="meta">
-      Last checked {fmt(lastVerified(story.id, d.last_verified))} · <a href={correctionHref}>Suggest a correction</a> ·
+      Last checked {fmt(lastVerified(story.id, d.last_verified))} · <a href={correctionHref}>Suggest a correction</a> ·{' '}
       <a href={url('open-questions/')}>Help us answer the open questions</a>
     </p>
   </div>
@@ -756,137 +643,9 @@ const jsonLd = {
   .hero-kicker a {
     color: inherit;
   }
-  .visit {
-    margin: 2rem 0 2.25rem;
-  }
-  .visit > summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.75rem;
-    cursor: pointer;
-    list-style: none;
-    padding: 0.75rem 0;
-  }
-  .visit > summary::-webkit-details-marker {
-    display: none;
-  }
-  .visit > summary::after {
-    content: '▾';
-    margin-left: auto;
-    color: var(--muted);
-    transition: transform 0.15s;
-  }
-  .visit:not([open]) > summary::after {
-    transform: rotate(-90deg);
-  }
-  .visit-title {
-    font: 700 1.375rem var(--display);
-  }
-  .visit-hint {
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  .visit[open] .visit-hint {
-    display: none;
-  }
-  .visit-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .visit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin: 0;
-  }
-  .visit-item {
-    background: var(--panel);
-    border-radius: 10px;
-    padding: 1rem 1.15rem 1.1rem;
-  }
-  .visit-see,
-  .visit-notice {
-    grid-column: 1 / -1;
-  }
-  .visit-item dt {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font: 700 0.9375rem var(--display);
-    color: var(--accent);
-    margin-bottom: 0.45rem;
-  }
-  .visit-icon {
-    display: inline-flex;
-  }
-  .visit-item dd {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-  }
-  .notice-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  .notice-grid.has-cards {
-    margin-top: 1rem;
-  }
-  .notice-cards {
-    display: contents;
-    list-style: none;
-  }
-  .notice-cards img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border-radius: 8px;
-  }
-  .notice-cards p {
-    margin: 0.55rem 0 0;
-  }
-  .notice-rest {
-    margin: 0;
-    padding-left: 1.15rem;
-  }
-  .notice-rest li {
-    break-inside: avoid;
-    margin-bottom: 0.5rem;
-  }
-  .notice-rest.wide {
-    columns: 2 18rem;
-    column-gap: 2rem;
-  }
   a[data-photo] {
     display: block;
     cursor: zoom-in;
-  }
-  .water-title {
-    margin: 1.5rem 0 0;
-    font-size: 1.0625rem;
-  }
-  .visit-now {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 0.8rem 1.1rem;
-    font-size: 0.9375rem;
-  }
-  .visit-now p {
-    margin: 0;
-  }
-  .visit-now-tag {
-    flex: none;
-    font: 700 0.75rem var(--mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent);
   }
   .tabs {
     display: flex;
@@ -912,26 +671,6 @@ const jsonLd = {
   .tabs a:hover {
     background: var(--soft);
   }
-  .figures {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 2.5rem;
-  }
-  .figure {
-    background: var(--panel);
-    border-radius: 10px;
-    padding: 1rem;
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  .figure b {
-    display: block;
-    white-space: nowrap;
-    font: 700 1.875rem/1.1 var(--display);
-    color: var(--ink);
-    margin-bottom: 0.25rem;
-  }
   .two {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
@@ -944,8 +683,6 @@ const jsonLd = {
     min-width: 0;
   }
   .body > :global(p:first-child) {
-    font-size: 1.3rem;
-    line-height: 1.6;
     margin-top: 0;
   }
   .body :global(h2) {
@@ -1054,9 +791,26 @@ const jsonLd = {
     gap: 2px;
   }
   .sourced-line {
+    margin: 0 0 0.9rem;
     font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--muted);
+  }
+  .families {
+    list-style: none;
+    margin: 0.8rem 0 1rem;
+    padding: 0;
+    font-size: 0.8125rem;
+  }
+  .families li {
+    padding: 0.12rem 0;
+  }
+  .families i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.35rem;
+    border-radius: 3px;
   }
   .sourced dl {
     margin: 0;
@@ -1072,10 +826,6 @@ const jsonLd = {
   .sourced dd {
     margin: 0;
     font-weight: 700;
-  }
-  .panel-line {
-    font-size: 0.875rem;
-    color: var(--muted);
   }
   .after {
     max-width: 760px;
@@ -1211,14 +961,6 @@ const jsonLd = {
     justify-content: space-between;
     gap: 0.25rem 1rem;
     align-items: baseline;
-  }
-  .inline-meta {
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  .inline-title {
-    margin: 0 0 0.25rem;
-    font-size: 1.25rem;
   }
   .inline-fig :global(.lazy-map-canvas),
   .inline-fig :global(.lazy-map) {
@@ -1358,56 +1100,10 @@ const jsonLd = {
     .rail .sourced {
       position: static;
     }
-    .figures {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 700px) {
-    .visit {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 0 1rem;
-    }
-    .visit[open] {
-      padding-bottom: 1rem;
-    }
-    .visit-title {
-      font-size: 1.125rem;
-    }
-    .visit-grid,
-    .notice-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .notice-rest {
-      grid-column: auto !important;
-    }
-    .notice-cards {
-      display: flex;
-      gap: 0.75rem;
-      margin: 0 -1.15rem;
-      padding: 0 1.15rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding: 0 1.15rem;
-    }
-    .notice-cards li {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-    }
-    .notice-cards li:only-child {
-      flex-basis: 100%;
-    }
-    .visit-now {
-      flex-direction: column;
-      gap: 0.3rem;
-    }
   }
   @media (max-width: 600px) {
     .next-card {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .figure b {
-      font-size: 1.5rem;
     }
     .note-panel {
       margin: auto 0 0;

@@ -1,0 +1,138 @@
+---
+import { type ClimateRow, monthName } from '../data';
+
+interface Props {
+  climate: ClimateRow;
+}
+
+const row = Astro.props.climate;
+const months = row.months;
+const mm = (v: number) => `${Math.round(v).toLocaleString('en-GB')} mm`;
+
+const W = 360;
+const pad = { left: 50, right: 8 };
+const slot = (W - pad.left - pad.right) / 12;
+const cx = (m: number) => pad.left + (m - 0.5) * slot;
+const barW = Math.min(16, slot - 4);
+
+const RH = 170;
+const rainPad = { top: 18, bottom: 22 };
+const rainTop = Math.max(100, Math.ceil(Math.max(...months.map((m) => m.rain_mm)) / 100) * 100);
+const ry = (v: number) => rainPad.top + (1 - v / rainTop) * (RH - rainPad.top - rainPad.bottom);
+const rainTicks = [0, rainTop / 2, rainTop];
+const bar = (m: (typeof months)[number]) => {
+  const x = cx(m.month) - barW / 2;
+  const y0 = ry(0);
+  const y1 = ry(m.rain_mm);
+  const r = Math.min(4, (y0 - y1) / 2, barW / 2);
+  if (y0 - y1 < 0.5) return '';
+  return `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + barW - r}Q${x + barW},${y1} ${x + barW},${y1 + r}V${y0}Z`;
+};
+const wettest = months.find((m) => m.month === row.wettest_month);
+
+const tip = (m: (typeof months)[number]) =>
+  `${monthName(m.month, 'long')}: ${mm(m.rain_mm)} of rain`;
+---
+
+<div class="rain-panel">
+  <svg viewBox={`0 0 ${W} ${RH}`} role="img" aria-labelledby="rain-title">
+    <title id="rain-title">Average rain by month, 1991–2020; wettest month {monthName(row.wettest_month, 'long')}</title>
+    {
+      rainTicks.map((t) => (
+        <g class="grid">
+          <line x1={pad.left} x2={W - pad.right} y1={ry(t)} y2={ry(t)} />
+          <text x={pad.left - 6} y={ry(t) + 4} text-anchor="end">
+            {t === 0 ? '0' : `${t} mm`}
+          </text>
+        </g>
+      ))
+    }
+    {months.map((m) => <path class="rain" d={bar(m)} />)}
+    {
+      wettest && (
+        <text class="value" x={cx(wettest.month)} y={ry(wettest.rain_mm) - 5} text-anchor="middle">
+          {mm(wettest.rain_mm)}
+        </text>
+      )
+    }
+    {
+      months.map((m) => (
+        <text class="axis" x={cx(m.month)} y={RH - 6} text-anchor="middle">
+          {monthName(m.month).slice(0, 1)}
+        </text>
+      ))
+    }
+    {months.map((m) => <rect class="hit" x={cx(m.month) - slot / 2} y={rainPad.top} width={slot} height={RH - rainPad.top - rainPad.bottom}><title>{tip(m)}</title></rect>)}
+  </svg>
+
+  <details>
+    <summary>Table</summary>
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Rain</th></tr>
+      </thead>
+      <tbody>
+        {
+          months.map((m) => (
+            <tr>
+              <td>{monthName(m.month)}</td>
+              <td>{mm(m.rain_mm)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
+  <p class="note">
+    Averages over 1991–2020 at the pin, from the ERA5 reanalysis.{' '}
+    <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0); contains modified Copernicus Climate
+    Change Service information.
+  </p>
+</div>
+
+<style>
+  .note,
+  table {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.25rem 0 0.75rem;
+  }
+  .grid line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .grid text,
+  .axis {
+    fill: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rain {
+    fill: var(--accent);
+  }
+  .value {
+    fill: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .hit:hover {
+    fill: rgba(31, 42, 48, 0.05);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  td,
+  th {
+    text-align: left;
+    padding: 0.15rem 0.5rem 0.15rem 0;
+  }
+</style>

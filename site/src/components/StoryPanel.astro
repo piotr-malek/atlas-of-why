@@ -1,0 +1,50 @@
+---
+import type { ClimateRow, PulseRow, WaterMonths } from '../data';
+import type { Panel } from '../panels';
+import LazyMap, { type MapPoint } from './LazyMap.astro';
+import RainPanel from './RainPanel.astro';
+import RiverPanel from './RiverPanel.astro';
+import ViewPanel from './ViewPanel.astro';
+
+interface Props {
+  panel: Panel;
+  climate: ClimateRow | null;
+  pulse: PulseRow | null;
+  water: WaterMonths | null;
+  pin: MapPoint;
+}
+
+const { panel, climate, pulse, water, pin } = Astro.props;
+const has = { view: true, rain: climate, river: pulse, water }[panel.kind];
+---
+
+{
+  has && (
+    <section class="story-panel">
+      <h3>{panel.title}</h3>
+      <p>{panel.text}</p>
+      {panel.kind === 'view' && <ViewPanel view={panel} />}
+      {panel.kind === 'rain' && <RainPanel climate={climate!} />}
+      {panel.kind === 'river' && <RiverPanel pulse={pulse!} />}
+      {panel.kind === 'water' && <LazyMap id="water-map" points={[{ ...pin, n: 0 }]} label="Show the water map" months={water} />}
+    </section>
+  )
+}
+
+<style>
+  .story-panel {
+    margin: 2rem 0;
+    padding: 1.2rem 1.25rem 1.1rem;
+    background: var(--panel);
+    border-radius: 12px;
+  }
+  .story-panel h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.25rem;
+  }
+  .story-panel > p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+</style>

@@ -654,6 +654,15 @@ def approve_cmd(
     typer.echo(f"{slug} approved")
 
 
+@app.command("views")
+def views_cmd(slugs: Annotated[list[str] | None, typer.Argument(help="Entry slugs; none means all.")] = None) -> None:
+    """Cut the satellite photos named in site/src/panels.json out of their Sentinel-2 scenes."""
+    from atlas import views
+
+    for path in views.make(slugs or []):
+        typer.echo(f"wrote {path}")
+
+
 @app.command("publish")
 def publish_cmd(
     slug: Annotated[str, typer.Argument(help="An approved entry.")],

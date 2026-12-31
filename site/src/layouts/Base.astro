@@ -64,7 +64,6 @@ const hasHero = Astro.slots.has('hero');
             <a href={url('notes/')}>Science notes</a>
             <a href={url('open-questions/')}>Help us answer</a>
             <a href={url('about/')}>About</a>
-            <a href={url('rss.xml')}>RSS</a>
           </nav>
         </header>
         <slot name="hero" />
@@ -78,7 +77,7 @@ const hasHero = Astro.slots.has('hero');
         <span><b>{SITE.name}</b> · {SITE.promise}</span>
         <span>
           Text CC BY-NC-SA 4.0, code MIT · Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{' '}
-          contributors · <a href={SITE.repo}>Source on GitHub</a>
+          contributors · <a href={SITE.repo}>Source on GitHub</a> · <a href={url('rss.xml')}>RSS</a>
         </span>
       </div>
     </footer>
@@ -165,6 +164,9 @@ const hasHero = Astro.slots.has('hero');
   }
   main {
     padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+  main.wrap {
     padding-bottom: 4rem;
   }
   main:not(.prose) {
@@ -390,6 +392,12 @@ const hasHero = Astro.slots.has('hero');
   @media (max-width: 600px) {
     .wrap {
       padding: 0 1.1rem;
+    }
+    main.wrap {
+      padding-bottom: 3rem;
+    }
+    .footer-inner {
+      padding-block: 1.5rem;
     }
   }
 </style>

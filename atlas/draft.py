@@ -138,12 +138,6 @@ def _save(
     return path
 
 
-class Figure(BaseModel):
-    value: str = Field(description="at most 12 characters, e.g. '~1/3' or '30 days'")
-    label: str = Field(description="at most 60 characters")
-    claims: list[str]
-
-
 class Narrative(BaseModel):
     route: list[str] = Field(
         description="the reader's questions in the order they arise, one per section, each with the fact that raises it"
@@ -156,7 +150,6 @@ class Narrative(BaseModel):
     opening: str
     sections: list[StorySection] = Field(min_length=3, max_length=6)
     questions: list[ReaderQuestion]
-    figures: list[Figure]
     notice: list[str]
     open_questions: list[str]
 
@@ -453,7 +446,6 @@ def write_story(
         "forces": question.forces[:3],
         "point_id": point_id,
         "pin": {"lat": point.pin.lat, "lon": point.pin.lon} if point else None,
-        "figures": [f.model_dump() for f in story.figures if len(f.value) <= 12 and len(f.label) <= 60][:4],
         "notice": entry.notice,
         "open_questions": entry.open_questions,
         "threads": {"deeper": [], "wider": [], "upstream": [], "downstream": []},

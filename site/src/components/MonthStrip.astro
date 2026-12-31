@@ -1,0 +1,138 @@
+---
+import { type ClimateRow, monthName } from '../data';
+
+interface Props {
+  climate: ClimateRow;
+}
+
+const { climate } = Astro.props;
+const now = new Date().getUTCMonth() + 1;
+const top = Math.max(...climate.months.map((m) => m.rain_mm), 100);
+const deg = (v: number | null) => (v === null ? '–' : `${Math.round(v)} °C`);
+const mm = (v: number) => `${Math.round(v).toLocaleString('en-GB')} mm`;
+const months = climate.months.map((m) => ({
+  ...m,
+  name: monthName(m.month, 'long'),
+  letter: monthName(m.month).slice(0, 1),
+  day: deg(m.tmax_c),
+  night: deg(m.tmin_c),
+  rain: mm(m.rain_mm),
+}));
+const shown = months.find((m) => m.month === now) ?? months[0];
+---
+
+<div class="strip">
+  <p class="strip-name" aria-live="polite">{shown.name}</p>
+  <dl class="strip-facts">
+    <div><dt>Days</dt><dd data-fact="day">{shown.day}</dd></div>
+    <div><dt>Nights</dt><dd data-fact="night">{shown.night}</dd></div>
+    <div><dt>Rain</dt><dd data-fact="rain">{shown.rain}</dd></div>
+  </dl>
+  <div class="strip-months" role="group" aria-label="Pick a month">
+    {
+      months.map((m) => (
+        <button
+          type="button"
+          data-month={m.month}
+          data-name={m.name}
+          data-day={m.day}
+          data-night={m.night}
+          data-rain={m.rain}
+          aria-pressed={m.month === shown.month ? 'true' : 'false'}
+          aria-label={`${m.name}: days ${m.day}, nights ${m.night}, ${m.rain} of rain`}
+        >
+          <span class="strip-bar" aria-hidden="true">
+            <span style={`height: ${((m.rain_mm / top) * 100).toFixed(1)}%`} />
+          </span>
+          <span aria-hidden="true">{m.letter}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="strip-credit">
+    Bars show rain. Averages for 1991–2020 from the ERA5 reanalysis.{' '}
+    <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0); contains modified Copernicus Climate Change Service information.
+  </p>
+</div>
+
+<script>
+  for (const strip of document.querySelectorAll<HTMLElement>('.strip')) {
+    const buttons = Array.from(strip.querySelectorAll<HTMLButtonElement>('[data-month]'));
+    const pick = (button: HTMLButtonElement) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      strip.querySelector('.strip-name')!.textContent = button.dataset.name!;
+      strip.querySelectorAll<HTMLElement>('[data-fact]').forEach((el) => (el.textContent = button.dataset[el.dataset.fact!]!));
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => pick(b)));
+    const now = buttons.find((b) => Number(b.dataset.month) === new Date().getMonth() + 1);
+    if (now) pick(now);
+  }
+</script>
+
+<style>
+  .strip-name {
+    margin: 0;
+    font: 700 1.125rem var(--display);
+  }
+  .strip-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .strip-facts dt {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .strip-facts dd {
+    margin: 0;
+    font: 700 1.25rem/1.2 var(--display);
+    white-space: nowrap;
+  }
+  .strip-months {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .strip-months button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 6px 2px 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font: 600 0.75rem Inter, sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .strip-months button:hover {
+    background: var(--panel);
+  }
+  .strip-months button[aria-pressed='true'] {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .strip-bar {
+    display: flex;
+    align-items: flex-end;
+    height: 56px;
+    margin: 0 15%;
+    border-bottom: 1px solid var(--line);
+  }
+  .strip-bar span {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    background: var(--accent2);
+  }
+  .strip-months button[aria-pressed='true'] .strip-bar span {
+    background: var(--accent);
+  }
+  .strip-credit {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+</style>

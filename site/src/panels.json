@@ -82,5 +82,121 @@
       "title": "Half of the year's rain falls in three months",
       "text": "Rain at Tissa Wewa in a normal year, month by month. The tanks have to make it last."
     }
+  ],
+  "galgamuwa": [
+    {
+      "kind": "view",
+      "after": [
+        "what-the-harvest-leaves-behind",
+        1
+      ],
+      "file": "galgamuwa.webp",
+      "scene": "S2C_44NMP_20260325_0_L2A",
+      "lat": 7.985,
+      "lon": 80.262,
+      "km": [
+        12,
+        8
+      ],
+      "title": "From one forest to the next",
+      "text": "The country around the town of Galgamuwa. The pale brown areas are mostly rice fields without a crop, and they run between the houses and right up to the dark green forest.",
+      "alt": "Satellite photo of a small town surrounded by pale brown fields, dark green patches of forest and lakes",
+      "labels": [
+        {
+          "name": "Galgamuwa",
+          "lat": 7.9957,
+          "lon": 80.2701
+        },
+        {
+          "name": "Bare fields",
+          "lat": 7.9839,
+          "lon": 80.2365
+        },
+        {
+          "name": "Forest",
+          "lat": 7.9669,
+          "lon": 80.245
+        },
+        {
+          "name": "Reservoir",
+          "lat": 7.9915,
+          "lon": 80.2969
+        }
+      ]
+    }
+  ],
+  "chilika": [
+    {
+      "kind": "view",
+      "after": [
+        "the-boiling-river",
+        1
+      ],
+      "file": "chilika.webp",
+      "scene": "S2A_45QUB_20261209_1_L2A",
+      "lat": 19.67,
+      "lon": 85.5,
+      "km": [
+        24,
+        16
+      ],
+      "title": "A wall of sand with one gap in it",
+      "text": "The thin pale line is the beach, with the sea below it and the water of the lake above. The gap at the top right lets the sea in.",
+      "alt": "Satellite photo of a long, straight strip of sand between a dark blue sea and pale green lagoon water, with a small gap at the top right",
+      "labels": [
+        {
+          "name": "The gap",
+          "lat": 19.6931,
+          "lon": 85.5698
+        },
+        {
+          "name": "Sand bar",
+          "lat": 19.6579,
+          "lon": 85.5
+        },
+        {
+          "name": "Satapada",
+          "lat": 19.6626,
+          "lon": 85.441
+        },
+        {
+          "name": "Sipakuda",
+          "lat": 19.68,
+          "lon": 85.4984
+        }
+      ]
+    }
+  ],
+  "ihavandhoo": [
+    {
+      "kind": "view",
+      "after": [
+        "stone-you-can-cut-like-wood",
+        0
+      ],
+      "file": "ihavandhoo.webp",
+      "scene": "S2B_43NBH_20250304_0_L2A",
+      "lat": 6.955,
+      "lon": 72.926,
+      "km": [
+        3.6,
+        2.4
+      ],
+      "title": "An island on its reef",
+      "text": "Ihavandhoo from above. The bright blue ring around it is shallow water over the reef. The white area at the top is bare sand.",
+      "alt": "Satellite photo of a small island packed with houses, with a ring of bright turquoise water around it and dark sea beyond",
+      "labels": [
+        {
+          "name": "Reef",
+          "lat": 6.9536,
+          "lon": 72.9301
+        },
+        {
+          "name": "Harbour",
+          "lat": 6.9492,
+          "lon": 72.9268
+        }
+      ]
+    }
   ]
 }

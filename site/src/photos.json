@@ -1477,13 +1477,6 @@
     "credit": "Tewu",
     "license": "CC BY 2.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:This_shot_was_taken_at_Zazhe,_Lekromi_Village,_4km_from_Pfutsero._(6328143307).jpg"
-   },
-   "change": {
-    "src": "photos/kikruma-people.jpg",
-    "alt": "Two people in the woven festival clothes of the Chakhesang, the people of this district, December 2024",
-    "credit": "JyotiPN",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:A_Chakhesang_Naga_couple.jpg"
    }
   }
  },
@@ -1526,29 +1519,6 @@
    "credit": "Sambit 1982",
    "license": "CC BY-SA 4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Chilika.jpg"
-  },
-  "sections": {
-   "land-and-water": {
-    "src": "photos/chilika-land-and-water.jpg",
-    "alt": "The wide, calm water of Chilika seen from a boat near Satapada, January 2013",
-    "credit": "Sidsahu",
-    "license": "CC BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Satpada.jpg"
-   },
-   "people": {
-    "src": "photos/chilika-people.jpg",
-    "alt": "A long boat passing between nets on poles at Satapada on Chilika lake, November 2019",
-    "credit": "Phadke09",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chilika_lake_fishing_boats.jpg"
-   },
-   "change": {
-    "src": "photos/chilika-change.jpg",
-    "alt": "Boats at the jetty of Satapada on Chilika lake, August 2018",
-    "credit": "Rangan Datta Wiki",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Satapada_2.jpg"
-   }
   }
  },
  "ihavandhoo": {
@@ -1558,29 +1528,6 @@
    "credit": "Wiki-Ihavandhoo",
    "license": "CC BY-SA 3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Ihavandhoo-SouthWest(02-09.2011).jpg"
-  },
-  "sections": {
-   "land-and-water": {
-    "src": "photos/ihavandhoo-land-and-water.jpg",
-    "alt": "Satellite view of the ring of reefs and small islands of Ihavandhippolhu, the northernmost atoll of the Maldives, 1999",
-    "credit": "NASA",
-    "license": "Public domain",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Ihavandhippolhu_Atoll_(Landsat).JPG"
-   },
-   "people": {
-    "src": "photos/ihavandhoo-people.jpg",
-    "alt": "Carved and painted wood inside the old Friday mosque on Kelaa, another island in the north of the Maldives, 2023",
-    "credit": "M.hammadh",
-    "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Kelaa_Old_Friday_Mosque_Interior.jpg"
-   },
-   "change": {
-    "src": "photos/ihavandhoo-change.jpg",
-    "alt": "The old Friday mosque of Kelaa in its cemetery, seen from the air, 2023",
-    "credit": "M.hammadh",
-    "license": "CC0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Old_Friday_Mosque_and_Cemetery_Aerial_View_2023.jpg"
-   }
   }
  },
  "kasaragod": {
@@ -1836,26 +1783,12 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Elephants_01.jpg"
   },
   "sections": {
-   "land-and-water": {
-    "src": "photos/galgamuwa-land-and-water.jpg",
-    "alt": "Clouds mirrored in a village reservoir in Anuradhapura district, north of Galgamuwa, May 2020",
-    "credit": "Tharaka Amarasinghe",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Beauty_of_a_tank_in_North_central_province.jpg"
-   },
    "people": {
     "src": "photos/galgamuwa-people.jpg",
     "alt": "A hut in a tree near Habarana where farmers keep watch for elephants at night, March 2016",
     "credit": "Kasuna",
     "license": "CC BY-SA 4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Tree_house_1.jpg"
-   },
-   "change": {
-    "src": "photos/galgamuwa-change.jpg",
-    "alt": "A wild elephant walking along the side of a main road in Habarana, February 2020",
-    "credit": "Nisakya Nissanka",
-    "license": "CC BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:An_elephant_crossing_the_road_in_Habarana.jpg"
    }
   }
  },

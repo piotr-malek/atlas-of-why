@@ -1,0 +1,282 @@
+{
+ "slug": "note-farmer-run-irrigation-water-for-work-rules",
+ "title": "How do farmers share one canal without a government?",
+ "question_id": "note-farmer-run-irrigation-water-for-work-rules",
+ "content_hash": "b66020fe2c7c8a48",
+ "published": "2026-12-31",
+ "citations": [
+  {
+   "ref": "r023",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r023",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r023",
+     "claim": "The work of Nobel laureate Elinor Ostrom is seen by some economists as having refuted Hardin's claims about shared resources.",
+     "quote": "The work of Elinor Ostrom, who received the Nobel Prize in Economics, is seen by some economists as having refuted Hardin's claims",
+     "quote_en": null,
+     "source": {
+      "title": "Tragedy of the commons",
+      "url": "https://en.wikipedia.org/wiki/Tragedy_of_the_commons",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r021",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r021",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r021",
+     "claim": "Ostrom showed that use of shared exhaustible resources by groups such as communities and cooperatives can be rational and prevent depletion without state intervention or private property markets.",
+     "quote": "Ostrom studied the interaction of people and ecosystems for many years and showed that the use of exhaustible resources by groups of people (communities, cooperatives, trusts, trade unions) can be rational and prevent depletion of the resource without either state intervention or markets with private property",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r007",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r007",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r007",
+     "claim": "Successful common-resource institutions clearly define who has rights to withdraw resources and what the boundaries of the resource are.",
+     "quote": "Individuals or households who have rights to withdraw resource units from the CPR must be clearly defined, as must the boundaries of the CPR itself",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r003",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r003",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r003",
+     "claim": "Most people affected by operational rules can take part in changing those rules.",
+     "quote": "Most individuals affected by the operational rules can participate in modifying the operational rules",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r002",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r002",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r002",
+     "claim": "Successful systems set rules limiting time, place, technology or quantity of withdrawals so that those rules match local labour, material and money inputs.",
+     "quote": "Congruence between appropriation and provision rules and local conditions: Appropriation rules restricting time, place, technology, and/or quantity of resource units are related to local labor, material, and/or money",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r008",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r008",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r008",
+     "claim": "Monitors who actively audit the resource and users' behaviour are accountable to the users themselves or are the users.",
+     "quote": "Monitors, who actively audit CPR conditions and appropriator behavior, are accountable to the appropriators or are the appropriators",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r013",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r013",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r013",
+     "claim": "Users who break rules receive graduated sanctions scaled to the seriousness of the offence, imposed by other users, by officials accountable to them, or by both.",
+     "quote": "Appropriators who violate operational rules are likely to be assessed graduated sanctions (depending on the seriousness and context of the offense) by other appropriators, by officials accountable to these appropriators, or by both",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r019",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r019",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r019",
+     "claim": "Between 50 and 400 farmers share the water supply from a single water source, so the group that must cooperate is fairly small.",
+     "quote": "Between 50 and 400 farmers manage the water supply from one source of water",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r029",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r029",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r029",
+     "claim": "When water is scarce, farmers offset their planting dates instead of all planting at once, which gives the best yields.",
+     "quote": "But if water is limited, some offsetting of planting dates may produce the best yields",
+     "quote_en": null,
+     "source": {
+      "title": "Subak (irrigation)",
+      "url": "https://en.wikipedia.org/wiki/Subak_(irrigation)",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r037",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r037",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r037",
+     "claim": "Acequia law requires everyone with irrigation rights to take part in the yearly maintenance of the community ditch, including the spring ditch cleanup.",
+     "quote": "Acequia law also requires that all persons with irrigation rights participate in the annual maintenance of the community ditch including the annual spring time ditch cleanup known as the *limpieza y saca de acequia*",
+     "quote_en": null,
+     "source": {
+      "title": "Acequia",
+      "url": "https://en.wikipedia.org/wiki/Acequia",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r031",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r031",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r031",
+     "claim": "Ostrom's book Governing the Commons drew on irrigation systems in Spain and the Philippines, among other community-managed resource cases.",
+     "quote": "In contrast to the prevailing rational-economic predictions of Malthusianism and the tragedy of the commons, she showed cases where humans were not trapped and helpless amid diminishing supplies. In her book *Governing the Commons*, she draws on studies of irrigation systems in Spain and the Philippines, mountain villages in Switzerland and Japan, and fisheries in Nova Scotia and Indonesia",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r040",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r040",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r040",
+     "claim": "When outsiders take over a commons, the locally developed solutions can no longer be used.",
+     "quote": "When the commons is taken over by non-locals, those solutions can no longer be used",
+     "quote_en": null,
+     "source": {
+      "title": "Tragedy of the commons",
+      "url": "https://en.wikipedia.org/wiki/Tragedy_of_the_commons",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  },
+  {
+   "ref": "r005",
+   "group_id": "note-farmer-run-irrigation-water-for-work-rules:r005",
+   "claims": [
+    {
+     "claim_id": "note-farmer-run-irrigation-water-for-work-rules:r005",
+     "claim": "Successful systems depend on external government authorities not challenging the users' right to devise their own institutions.",
+     "quote": "The rights of appropriators to devise their own institutions are not challenged by external governmental authorities",
+     "quote_en": null,
+     "source": {
+      "title": "Elinor Ostrom",
+      "url": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+      "family": "wikipedia",
+      "oldid": null,
+      "lang": "en",
+      "accessed": "2026-12-24",
+      "archived_url": null
+     }
+    }
+   ]
+  }
+ ]
+}

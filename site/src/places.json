@@ -1,4 +1,23 @@
 {
+ "chilika": [
+  {
+   "name": "Sipakuda",
+   "lat": 19.6799667,
+   "lon": 85.4984258
+  },
+  {
+   "name": "Chilika",
+   "lat": 19.716666666667,
+   "lon": 85.316666666667
+  }
+ ],
+ "kikruma": [
+  {
+   "name": "Kohima",
+   "lat": 25.666666666667,
+   "lon": 94.119444444444
+  }
+ ],
  "kuttanad": [
   {
    "name": "Vechur",

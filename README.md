@@ -2,7 +2,7 @@
 
 The geography behind the places you visit.
 
-Atlas of Why publishes short, sourced stories that start from something a visitor can see in Asia (a lake, a canal, stilts, a street grid) and explain it through the land, the water and the people who adapted to them. Every factual sentence traces to a quote in a source, and each story carries live data panels: the year of the river, the monsoon, the latest satellite view.
+Atlas of Why publishes short, sourced stories that start from something a visitor can see in Asia (a lake, a canal, stilts, a street grid) and explain it through the land, the water and the people who adapted to them. Every factual sentence traces to a quote in a source, and data panels (rain, rivers, water through the year, satellite photos) appear where they explain something in the story.
 
 Status: under construction. Season 1, "Living with Water", covers the Indian Ocean side of Asia.
 
@@ -57,9 +57,9 @@ flowchart LR
 
 | Workflow | When (UTC) | Does |
 |---|---|---|
-| `entry-assets` | push to `config/points.yaml` | basin and half, water seasonality, ERA5 normals for new points; starts `seen-from-space` |
+| `entry-assets` | push to `config/points.yaml` | basin and half, water seasonality, ERA5 normals for new points |
 | `weekly-refresh` | Wed 02:43 | ERA5 last 90 days |
-| `seen-from-space` | Sat 04:37 | Sentinel-2 monthly backfill since 2019 for new points; latest clear scene weekly |
+| `seen-from-space` | manual (weekly until 2026-12-31) | Sentinel-2 monthly backfill since 2019 for new points; latest clear scene |
 | `heartbeat` | Mon 07:21 | freshness table, re-enables workflows GitHub paused, weekly issue comment |
 | `static-geo` | manual | rebuilds release `hydro-v1` and gates it on the halves check |
 | `build-site` | push, or after any data job | Astro site + dbt docs to Pages |

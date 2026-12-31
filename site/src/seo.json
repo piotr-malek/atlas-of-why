@@ -19,32 +19,12 @@
     "salt-lake": {
       "title": "East Kolkata Wetlands: why a city feeds its sewage to fish",
       "description": "The city has shallow ponds, plenty of sunshine, and fish farmers who complain when the sewage doesn't arrive."
-    },
-    "galgamuwa": {
-      "title": "Sri Lanka's elephant fences: why farmers take them down",
-      "description": "All season an electric fence keeps elephants out of the rice. On harvest day the farmers switch it off and carry it home, just as the herds come."
-    },
-    "chilika": {
-      "title": "Chilika Lake sea mouth: why people cut open the beach",
-      "description": "The sea fills the hole with sand every time. In 2000 a crowd danced when one was opened, and now the next one is planned."
-    },
-    "ihavandhoo": {
-      "title": "Maldives coral stone mosques: built by carpenters",
-      "description": "On Ihavandhoo, an island with hardly any rock, a stone mosque was finished in 1701. The job went to a man who worked with wood."
-    },
-    "kikruma": {
-      "title": "Kikruma's Ruza system: rice water through the cowshed",
-      "description": "On a dry hill in Nagaland every drop counts. The farmers let the rain run past their cows before it reaches the rice."
     }
   },
   "notes": {
     "acid-sulfate-soils-drained-wetlands": {
       "title": "Acid sulfate soils: why drained wetlands turn acidic",
       "description": "Under water these soils are harmless. Drain them, and air turns their iron sulfides into acid. In parts of Australia it still leaks out 100 years later."
-    },
-    "atoll-islands-built-from-reef-sand-and-rubble": {
-      "title": "How are atolls and coral islands formed?",
-      "description": "Waves and fish break pieces off a reef, and the sand piles up into a flat island. Darwin had an idea why many lie in a ring: a volcano that sank."
     },
     "check-dams-recharge-groundwater-sustain-river-baseflow": {
       "title": "How do check dams recharge groundwater and revive rivers?",
@@ -78,14 +58,6 @@
       "title": "How do dolphins find fish in muddy water? Echolocation",
       "description": "A dolphin clicks and listens. The wait for the echo tells it how far away the fish is, and its two ears tell it left from right. With an animation."
     },
-    "electric-fence-pain-barrier-keeps-elephants-out-of-crops": {
-      "title": "How do electric fences keep elephants out of crops?",
-      "description": "An elephant could walk through two thin wires. The fence works because a short pulse hurts, and it stops working when nobody looks after it."
-    },
-    "farmer-run-irrigation-water-for-work-rules": {
-      "title": "How do farmers share irrigation water? Ostrom's rules",
-      "description": "The first farm on a canal could take everything. Elinor Ostrom showed what lasting groups have in common: clear rules that the users help to make."
-    },
     "floating-mats-peat-lake-weed-gardens": {
       "title": "How do floating gardens work, and why don't they sink?",
       "description": "Roots, plant debris and the gases of rotting plants keep the mat afloat. On Inle Lake farmers cut it into strips, tow them home and plant on top."
@@ -102,17 +74,9 @@
       "title": "Why do lake levels rise and fall with the seasons?",
       "description": "A lake works like a bathtub: its level depends on what flows in and what flows out. An outlet drains the excess and keeps the average steady."
     },
-    "longshore-drift-migrates-and-closes-tidal-inlets": {
-      "title": "Longshore drift: why gaps in a beach move and close",
-      "description": "Waves carry sand along the coast in small zigzags. The sand builds long strips, pushes the gaps in them along and can close them."
-    },
     "rain-shadow-mountains-dry-lee-side": {
       "title": "Rain shadow: why is one side of a mountain wet, one dry?",
       "description": "Air climbs the mountain, cools and drops its rain. On the way down it warms up and dries out. An animation shows it with real rainfall from Sri Lanka."
-    },
-    "rice-fish-fields-share-nutrients-and-pest-control": {
-      "title": "Rice-fish farming: how fish and rice help each other",
-      "description": "Fish eat insects in the flooded field, and their droppings feed the soil. The rice gives them shade and a place to hide."
     },
     "river-avulsion-perched-channel-jumps": {
       "title": "Why do rivers change course? River avulsion explained",

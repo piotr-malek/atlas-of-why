@@ -14,7 +14,7 @@ sources:
   family: wikipedia
   accessed: '2026-12-23'
 published: '2026-12-23'
-last_verified: '2026-12-31'
+last_verified: '2026-12-23'
 ---
 
 Hunting together lasts only if it pays: the habit can only evolve when each hunter gains more than it would alone. [^1] For one small animal it rarely does, because the partners end up competing for the same meal. [^2] When there are several prey at once it always pays, since each hunter can catch its own and nobody has to share. [^3] Attacking together also gives more chances before the prey scatters, and confused prey may run into another hunter. [^4]

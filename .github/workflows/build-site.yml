@@ -45,7 +45,7 @@ jobs:
           uv run --no-sync dbt docs generate --static --empty-catalog --target ci --profiles-dir .
           mkdir -p ../site/public/dbt
           cp target/static_index.html ../site/public/dbt/index.html
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .tool-versions
           cache: npm

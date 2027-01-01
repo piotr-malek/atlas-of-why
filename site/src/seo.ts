@@ -1,7 +1,7 @@
 import PHOTOS from './photos.json';
 import PLAYS from './plays.json';
 import SEO from './seo.json';
-import { SITE } from './site';
+import { SITE, url } from './site';
 
 interface Entry {
   title?: string;
@@ -43,7 +43,7 @@ export function opening(md: string, max = 160): string {
   return out || `${text.slice(0, max).replace(/[\s,;:]+\S*$/, '')}…`;
 }
 
-export const organization = (site: URL) => ({ '@type': 'Organization', name: SITE.name, url: site.href });
+export const organization = (site: URL) => ({ '@type': 'Organization', name: SITE.name, url: site.href, logo: new URL(url('logo.png'), site).href });
 
 export const breadcrumbs = (items: { name: string; url: string }[]) => ({
   '@type': 'BreadcrumbList',
